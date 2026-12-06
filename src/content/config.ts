@@ -25,8 +25,14 @@ export const NOT_VERIFIED_MESSAGE =
 export const DISCLAIMER =
   'Independent guide. Not affiliated with NIIED, the Ministry of Education or the Government of the Republic of Korea. Always confirm with the official guideline and your embassy’s notice.'
 
+/** Public repository of this app: code, content and research. */
+export const REPO_URL = 'https://github.com/komal823579-del/gks-applicant-os'
+
 /** Public issue tracker for reporting mistakes or outdated information. */
-export const FEEDBACK_URL = 'https://github.com/komal823579-del/gks-applicant-os/issues'
+export const FEEDBACK_URL = `${REPO_URL}/issues`
+
+/** Research deliverables (PRD §2.3), including the validation report with every conflict found. */
+export const RESEARCH_URL = `${REPO_URL}/tree/main/docs/research`
 
 /** Primary country focus of Phase 1. */
 export const FOCUS_COUNTRY = { code: 'IN', name: 'India' } as const

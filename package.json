@@ -12,8 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run lint && npm run test && vite build",
-    "generate-icons": "pwa-assets-generator",
-    "report:verify": "PRINT_VERIFY=1 vitest run src/content/verify-report.test.ts --silent=false"
+    "generate-icons": "pwa-assets-generator"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -39,7 +38,7 @@
     "vitest": "^5.1.2",
     "workbox-window": "^7.4.1"
   },
-  "description": "GKS Applicant OS \u2014 mobile-first PWA guiding Global Korea Scholarship applicants from first step to graduation.",
+  "description": "GKS Applicant OS — mobile-first PWA guiding Global Korea Scholarship applicants from first step to graduation.",
   "engines": {
     "node": ">=20.19"
   }

@@ -24,7 +24,7 @@ export function kstDay(ymd: string, display: string): EventDate {
 export function kstAt(ymd: string, hhmm: string, display: string): EventDate {
   assertYmd(ymd)
   const iso = `${ymd}T${hhmm}:00${KST}`
-  return { start: iso, end: iso, display, precision: 'exact' }
+  return { start: iso, end: iso, display, precision: 'exact', timed: 'both' }
 }
 
 /** A period between two moments in Korea. Days without a time run from 00:00 to 23:59:59. */
@@ -36,11 +36,13 @@ export function kstPeriod(
 ): EventDate {
   assertYmd(from.ymd)
   assertYmd(to.ymd)
+  const timed = from.hhmm && to.hhmm ? 'both' : to.hhmm ? 'end' : from.hhmm ? 'start' : undefined
   return {
     start: `${from.ymd}T${from.hhmm ?? '00:00'}:00${KST}`,
     end: to.hhmm ? `${to.ymd}T${to.hhmm}:00${KST}` : `${to.ymd}T23:59:59${KST}`,
     display,
     precision,
+    ...(timed && { timed }),
   }
 }
 

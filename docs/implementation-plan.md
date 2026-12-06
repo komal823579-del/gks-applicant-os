@@ -83,12 +83,14 @@ Five sections in the bottom bar on phones (top bar on desktop), so the 18 PRD ar
 | Section | Pages (route) |
 | --- | --- |
 | Home | Home with current status and Start Here (`/`), stage picker (`/start`) |
-| Guide | GKS 101 (`/guide`), Eligibility (`/eligibility`), Tracks (`/tracks`), Timeline (`/timeline`), Application guide (`/apply`), After selection (`/after-selection`), Korea arrival (`/arrival`) |
-| Prepare | Roadmap (`/roadmap`), Checklist (`/checklist`), Documents (`/documents`, `/documents/:id`), Expenses (`/expenses`), Writing (`/writing`), Interview (`/interview`) |
+| Guide (hub `/guide`) | GKS 101 with glossary (`/gks-101`), Eligibility (`/eligibility`), Tracks (`/tracks`), Timeline (`/timeline`), Application guide (`/apply`), After selection (`/after-selection`), Korea arrival (`/arrival`) |
+| Prepare (hub `/prepare`) | Roadmap (`/roadmap`), Checklist (`/checklist`), Documents (`/documents`, `/documents/:id`), Expenses (`/expenses`), Writing (`/writing`), Interview (`/interview`) |
 | Universities | University explorer (`/universities`, `/universities/:id`), Department search (`/departments`) |
-| More | Updates (`/updates`), Sources (`/sources`), Your data and privacy (`/settings`), About (`/about`) |
+| More (hub `/more`) | Updates (`/updates`), Sources (`/sources`), Your data and privacy (`/settings`), About (`/about`) |
 
-The eight Start Here stages (PRD §6.1) link into these pages. Old routes (`/journey`, `/programs`, `/benefits`, `/faq`, `/glossary`) redirect to their new homes.
+The eight Start Here stages (PRD §6.1) link into these pages. Old routes (`/journey`, `/journey/:id`, `/programs`, `/benefits`, `/faq`, `/glossary`) redirect to their new homes (`/start`, `/tracks`, `/gks-101#benefits`, `/gks-101`, `/gks-101#glossary`).
+
+While Phase 1 is being built, a section appears in the navigation only once it has a page, and links to pages that do not exist yet are left out (`isAvailable` in `src/app/nav.ts`). Home, Start Here and the hubs load with the app; every other page is loaded on first use and cached for offline use.
 
 ## 6. Content architecture and year handling
 
@@ -127,9 +129,9 @@ Stored only in the browser (schema v2, migrated from v1): chosen stage, programm
 | Milestone | Work |
 | --- | --- |
 | M3 | Content model and source registry; move existing content to it and apply fixes E1–E6 from F §6; new eligibility engine with the four outcomes; tests |
-| M4a | Navigation, Home and Start Here, GKS 101, Tracks, Timeline |
-| M4b | Roadmap, Master Checklist, Document Guide, storage v2 |
+| M4a | Navigation, Home and Start Here, GKS 101 and glossary, Eligibility Guide, Tracks, Timeline; also storage v2, Source library, Your data and privacy, About (moved forward from M4b and M4e so the first version of the app could be removed in this milestone) |
+| M4b | Roadmap, Master Checklist, Document Guide |
 | M4c | University and Department explorers |
 | M4d | Application guide, Writing workspace, Interview preparation, Expense planner |
-| M4e | Updates, Sources, After selection, Korea arrival, Settings and privacy, About |
+| M4e | Updates, After selection, Korea arrival |
 | M5 | End-to-end and link tests, accessibility pass, content update guide, deployment workflow, completion report, merge into `main` |

@@ -1,80 +1,48 @@
 # GKS Applicant OS — Phase 1
 
-A mobile-first Progressive Web App that guides Global Korea Scholarship (GKS) applicants through the whole process, from understanding the scholarship to graduating in Korea.
+A mobile-first Progressive Web App that guides Global Korea Scholarship (GKS) applicants through the process, step by step, with the official source for every rule. Initial focus: applicants from India.
 
-It's a public website with no install and no account. Where the browser supports it, people can also install it to their home screen and use it offline.
+It is a public website with no account. Where the browser supports it, it can be installed to the home screen and used offline.
 
 > Independent guide. Not affiliated with NIIED, the Ministry of Education or the Government of the Republic of Korea.
 
-## Phase 1 scope
+## Status
 
-| Area | What's included |
+Phase 1 is being built on the `phase-1` branch, one milestone at a time (see [docs/implementation-plan.md](docs/implementation-plan.md) §11). `main` still holds the first prototype until Phase 1 is complete.
+
+| Milestone | State |
 | --- | --- |
-| Onboarding | Choose undergraduate (GKS-U) or graduate (GKS-G), then a level and a track. Stored only on the device. |
-| Journey | 10 stages from "Understand GKS" to "Graduation", with checkable tasks. Stages 1–6 have full tools; stages 7–10 show verified key facts for now. |
-| Eligibility check | Self-check of citizenship, age, graduation date, GPA (4.0/4.3/4.5/5.0/100 scales plus top-20% class rank), previous scholarships and Korean education. Answers are never saved. |
-| Document checklist | Official Forms 1–7 (GKS-U) or 1–10 (GKS-G), certificates and optional items, filtered by level. Each item has a status: To do / In progress / Ready / Not needed. |
-| Timeline | Every official date with live status and countdown. Exact KST deadlines are also shown in the user's own time zone. |
-| Reference | Tracks and quotas, Type A/B university rules, language requirement, benefits, FAQ, glossary. |
-| Sources | Every fact links to its source document. Facts confirmed in only one source carry a **Verify** badge. |
-| PWA | Installable on Android, iOS and desktop. Works fully offline after the first visit and asks before applying updates. |
-| Data | Backup to a JSON file, restore, and erase everything. No server, analytics or tracking. |
+| Research gate (PRD §2): process map, source inventory, requirement matrix, pain points, content plan, validation report | Done: [docs/research](docs/research) |
+| M2 Implementation plan | Done |
+| M3 Content model, source registry, eligibility engine | Done |
+| M4a Home and Start Here, GKS 101, Eligibility Guide, Track comparison, Timeline, Source library, privacy, About | Done |
+| M4b Roadmap, Master Checklist, Document Guide | Next |
+| M4c University and Department explorers | Planned |
+| M4d Application guide, writing workspace, interview preparation, expense planner | Planned |
+| M4e Official updates, after selection, Korea arrival | Planned |
+| M5 End-to-end and link tests, accessibility, deployment, completion report | Planned |
 
-## Content accuracy
+## How information is checked
 
-The content was verified on **6 December 2026** (`src/content/meta.ts`).
+- Every rule comes from an official source: NIIED's guidelines and notices, the universities' University Information files, and Korean and Indian government pages. Sources are listed in `src/content/sources.ts` with the same IDs (S1–S32) as the research inventory.
+- Each statement carries a classification (Official, Applicant experience, Platform guidance, Unverified), the year it applies to, a verification status and its sources.
+- Where the English and Korean guidelines differ, the Korean text is followed, because the guidelines say it prevails. Every conflict found is recorded in [docs/research/F-validation-report.md](docs/research/F-validation-report.md).
+- What could not be verified says so. For a current-year requirement the app shows: "Current requirement not yet verified. Please consult the latest official announcement."
+- Dates are stored in Korea time and shown in Korea time and the user's own time. Past dates are shown as history, never as deadlines.
+- The app never estimates a chance of selection.
 
-- **Undergraduate:** the app uses the **2027 GKS-U** guideline. That is the cycle in progress: applications closed 30 Sep 2026 and final results are expected 7 Jan 2027.
-- **Graduate:** the app uses the **2026 GKS-G** guideline, because the 2027 graduate guideline had not been published yet. Every screen that uses graduate rules says so, and the eligibility check warns that the cut-off dates will change.
+Automated tests fail the build if, among other things, a citation points to a missing source, an official statement has no source, a date written in the text does not match its data (including weekdays and times), places do not add up to the published totals, the university dataset disagrees with the published counts, or any text estimates chances or calls one track better.
 
-### How facts are checked
-
-Every fact has `sourceIds` and a `verification` level:
-
-- `confirmed`: matches the NIIED guideline text, cross-checked against a second official copy (the other language edition, an embassy notice, or a host university's copy).
-- `verify`: found in only one source, or the source wording was unclear. The UI shows an amber **Verify** badge. In the eligibility check, a `verify` rule can only produce "Needs checking", never a hard "Does not meet".
-
-Automated tests in `src/content/content.test.ts` fail the build if:
-
-- a citation points to a source that doesn't exist;
-- a source is never cited;
-- quotas don't add up to their totals;
-- a date isn't a valid KST timestamp;
-- the official windows, cut-offs or GPA minimums drift from the guideline values;
-- a form number is missing or duplicated.
-
-To list every item still marked `verify`, run:
-
-```bash
-npm run report:verify
-```
-
-Items worth confirming against the official PDFs first:
-
-- the GKS-G 2026 allowance table mapping;
-- the GKS-G tuition cap;
-- GKS-U bonus-point weights;
-- the GKS regulations used for life in Korea.
-
-### When NIIED publishes a new guideline
-
-1. Add a new `Cycle` in `src/content/cycles.ts` and point `CURRENT_CYCLE_BY_PROGRAM` at it. Keep the old cycle; don't edit it in place.
-2. Update `src/content/eligibility.ts` (cut-off dates, GPA rules), `src/content/documents.ts` (form numbers) and any journey facts that quote dates.
-3. Add the new guideline to `src/content/sources.ts`.
-4. Update the pinned values in `src/content/content.test.ts`.
-5. Bump `CONTENT_VERSION` and `LAST_VERIFIED` in `src/content/meta.ts`.
-6. Run `npm run check` and deploy. Open apps then show "Updated content is available." with a Reload button.
-
-If `LAST_VERIFIED` is more than 90 days old, the app shows a banner telling users to check the official notice board.
+Known gaps (also shown in the app): the website of the Embassy of the Republic of Korea in India could not be opened during research, so India's embassy-specific round-1 procedure is marked as not verified; the guideline does not say how Indian Class 10/12 board marks become the grade average it asks for; the 2027 graduate (GKS-G) guideline was not published when content was last checked (6 December 2026).
 
 ## Tech stack
 
-- React 19, TypeScript and Vite 8
+- React 19, TypeScript and Vite
 - Tailwind CSS 4
-- React Router 8
+- React Router (pages other than Home and Start Here load on demand)
 - `vite-plugin-pwa` (Workbox) for the service worker and manifest
-- `localStorage` behind a small `KeyValueStore` interface
-- Vitest and Testing Library for tests
+- `localStorage` behind a small key-value layer, with a versioned schema, export, import and delete
+- Vitest and Testing Library
 
 ## Getting started
 
@@ -87,57 +55,22 @@ npm run preview    # serve the production build, including the service worker
 
 Requires Node 20.19 or newer.
 
-Optional environment variable (see `.env.example`): `VITE_FEEDBACK_URL` is a link to a feedback form (Google Form, GitHub Issues, …). When it's set, the About page shows a "feedback form" link.
-
-## Deploy
-
-### 1. Push to GitHub
-
-```bash
-git remote add origin https://github.com/<you>/gks-applicant-os.git
-git push -u origin main
-```
-
-### 2. Deploy with Vercel or Netlify
-
-Both configurations are included. Each provides:
-
-- SPA routing;
-- security headers, including a strict Content-Security-Policy;
-- no caching for `sw.js` and the manifest, so updates reach users;
-- immutable caching for hashed assets.
-
-**Vercel** (`vercel.json`):
-
-1. On vercel.com, choose Add New → Project and import the repository.
-2. Vercel detects Vite automatically. Click Deploy.
-
-**Netlify** (`netlify.toml`):
-
-1. On netlify.com, choose Add new site → Import from Git and pick the repository.
-2. The build settings are read from `netlify.toml`. Click Deploy.
-
-Every push to `main` then deploys automatically, and pull requests get preview URLs.
-
 ## Project structure
 
 ```
 src/
-  content/   Structured, typed content: cycles, eligibility rules, documents, journey, FAQ, sources
-  domain/    Pure logic: eligibility rules engine, dates/time zones, progress (unit-tested)
-  storage/   Versioned, validated local data (KeyValueStore → AppStore → React hooks)
-  pwa/       Install prompt, online status, clock hooks
-  components/, pages/, app/   UI and routing
+  app/          routes, navigation, root
+  components/   shared UI: trust badges, sources, dates, cards
+  content/      everything users read, with sources (no UI code)
+  domain/       pure logic: eligibility, dates and time zones, timeline
+  storage/      on-device data: schema, migration, export and import
+  pages/        one file per page
+docs/
+  research/     research deliverables A–F
+  implementation-plan.md
+scripts/research/  rebuilds the university and department dataset
 ```
-
-## Built for later phases
-
-- **Accounts and cloud sync:** add a cloud implementation of `KeyValueStore`, or sync `AppData`. The data is already versioned (`schemaVersion`), validated on read and exportable. No UI changes are needed.
-- **AI features:** the content is typed and every fact is citable. A future assistant can be grounded on `src/content` and cite the same sources.
-- **Institutional dashboards:** the content and domain logic don't depend on the UI and can be reused by a separate app or API.
-- **Play Store:** this PWA can be wrapped as a Trusted Web Activity (for example with Bubblewrap or PWABuilder), so the web app doesn't need to be rebuilt.
-- **More languages:** user-facing text lives in `src/content`, so adding locales means translating those files.
 
 ## Privacy
 
-No account, cookies, analytics or third-party requests. The profile (program, level, track) and progress stay in the browser's `localStorage`. Eligibility answers live only in memory while the page is open.
+No account, no analytics, no tracking. Choices are saved only in the browser on the device. Eligibility answers are never saved. Users can export, import and delete their data on the "Your data and privacy" page.

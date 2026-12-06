@@ -36,6 +36,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     lastVerified: '2026-12-06',
     summary:
       'Selection in progress. Applications closed on 30 September 2026. Embassy Track 2nd-round results were published on 2 December 2026; final results are expected on 7 January 2027 (tentative).',
+    sourceIds: ['S1', 'S2', 'S4'],
   },
   {
     programId: 'gks-u',
@@ -45,6 +46,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     lastVerified: '2026-12-06',
     summary:
       'Not published. For reference only: the 2026 and 2027 guidelines were posted on 5 September 2025 and 9 September 2026.',
+    sourceIds: ['S4', 'S23', 'S1'],
   },
   {
     programId: 'gks-u',
@@ -55,6 +57,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     publicationDate: '2025-09-05',
     lastVerified: '2026-12-06',
     summary: 'Completed. Final results were announced on 9 January 2026.',
+    sourceIds: ['S23', 'S22'],
   },
   {
     programId: 'gks-g',
@@ -64,6 +67,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     lastVerified: '2026-12-06',
     summary:
       'Not published. For reference only: past graduate guidelines were posted on 10 February 2023, 8 February 2024, 24 January 2025 and 2 February 2026.',
+    sourceIds: ['S4'],
   },
   {
     programId: 'gks-g',
@@ -74,6 +78,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     publicationDate: '2026-02-02',
     lastVerified: '2026-12-06',
     summary: 'Completed. Final results were announced on 1 July 2026. These are the latest published graduate rules.',
+    sourceIds: ['S8', 'S21'],
   },
 ]
 
@@ -83,6 +88,18 @@ export function yearsFor(program: ProgramId): ScholarshipYear[] {
 
 export function getYear(program: ProgramId, year: number): ScholarshipYear | undefined {
   return SCHOLARSHIP_YEARS.find((y) => y.programId === program && y.year === year)
+}
+
+/**
+ * What to show as "where GKS stands" for a programme: the cycle in progress,
+ * the next cycles that are not published yet, and, when no cycle is in
+ * progress, the latest completed one (whose rules the app uses as reference).
+ */
+export function statusYears(program: ProgramId): ScholarshipYear[] {
+  const years = yearsFor(program)
+  const current = years.filter((y) => y.status === 'current')
+  const next = years.filter((y) => y.status === 'not-published').sort((a, b) => a.year - b.year)
+  return [...current, ...next, ...(current.length ? [] : [latestPublished(program)])]
 }
 
 /** The latest year whose guideline has been published (current or previous). */

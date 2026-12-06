@@ -43,7 +43,7 @@ export function describeCountdown(event: Dated, now: Date): string {
     if (date.start === date.end) return 'Due now'
     if (date.precision === 'exact') {
       const left = daysUntil(date.end, now)
-      return left <= 1 ? 'Open now · closes within a day' : `Open now · ${left} days left`
+      return left <= 1 ? 'Under way · ends within a day' : `Under way · ${left} days left`
     }
     return 'Expected any time now'
   }

@@ -103,3 +103,20 @@ Past GKS-G guideline posting dates: 10 Feb 2023, 8 Feb 2024, 24 Jan 2025, 2 Feb 
 | Apostille | India is in the Apostille Convention (since 2005). Education documents: state authentication, then MEA apostille through authorised agencies, or e-Sanad | Confirmed (S16) |
 | Korea Education Centre, New Delhi | Reported opened 15 Jan 2026 (news reports only) | **Not verified**; not used |
 | CGPA from Indian marks | The guideline accepts a 100-point percentage, top-20% rank, or CGPA scales. It does not say how Class 10/12 board marks map to "entire curriculum" | **Unresolved** (see F) |
+
+## 7. Past cycles (history only)
+
+Read from the official GKS notice board (S4) on 6 December 2026. These dates help applicants see how long each step took. They are **not** deadlines and must never be shown as a forecast for a future cycle (the app labels them "History · not a deadline").
+
+| Cycle | Guideline posted | Final results posted |
+| --- | --- | --- |
+| 2024 GKS-U | 11 Sep 2023 | 12 Jan 2024 |
+| 2025 GKS-U | 10 Sep 2024 | 10 Jan 2025 |
+| 2026 GKS-U | 5 Sep 2025 (notice 4385, S23) | 9 Jan 2026 (notice 4417, S22) |
+| 2027 GKS-U | 9 Sep 2026 (notice 4522, S1) | In progress (expected 7 Jan 2027, tentative) |
+| 2023 GKS-G | 10 Feb 2023 | 30 Jun 2023 |
+| 2024 GKS-G | 8 Feb 2024 | 28 Jun 2024 |
+| 2025 GKS-G | 24 Jan 2025 | 2 Jul 2025 |
+| 2026 GKS-G | 2 Feb 2026 (notice 4420, S8) | 1 Jul 2026 (notice 4509, S21) |
+
+Selection rounds of the 2026 GKS-U cycle, for comparison with 2027: Embassy Track 2nd-round results 12 Dec 2025 (notice 4406); University Track 2nd-round results 24 Dec 2025 (notice 4412); Embassy Track 3rd-round results 26 Dec 2025 (notice 4413); final results 9 Jan 2026 (notice 4417). In 2027 the Embassy Track 2nd-round results came on 2 Dec 2026 (notice 4546, S2).

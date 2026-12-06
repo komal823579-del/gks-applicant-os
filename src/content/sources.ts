@@ -107,6 +107,7 @@ const LIST: RegistrySource[] = [
     title: '2027 GKS-U University Information (Overview of University and Available Departments files)',
     organization: 'NIIED, with files provided by each university',
     category: 'universities',
+    alsoIn: ['departments'],
     trust: 'official',
     url: notice(4522),
     files: [

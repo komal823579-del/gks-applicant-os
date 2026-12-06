@@ -38,8 +38,8 @@ export default defineConfig({
           { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
         shortcuts: [
-          { name: 'Eligibility check', url: '/eligibility', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
-          { name: 'Document checklist', url: '/documents', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
+          { name: 'Start here', url: '/start', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
+          { name: 'Eligibility Guide', url: '/eligibility', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
           { name: 'Timeline', url: '/timeline', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
         ],
       },

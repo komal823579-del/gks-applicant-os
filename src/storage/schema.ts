@@ -1,27 +1,42 @@
-import type { ProgramId, TrackId } from '../legacy/content/types'
-import { DOC_STATUS_ORDER, type DocStatus } from '../legacy/domain/progress'
+import type { LevelId, ProgramId, TrackId } from '../content/model'
+import type { StageId } from '../content/stages'
 
 /**
- * Everything the app stores on the device. Only non-sensitive preferences and progress:
- * no names, dates of birth, grades or document contents. Eligibility answers are never stored.
+ * Everything the app stores on the device (PRD §10.5, §12). Only choices and
+ * progress: no names, dates of birth, grades, passport numbers or document
+ * contents. Eligibility answers are never stored.
+ *
+ * Version 2 replaces version 1 (the earlier build). Data from version 1 is
+ * migrated when it is read or imported.
  */
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 export const STORAGE_KEY = 'gks-applicant-os:data'
 export const EXPORT_APP_ID = 'gks-applicant-os'
-export const MAX_IMPORT_BYTES = 200_000
+export const MAX_IMPORT_BYTES = 1_000_000
+
+export type CountryChoice = 'IN' | 'other'
 
 export interface Profile {
+  /** Start Here stage the user picked. */
+  stage: StageId | null
   program: ProgramId | null
-  levelId: string | null
+  level: LevelId | null
   track: TrackId | 'undecided'
+  country: CountryChoice | null
 }
+
+/** Progress of a checklist item or document. 'todo' is never stored. */
+export type ProgressStatus = 'todo' | 'in-progress' | 'done' | 'na'
 
 export interface AppData {
   schemaVersion: typeof SCHEMA_VERSION
   profile: Profile
-  /** Ids of completed journey tasks. */
-  tasks: Record<string, true>
-  documents: Record<string, DocStatus>
+  /** Master Checklist item statuses, by item id. */
+  checklist: Record<string, ProgressStatus>
+  /** Completed roadmap steps, by step id. */
+  roadmap: Record<string, true>
+  /** Document preparation statuses, by document id. */
+  documents: Record<string, ProgressStatus>
   ui: {
     installHintDismissed: boolean
     lastSeenContentVersion: string | null
@@ -32,53 +47,86 @@ export interface AppData {
 export function defaultData(): AppData {
   return {
     schemaVersion: SCHEMA_VERSION,
-    profile: { program: null, levelId: null, track: 'undecided' },
-    tasks: {},
+    profile: { stage: null, program: null, level: null, track: 'undecided', country: null },
+    checklist: {},
+    roadmap: {},
     documents: {},
     ui: { installHintDismissed: false, lastSeenContentVersion: null },
     updatedAt: null,
   }
 }
 
+const STAGE_IDS: StageId[] = ['exploring', 'eligibility', 'preparing', 'documents', 'waiting', 'selected', 'pre-departure', 'in-korea']
 const PROGRAMS: ProgramId[] = ['gks-u', 'gks-g']
+const LEVELS: LevelId[] = ['associate', 'bachelor', 'master', 'doctoral']
+const LEVELS_BY_PROGRAM: Record<ProgramId, LevelId[]> = { 'gks-u': ['associate', 'bachelor'], 'gks-g': ['master', 'doctoral'] }
 const TRACKS: (TrackId | 'undecided')[] = ['embassy', 'university', 'undecided']
+const COUNTRIES: CountryChoice[] = ['IN', 'other']
+export const PROGRESS_STATUSES: ProgressStatus[] = ['todo', 'in-progress', 'done', 'na']
+/** Version 1 stored the graduate master's level as "masters". */
+const LEGACY_LEVELS: Record<string, LevelId> = { masters: 'master' }
 const ID_PATTERN = /^[a-z0-9-]{1,64}$/
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v)
 }
 
-function cleanId(v: unknown): string | null {
-  return typeof v === 'string' && ID_PATTERN.test(v) ? v : null
+function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | null {
+  return allowed.includes(value as T) ? (value as T) : null
+}
+
+/** True when the level belongs to the programme (a GKS-U level never goes with GKS-G). */
+export function levelFitsProgram(level: LevelId | null, program: ProgramId | null): boolean {
+  return level === null || program === null || LEVELS_BY_PROGRAM[program].includes(level)
+}
+
+function parseStatuses(raw: unknown): Record<string, ProgressStatus> {
+  const out: Record<string, ProgressStatus> = {}
+  if (!isRecord(raw)) return out
+  for (const [k, v] of Object.entries(raw)) {
+    const status = oneOf(v, PROGRESS_STATUSES)
+    if (ID_PATTERN.test(k) && status && status !== 'todo') out[k] = status
+  }
+  return out
+}
+
+/** Brings data written by an older version to the current shape, before it is validated. */
+function upgrade(raw: Record<string, unknown>): Record<string, unknown> {
+  const version = typeof raw.schemaVersion === 'number' ? raw.schemaVersion : 1
+  if (version >= 2) return raw
+  // Version 1: profile { program, levelId, track }; journey tasks; document statuses.
+  // Journey tasks have no equivalent in version 2 and are dropped. Document ids
+  // are kept; ids the Document Guide does not know are ignored there.
+  const p = isRecord(raw.profile) ? raw.profile : {}
+  const levelId = typeof p.levelId === 'string' ? (LEGACY_LEVELS[p.levelId] ?? p.levelId) : null
+  return { ...raw, schemaVersion: 2, profile: { program: p.program, level: levelId, track: p.track }, tasks: undefined }
 }
 
 /**
  * Turns anything read from storage or an import file into valid AppData.
- * Unknown or malformed fields are dropped rather than trusted. Future schema
- * versions add their migrations here.
+ * Unknown or malformed fields are dropped rather than trusted.
  */
-export function parseAppData(raw: unknown): AppData {
+export function parseAppData(input: unknown): AppData {
   const data = defaultData()
-  if (!isRecord(raw)) return data
+  if (!isRecord(input)) return data
+  const raw = upgrade(input)
 
   if (isRecord(raw.profile)) {
     const p = raw.profile
-    if (PROGRAMS.includes(p.program as ProgramId)) data.profile.program = p.program as ProgramId
-    data.profile.levelId = cleanId(p.levelId)
-    if (TRACKS.includes(p.track as TrackId)) data.profile.track = p.track as TrackId
+    data.profile.stage = oneOf(p.stage, STAGE_IDS)
+    data.profile.program = oneOf(p.program, PROGRAMS)
+    data.profile.level = oneOf(p.level, LEVELS)
+    if (!levelFitsProgram(data.profile.level, data.profile.program)) data.profile.level = null
+    data.profile.track = oneOf(p.track, TRACKS) ?? 'undecided'
+    data.profile.country = oneOf(p.country, COUNTRIES)
   }
 
-  if (isRecord(raw.tasks)) {
-    for (const [k, v] of Object.entries(raw.tasks)) {
-      if (v === true && cleanId(k)) data.tasks[k] = true
-    }
-  }
+  data.checklist = parseStatuses(raw.checklist)
+  data.documents = parseStatuses(raw.documents)
 
-  if (isRecord(raw.documents)) {
-    for (const [k, v] of Object.entries(raw.documents)) {
-      if (cleanId(k) && DOC_STATUS_ORDER.includes(v as DocStatus) && v !== 'todo') {
-        data.documents[k] = v as DocStatus
-      }
+  if (isRecord(raw.roadmap)) {
+    for (const [k, v] of Object.entries(raw.roadmap)) {
+      if (v === true && ID_PATTERN.test(k)) data.roadmap[k] = true
     }
   }
 
@@ -123,5 +171,7 @@ export function parseImportFile(text: string): ImportResult {
   if (typeof parsed.schemaVersion !== 'number' || parsed.schemaVersion > SCHEMA_VERSION) {
     return { ok: false, error: 'This backup was made by a newer version of the app. Reload the app and try again.' }
   }
-  return { ok: true, data: parseAppData(parsed.data) }
+  // Older backups carry their version on the file, not always on the data.
+  const data = { schemaVersion: parsed.schemaVersion, ...parsed.data }
+  return { ok: true, data: parseAppData(data) }
 }

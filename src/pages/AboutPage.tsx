@@ -1,0 +1,102 @@
+import { Link } from 'react-router'
+import { TRUST_DESCRIPTIONS } from '../components/labels'
+import { TrustBadge } from '../components/trust'
+import { Callout, Card, ExternalLink, PageHeader, SectionTitle } from '../components/ui'
+import { CONTENT_VERSION, DISCLAIMER, FEEDBACK_URL, LAST_VERIFIED, NOT_VERIFIED_MESSAGE, RESEARCH_URL } from '../content/config'
+import type { TrustClass } from '../content/model'
+import { getSource } from '../content/sources'
+import { formatDay } from '../domain/dates'
+
+export function AboutPage() {
+  const board = getSource('S4')
+  const scamNotice = getSource('S11')
+  return (
+    <div className="space-y-5">
+      <PageHeader
+        title="About this app"
+        intro="GKS Applicant OS is a free, independent guide for Global Korea Scholarship applicants. It explains the official process step by step and points to the official source for every rule."
+      />
+
+      <Callout tone="warn" icon="alert" title="Independent guide">
+        {DISCLAIMER}
+      </Callout>
+
+      <Card>
+        <SectionTitle>How information is checked</SectionTitle>
+        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
+          <li>Rules come from NIIED’s guidelines and notices, the universities’ official files, and Korean and Indian government pages.</li>
+          <li>Each rule shows its source, the scholarship year it applies to and the date it was last checked.</li>
+          <li>Where the English and Korean guidelines differ, the Korean text is followed, because the guidelines say it prevails.</li>
+          <li>Dates of past years are shown as history only, never as deadlines.</li>
+          <li>
+            Anything we could not confirm says so. For a current-year rule that could not be verified, the app shows: “{NOT_VERIFIED_MESSAGE}”
+          </li>
+          <li>The app never estimates your chance of selection.</li>
+        </ul>
+        <p className="mt-3 text-sm text-slate-700">
+          The research behind the app, including every conflict found between sources, is public:{' '}
+          <ExternalLink href={RESEARCH_URL}>research documents</ExternalLink>.
+        </p>
+        <p className="mt-3 text-sm text-slate-500">
+          Content version {CONTENT_VERSION} · information checked on {formatDay(LAST_VERIFIED, 'en-GB')}
+        </p>
+      </Card>
+
+      <Card>
+        <SectionTitle>Labels you will see</SectionTitle>
+        <ul className="space-y-2 text-sm">
+          {(['official', 'applicant-experience', 'platform-guidance', 'unverified'] as TrustClass[]).map((t) => (
+            <li key={t} className="flex flex-wrap items-center gap-2">
+              <TrustBadge trust={t} />
+              <span className="text-slate-600">{TRUST_DESCRIPTIONS[t]}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <Card>
+        <SectionTitle>Known gaps</SectionTitle>
+        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
+          <li>
+            The website of the Embassy of the Republic of Korea in India could not be opened during research, so India’s embassy-specific procedure (round-1
+            interview, document collection) is marked as not verified.
+          </li>
+          <li>The guideline does not say how Indian Class 10 and Class 12 board marks become the grade average it asks for. Ask the embassy.</li>
+          <li>The 2027 graduate (GKS-G) guideline was not published when the content was last checked. Graduate rules shown are from 2026 and labelled so.</li>
+        </ul>
+      </Card>
+
+      <Card>
+        <SectionTitle>Official channels</SectionTitle>
+        <p className="text-sm leading-relaxed text-slate-700">
+          Guidelines, forms and results are published on the{' '}
+          {board.url ? <ExternalLink href={board.url}>GKS notice board of Study in Korea</ExternalLink> : 'GKS notice board of Study in Korea'}. For
+          questions about your own application, contact the Korean embassy in your country (Embassy Track) or the university you apply to (University Track).
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-700">
+          NIIED says it offers no application consulting and that some social media accounts using the GKS name are not official.{' '}
+          {scamNotice.url && <ExternalLink href={scamNotice.url}>NIIED’s notice</ExternalLink>}
+        </p>
+      </Card>
+
+      <Card>
+        <SectionTitle>Privacy</SectionTitle>
+        <p className="text-sm leading-relaxed text-slate-700">
+          No account, no tracking, no analytics. Your choices are saved only in this browser, and eligibility answers are never saved. See{' '}
+          <Link to="/settings" className="font-medium text-brand-700 underline underline-offset-2">
+            your data and privacy
+          </Link>
+          .
+        </p>
+      </Card>
+
+      <Card>
+        <SectionTitle>Spotted a mistake?</SectionTitle>
+        <p className="text-sm leading-relaxed text-slate-700">
+          Accuracy matters more than anything else here. If something looks wrong or out of date, please report it on the{' '}
+          <ExternalLink href={FEEDBACK_URL}>public issue tracker</ExternalLink>. Reports there are public: do not include personal details.
+        </p>
+      </Card>
+    </div>
+  )
+}

@@ -1,38 +1,46 @@
-import type { RouteObject } from 'react-router'
-import { AboutPage } from '../legacy/pages/AboutPage'
-import { BenefitsPage } from '../legacy/pages/BenefitsPage'
-import { DocumentsPage } from '../legacy/pages/DocumentsPage'
-import { EligibilityPage } from '../legacy/pages/EligibilityPage'
-import { FaqPage, GlossaryPage } from '../legacy/pages/FaqPage'
-import { HomePage } from '../legacy/pages/HomePage'
-import { JourneyPage, StagePage } from '../legacy/pages/JourneyPage'
-import { MorePage } from '../legacy/pages/MorePage'
-import { NotFoundPage } from '../legacy/pages/NotFoundPage'
-import { ProgramsPage } from '../legacy/pages/ProgramsPage'
-import { SettingsPage } from '../legacy/pages/SettingsPage'
-import { SourcesPage } from '../legacy/pages/SourcesPage'
-import { TimelinePage } from '../legacy/pages/TimelinePage'
+import { Navigate, type RouteObject } from 'react-router'
+import { ErrorPage } from '../pages/ErrorPage'
+import { HomePage } from '../pages/HomePage'
+import { LoadingPage } from '../pages/LoadingPage'
+import { NotFoundPage } from '../pages/NotFoundPage'
+import { SectionPage } from '../pages/SectionPage'
+import { StartPage } from '../pages/StartPage'
 import { Root } from './Root'
 
+/** Addresses used by the first version of the app, kept working for bookmarks and installed shortcuts. */
+const REDIRECTS: Record<string, string> = {
+  journey: '/start',
+  'journey/:stageId': '/start',
+  programs: '/tracks',
+  benefits: '/gks-101#benefits',
+  faq: '/gks-101',
+  glossary: '/gks-101#glossary',
+}
+
+/**
+ * Home, Start Here and the section hubs load with the app; every other page is
+ * a separate file fetched on first use (and cached for offline use), so the
+ * first visit on a phone stays small.
+ */
 export const routes: RouteObject[] = [
   {
     path: '/',
     element: <Root />,
+    errorElement: <ErrorPage />,
+    hydrateFallbackElement: <LoadingPage />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'journey', element: <JourneyPage /> },
-      { path: 'journey/:stageId', element: <StagePage /> },
-      { path: 'eligibility', element: <EligibilityPage /> },
-      { path: 'documents', element: <DocumentsPage /> },
-      { path: 'timeline', element: <TimelinePage /> },
-      { path: 'programs', element: <ProgramsPage /> },
-      { path: 'benefits', element: <BenefitsPage /> },
-      { path: 'faq', element: <FaqPage /> },
-      { path: 'glossary', element: <GlossaryPage /> },
-      { path: 'sources', element: <SourcesPage /> },
-      { path: 'settings', element: <SettingsPage /> },
-      { path: 'more', element: <MorePage /> },
-      { path: 'about', element: <AboutPage /> },
+      { path: 'start', element: <StartPage /> },
+      { path: 'guide', element: <SectionPage id="guide" /> },
+      { path: 'more', element: <SectionPage id="more" /> },
+      { path: 'gks-101', lazy: () => import('../pages/Gks101Page').then((m) => ({ Component: m.Gks101Page })) },
+      { path: 'eligibility', lazy: () => import('../pages/EligibilityPage').then((m) => ({ Component: m.EligibilityPage })) },
+      { path: 'tracks', lazy: () => import('../pages/TracksPage').then((m) => ({ Component: m.TracksPage })) },
+      { path: 'timeline', lazy: () => import('../pages/TimelinePage').then((m) => ({ Component: m.TimelinePage })) },
+      { path: 'sources', lazy: () => import('../pages/SourcesPage').then((m) => ({ Component: m.SourcesPage })) },
+      { path: 'settings', lazy: () => import('../pages/SettingsPage').then((m) => ({ Component: m.SettingsPage })) },
+      { path: 'about', lazy: () => import('../pages/AboutPage').then((m) => ({ Component: m.AboutPage })) },
+      ...Object.entries(REDIRECTS).map(([path, to]) => ({ path, element: <Navigate to={to} replace /> })),
       { path: '*', element: <NotFoundPage /> },
     ],
   },

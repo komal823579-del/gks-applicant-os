@@ -1,0 +1,255 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { NOT_VERIFIED_MESSAGE } from '../content/config'
+import { GKSU_2027_RULES } from '../content/eligibility-rules'
+import { SOURCE_LIST } from '../content/sources'
+import { createMemoryStore, type KeyValueStore } from '../storage/kv'
+import { STORAGE_KEY } from '../storage/schema'
+import { AppStore, getStore, setStore } from '../storage/store'
+import { NAV_SECTIONS, VISIBLE_SECTIONS } from './nav'
+import { routes } from './routes'
+
+let kv: KeyValueStore
+
+beforeEach(() => {
+  // Only Date is faked, so timers and user events run normally.
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-12-06T12:00:00+09:00'))
+  kv = createMemoryStore()
+  setStore(new AppStore(kv))
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+})
+
+/** Renders the app at `path` and waits until the page (loaded on demand) is shown. */
+async function renderAt(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  const view = render(<RouterProvider router={router} />)
+  // Pages load on demand; the first import of a page in a test run can take a moment.
+  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
+  await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })
+  return { router, ...view }
+}
+
+const h1 = () => screen.getByRole('heading', { level: 1 })
+/** Waits for navigation to a page with this main heading. */
+const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
+
+describe('Home (PRD §6.1)', () => {
+  it('explains the product, the current year, trust and the journey', async () => {
+    await renderAt('/')
+    expect(h1()).toHaveTextContent('Your Global Korea Scholarship journey')
+    expect(screen.getByRole('heading', { name: 'Where GKS stands now' })).toBeInTheDocument()
+    expect(screen.getAllByText('2027 GKS-U').length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'Official information first' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'The journey' })).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: /Start here/ }).length).toBeGreaterThan(0)
+  })
+
+  it('shows the next official dates, not past ones', async () => {
+    await renderAt('/')
+    const status = screen.getByRole('heading', { name: 'Where GKS stands now' }).closest('section')!
+    expect(within(status).getByText('3rd round: universities evaluate Embassy Track candidates')).toBeInTheDocument()
+    expect(within(status).queryByText('Embassy Track online application')).not.toBeInTheDocument()
+  })
+})
+
+describe('Flow A: complete beginner (PRD §7)', () => {
+  it('goes Home → Start Here → GKS 101 → Eligibility → Tracks → Timeline', async () => {
+    const user = userEvent.setup()
+    await renderAt('/')
+    await user.click(screen.getAllByRole('link', { name: /Start here/ })[0])
+    await findPage('Start here')
+
+    await user.click(screen.getByRole('radio', { name: /Just exploring GKS/ }))
+    expect(getStore().getSnapshot().profile.stage).toBe('exploring')
+    expect(screen.getByRole('heading', { name: 'What to do next' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Where to verify' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('link', { name: 'GKS 101' }))
+    await findPage('GKS 101')
+    await user.click(screen.getByRole('link', { name: /Check your eligibility/ }))
+    await findPage('Eligibility Guide')
+    await user.click(screen.getByRole('link', { name: /Compare the Embassy and University Tracks/ }))
+    await findPage('Embassy Track vs University Track')
+    await user.click(screen.getByRole('link', { name: /See the timeline/ }))
+    await findPage('GKS Timeline')
+    // The roadmap is not built yet, so the page does not link to it.
+    expect(screen.queryByRole('link', { name: /Plan your preparation/ })).not.toBeInTheDocument()
+  })
+
+  it('remembers the stage on Home', async () => {
+    getStore().update((d) => ({ ...d, profile: { ...d.profile, stage: 'waiting' } }))
+    await renderAt('/')
+    expect(screen.getByRole('heading', { name: 'Waiting for results' })).toBeInTheDocument()
+  })
+})
+
+describe('Eligibility Guide (PRD §6.3)', () => {
+  async function answerAll(user: ReturnType<typeof userEvent.setup>) {
+    const group = (name: string | RegExp) => screen.getByRole('group', { name })
+    await user.click(within(group('Which degree do you want to apply for?')).getByLabelText('Bachelor’s degree'))
+    await user.click(within(group('Which country are you a citizen of?')).getByLabelText('India'))
+    await user.click(within(group(/hold Korean citizenship now/)).getByLabelText('No'))
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2005-06-15' } })
+    await user.click(within(group('Which qualification are you applying with?')).getByLabelText('High-school diploma'))
+    await user.click(within(group('Have you finished it?')).getByLabelText('Yes, I have graduated'))
+    await user.selectOptions(screen.getByLabelText('Grading scale'), '100')
+    await user.type(screen.getByLabelText('Your score (%)'), '86')
+    for (const rule of [
+      GKSU_2027_RULES.koreanSchooling,
+      GKSU_2027_RULES.finalYearInKorea,
+      GKSU_2027_RULES.previousScholarship,
+      GKSU_2027_RULES.cancelledScholarship,
+      GKSU_2027_RULES.recentWithdrawal,
+    ]) {
+      await user.click(within(group(rule.question)).getByLabelText('No'))
+    }
+  }
+
+  it('starts with insufficient information', async () => {
+    await renderAt('/eligibility')
+    expect(screen.getAllByText('Insufficient information').length).toBeGreaterThan(0)
+  })
+
+  it('shows one of the four outcomes with the year and sources, and never stores answers', async () => {
+    const user = userEvent.setup()
+    await renderAt('/eligibility')
+    await answerAll(user)
+    expect(screen.getByText('Appears to meet the published criteria')).toBeInTheDocument()
+    expect(screen.getByText(/Compared with: 2027 GKS-U rules · 9 of 9 checks answered/)).toBeInTheDocument()
+    const checks = screen.getByRole('heading', { name: 'Check by check' }).closest('section')!
+    expect(within(checks).getAllByText(/^Source:/).length).toBe(9)
+    expect(within(checks).getAllByText('2027 GKS-U').length).toBe(9)
+
+    const saved = `${kv.get(STORAGE_KEY) ?? ''}${JSON.stringify({ ...window.localStorage })}`
+    expect(saved).not.toContain('2005-06-15')
+    expect(saved).not.toContain('86')
+  })
+
+  it('flags an answer that does not meet a published rule', async () => {
+    const user = userEvent.setup()
+    await renderAt('/eligibility')
+    await answerAll(user)
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2002-02-28' } })
+    expect(screen.getByText('Appears not to meet a published criterion')).toBeInTheDocument()
+  })
+
+  it('never confirms eligibility for a year without a guideline', async () => {
+    const user = userEvent.setup()
+    await renderAt('/eligibility')
+    await user.click(screen.getByLabelText(/2028 GKS-U/))
+    expect(screen.getAllByText(NOT_VERIFIED_MESSAGE).length).toBeGreaterThan(0)
+    await answerAll(user)
+    expect(screen.getByText('Potentially eligible; additional verification required')).toBeInTheDocument()
+    expect(screen.queryByText('Appears to meet the published criteria')).not.toBeInTheDocument()
+  })
+
+  it('uses last year’s graduate rules only as a labelled reference', async () => {
+    const user = userEvent.setup()
+    await renderAt('/eligibility')
+    await user.click(screen.getByLabelText(/Graduate \(GKS-G\)/))
+    expect(screen.getByText('The 2027 GKS-G guideline is not published')).toBeInTheDocument()
+    expect(screen.getByText(/Compared with: 2026 GKS-G \(latest published\) rules/)).toBeInTheDocument()
+  })
+})
+
+describe('Track comparison (PRD §6.4)', () => {
+  it('shows both tracks side by side and can focus on one', async () => {
+    const user = userEvent.setup()
+    await renderAt('/tracks')
+    expect(screen.getAllByText('Embassy Track').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('University Track').length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'Questions to help you decide' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Embassy' }))
+    const compare = screen.getByRole('heading', { name: 'Side by side' }).closest('section')!
+    expect(within(compare).queryByText('University Track')).not.toBeInTheDocument()
+  })
+})
+
+describe('Timeline (PRD §6.5)', () => {
+  it('keeps past dates as history and shows what is next', async () => {
+    await renderAt('/timeline')
+    expect(screen.getByText(/Steps already completed \(\d+\) · history/)).toBeInTheDocument()
+    expect(screen.getByText('Today: 6 December 2026')).toBeInTheDocument()
+    expect(screen.getAllByText('Past · history').length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'India' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'University Track universities' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Earlier years (history)' })).toBeInTheDocument()
+    expect(screen.getByText(/guideline was posted between 5 and 11 September/)).toBeInTheDocument()
+  })
+
+  it('says the 2027 graduate guideline is not published', async () => {
+    const user = userEvent.setup()
+    await renderAt('/timeline')
+    await user.click(screen.getByRole('button', { name: 'Graduate (GKS-G)' }))
+    expect(screen.getByText('2027 GKS-G guideline not published')).toBeInTheDocument()
+    expect(screen.getAllByText(NOT_VERIFIED_MESSAGE).length).toBeGreaterThan(0)
+  })
+})
+
+describe('Source library (PRD §6.16)', () => {
+  it('lists every source once, with an anchor for links from the rest of the app', async () => {
+    await renderAt('/sources')
+    for (const s of SOURCE_LIST) expect(document.querySelectorAll(`#${s.id}`).length, s.id).toBe(1)
+    expect(screen.getByRole('heading', { name: 'Departments' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Applicant experiences' })).toBeInTheDocument()
+  })
+})
+
+describe('Your data and privacy (PRD §12)', () => {
+  it('shows what is saved and deletes it', async () => {
+    const user = userEvent.setup()
+    getStore().update((d) => ({ ...d, profile: { ...d.profile, stage: 'documents', country: 'IN' } }))
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    await renderAt('/settings')
+    expect(screen.getByText('Organizing documents')).toBeInTheDocument()
+    expect(screen.getByText(/never saved/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Delete all saved data/ }))
+    expect(screen.getAllByText('Not chosen').length).toBe(3)
+    expect(kv.get(STORAGE_KEY)).toBeNull()
+  })
+})
+
+describe('routes', () => {
+  it('every page in the navigation opens with a heading', async () => {
+    for (const section of VISIBLE_SECTIONS) {
+      for (const to of [section.to, ...section.pages.map((p) => p.to)]) {
+        const { unmount } = await renderAt(to)
+        expect(screen.getByRole('heading', { level: 1 }), to).toBeInTheDocument()
+        expect(screen.queryByText('Page not found'), to).not.toBeInTheDocument()
+        unmount()
+      }
+    }
+  })
+
+  it('hides sections that have no pages yet', async () => {
+    const hidden = NAV_SECTIONS.filter((s) => s.id !== 'home' && s.pages.length === 0).map((s) => s.label)
+    await renderAt('/')
+    const nav = screen.getAllByRole('navigation', { name: 'Main' })[0]
+    for (const label of hidden) expect(within(nav).queryByText(label)).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['/programs', 'Embassy Track vs University Track'],
+    ['/benefits', 'GKS 101'],
+    ['/faq', 'GKS 101'],
+    ['/glossary', 'GKS 101'],
+    ['/journey', 'Start here'],
+    ['/journey/understand', 'Start here'],
+  ])('redirects the old address %s', async (from, title) => {
+    await renderAt(from)
+    expect(h1()).toHaveTextContent(title)
+  })
+
+  it('shows a helpful page for unknown addresses', async () => {
+    await renderAt('/no-such-page')
+    expect(h1()).toHaveTextContent('Page not found')
+    expect(screen.getByRole('link', { name: 'Go to Home' })).toBeInTheDocument()
+  })
+})

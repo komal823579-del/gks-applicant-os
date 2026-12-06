@@ -40,6 +40,7 @@ export type SourceCategory =
   | 'embassy'
   | 'education-centre'
   | 'universities'
+  | 'departments'
   | 'immigration'
   | 'pre-departure'
   | 'india'
@@ -50,6 +51,8 @@ export interface Source {
   title: string
   organization: string
   category: SourceCategory
+  /** Other library categories the source also belongs to, e.g. university files that also list departments. */
+  alsoIn?: SourceCategory[]
   trust: TrustClass
   /** Official link. Omitted only for groups of sources without one address (e.g. applicant discussions). */
   url?: string
@@ -109,6 +112,8 @@ export interface ScholarshipYear {
   lastVerified: string
   /** One-line state of the cycle on lastVerified. */
   summary: string
+  /** Sources for the summary. */
+  sourceIds: SourceId[]
 }
 
 export type RequirementType =
@@ -157,6 +162,8 @@ export interface EventDate {
   display: string
   /** exact: has a time of day; day: whole day; month: only the month is known; approx: "early/late". */
   precision: 'exact' | 'day' | 'month' | 'approx'
+  /** For exact periods: which ends have an official time of day (the others are whole days). */
+  timed?: 'start' | 'end' | 'both'
 }
 
 /** PRD §6.5 timeline layers. */

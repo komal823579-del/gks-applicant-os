@@ -44,7 +44,7 @@ describe('describeCountdown', () => {
   })
   it('describes an open window', () => {
     const e = ev('w', '2026-09-15T11:00:00+09:00', '2026-09-30T18:00:00+09:00')
-    expect(describeCountdown(e, new Date('2026-09-20T00:00:00Z'))).toBe('Open now · 11 days left')
+    expect(describeCountdown(e, new Date('2026-09-20T00:00:00Z'))).toBe('Under way · 11 days left')
   })
   it('stays vague for month-precision events', () => {
     const e = ev('m', '2027-03-01T00:00:00+09:00', '2027-03-31T23:59:59+09:00', 'month')

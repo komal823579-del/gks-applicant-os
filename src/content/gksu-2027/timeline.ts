@@ -169,7 +169,8 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     id: 'u27-invitation',
     phase: 'post-selection',
     title: 'Invitation letters and entry guidelines',
-    date: kstMonth('2027-01', 'Within January 2027'),
+    // Official wording: "within January 2027". Letters go to selected scholars, so the period starts with the final results.
+    date: kstPeriod({ ymd: '2027-01-07' }, { ymd: '2027-01-31' }, 'Within January 2027', 'month'),
     track: 'all',
     who: 'Selected scholars',
     detail: 'Sent to the personal e-mail address in the application. The entry guidelines govern the visa and travel; they were not yet published.',
