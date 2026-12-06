@@ -1,0 +1,2356 @@
+{
+ "programYear": 2027,
+ "program": "GKS-U",
+ "sourceNotice": "https://www.studyinkorea.go.kr/ko/notice/scholarshipsList.do (Scholarship notices, '2027 Global Korea Scholarship for Undergraduate Degrees Application Guidelines', posted 2026-09-09)",
+ "sourceAttachments": [
+  "University Information_Embassy Track (Type A).zip",
+  "University Information_Embassy Track (Type B) A-C.zip",
+  "University Information_Embassy Track (Type B) D-G.zip",
+  "University Information_Embassy Track (Type B) H-K.zip",
+  "University Information_Embassy Track (Type B) M-Y.zip",
+  "University Information_University Track.zip"
+ ],
+ "lastVerified": "2026-12-06",
+ "regions": {
+  "seoul": "Seoul",
+  "incheon-gyeonggi": "Incheon & Gyeonggi",
+  "gangwon": "Gangwon",
+  "chungcheong": "Chungcheong (incl. Daejeon & Sejong)",
+  "jeolla": "Jeolla (incl. Gwangju)",
+  "gyeongsang": "Gyeongsang (incl. Busan, Daegu & Ulsan)",
+  "jeju": "Jeju"
+ },
+ "fields": {
+  "engineering": "Engineering",
+  "natural-sciences": "Natural Sciences",
+  "social-sciences": "Social Sciences",
+  "humanities": "Humanities",
+  "humanities-social": "Humanities & Social Sciences",
+  "arts-sports": "Arts & Sports",
+  "ai": "Artificial Intelligence (AI)",
+  "education": "Education",
+  "medicine": "Medicine",
+  "nursing-health": "Nursing & Health",
+  "unspecified": "Not specified"
+ },
+ "universities": [
+  {
+   "id": "ajou",
+   "nameEn": "Ajou University",
+   "nameKo": "아주대학교",
+   "embassyType": "A",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Gyeonggi / Suwon"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "http://www.ajou.ac.kr/oia"
+   ],
+   "departmentCounts": {
+    "embassy": 26,
+    "uic": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Ajou University/1. 2027 GKS-U Available Departments(Ajou Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Ajou University/1. 2027 GKS-U Available Departments for UIC Program(Ajou Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "School of AI and Computer Engineering",
+     "quota": 7
+    }
+   ]
+  },
+  {
+   "id": "chung-ang",
+   "nameEn": "Chung-Ang University",
+   "nameKo": "중앙대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul",
+    "Da Vinci(Anseong)"
+   ],
+   "regions": [
+    "seoul",
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://oias.cau.ac.kr/cauoie/index.do"
+   ],
+   "departmentCounts": {
+    "embassy": 53
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Chung-Ang University/1. 2027 GKS-U Available Departments(Chung-Ang Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "dongguk",
+   "nameEn": "Dongguk University",
+   "nameKo": "동국대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul",
+    "Gyeonggi / Goyang"
+   ],
+   "regions": [
+    "seoul",
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "http://www.dongguk.edu"
+   ],
+   "departmentCounts": {
+    "embassy": 42
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Dongguk University/1. 2027 GKS-U Available Departments(Dongguk Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "ewha",
+   "nameEn": "Ewha Womans University",
+   "nameKo": "이화여자대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul / Sinchon"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.ewha.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 61
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Ewha Womans University/1. 2027 GKS-U Available Departments(Ewha Womans Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "hufs",
+   "nameEn": "Hankuk University of Foreign Studies",
+   "nameKo": "한국외국어대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul",
+    "Yong-in"
+   ],
+   "regions": [
+    "seoul",
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "http://international.hufs.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 72
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Hankuk Univ. of Foreign Studies/1. 2027 GKS-U Available Departments(Hankuk Univ. of Foreign Studies).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "hansung",
+   "nameEn": "Hansung University",
+   "nameKo": "한성대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "https://www.hansung.ac.kr/hansung/index.do"
+   ],
+   "departmentCounts": {
+    "embassy": 6
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Hansung University/1. 2027 GKS-U Available Departments(Hansung Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "hanyang",
+   "nameEn": "Hanyang University",
+   "nameKo": "한양대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.hanyang.ac.kr",
+    "http://oia.hanyang.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 58
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Hanyang University/1. 2027 GKS-U Available Departments(Hanyang Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "hongik",
+   "nameEn": "Hongik University",
+   "nameKo": "홍익대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul",
+    "Sejong"
+   ],
+   "regions": [
+    "seoul",
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.hongik.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 41
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Hongik University/1. 2027 GKS-U Available Departments(Hongik Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "incheon-national",
+   "nameEn": "Incheon National University",
+   "nameKo": "인천대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Incheon"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://www.inu.ac.kr",
+    "https://admission.inu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 55
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Incheon National/1. 2027 GKS-U Available Departments(Incheon National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "inha",
+   "nameEn": "Inha University",
+   "nameKo": "인하대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "INCHEON"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://www.inha.ac.kr",
+    "http://eng.inha.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 55
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "INHA University/1. 2027 GKS-U Available Departments(INHA Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kookmin",
+   "nameEn": "Kookmin University",
+   "nameKo": "국민대학교",
+   "embassyType": "A",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.kookmin.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 47,
+    "uic": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Kookmin University/1. 2027 GKS-U Available Departments(Kookmin Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Kookmin University/1. 2027 GKS-U Available Departments for UIC Program(Kookmin Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Software",
+     "quota": 7
+    }
+   ]
+  },
+  {
+   "id": "korea",
+   "nameEn": "Korea University",
+   "nameKo": "고려대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.korea.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 53
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Korea University/1. 2027 GKS-U Available Departments(Korea Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kyungdong",
+   "nameEn": "Kyungdong University",
+   "nameKo": "경동대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gyeonggi / Yangju"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://www.kduniv.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Kyungdong University/1. 2027 GKS-U Available Departments(Kyungdong Univ.).xlsx"
+    }
+   ],
+   "linkNote": "The overview PDF prints 'Https://https://www.kduniv.ac.kr'; the duplicated scheme was removed."
+  },
+  {
+   "id": "kyung-hee",
+   "nameEn": "Kyung Hee University",
+   "nameKo": "경희대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul",
+    "Global"
+   ],
+   "regions": [
+    "seoul",
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://iadmission.khu.ac.kr",
+    "https://khu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 69
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "KyungHee University/1. 2027 GKS-U Available Departments(KyungHee Univ.).xlsx"
+    }
+   ],
+   "nameInGuideline": "KyungHee University",
+   "linkNote": "Second link is the 'official homepage' named in section 3 of the overview PDF.",
+   "notes": [
+    "English Track program: An admission unit separate from Korean Track program. English proficiency is required to apply and the majority of required classes to graduate will be conducted in English"
+   ]
+  },
+  {
+   "id": "myongji",
+   "nameEn": "Myongji University",
+   "nameKo": "명지대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul",
+    "Gyeonggi / Yongin"
+   ],
+   "regions": [
+    "seoul",
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://enter.mju.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 41
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Myognji University/1. 2027 GKS-U Available Departments(Myognji Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "postech",
+   "nameEn": "Pohang University of Science and Technology (POSTECH)",
+   "nameKo": "포항공과대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gyeongbuk / Pohang"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://postech.ac.kr/eng/"
+   ],
+   "departmentCounts": {
+    "embassy": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "POSTECH University/1. 2027 GKS-U Available Departments(POSTECH).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "sejong",
+   "nameEn": "Sejong University",
+   "nameKo": "세종대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "https://sos.sejong.ac.kr/kor/index.do"
+   ],
+   "departmentCounts": {
+    "embassy": 53
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Sejong Univ University/1. 2027 GKS-U Available Department(Sejong Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "seokyeong",
+   "nameEn": "Seokyeong University",
+   "nameKo": "서경대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seooul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "https://www.skuniv.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 23
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Seokyeong University/1. 2027 GKS-U Available Departments(Seokyeong Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "snu",
+   "nameEn": "Seoul National University",
+   "nameKo": "서울대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul/ Gwanak",
+    "Seoul /Yeongeon"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.snu.ac.kr",
+    "http://en.snu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 70
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Seoul National University/1. 2027 GKS-U Available Departments(Seoul National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "seoultech",
+   "nameEn": "Seoul National University of Science and Technology",
+   "nameKo": "서울과학기술대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.seoultech.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 13
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Seoul National University of Science and Technology/1. 2027 GKS-U Available Departments(Seoul National Univ. of Science and Technology).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "sogang",
+   "nameEn": "Sogang University",
+   "nameKo": "서강대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul(Sinchon)"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.sogang.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 27
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Sogang University/1. 2027 GKS-U Available Departments(Sogang Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "soongsil",
+   "nameEn": "Soongsil University",
+   "nameKo": "숭실대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul / Dongjak"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "https://ssu.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 42
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Soongsil University/1. 2027 GKS-U Available Departments(Soongsil Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "skku",
+   "nameEn": "Sungkyunkwan University",
+   "nameKo": "성균관대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Humanities&Social Sciences/Seoul",
+    "Natural Sciences/Gyeonggi, Suwon"
+   ],
+   "regions": [
+    "seoul",
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "http://www.skku.edu",
+    "http://admission-global.skku.edu/"
+   ],
+   "departmentCounts": {
+    "embassy": 39
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Sungkyunkwan University/1. 2027 GKS-U Available Departments(Sungkyunkwan Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "sungshin",
+   "nameEn": "Sungshin Women's University",
+   "nameKo": "성신여자대학교",
+   "embassyType": "A",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "https://www.sungshin.ac.kr/sites/main_kor/main.jsp"
+   ],
+   "departmentCounts": {
+    "embassy": 53,
+    "uic": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Sungshin Women's University/1. 2027 GKS-U Available Departments(Sungshin Women's Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Sungshin Women's University/1. 2027 GKS-U Available Departments for UIC Program(Sungshin Women's Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Statistics/Big Data Science Major",
+     "quota": 5
+    }
+   ]
+  },
+  {
+   "id": "catholic",
+   "nameEn": "The Catholic University of Korea",
+   "nameKo": "가톨릭대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Bucheon-si, /Gyeonggi-do"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://www.catholic.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 38
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "The Catholic University Of Korea/1. 2027 GKS-U Available Departments(The Catholic Univ Of Korea).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "unist",
+   "nameEn": "Ulsan National Institute of Science and Technology (UNIST)",
+   "nameKo": "울산과학기술원",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Ulsan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.unist.ac.kr",
+    "https://admu-intl.unist.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 15
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Ulsan National Inst. of Science and Technology, UNIST/1. 2027 GKS-U Available Departments(Ulsan National Inst. of Science and Technology, UNIST).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "uos",
+   "nameEn": "University of Seoul",
+   "nameKo": "서울시립대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.uos.ac.kr",
+    "http://oia.uos.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 40
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "University of Seoul/1. 2027 GKS-U Available Departments(Univ. of Seoul).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "yonsei",
+   "nameEn": "Yonsei University",
+   "nameKo": "연세대학교",
+   "embassyType": "A",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.yonsei.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 50
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type A).zip",
+     "file": "Yonsei University/1. 2027 GKS-U Available Departments(Yonsei Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "bufs",
+   "nameEn": "Busan University of Foreign Studies",
+   "nameKo": "부산외국어대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Busan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.bufs.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 45
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) A-C.zip",
+     "file": "Busan University of Foreign Studies/1. 2027 GKS-U Available Departments(Busan Univ. of Foreign Studies).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "changwon",
+   "nameEn": "Changwon National University",
+   "nameKo": "국립창원대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Changwon/ Gyeongsangnam-do"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.changwon.ac.kr/kor/main.do"
+   ],
+   "departmentCounts": {
+    "embassy": 60
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) A-C.zip",
+     "file": "Changwon National University/1. 2027 GKS-U Available Departments(Changwon National Univ.).xlsx"
+    }
+   ],
+   "linkNote": "From the Korean section header of the overview PDF (not on page 1)."
+  },
+  {
+   "id": "cheongju",
+   "nameEn": "Cheongju University",
+   "nameKo": "청주대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Cheongju"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.cju.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 39
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) A-C.zip",
+     "file": "Cheongju University/1. 2027 GKS-U Available Departments(Cheongju Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "chonnam",
+   "nameEn": "Chonnam National University",
+   "nameKo": "전남대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gwangju",
+    "Yeosu"
+   ],
+   "regions": [
+    "jeolla"
+   ],
+   "links": [
+    "https://www.jnu.ac.kr",
+    "https://international.jnu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 39
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) A-C.zip",
+     "file": "Chonnam Natoinal University/1. 2027 GKS-U Available Departments(Chonnam Natoinal Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "chosun",
+   "nameEn": "Chosun University",
+   "nameKo": "조선대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gwangju"
+   ],
+   "regions": [
+    "jeolla"
+   ],
+   "links": [
+    "https://www3.chosun.ac.kr/sites/chosun/index.do"
+   ],
+   "departmentCounts": {
+    "embassy": 36
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) A-C.zip",
+     "file": "Chosun University/1. 2027 GKS-U Available Departments(Chosun Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "chungbuk",
+   "nameEn": "Chungbuk National University",
+   "nameKo": "충북대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gaesin / Cheongju"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.chungbuk.ac.kr",
+    "http://cia.chungbuk.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 75
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) A-C.zip",
+     "file": "Chungbuk Natoinal University/1. 2027 GKS-U Available Departments(Chungbuk Natoinal Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "chungnam",
+   "nameEn": "Chungnam National University",
+   "nameKo": "충남대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daejeon",
+    "daejeon"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://cnu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 39
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) A-C.zip",
+     "file": "Chungnam National University/1. 2027 GKS-U Available Departments(Chungnam National Univ).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "daegu-catholic",
+   "nameEn": "Daegu Catholic University",
+   "nameKo": "대구가톨릭대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gyeongbuk/ Gyeongsan",
+    "Gyeongbuk / Gyeongsan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://cu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 42
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) D-G.zip",
+     "file": "Daegu Catholic University/1. 2027 GKS-U Available Departments(Daegu Catholic Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "daegu",
+   "nameEn": "Daegu University",
+   "nameKo": "대구대학교",
+   "embassyType": "B",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Gyeonbuk / Gyeongsan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.daegu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 59,
+    "uic": 2
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) D-G.zip",
+     "file": "Daegu University/1. 2027 GKS-U Available Departments(Daegu Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Daegu University/1. 2027 GKS-U Available Departments for UIC Program(Daegu Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Division of Electronic Engineering",
+     "quota": 3
+    }
+   ]
+  },
+  {
+   "id": "daejeon",
+   "nameEn": "Daejeon University",
+   "nameKo": "대전대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daejeon"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.dju.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 18
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) D-G.zip",
+     "file": "Daejeon University/1. 2027 GKS-U Available Departments(Daejeon Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "dong-a",
+   "nameEn": "Dong-A University",
+   "nameKo": "동아대학교",
+   "embassyType": "B",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Busan / Seunghak",
+    "Busan / Bumin",
+    "Busan / Seunghak Campus"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://donga.ac.kr",
+    "http://global.donga.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 52,
+    "uic": 2
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) D-G.zip",
+     "file": "Dong-A University/1. 2027 GKS-U Available Departments(Dong-A Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Dong-A University/1. 2027 GKS-U Available Departments for UIC Program(Dong-A Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Food Science and Nutrition",
+     "quota": 5
+    },
+    {
+     "department": "Medicinal Biotechnology",
+     "quota": 5
+    }
+   ]
+  },
+  {
+   "id": "gyeongkuk",
+   "nameEn": "Gyeongkuk National University",
+   "nameKo": "국립경국대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gyeongbuk / Andong",
+    "Gyeongbuk / Yechon"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.gknu.ac.kr/main/index.do"
+   ],
+   "departmentCounts": {
+    "embassy": 41
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) D-G.zip",
+     "file": "Gyeongkuk National University/1. 2027 GKS-U Available Departments(Gyeongkuk National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "gyeongsang",
+   "nameEn": "Gyeongsang National University",
+   "nameKo": "경상국립대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Jinju/Gajwa",
+    "Jinju/Chilam",
+    "Jinju/Gajwa/Chilam",
+    "Tongyeong"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.gnu.ac.kr/eng/main.do"
+   ],
+   "departmentCounts": {
+    "embassy": 88
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) D-G.zip",
+     "file": "Gyeongsang National University/1. 2027 GKS-U Available Departments(Gyeongsang National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "hanbat",
+   "nameEn": "Hanbat National University",
+   "nameKo": "국립한밭대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daejeon /Yuseong"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.hanbat.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 4
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Hanbat National University/1. 2027 GKS-U Available Departments(Hanbat National Univ).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "hannam",
+   "nameEn": "Hannam University",
+   "nameKo": "한남대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daejeon"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.hnu.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 59
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Hannam University/1. 2027 GKS-U Available Departments(Hannam Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "hoseo",
+   "nameEn": "Hoseo University",
+   "nameKo": "호서대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Cheonan /Chungnam",
+    "Asan /Chungnam"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.hoseo.ac.kr/Home/Main.mbz"
+   ],
+   "departmentCounts": {
+    "embassy": 41
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Hoseo University/1. 2027 GKS-U Available Departments(Hoseo Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "inje",
+   "nameEn": "Inje University",
+   "nameKo": "인제대학교",
+   "embassyType": "B",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Gyeongnam / Gimhae"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://oia.inje.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 27,
+    "uic": 4
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Inje University/1. 2027 GKS-U Available Departments(Inje Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Inje University/1. 2027 GKS-U Available Departments for UIC Program(Inje Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "AI Software",
+     "quota": 4
+    },
+    {
+     "department": "Food Nutrition and Food Engineering",
+     "quota": 3
+    },
+    {
+     "department": "Medical Information Technology",
+     "quota": 3
+    },
+    {
+     "department": "Mechanical and Electrical Automotive Engineering",
+     "quota": 5
+    }
+   ]
+  },
+  {
+   "id": "jeju",
+   "nameEn": "Jeju National University",
+   "nameKo": "제주대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Ara / Jeju"
+   ],
+   "regions": [
+    "jeju"
+   ],
+   "links": [
+    "https://intl.jejunu.ac.kr/intl/admission/noticeforeigner.htm"
+   ],
+   "departmentCounts": {
+    "embassy": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Jeju National University/1. 2027 GKS-U Available Departments(Jeju National Univ.).xlsx"
+    }
+   ],
+   "linkNote": "The overview PDF has no 'Website' line; this is the page it names for admission notices."
+  },
+  {
+   "id": "jeonbuk",
+   "nameEn": "Jeonbuk National University",
+   "nameKo": "전북대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Jeonbuk State / Jeonju",
+    "Jeonbuk State/ iksan",
+    "Jeonju/ Namwon"
+   ],
+   "regions": [
+    "jeolla"
+   ],
+   "links": [
+    "https://www.jbnu.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 56
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Jeonbuk National University/1. 2027 GKS-U Available Departments(Jeonbuk National Univ.).xlsx"
+    }
+   ],
+   "linkNote": "The overview PDF lists https://www.jbnu.ac.kr/kor/, which returned 'not found' (HTTP 404) on 2026-12-06; the site root, which opened, is used instead."
+  },
+  {
+   "id": "kangwon",
+   "nameEn": "Kangwon National University",
+   "nameKo": "강원대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gangwon / Chuncheon",
+    "Gangwon / Samcheok",
+    "Gangwon / Dogye",
+    "Gangwon / Gangneung",
+    "Gangwon / Wonju"
+   ],
+   "regions": [
+    "gangwon"
+   ],
+   "links": [
+    "http://www.kangwon.ac.kr",
+    "https://www.gwnu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 139
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Kangwon National University/1. 2027 GKS-U Available Departments(Kangwon National Univ.).xlsx"
+    }
+   ],
+   "linkNote": "The overview PDF lists www.kangwon.ac.kr for the Chuncheon, Samcheok and Dogye campuses and www.gwnu.ac.kr for the Gangneung and Wonju campuses."
+  },
+  {
+   "id": "keimyung",
+   "nameEn": "Keimyung University",
+   "nameKo": "계명대학교",
+   "embassyType": "B",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Seongseo / Daegu",
+    "Daemyung / Daegu"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.kmu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 75,
+    "uic": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Keimyung University/1. 2027 GKS-U Available Departments(Keimyung Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Keimyung University/1. 2027 GKS-U Available Departments for UIC Program(Keimyung Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Mechanical Engineering",
+     "quota": 5
+    }
+   ]
+  },
+  {
+   "id": "kongju",
+   "nameEn": "Kongju National University",
+   "nameKo": "국립공주대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Chungnam / Gongju",
+    "Chungnam / Cheonan",
+    "Chungnam / Yesan"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.kongju.ac.kr",
+    "https://oia.kongju.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 72
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Kongju National University/1. 2027 GKS-U Available Departments(Kongju National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "konyang",
+   "nameEn": "Konyang University",
+   "nameKo": "건양대학교",
+   "embassyType": "B",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Daejeon",
+    "ChungNam / Nonsan"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.konyang.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 22,
+    "uic": 2
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Konyang University/1. 2027 GKS-U Available Departments(Konyang Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Konyang University/1. 2027 GKS-U Available Departments for UIC Program(Konyang Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Artificial Intelligence",
+     "quota": 5
+    },
+    {
+     "department": "Smart Security",
+     "quota": 6
+    }
+   ]
+  },
+  {
+   "id": "knut",
+   "nameEn": "Korea National University of Transportation",
+   "nameKo": "국립한국교통대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Chungbuk / Chungju",
+    "Chungbuk / Jeungpyeong",
+    "Gyeonggi-do / Uiwang"
+   ],
+   "regions": [
+    "incheon-gyeonggi",
+    "chungcheong"
+   ],
+   "links": [
+    "https://www.ut.ac.kr/"
+   ],
+   "departmentCounts": {
+    "embassy": 40
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Korea National University of Transportation/1. 2027 GKS-U Available Departments(Korea National Univ. of Transportation).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "koreatech",
+   "nameEn": "Korea University of Technology and Education (KOREATECH)",
+   "nameKo": "한국기술교육대학교",
+   "embassyType": "B",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Chungnam / Cheonan"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.koreatech.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 10,
+    "uic": 2
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "KOREATECH University/1. 2027 GKS-U Available Departments(KOREATECH Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Korea University of Technology and Education/1. 2027 GKS-U Available Departments for UIC Program(Korea Univ. of Technology and Education).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Mechanical Engineering Major",
+     "quota": 5
+    },
+    {
+     "department": "Computer Engineering Major",
+     "quota": 5
+    }
+   ]
+  },
+  {
+   "id": "kunsan",
+   "nameEn": "Kunsan National University",
+   "nameKo": "국립군산대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gunsan/Jeollabuk-do"
+   ],
+   "regions": [
+    "jeolla"
+   ],
+   "links": [
+    "https://www.kunsan.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 36
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Kunsan National University/1. 2027 GKS-U Available Departments(Kunsan National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kyungpook",
+   "nameEn": "Kyungpook National University",
+   "nameKo": "경북대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daegu",
+    "Sangju"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.knu.ac.kr",
+    "http://en.knu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 83
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Kyungpook National University/1. 2027 GKS-U Available Departments(Kyungpook National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kyungsung",
+   "nameEn": "Kyungsung University",
+   "nameKo": "경성대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "BUSAN"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://kscms.ks.ac.kr/ia/Main.do"
+   ],
+   "departmentCounts": {
+    "embassy": 59
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Kyungsung University/1. 2027 GKS-U Available Departments(Kyungsung Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kyungwoon",
+   "nameEn": "Kyungwoon University",
+   "nameKo": "경운대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Gyeongsangbuk-do/Gumi"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.ikw.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 3
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) H-K.zip",
+     "file": "Kyungwoon University/1. 2027 GKS-U Available Departments(Kyungwoon univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "mokwon",
+   "nameEn": "Mokwon University",
+   "nameKo": "목원대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daejeon"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.mokwon.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 23
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Mokwon University/1. 2027 GKS-U Available Departments(Mokwon Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "pai-chai",
+   "nameEn": "Pai Chai University",
+   "nameKo": "배재대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daejeon"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://pcu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 47
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Pai Chai University/1. 2027 GKS-U Available Departments(Pai Chai Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "pukyong",
+   "nameEn": "Pukyong National University",
+   "nameKo": "국립부경대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Daeyeon / Busan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.pknu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Pukyong National University/1. 2027 GKS-U Available Departments(Pukyong National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "pusan",
+   "nameEn": "Pusan National University",
+   "nameKo": "부산대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Busan",
+    "Yangsan",
+    "Miryang"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://pusan.ac.kr",
+    "http://international.pusan.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 89
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Pusan National University/1. 2027 GKS-U Available Departments(Pusan National Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "semyung",
+   "nameEn": "Semyung University",
+   "nameKo": "세명대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Chungbuk / Jecheon"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.semyung.ac.kr/kor.do"
+   ],
+   "departmentCounts": {
+    "embassy": 31
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Semyung University/1. 2027 GKS-U Available Departments(Semyung Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "silla",
+   "nameEn": "Silla University",
+   "nameKo": "신라대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Busan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.silla.ac.kr",
+    "http://global.silla.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 32
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Silla University/1. 2027 GKS-U Available Departments(Silla Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "soonchunhyang",
+   "nameEn": "Soonchunhyang University",
+   "nameKo": "순천향대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Chungnam / Asan"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.sch.ac.kr",
+    "http://sgee.sch.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 40
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Soonchunhyang University/1. 2027 GKS-U Available Departments(Soonchunhyang Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "sun-moon",
+   "nameEn": "Sun Moon University",
+   "nameKo": "선문대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Chungnam/Asan"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "http://www.sunmoon.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 46
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Sun Moon University/1. 2027 GKS-U Available Departments(Sun Moon Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "sunchon",
+   "nameEn": "Sunchon National University",
+   "nameKo": "국립순천대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Jeollanamdo / Suncheon"
+   ],
+   "regions": [
+    "jeolla"
+   ],
+   "links": [
+    "http://www.scnu.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 9
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Sunchon University/1. 2027 GKS-U Available Departments(Sunchon Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "tongmyong",
+   "nameEn": "Tongmyong University",
+   "nameKo": "동명대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Busan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.tu.ac.kr/tuhome/index.do"
+   ],
+   "departmentCounts": {
+    "embassy": 43
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Tongmyong University/1. 2027 GKS-U Available Departments(Tongmyong Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "ulsan",
+   "nameEn": "University of Ulsan",
+   "nameKo": "울산대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Ulsan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.ulsan.ac.kr"
+   ],
+   "departmentCounts": {
+    "embassy": 15
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Univ. of Ulsan University/1. 2027 GKS-U Available Departments(Univ. of Ulsan).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "wonkwang",
+   "nameEn": "Wonkwang University",
+   "nameKo": "원광대학교",
+   "embassyType": "B",
+   "uic": null,
+   "associate": false,
+   "campuses": [
+    "Jeonbuk / Iksan"
+   ],
+   "regions": [
+    "jeolla"
+   ],
+   "links": [
+    "https://www.wku.ac.kr/index0.html"
+   ],
+   "departmentCounts": {
+    "embassy": 24
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Wonkwang University/1. 2027 GKS-U Available Departments(Wonkwang Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "yeungnam",
+   "nameEn": "Yeungnam University",
+   "nameKo": "영남대학교",
+   "embassyType": "B",
+   "uic": "bachelor",
+   "associate": false,
+   "campuses": [
+    "Gyeongbuk / Gyeongsan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.yu.ac.kr/main/index.do"
+   ],
+   "departmentCounts": {
+    "embassy": 63,
+    "uic": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+     "file": "Yeungnam University/1. 2027 GKS-U Available Departments(Yeungnam Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Yeungnam University/1. 2027 GKS-U Available Departments for UIC Program(Yeungnam Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Environmental Engineering",
+     "quota": 6
+    }
+   ],
+   "linkNote": "The overview PDF lists https://www.yu.ac.kr/ and https://www.yu.ac.kr/is. On 2026-12-06 the root redirected English-language browsers to a 'not found' page and /is returned 404; the main page the root uses for Korean browsers opened and is used instead."
+  },
+  {
+   "id": "bist",
+   "nameEn": "Busan Institute of Science and Technology",
+   "nameKo": "부산과학기술대학교",
+   "embassyType": null,
+   "uic": null,
+   "associate": true,
+   "campuses": [
+    "Busan"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.bist.ac.kr"
+   ],
+   "departmentCounts": {
+    "associate": 3
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Busan Inst. of Science and Technology/1. 2027 GKS-U Available Departments(Busan Inst. of Science and Technology).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "cheju-halla",
+   "nameEn": "Cheju Halla University",
+   "nameKo": "제주한라대학교",
+   "embassyType": null,
+   "uic": null,
+   "associate": true,
+   "campuses": [
+    "Jeju / Jejusi"
+   ],
+   "regions": [
+    "jeju"
+   ],
+   "links": [
+    "https://www.chu.ac.kr"
+   ],
+   "departmentCounts": {
+    "associate": 21
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Cheju Halla University/1. 2027 GKS-U Available Departments(Cheju Halla Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "dong-eui",
+   "nameEn": "Dong-Eui Institute of Technology",
+   "nameKo": "동의과학대학교",
+   "embassyType": null,
+   "uic": "associate",
+   "associate": true,
+   "campuses": [
+    "BUSAN"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.dit.ac.kr/global",
+    "https://global.dit.ac.kr"
+   ],
+   "departmentCounts": {
+    "uic": 2,
+    "associate": 2
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/DONG-EUI inst. of Technology/1. 2027 GKS-U Available Departments(DONG-EUI inst. of Technology).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/DONG-EUI inst. of Technology/1. 2027 GKS-U Available Departments for UIC Program(DONG-EUI inst. of Technology).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Electrical Engineering",
+     "quota": 5
+    },
+    {
+     "department": "Mechanical Engineering",
+     "quota": 5
+    }
+   ],
+   "linkNote": "The Associate-program overview lists www.dit.ac.kr/global; the UIC overview lists global.dit.ac.kr."
+  },
+  {
+   "id": "induk",
+   "nameEn": "Induk University",
+   "nameKo": "인덕대학교",
+   "embassyType": null,
+   "uic": null,
+   "associate": true,
+   "campuses": [
+    "Nowon-gu / Seoul"
+   ],
+   "regions": [
+    "seoul"
+   ],
+   "links": [
+    "http://www.induk.ac.kr"
+   ],
+   "departmentCounts": {
+    "associate": 10
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Induk University/1. 2027 GKS-U Available Departments(Induk Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kuma",
+   "nameEn": "Korea University of Media Arts",
+   "nameKo": "한국영상대학교",
+   "embassyType": null,
+   "uic": null,
+   "associate": true,
+   "campuses": [
+    "Sejong"
+   ],
+   "regions": [
+    "chungcheong"
+   ],
+   "links": [
+    "https://pro.ac.kr/"
+   ],
+   "departmentCounts": {
+    "associate": 18
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Korea University of Media Arts/1. 2027 GKS-U Available Departments(Korea University of Media Arts).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kyungbok",
+   "nameEn": "Kyungbok University",
+   "nameKo": "경복대학교",
+   "embassyType": null,
+   "uic": "associate",
+   "associate": true,
+   "campuses": [
+    "Gyeonggi/ Namyangju",
+    "Gyeonggi / Namyangju"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "http://www.kbu.ac.kr"
+   ],
+   "departmentCounts": {
+    "uic": 1,
+    "associate": 14
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Kyungbok University/1. 2027 GKS-U Available Departments(Kyungbok Univ.).xlsx"
+    },
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Kyungbok University/1. 2027 GKS-U Available Departments for UIC Program(Kyungbok Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Software Convergence",
+     "quota": 6
+    }
+   ]
+  },
+  {
+   "id": "kyung-in",
+   "nameEn": "Kyung-In Women's University",
+   "nameKo": "경인여자대학교",
+   "embassyType": null,
+   "uic": null,
+   "associate": true,
+   "campuses": [
+    "Incheon / Gyeyang"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "http://www.kiwu.ac.kr"
+   ],
+   "departmentCounts": {
+    "associate": 8
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Kyung-In Women's University/1. 2027 GKS-U Available Departments(Kyung-In Women's Univ.).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "kit",
+   "nameEn": "Kyungnam College of Information & Technology",
+   "nameKo": "경남정보대학교",
+   "embassyType": null,
+   "uic": null,
+   "associate": true,
+   "campuses": [
+    "Busan / Sasang-gu"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "https://www.kit.ac.kr"
+   ],
+   "departmentCounts": {
+    "associate": 3
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Kyungnam College of Information and Technology/1. 2027 GKS-U Available Departments(Kyungnam College of Information and Technology).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "ync",
+   "nameEn": "Yeungnam University College",
+   "nameKo": "영남이공대학교",
+   "embassyType": null,
+   "uic": null,
+   "associate": true,
+   "campuses": [
+    "Daegu / Nam-Gu"
+   ],
+   "regions": [
+    "gyeongsang"
+   ],
+   "links": [
+    "http://www.ync.ac.kr"
+   ],
+   "departmentCounts": {
+    "associate": 22
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(Associate Degree)/Yeungnam University College/1. 2027 GKS-U Available Departments(Yeungnam University College).xlsx"
+    }
+   ]
+  },
+  {
+   "id": "osan",
+   "nameEn": "Osan University",
+   "nameKo": "오산대학교",
+   "embassyType": null,
+   "uic": "associate",
+   "associate": false,
+   "campuses": [
+    "Osan, Gyeonggi-do"
+   ],
+   "regions": [
+    "incheon-gyeonggi"
+   ],
+   "links": [
+    "https://www.osan.ac.kr/"
+   ],
+   "departmentCounts": {
+    "uic": 1
+   },
+   "sourceFiles": [
+    {
+     "zip": "University Information_University Track.zip",
+     "file": "University Information_University Track/University Track(UIC)/Osan University/1. 2027 GKS-U Available Departments for UIC Program(Osan Univ.).xlsx"
+    }
+   ],
+   "uicQuotas": [
+    {
+     "department": "Mechanical Engineering",
+     "quota": 5
+    }
+   ]
+  }
+ ]
+}
