@@ -1,0 +1,139 @@
+# F. Research validation report
+
+Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.md).
+
+## Summary
+
+| Check | Result |
+| --- | --- |
+| Conflicts between sources found | 19, all resolved or labelled (§1) |
+| Questions no official source answers | 10 (§2) |
+| Sources that could not be read | 4: the Embassy of the ROK in India site, immigration.go.kr, nhis.or.kr, KDI School (§3) |
+| University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
+| Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
+| Errors found in the earlier build of this app | 6, fixed in M3 (§6) |
+| Content withheld until verified | 11 items ([E §3](E-content-plan.md#3-withheld-or-labelled-content)) |
+
+Decision: the research gate is complete enough to start building (§8). Every gap is either withheld or shown with a "not verified" label.
+
+## 1. Conflicting sources and how the app handles them
+
+Both guidelines say the Korean text prevails over the English translation.
+
+| # | Topic | One source says | Another says | Handling |
+| --- | --- | --- | --- | --- |
+| C1 | Reapplying after giving up a final selection | S1 §VI (EN): "cannot reapply for the GKS program in the future" | S5 (KO) and S2: not for **3 years** | 3 years, with a note that the English text differs |
+| C2 | Allowance components | S1: "degree completion grants" | S5: 귀국지원금, a **return-home allowance** | Korean meaning, with a note |
+| C3 | Weekday of the TOPIK certificate deadline | Revised S1: "Friday, December 24" | S2 and the calendar: **Thursday** 24 December 2026 | Date only, plus "Thursday" |
+| C4 | First (9 Sep) vs revised ("0914") English guideline | First file: age "born after 1 March 2002", TOEFL level-1 band 42, FAQ "FORM 5" for the recommendation, "GKS Team" | Revised file: "on or after", 44, FORM 4, "GKS Center"; plus the Korean-prevails statement | Only the revised official file is used. Copies elsewhere online are the first version (S29) |
+| C5 | Embassy Track 2nd-round results | S1: "within November" | Published **2 December 2026** (S2) | "Updated by notice" |
+| C6 | Embassy Track 3rd-round results | S1: by 23 Dec 18:00 | S2: evaluation until 23 Dec 18:00, results **24 Dec 10:00 (tentative)** | S2 (later, more specific) |
+| C7 | Airfare | S1: economy airfare (direction not explicit) | S5: entry **and** exit airfare (입ㆍ출국) | Korean wording |
+| C8 | Allowance supplement for scholars exempt from the language programme | S1: received "automatically" | S5: "planned" (예정) | "Planned", amount and conditions not stated |
+| C9 | GKS-G 2026 age limit | S8 (EN): "born after September 1, 1986" | S8 (KO): 1986.9.1. 이후 = **on or after** | Korean wording; shown only as last year's rule |
+| C10 | GKS-G 2026 Type A list | Label "(33 institutions)" | 34 names listed (Hanyang Seoul and ERICA separately) | Names as listed, with the note; historical only |
+| C11 | Study in Korea "Scholarships" page (S18) | Says graduation "as of March 1", final results "in December", and names some universities differently | S1 | S1 prevails. S18 used only for the orientation video |
+| C12 | MEA apostille agencies | S16 says "four" in one place and "five" in another | Four agencies are named | The four named agencies, with a note |
+| C13 | Recommendation letter on the Embassy Track | S7 Form 4 (both track files): the recommender returns the letter "in a sealed envelope, with your signature across the back flap" | S1 FAQ and S5: Embassy Track applicants **scan and upload** the letter; the original goes to the embassy after round 1 | Both quoted; the app does not choose. Listed as question Q3 |
+| C14 | Part-time work | S14 (general immigration rules): allowed with conditions by visa and TOPIK level | S10 (GKS): vacations only, with university approval | GKS rule shown first; S10 labelled "2024 edition" |
+| C15 | Allowance amounts | S10 (2024): KRW 12,800,000 / 13,600,000 per year | S1/S5 (2027): KRW 13,560,000 / 14,400,000 | 2027 amounts only |
+| C16 | Immigration Contact Center hours | S10 (2024): 09:00–22:00 | S24 (HiKorea, current): Mon–Fri 09:00–22:00, not on public holidays, charged call | HiKorea wording |
+| C17 | Health insurance start | Earlier app build (citing a university page): "from the date of alien registration" for all students | S32: D-2 from the date of foreigner registration; **D-4 six months after entry** | S32 wording. Which visa GKS scholars receive is question Q5 |
+| C18 | UIC department at Ajou University | Pusan National University's file has a reference sheet "2026~2028 UIC" listing Ajou "소프트웨어학과" | S1, S5 and Ajou's own file: School of AI and Computer Engineering | Guideline and Ajou's file. The Pusan sheet is not used (it also gives a wrong "number of majors" for KOREATECH and Dong-Eui) |
+| C19 | Daegu University UIC major | English name "Division of Computer & Information Engineering (Electric Engineering)" | Korean name 전자전기공학부(전기공학전공), Electrical Engineering major of the Electronic and Electrical Engineering division | Both names shown as published |
+
+## 2. Questions no official source answers
+
+| # | Question | Who can answer | What the app shows |
+| --- | --- | --- | --- |
+| Q1 | India 2027 round-1 procedure: interview format and dates, how and when originals are submitted | Embassy of the ROK in India | "Not verified" with embassy contacts |
+| Q2 | How Indian Class 10/12 board marks become the "entire curriculum" CGPA, and which grades count | Embassy / NIIED | The published scales; no conversion |
+| Q3 | Embassy Track recommendation letter: sealed (Form 4) or scanned (guideline)? (C13) | Embassy / NIIED (gksniied@korea.kr) | Both instructions quoted |
+| Q4 | R-GKS: if a Type A university is entered, is the whole application excluded or only that choice? | NIIED | The guideline sentence, quoted |
+| Q5 | Visa type, visa documents and fees for GKS scholars; whether Indian nationals need a TB certificate | NIIED entry guidelines (January 2027); embassy | General D-2/D-4 information labelled general |
+| Q6 | Amount and conditions of the planned allowance supplement for exempt scholars | NIIED | "Planned; details not published" |
+| Q7 | Date of the University Track 2nd-round results ("within December") | NIIED notice board | "Expected within December 2026" |
+| Q8 | 2027 GKS-G schedule and rules | NIIED notice board | "Not yet announced" |
+| Q9 | Whether the 2024 orientation-book rules still apply in 2027 | NIIED orientation material for 2027 scholars | "2024 edition; rules may have changed" |
+| Q10 | Whether the Korea Education Centre in New Delhi has any role in GKS | KEC / embassy | Not mentioned as a source of procedures |
+
+## 3. Sources that could not be read
+
+| Source | Result on 6 Dec 2026 | Impact |
+| --- | --- | --- |
+| S20 Embassy of the ROK in India (overseas.mofa.go.kr) | Connection reset on every attempt (direct, with retries, through a fetch agent) | India procedure withheld (Q1) |
+| S25 Korea Immigration Service (immigration.go.kr) | Connection reset | Linked only; immigration facts come from S13, S14 and HiKorea (S24) |
+| National Health Insurance Service (nhis.or.kr) | Connection reset | Health-insurance facts come from Study in Korea (S32), which cites NHIS |
+| KDI School (kdis.ac.kr) | Proxy error 502 | GKS-G only; not needed for GKS-U 2027 |
+| S26 TOPIK (topik.go.kr) | Not checked yet | Linked only; checked in the M5 link test |
+| S27 Korea Education Centre, New Delhi | No official page found; news reports only | Not used (Q10) |
+
+## 4. University website links not confirmed
+
+98 website links come from the universities' own overview PDFs (S6). On 6 Dec 2026, 76 opened at the first check; a second check with retries and a browser user agent opened 5 more (Seoul National University www, Chosun, Chonnam International, Osan, Catholic University of Korea); 2 were replaced with a working page on the same site (Jeonbuk National University, Yeungnam University; reason stored in `linkNote`). The 15 below were not confirmed. The likely causes are bot protection, geographic blocking and certificate chains this environment cannot verify, so most probably work in a normal browser; the app shows them as published with "not checked successfully on 6 Dec 2026".
+
+| Institution | Link | Result | Other confirmed link? |
+| --- | --- | --- | --- |
+| Hanyang University | http://www.hanyang.ac.kr | 403, bot-check page ("Just a moment...") | Yes (oia.hanyang.ac.kr) |
+| Sogang University | http://www.sogang.ac.kr | Certificate could not be verified | No |
+| Daejeon University | http://www.dju.ac.kr | 503 | No |
+| Ajou University | http://www.ajou.ac.kr/oia | 503 | No |
+| Seokyeong University | https://www.skuniv.ac.kr/ | TLS handshake failed | No |
+| Sungkyunkwan University | http://www.skku.edu | TLS handshake failed | No |
+| Sungkyunkwan University | http://admission-global.skku.edu/ | TLS handshake failed | No |
+| Hoseo University | http://www.hoseo.ac.kr/Home/Main.mbz | 400 Bad Request | No |
+| Keimyung University | https://www.kmu.ac.kr | Certificate could not be verified | No |
+| Jeju National University | https://intl.jejunu.ac.kr/intl/admission/noticeforeigner.htm | Certificate could not be verified | No |
+| UNIST | http://www.unist.ac.kr | 503 | Yes (admu-intl.unist.ac.kr) |
+| Korea National University of Transportation | https://www.ut.ac.kr/ | Empty reply | No |
+| Mokwon University | http://www.mokwon.ac.kr | 403 with the page title "해외 접속 제한 안내" (notice: access from overseas restricted) | No |
+| Kumoh National Institute of Technology | https://www.kit.ac.kr | Certificate could not be verified | No |
+| Kongju National University | http://www.kongju.ac.kr | Timeout | Yes (oia.kongju.ac.kr) |
+
+Mokwon's page states that access from overseas is restricted, so applicants in India may not be able to open it. The app says so next to that link.
+
+## 5. Problems in the official data files
+
+All are logged with file, sheet and row in [`data/gksu-2027-data-quality.md`](data/gksu-2027-data-quality.md). The app shows the published text; the build only adds filter keys.
+
+| Kind | Count | Handling |
+| --- | --- | --- |
+| Rows that are "2nd-year" reference lists, not departments one can apply to | 74 | Attached to the department they belong to, marked "reference only" |
+| English and Korean field of study disagree | 2 | Korean value used for filtering |
+| Impossible teaching percentages ("Korean 101%", "102%", "110%") | 4 | Shown as published |
+| Language requirement without a TOPIK level (KOREATECH UIC, English track) | 2 | Shown as published; TOPIK filter treats it as "no TOPIK level stated" |
+| Missing English department name (Keimyung Adams College) | 1 | Korean column used, logged |
+| Truncated web addresses (".ac.k") | 2 | Corrected after the corrected address opened |
+| Not a web address ("미개설", not yet opened) | 1 | Dropped |
+| Footnote rows (Kyung Hee English Track) | 2 | Kept as a university note |
+| Sheets without a department table (Pusan National University) | 2 | Not read as departments (see C18) |
+
+## 6. Errors in the earlier build of this app (main branch, commit 9b3837f)
+
+| # | Error | Fix in M3 |
+| --- | --- | --- |
+| E1 | Age rule: a birth date of exactly 1 March 2002 gave "check" | Born on or after 1 March 2002 meets the rule (S1 revised, S5) |
+| E2 | Age text "born after 1 March 2002" | "Born on or after 1 March 2002" |
+| E3 | Cited copies on kecmx.net, an Ewha page and esteri.it (first, superseded versions) | Cite the official Study in Korea notices and files (S1, S5, S8) |
+| E4 | 2nd-round result shown as "Within November 2026" | Published 2 Dec 2026 (S2) |
+| E5 | GKS-G age "as of 1 September 2026" (not in the guideline) | Quote S8 as published, Korean wording for the date (C9) |
+| E6 | Health insurance "from the date of alien registration" for everyone, cited from a university page | S32 wording with the D-2/D-4 difference (C17) |
+
+Rules the earlier build marked "verify" but which the official files settle (withdrawal in the last 3 years, Korean schooling) become normal checks.
+
+## 7. Content that stays unpublished until verified
+
+Listed with the reason and the replacement text in [E §3](E-content-plan.md#3-withheld-or-labelled-content): India embassy procedure; Korea Education Centre; Indian marks conversion; GKS visa details and TB requirement; processing times; 2027 GKS-G rules; 2028 GKS-U rules; Namu Wiki price table; university staff e-mail addresses; applicant stories and secondary claims; orientation rules newer than 2024.
+
+## 8. Research completion check (PRD §2.4)
+
+| Condition | Status |
+| --- | --- |
+| The actual GKS journey is mapped | Met: [A](A-process-map.md), from the guideline to the first months in Korea |
+| Current official guidelines have been examined | Met: 2027 GKS-U in English and Korean, forms, university files, the 2 Dec 2026 notice, the University Track plans; 2026 GKS-G as the latest graduate guideline |
+| India-specific procedures have been investigated | Met where official sources exist (places, embassy contacts, MEA apostille). The embassy's own procedure could not be read and is withheld (Q1) |
+| Relevant university information has been reviewed | Met: 92 files from 80 institutions turned into a checked dataset; website links tested (§4) |
+| Phase 1 requirements are mapped to reliable sources | Met: [C](C-requirement-matrix.md) and [E](E-content-plan.md) |
+| Unknown or conflicting information is documented | Met: this report |
+
+Building starts with these limits in place. Items in §2 and §3 are re-checked at each update checkpoint in [E §4](E-content-plan.md#4-update-checkpoints).
