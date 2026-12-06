@@ -6,7 +6,9 @@ import type { Source, SourceId } from './model'
  */
 
 const SIK = 'https://www.studyinkorea.go.kr'
-const notice = (id: number) => `${SIK}/ko/notice/scholarshipsRead.do?nttId=${id}&bbsId=BBSMSTR_000000000461&boardSort=3`
+/** Link to one post on the official GKS notice board. */
+export const noticeUrl = (id: number) => `${SIK}/ko/notice/scholarshipsRead.do?nttId=${id}&bbsId=BBSMSTR_000000000461&boardSort=3`
+const notice = noticeUrl
 const file = (atchFileId: string, fileSn: number) => `${SIK}/cmm/fms/FileDown.do?atchFileId=${atchFileId}&fileSn=${fileSn}`
 const GKSU27_FILES = 'FILE_000000000673717'
 const CHECKED = '2026-12-06'
@@ -17,6 +19,8 @@ export interface SourceFile {
 }
 
 export interface RegistrySource extends Source {
+  /** Short name for source chips. */
+  short: string
   /** Direct downloads of the attachments, when the source is a notice with files. */
   files?: SourceFile[]
 }
@@ -24,6 +28,7 @@ export interface RegistrySource extends Source {
 const LIST: RegistrySource[] = [
   {
     id: 'S1',
+    short: '2027 GKS-U guideline (English)',
     title: '2027 GKS Application Guidelines for Undergraduate Degrees (English)',
     organization: 'NIIED (National Institute for International Education)',
     category: 'niied',
@@ -39,6 +44,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S2',
+    short: 'NIIED notice of 2 Dec 2026',
     title: '[Embassy Track-2nd Round Result] 2027 GKS Undergraduate Degree Program, with "Important Notice for Successful Candidates of 2nd Round Selection"',
     organization: 'NIIED',
     category: 'niied',
@@ -53,6 +59,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S3',
+    short: '2027 University Track selection plans',
     title: '2027 GKS Undergraduate Program – University Track (university-specific selection information)',
     organization: 'NIIED',
     category: 'niied',
@@ -67,6 +74,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S4',
+    short: 'GKS notice board',
     title: 'GKS Scholarships Notice board',
     organization: 'NIIED on Study in Korea',
     category: 'study-in-korea',
@@ -79,6 +87,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S5',
+    short: '2027 GKS-U guideline (Korean)',
     title: '2027 GKS Application Guidelines for Undergraduate Degrees (Korean, 2027년 정부초청 외국인 학부 장학생 모집요강)',
     organization: 'NIIED',
     category: 'niied',
@@ -94,6 +103,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S6',
+    short: '2027 University Information files',
     title: '2027 GKS-U University Information (Overview of University and Available Departments files)',
     organization: 'NIIED, with files provided by each university',
     category: 'universities',
@@ -116,6 +126,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S7',
+    short: '2027 GKS-U application forms',
     title: '2027 GKS-U Application Forms',
     organization: 'NIIED',
     category: 'niied',
@@ -130,6 +141,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S8',
+    short: '2026 GKS-G guideline',
     title: '2026 Application Guidelines of Global Korea Scholarship for Graduate Degrees (GKS-G)',
     organization: 'NIIED',
     category: 'niied',
@@ -145,6 +157,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S9',
+    short: '2026 GKS-G university changes',
     title: '[Important Notice] Changes to Available Universities for the 2026 GKS-G Program',
     organization: 'NIIED',
     category: 'niied',
@@ -158,6 +171,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S10',
+    short: 'GKS Orientation Book (2024)',
     title: '2024 GKS Orientation Book',
     organization: 'NIIED',
     category: 'pre-departure',
@@ -173,6 +187,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S11',
+    short: 'Notice for prospective applicants',
     title: 'Important Notice for GKS Prospective Applicants',
     organization: 'NIIED',
     category: 'niied',
@@ -186,6 +201,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S12',
+    short: 'Study in Korea: student visas',
     title: 'Student Visa and Stay Status',
     organization: 'Study in Korea (NIIED)',
     category: 'immigration',
@@ -197,6 +213,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S13',
+    short: 'Study in Korea: immigration',
     title: 'Immigration Procedures to Korea',
     organization: 'Study in Korea (NIIED)',
     category: 'immigration',
@@ -208,6 +225,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S14',
+    short: 'Study in Korea: residence and stay',
     title: 'Residence Eligibility and Stay Duration',
     organization: 'Study in Korea (NIIED), citing HiKorea',
     category: 'immigration',
@@ -219,6 +237,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S15',
+    short: 'Study in Korea: living costs',
     title: 'Living Costs and Expenses',
     organization: 'Study in Korea (NIIED)',
     category: 'pre-departure',
@@ -231,6 +250,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S16',
+    short: 'MEA India: apostille',
     title: 'Attestation / Apostille',
     organization: 'Ministry of External Affairs, Government of India',
     category: 'india',
@@ -243,6 +263,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S17',
+    short: 'Study in Korea: study expenses',
     title: 'Study Expenses in Korea',
     organization: 'Study in Korea (NIIED), citing Academy Info',
     category: 'pre-departure',
@@ -254,6 +275,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S18',
+    short: 'Study in Korea: scholarships page',
     title: 'Scholarships (with the "GKS Undergraduate Orientation – March 2026" video)',
     organization: 'Study in Korea (NIIED)',
     category: 'study-in-korea',
@@ -266,6 +288,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S19',
+    short: 'GKS e-mail address notice',
     title: 'Notice of GKS Official Email Address Change',
     organization: 'NIIED',
     category: 'niied',
@@ -279,6 +302,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S20',
+    short: 'Embassy of Korea in India',
     title: 'Embassy of the Republic of Korea in India (website and notice board)',
     organization: 'Ministry of Foreign Affairs, Republic of Korea',
     category: 'embassy',
@@ -291,6 +315,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S21',
+    short: '2026 GKS-G final results',
     title: '2026 GKS-G Final Result Announcement',
     organization: 'NIIED',
     category: 'niied',
@@ -304,6 +329,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S22',
+    short: '2026 GKS-U final results',
     title: '2026 GKS-U Final Result Announcement',
     organization: 'NIIED',
     category: 'niied',
@@ -317,6 +343,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S23',
+    short: '2026 GKS-U guideline',
     title: '2026 Application Guidelines of Global Korea Scholarship for Undergraduate Degrees',
     organization: 'NIIED',
     category: 'niied',
@@ -330,6 +357,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S24',
+    short: 'HiKorea',
     title: 'HiKorea (immigration e-government portal)',
     organization: 'Ministry of Justice, Republic of Korea',
     category: 'immigration',
@@ -341,6 +369,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S25',
+    short: 'Korea Immigration Service',
     title: 'Korea Immigration Service',
     organization: 'Ministry of Justice, Republic of Korea',
     category: 'immigration',
@@ -353,6 +382,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S26',
+    short: 'TOPIK',
     title: 'TOPIK (Test of Proficiency in Korean)',
     organization: 'NIIED',
     category: 'niied',
@@ -364,6 +394,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S27',
+    short: 'Korea Education Centre, New Delhi',
     title: 'Korea Education Centre, New Delhi',
     organization: 'Reported in news only',
     category: 'education-centre',
@@ -374,6 +405,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S28',
+    short: 'Applicant discussions',
     title: 'Public applicant discussions and blogs',
     organization: 'Various (forums, blogs, video summaries)',
     category: 'applicant-experiences',
@@ -384,6 +416,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S29',
+    short: 'Unofficial guideline copies',
     title: 'Copies of GKS guidelines on other websites',
     organization: 'Various (not NIIED)',
     category: 'applicant-experiences',
@@ -394,6 +427,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S30',
+    short: 'NIIED',
     title: 'National Institute for International Education (NIIED)',
     organization: 'NIIED, Ministry of Education',
     category: 'niied',
@@ -405,6 +439,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S31',
+    short: 'GKS Alumni',
     title: 'GKS Alumni',
     organization: 'NIIED',
     category: 'niied',
@@ -416,6 +451,7 @@ const LIST: RegistrySource[] = [
   },
   {
     id: 'S32',
+    short: 'Study in Korea: living in Korea',
     title: 'Living in Korea: housing, transport, health insurance, medical care, banking, mobile phones, safety',
     organization: 'Study in Korea (NIIED), citing NHIS, the National Police Agency and other agencies',
     category: 'pre-departure',

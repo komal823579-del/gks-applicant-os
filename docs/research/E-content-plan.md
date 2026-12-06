@@ -26,7 +26,7 @@ This plan answers PRD §2.3-E: what must be verified and published before the fi
 | R8 | Language programme and degree start rules (U-L01–L04) | GKS 101, Post-Selection | S1, S2 | Verified |
 | R9 | After-selection duties (U-S01–S07) and the 3-year withdrawal rule | Post-Selection, Updates | S2, S5 | Verified |
 | R10 | India: places, embassy contacts, MEA apostille routes and fees (I-01–I-03) | Document Guide, India panels | S1 App. B, S16 | Verified. Embassy procedure withheld (see §3) |
-| R11 | 80 institutions and 3,089 department entries for 2027 | University and Department Explorer | S6 | Verified; 22 website links not confirmed (F) |
+| R11 | 80 institutions and 3,089 department entries for 2027 | University and Department Explorer | S6 | Verified; 15 of 98 website links not confirmed (F §4) |
 | R12 | Each university's 2027 University Track selection plan | Timeline (university layer) | S3 | Verified file; all dates are past, shown as 2027-cycle history |
 | R13 | GKS-G: 2026 rules and dates as last year's; 2027 guideline not published | GKS 101, Eligibility, Timeline | S8, S9, S21 | Verified as history |
 | R14 | Life in Korea: arrival steps, ARC (90 days), address change (15 days), health insurance, bank account and phone documents, emergency numbers, GKS scholar rules | Post-Selection, Korea Arrival | S10, S13, S14, S24, S32 | Verified; S10 shown as "2024 edition" |
@@ -81,7 +81,7 @@ This plan answers PRD §2.3-E: what must be verified and published before the fi
 | By 31 Dec 2026 | University Track 2nd-round results ("within December") | Timeline, Updates |
 | 7 Jan 2027 and January 2027 | Final results; invitation letters and entry guidelines | Post-Selection, visa content |
 | From mid-January 2027, weekly | 2027 GKS-G guideline (past ones: 24 Jan – 10 Feb) | GKS-G content, Eligibility, Timeline |
-| Each update | Embassy of the ROK in India notice board; the 22 unconfirmed university links | India panels, Explorer |
+| Each update | Embassy of the ROK in India notice board; the 15 unconfirmed university links (F §4) | India panels, Explorer |
 | September 2027 | 2028 GKS-U guideline (past ones: 5 Sep 2025, 9 Sep 2026) | Everything GKS-U; rebuild the dataset with `scripts/research` |
 
 The update procedure itself is documented in the implementation plan (M2) and the README.

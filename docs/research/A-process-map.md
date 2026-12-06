@@ -61,7 +61,7 @@ Withdrawal after final selection: signed statement to the embassy; cannot be rev
 | --- | --- | --- | --- | --- | --- |
 | 1 | Each university announces its own call | University | September 2026 (dates per university in S3) | Confirmed; **varies** | S1, S3 |
 | 2 | Application to ONE university, ONE department | Applicant | September–November 2026, by the university's method (post, in person, email) | Confirmed; **varies** | S1, S3 |
-| 3 | 1st round | University | November 2026 | Confirmed; **varies** | S1, S3 |
+| 3 | 1st round | University | November 2026 (Korean guideline: results by Fri 13 Nov, tentative, different for each university; see F C20) | Confirmed; **varies** | S1, S5, S3 |
 | 4 | Documents reach NIIED | University | By 30 Nov 2026 | Confirmed | S1 |
 | 5 | 2nd round (final for this track) | NIIED | "Within December"; **not published on 6 Dec 2026** | Confirmed (pending) | S1, S4 |
 | 6 | Final results, invitation letter | NIIED | 7 Jan 2027 (tentative); January 2027 | Confirmed | S1 |
@@ -88,7 +88,7 @@ Rules below come from the official 2024 GKS orientation book (S10) and Study in 
 | --- | --- | --- |
 | Guideline posted | 2 Feb 2026 (revised 20 Feb 2026: DGIST removed from Type A) | S8, S9 |
 | India places | Embassy Track 26; University Track 5 General + 42 R-GKS | S8 |
-| Age | Under 40 (born after 1 Sep 1986); under 45 for professors from ODA countries | S8 |
+| Age | Under 40: born on or after 1 Sep 1986 (Korean text; the English says "after", see F C9); under 45 for current professors from ODA-recipient countries (born on or after 1 Sep 1981) | S8 |
 | Final results | 1 Jul 2026 | S21 |
 
 Past GKS-G guideline posting dates: 10 Feb 2023, 8 Feb 2024, 24 Jan 2025, 2 Feb 2026. The app may say "previous guidelines were published between late January and mid-February" but must not predict a 2027 date.

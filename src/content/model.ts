@@ -162,18 +162,34 @@ export interface EventDate {
 /** PRD §6.5 timeline layers. */
 export type TimelineLayer = 'current' | 'history' | 'country' | 'university' | 'after-arrival'
 
+/** PRD §6.5 stages of a scholarship year. */
+export type TimelinePhase =
+  | 'announcement'
+  | 'application'
+  | 'first-round'
+  | 'later-rounds'
+  | 'final-results'
+  | 'post-selection'
+  | 'pre-departure'
+  | 'arrival'
+
 export interface TimelineEvent {
   id: string
   program: ProgramId
   year: number
   layer: TimelineLayer
+  phase: TimelinePhase
   title: string
   date: EventDate
   track: TrackId | 'all'
+  /** Who the step concerns when it is not every applicant. */
+  who?: string
   detail?: string
   /** Set when a later notice changed the date the guideline gave. */
   updatedByNotice?: string
   tentative?: boolean
+  /** Direct link to the official notice, when there is one. */
+  noticeUrl?: string
   sourceIds: SourceId[]
   verification: Verification
 }

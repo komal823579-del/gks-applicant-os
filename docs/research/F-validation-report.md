@@ -6,7 +6,7 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 19, all resolved or labelled (§1) |
+| Conflicts between sources found | 20, all resolved or labelled (§1) |
 | Questions no official source answers | 10 (§2) |
 | Sources that could not be read | 4: the Embassy of the ROK in India site, immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
@@ -41,6 +41,7 @@ Both guidelines say the Korean text prevails over the English translation.
 | C17 | Health insurance start | Earlier app build (citing a university page): "from the date of alien registration" for all students | S32: D-2 from the date of foreigner registration; **D-4 six months after entry** | S32 wording. Which visa GKS scholars receive is question Q5 |
 | C18 | UIC department at Ajou University | Pusan National University's file has a reference sheet "2026~2028 UIC" listing Ajou "소프트웨어학과" | S1, S5 and Ajou's own file: School of AI and Computer Engineering | Guideline and Ajou's file. The Pusan sheet is not used (it also gives a wrong "number of majors" for KOREATECH and Dong-Eui) |
 | C19 | Daegu University UIC major | English name "Division of Computer & Information Engineering (Electric Engineering)" | Korean name 전자전기공학부(전기공학전공), Electrical Engineering major of the Electronic and Electrical Engineering division | Both names shown as published |
+| C20 | University Track result dates | S1 (EN) schedule table: 1st round "In November", 2nd round "By mid-December"; S1 (EN) detailed timeline and §VI: 2nd round "within December" / "In December" | S5 (KO): 1st round "~ 11. 13.(금) 예정", by Friday 13 November, tentative and different for each university; 2nd round "12월 중", within December | Korean wording. The 1st-round date is past and shown as history; the 2nd round is shown as "expected within December 2026" (Q7) |
 
 ## 2. Questions no official source answers
 
@@ -87,7 +88,7 @@ Both guidelines say the Korean text prevails over the English translation.
 | UNIST | http://www.unist.ac.kr | 503 | Yes (admu-intl.unist.ac.kr) |
 | Korea National University of Transportation | https://www.ut.ac.kr/ | Empty reply | No |
 | Mokwon University | http://www.mokwon.ac.kr | 403 with the page title "해외 접속 제한 안내" (notice: access from overseas restricted) | No |
-| Kumoh National Institute of Technology | https://www.kit.ac.kr | Certificate could not be verified | No |
+| Kyungnam College of Information & Technology | https://www.kit.ac.kr | Certificate could not be verified | No |
 | Kongju National University | http://www.kongju.ac.kr | Timeout | Yes (oia.kongju.ac.kr) |
 
 Mokwon's page states that access from overseas is restricted, so applicants in India may not be able to open it. The app says so next to that link.
