@@ -62,6 +62,14 @@ export function AboutPage() {
             interview, document collection) is marked as not verified.
           </li>
           <li>The guideline does not say how Indian Class 10 and Class 12 board marks become the grade average it asks for. Ask the embassy.</li>
+          <li>
+            GKS lets you submit an apostilled copy of a certificate that cannot be re-issued, but MEA’s page does not say whether it apostilles a notarised copy. Ask
+            MEA’s authorised agency.
+          </li>
+          <li>
+            The guideline does not give the visa type, visa documents or fees for GKS scholars. Selected scholars receive an invitation letter and entry guidelines
+            from NIIED in January 2027.
+          </li>
           <li>The 2027 graduate (GKS-G) guideline was not published when the content was last checked. Graduate rules shown are from 2026 and labelled so.</li>
         </ul>
       </Card>

@@ -8,6 +8,7 @@ import { MAX_IMPORT_BYTES, parseImportFile, toExportFile } from '../storage/sche
 import { getStore } from '../storage/store'
 
 const PROGRAM_LABELS = { 'gks-u': 'Undergraduate (GKS-U)', 'gks-g': 'Graduate (GKS-G)' } as const
+const LEVEL_LABELS = { associate: 'Associate degree', bachelor: 'Bachelor’s degree', master: 'Master’s degree', doctoral: 'Doctoral degree' } as const
 const COUNTRY_LABELS = { IN: 'India', other: 'Another country' } as const
 const TRACK_LABELS = { embassy: 'Embassy Track', university: 'University Track', undecided: 'Not decided' } as const
 
@@ -72,6 +73,10 @@ export function SettingsPage() {
             <dd className="text-slate-900">{profile.program ? PROGRAM_LABELS[profile.program] : 'Not chosen'}</dd>
           </div>
           <div className="grid gap-1 py-2 sm:grid-cols-[12rem_1fr]">
+            <dt className="text-slate-500">Degree</dt>
+            <dd className="text-slate-900">{profile.level ? LEVEL_LABELS[profile.level] : 'Not chosen'}</dd>
+          </div>
+          <div className="grid gap-1 py-2 sm:grid-cols-[12rem_1fr]">
             <dt className="text-slate-500">Country</dt>
             <dd className="text-slate-900">{profile.country ? COUNTRY_LABELS[profile.country] : 'Not chosen'}</dd>
           </div>
@@ -81,7 +86,11 @@ export function SettingsPage() {
           </div>
           <div className="grid gap-1 py-2 sm:grid-cols-[12rem_1fr]">
             <dt className="text-slate-500">Progress marks</dt>
-            <dd className="text-slate-900">{marked === 0 ? 'None' : `${marked} item${marked === 1 ? '' : 's'} marked`}</dd>
+            <dd className="text-slate-900">
+              {marked === 0
+                ? 'None'
+                : `Checklist ${Object.keys(data.checklist).length}, documents ${Object.keys(data.documents).length}, roadmap stages ${Object.keys(data.roadmap).length}`}
+            </dd>
           </div>
         </dl>
         <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">

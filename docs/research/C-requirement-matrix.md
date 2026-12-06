@@ -38,10 +38,11 @@ Status: **Confirmed** (S1 and S5 agree) · **Confirmed (KO)** (editions differ; 
 | U-A01 | Online application on Study in Korea, 15 Sep 2026 11:00 – 30 Sep 2026 18:00 KST (closed) | 2027 | Bachelor's | Embassy | All | NIIED | Universal | S1 §III | Confirmed |
 | U-A02 | Apply by each university's own method and dates (Sep–Nov 2026; closed) | 2027 | Both | University (UIC, Associate) | All | University | Universal | S1 §III, S3 | Varies |
 | U-A03 | General and O&A: up to 3 universities, at least one Type B; the same department may be chosen at each, but not two departments at one university. R-GKS: up to 2 Type B universities; if a Type A university is entered, "that application will be excluded from evaluation" (wording quoted; the guideline does not say whether this means one choice or the whole application) | 2027 | Bachelor's | Embassy | All | NIIED | Universal | S1 §I.4 | Confirmed |
-| U-A04 | Only departments in the University Information files, with their official names; a wrong name can disqualify | 2027 | Both | All | All | NIIED | Universal | S1 §IV.3 | Confirmed |
+| U-A04 | Only universities and departments in the University Information files, with their official names. KO: a university or department not in the files can count against the application in the evaluation | 2027 | Both | All | All | NIIED | Universal | S1 §IV.3, S5 | Confirmed (KO). EN: such an application "may be disqualified" (F, C22) |
 | U-A05 | English name exactly as in the passport | 2027 | Both | All | All | NIIED | Universal | S1 §IV.3 | Confirmed |
-| U-A06 | Paper sets in the order of the Application Checklist, each document numbered and labelled top-right, A4 size | 2027 | Both | All | All | NIIED | Universal | S1 §IV.3 | Confirmed |
+| U-A06 | Paper sets in the order of the Application Checklist, each document numbered and labelled top-right, A4 size. Check every required document and signature first: an application missing one is, in principle, excluded from evaluation | 2027 | Both | All | All | NIIED | Universal | S1 §IV.3, S5 | Confirmed |
 | U-A07 | Universities may set extra requirements (language level, portfolio); extra documents go directly to the university | 2027 | Both | All | All | University | Conditional | S1 FAQ, S6 | Varies |
+| U-A08 | Advice on choosing universities: passing the 2nd round does not guarantee admission, and choosing only highly competitive universities can mean rejection by all three in the 3rd round; research each university's strengths in your field; living costs are generally higher in metropolitan areas, and scholars pay for housing from the monthly allowance | 2027 | Both | Embassy | All | NIIED | Universal (recommended) | S1 FAQ, S5 FAQ | Confirmed |
 
 ## GKS-U 2027 — documents
 
@@ -64,6 +65,8 @@ Status: **Confirmed** (S1 and S5 agree) · **Confirmed (KO)** (editions differ; 
 | U-D15 | Documents not in English or Korean need a certified translation; the apostille may be on the original or the translation | 2027 | Both | All | All | NIIED | Conditional | S1 §IV.2 | Confirmed |
 | U-D16 | Documents are never returned | 2027 | Both | All | All | NIIED | Universal | S1 FAQ, S2 | Confirmed |
 | U-D17 | When and how originals reach the embassy (deadline, post or in person, copies) | 2027 | Both | Embassy | India | Embassy of the ROK in India | Universal for India | S20 | **Not verified** |
+| U-D18 | First round: some formalities needed for the 2nd round, such as the apostille or consular confirmation, may be skipped; which documents and how is set by each embassy or university. First-round passers must then submit originals meeting every requirement; the simplification does not waive them | 2027 | Both | All | All | NIIED; embassy or university | Universal | S5 §IV.2 | Confirmed (KO). Not in the English edition (F, C21) |
+| U-D19 | A certificate that cannot be re-issued: keep the original and submit a copy or a notarised copy that carries the apostille or consular confirmation. A certificate that cannot be apostilled or consular-confirmed at all: a notarised copy with a certified true copy confirmation (등본 인증) from the confirming authority, which may be disadvantaged in the evaluation if its reliability is not sufficient | 2027 | Both | All | All | NIIED | Conditional | S5 §IV.2 ② and note; S1 §IV.2 | Confirmed (KO). EN: apostille on a notarised copy only (F, C25) |
 
 ## GKS-U 2027 — evaluation
 
@@ -73,6 +76,7 @@ Status: **Confirmed** (S1 and S5 agree) · **Confirmed (KO)** (editions differ; 
 | U-V02 | Language points: TOPIK 5+ 100%; TOPIK 4 / TOEFL iBT 114 (old) / 6.0 (new) / IELTS 8.0 = 90%; TOPIK 3 / 95 / 5.0 / 7.0 = 80%; TOPIK 2 / 72 / 4.0 / 6.0 = 70%; TOPIK 1 / 44 / 3.0 / 5.0 = 60%; none = 50%. TOEFL taken by 20 Jan 2026 uses the old scale, valid to 20 Jan 2028 | 2027 | Both | All | All | NIIED | Universal | S1 §V | Confirmed. Level-1 old-scale band was 42 in the first file, 44 after revision |
 | U-V03 | Bonus points: Korean War veteran's descendant +10%; TOPIK 3/4/5+ = +3/4/5% of the total; science and engineering applicants +5% | 2027 | Both | All | All | NIIED | Conditional | S1 §V | Confirmed |
 | U-V04 | Preferences (not points): overseas Koreans; low-income or underprivileged; science and engineering; national skills-competition winners (associate); R-GKS in ANCHOR regional priority fields | 2027 | Both | All | All | NIIED | Conditional | S1 §V | Confirmed |
+| U-V05 | How results are announced: the 1st round individually by the embassy or university; the 2nd round and final results as lists on Study in Korea; Embassy Track applicants can also see each result on My Page, and universities tell 3rd-round candidates individually. NIIED does not inform applicants individually of each round's results | 2027 | Both | All | All | NIIED | Universal | S1 §III, FAQ; S5 §III | Confirmed |
 
 ## GKS-U 2027 — after selection
 
@@ -80,11 +84,13 @@ Status: **Confirmed** (S1 and S5 agree) · **Confirmed (KO)** (editions differ; 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | U-S01 | TOPIK 5 or 6 → straight to the degree programme. New certificates to gksselection@korea.kr by **24 Dec 2026**, PDF under 5 MB, named "[Candidate ID]-TOPIK" | 2027 | Both | All | All | NIIED | Conditional | S1 §VI, S2 | Confirmed. The revised English guideline calls 24 Dec a "Friday"; it is a Thursday (S2 and the calendar) |
 | U-S02 | Choose the final university on My Page by **29 Dec 2026 18:00 KST**; cannot be changed | 2027 | Bachelor's | Embassy | All | NIIED | Universal | S1 §III, S2 | Confirmed |
-| U-S03 | Official graduation certificate and final transcript, apostilled, by post to NIIED by **31 Dec 2026** | 2027 | Both | All | All | NIIED | Conditional (expected graduates) | S1 §II, S2 | Confirmed |
-| U-S04 | Keep several apostilled graduation certificates: for the university's admission letter, the visa, and immigration | 2027 | Both | All | All | NIIED | Universal | S1 §VI | Confirmed |
+| U-S03 | Official graduation certificate and final transcript, apostilled or consular-confirmed (with a certified translation if needed), by **31 Dec 2026**. Embassy Track: by post to NIIED (S2). University Track: through the university that ran the first round (S1/S5 FAQ). Missing the deadline may lead to disqualification or cancellation | 2027 | Both | All | All | NIIED | Conditional (expected or provisional-certificate graduates) | S1 §II, FAQ, S2 | Confirmed. Route differs by track (F, C24) |
+| U-S04 | Prepare several apostilled (or consular-confirmed) graduation certificates and bring them to Korea: they may be needed for the university's admission letter, the visa, changes of residence status, and again when moving from the language programme to the degree | 2027 | Both | All | All | NIIED | Universal (recommended) | S1 §VI, S5 | Confirmed (KO). EN says candidates "are required" to prepare them; KO recommends it (F, C23) |
 | U-S05 | Candidates living in Korea may not get a new visa and get no entry airfare; contact immigration | 2027 | Both | All | All | NIIED | Conditional | S1 §VI | Confirmed |
 | U-S06 | Withdrawal after final selection: signed statement to the embassy (or university); irreversible; **no GKS application for 3 years** | 2027 | Both | All | All | NIIED | Universal | S5, S2 | Confirmed (KO); English guideline says "in the future" |
 | U-S07 | Answer NIIED e-mails by their deadline (otherwise may count as withdrawal); attach files, no cloud links | 2027 | Both | All | All | NIIED | Universal | S2 | Single source |
+| U-S08 | 3rd round: universities may interview candidates or ask for more documents during their evaluation; check e-mail regularly and be ready to answer calls from universities | 2027 | Bachelor's | Embassy | All | Each university | Universal | S2 | Single source |
+| U-S09 | Invitation letters and entry guidelines are sent within January 2027 to the personal e-mail address given in the application | 2027 | Both | All | All | NIIED | Universal | S1 §III, S5 §III | Confirmed |
 
 ## GKS-U 2027 — scholarship benefits
 

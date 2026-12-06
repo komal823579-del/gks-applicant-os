@@ -36,6 +36,9 @@ async function renderAt(path: string) {
   return { router, ...view }
 }
 
+/** Journeys through several pages, each loaded on demand: slower than one page, above all when the whole suite runs at once. */
+const JOURNEY_TIMEOUT = 30_000
+
 const h1 = () => screen.getByRole('heading', { level: 1 })
 /** Waits for navigation to a page with this main heading. */
 const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
@@ -60,7 +63,7 @@ describe('Home (PRD §6.1)', () => {
 })
 
 describe('Flow A: complete beginner (PRD §7)', () => {
-  it('goes Home → Start Here → GKS 101 → Eligibility → Tracks → Timeline', async () => {
+  it('goes Home → Start Here → GKS 101 → Eligibility → Tracks → Timeline → Roadmap', async () => {
     const user = userEvent.setup()
     await renderAt('/')
     await user.click(screen.getAllByRole('link', { name: /Start here/ })[0])
@@ -79,14 +82,104 @@ describe('Flow A: complete beginner (PRD §7)', () => {
     await findPage('Embassy Track vs University Track')
     await user.click(screen.getByRole('link', { name: /See the timeline/ }))
     await findPage('GKS Timeline')
-    // The roadmap is not built yet, so the page does not link to it.
-    expect(screen.queryByRole('link', { name: /Plan your preparation/ })).not.toBeInTheDocument()
-  })
+    await user.click(screen.getByRole('link', { name: /Plan your preparation/ }))
+    await findPage('Roadmap')
+    // Start Here said "just exploring", so the first stage is next.
+    expect(screen.getByText('Stage 1: Understand GKS')).toBeInTheDocument()
+   }, JOURNEY_TIMEOUT)
 
   it('remembers the stage on Home', async () => {
     getStore().update((d) => ({ ...d, profile: { ...d.profile, stage: 'waiting' } }))
     await renderAt('/')
     expect(screen.getByRole('heading', { name: 'Waiting for results' })).toBeInTheDocument()
+  })
+})
+
+describe('Flow B: applicant preparing documents (PRD §7)', () => {
+  it('goes Home → stage → Master Checklist → Document Guide → source → marks the status', async () => {
+    const user = userEvent.setup()
+    await renderAt('/')
+    await user.click(screen.getAllByRole('link', { name: /Start here/ })[0])
+    await findPage('Start here')
+    await user.click(screen.getByRole('radio', { name: /Organizing documents/ }))
+    expect(getStore().getSnapshot().profile.stage).toBe('documents')
+
+    await user.click(screen.getByRole('link', { name: 'Checklist: documents' }))
+    await findPage('Master Checklist')
+    expect(screen.getByText(/Showing the \d+ items for/)).toBeInTheDocument()
+    const item = document.getElementById('item-acad-hs-certificate')!
+    await user.click(within(item).getByRole('radio', { name: 'Started' }))
+    expect(getStore().getSnapshot().checklist['acad-hs-certificate']).toBe('in-progress')
+
+    await user.click(within(item).getByRole('link', { name: /Document Guide: High-school graduation certificate/ }))
+    await findPage('High-school graduation certificate (No. 9)')
+    expect(screen.getByRole('heading', { name: 'How to prepare it' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'India: getting an apostille' })).toBeInTheDocument()
+    expect(screen.getAllByText(NOT_VERIFIED_MESSAGE).length).toBeGreaterThan(0)
+
+    const source = screen.getAllByText(/^Source:/)[0].closest('details')!
+    await user.click(within(source).getByText(/^Source:/))
+    expect(within(source).getAllByRole('link', { name: /Open official page/ }).length).toBeGreaterThan(0)
+
+    await user.click(screen.getByRole('radio', { name: 'Done' }))
+    expect(getStore().getSnapshot().documents['hs-graduation']).toBe('done')
+   }, JOURNEY_TIMEOUT)
+})
+
+describe('Roadmap (PRD §6.6)', () => {
+  it('starts at the user’s stage and moves on when a stage is marked done', async () => {
+    const user = userEvent.setup()
+    getStore().update((d) => ({ ...d, profile: { ...d.profile, stage: 'documents' } }))
+    await renderAt('/roadmap')
+    expect(screen.getByRole('link', { name: 'Go to stage 4' })).toBeInTheDocument()
+    const stage = document.getElementById('documents')!
+    await user.click(within(stage).getByRole('button', { name: 'Mark this stage as done' }))
+    expect(getStore().getSnapshot().roadmap).toEqual({ documents: true })
+    expect(screen.getByRole('link', { name: 'Go to stage 5' })).toBeInTheDocument()
+    expect(screen.getByText('1 of 10 stages marked done.', { exact: false })).toBeInTheDocument()
+  })
+})
+
+describe('Master Checklist (PRD §6.7)', () => {
+  it('sets aside items for the other track and counts only Required items that apply', async () => {
+    const user = userEvent.setup()
+    await renderAt('/checklist')
+    const progress = () => screen.getByRole('heading', { name: 'Your progress' }).closest('section')!
+    const before = within(progress()).getByText(/^0 of \d+$/).textContent
+    expect(document.querySelector('#submission #item-sub-embassy-online')).not.toBeNull()
+
+    await user.click(within(screen.getByRole('group', { name: 'Track' })).getByRole('button', { name: 'University' }))
+    expect(getStore().getSnapshot().profile.track).toBe('university')
+    const setAside = screen.getAllByText(/^Not applicable to your choices/).map((el) => el.closest('details')!)
+    expect(setAside.some((d) => d.querySelector('#item-sub-embassy-online'))).toBe(true)
+    expect(within(progress()).getByText(/^0 of \d+$/).textContent).not.toBe(before)
+    expect(screen.getByText(/How this is counted/)).toBeInTheDocument()
+  })
+
+  it('shows the notice for unverified items', async () => {
+    getStore().update((d) => ({ ...d, profile: { ...d.profile, country: 'IN' } }))
+    await renderAt('/checklist')
+    const item = document.getElementById('item-sub-india-originals')!
+    expect(within(item).getByText('Needs verification')).toBeInTheDocument()
+    expect(within(item).getByText(NOT_VERIFIED_MESSAGE)).toBeInTheDocument()
+  })
+})
+
+describe('Document Guide (PRD §6.8)', () => {
+  it('finds documents by search and keeps India’s procedure labelled', async () => {
+    const user = userEvent.setup()
+    await renderAt('/documents')
+    expect(screen.getByRole('heading', { name: 'India only' })).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Search documents'), 'transcript')
+    expect(screen.getByRole('heading', { name: /documents match “transcript”/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /High-school transcript \(No\. 10\)/ })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Personal Statement \(Form 2\)/ })).not.toBeInTheDocument()
+  })
+
+  it('shows a helpful page for an unknown document', async () => {
+    await renderAt('/documents/no-such-document')
+    expect(h1()).toHaveTextContent('Document not found')
+    expect(screen.getByRole('link', { name: 'Open the Document Guide' })).toBeInTheDocument()
   })
 })
 
@@ -211,7 +304,7 @@ describe('Your data and privacy (PRD §12)', () => {
     expect(screen.getByText('Organizing documents')).toBeInTheDocument()
     expect(screen.getByText(/never saved/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Delete all saved data/ }))
-    expect(screen.getAllByText('Not chosen').length).toBe(3)
+    expect(screen.getAllByText('Not chosen').length).toBe(4)
     expect(kv.get(STORAGE_KEY)).toBeNull()
   })
 })
@@ -226,7 +319,7 @@ describe('routes', () => {
         unmount()
       }
     }
-  })
+   }, JOURNEY_TIMEOUT)
 
   it('hides sections that have no pages yet', async () => {
     const hidden = NAV_SECTIONS.filter((s) => s.id !== 'home' && s.pages.length === 0).map((s) => s.label)

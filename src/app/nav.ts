@@ -53,7 +53,11 @@ export const NAV_SECTIONS: NavSection[] = [
     icon: 'clipboard',
     to: '/prepare',
     intro: 'Plan and track your own preparation. Everything you mark is saved only on this device.',
-    pages: [],
+    pages: [
+      { to: '/roadmap', title: 'Roadmap', description: 'Ten stages from understanding GKS to arriving in Korea, and what comes next for you.', icon: 'route' },
+      { to: '/checklist', title: 'Master Checklist', description: 'Everything to prepare, marked Required, Conditional or Needs verification.', icon: 'clipboard' },
+      { to: '/documents', title: 'Document Guide', description: 'Each document: who issues it, original or copy, translation and apostille.', icon: 'doc' },
+    ],
   },
   {
     id: 'universities',
@@ -82,9 +86,14 @@ export const VISIBLE_SECTIONS = NAV_SECTIONS.filter((s) => s.id === 'home' || s.
 
 const PAGE_PATHS = new Set(VISIBLE_SECTIONS.flatMap((s) => [s.to, ...s.pages.map((p) => p.to)]))
 
-/** True when the app has a page at this route (ignores #fragments). */
+/** Pages with one detail page per entry, e.g. /documents/form-1. */
+const DETAIL_PARENTS = ['/documents']
+
+/** True when the app has a page at this route (ignores ?queries and #fragments). */
 export function isAvailable(to: string): boolean {
-  return PAGE_PATHS.has(to.split('#')[0])
+  const path = to.split(/[?#]/)[0]
+  if (PAGE_PATHS.has(path)) return true
+  return DETAIL_PARENTS.some((parent) => PAGE_PATHS.has(parent) && /^[a-z0-9-]+$/.test(path.slice(parent.length + 1)) && path.startsWith(`${parent}/`))
 }
 
 /** The section a path belongs to, for highlighting the navigation. */

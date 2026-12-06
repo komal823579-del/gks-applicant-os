@@ -200,10 +200,13 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
   u({
     id: 'U-A04',
     type: 'application',
-    title: 'Official department names only',
-    description: 'Choose only departments listed in the University Information files and write their official names. A wrong name can lead to disqualification.',
+    title: 'Official university and department names only',
+    description:
+      'Choose only universities and departments listed in the University Information files and write their official names. A university or department that is not in the files can count against the application in the evaluation.',
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §IV',
+    verification: 'confirmed-ko',
+    note: 'The English guideline says such an application "may be disqualified"; the Korean guideline, which prevails, says it can be disadvantaged.',
   }),
   u({
     id: 'U-A05',
@@ -217,7 +220,8 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     id: 'U-A06',
     type: 'application',
     title: 'Order and labelling of paper documents',
-    description: 'Put paper documents in the order of the Application Checklist, number and label each document at the top right, and use A4 paper.',
+    description:
+      'Put paper documents in the order of the Application Checklist, number and label each document at the top right, and use A4 paper. Check every required document and signature before submitting: an application missing one is, in principle, excluded from evaluation.',
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §IV',
   }),
@@ -232,6 +236,16 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     verification: 'varies',
     sourceIds: ['S1', 'S6'],
     reference: 'Guideline FAQ; University Information files',
+  }),
+  u({
+    id: 'U-A08',
+    type: 'application',
+    title: 'Advice on choosing universities (Embassy Track)',
+    description:
+      'Passing the second round does not guarantee admission: applicants who choose only highly competitive universities may be refused by all three in the third round. Research which universities are strong in your field. Living costs are generally higher at universities in metropolitan areas, and scholars pay for housing from their monthly allowance.',
+    tracks: ['embassy'],
+    sourceIds: ['S1', 'S5'],
+    reference: 'Guideline FAQ',
   }),
 
   // Documents
@@ -389,6 +403,30 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S20'],
     note: 'The embassy website could not be opened during research. Ask the embassy.',
   }),
+  u({
+    id: 'U-D18',
+    type: 'document',
+    title: 'Simplified first round',
+    description:
+      'At the first round, some formalities needed later, such as the apostille or consular confirmation, may be skipped. Which documents can be simplified, and how to submit them, is set by each embassy or university. Applicants who pass the first round must then submit originals that meet every requirement; the simplification does not waive them.',
+    setBy: 'NIIED; each embassy or university',
+    sourceIds: ['S5'],
+    reference: 'Korean guideline §IV.2',
+    verification: 'confirmed-ko',
+    note: 'This box appears only in the Korean guideline, which prevails. The English guideline says Embassy Track applicants upload scanned copies and first-round passers then submit originals.',
+  }),
+  u({
+    id: 'U-D19',
+    type: 'document',
+    title: 'Certificates that cannot be re-issued',
+    description:
+      'If a certificate cannot be re-issued, keep the original and submit a copy, or a notarised copy, that carries the apostille or consular confirmation. If a certificate cannot be apostilled or consular-confirmed at all, a notarised copy with a certified true copy confirmation from the confirming authority may be submitted, but it can be disadvantaged in the evaluation if its reliability is not sufficient.',
+    scope: 'conditional',
+    sourceIds: ['S5', 'S1'],
+    reference: 'Guideline §IV.2',
+    verification: 'confirmed-ko',
+    note: 'The English guideline mentions only a notarised copy; the Korean guideline, which prevails, says a copy or a notarised copy.',
+  }),
 
   // Evaluation
   u({
@@ -431,6 +469,15 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §V',
   }),
+  u({
+    id: 'U-V05',
+    type: 'evaluation',
+    title: 'How results are announced',
+    description:
+      'First-round results come individually from the embassy or university. Second-round and final results are posted as lists on Study in Korea; Embassy Track applicants can also see each result on My Page, and universities tell third-round candidates individually. NIIED does not inform applicants individually of each round’s results.',
+    sourceIds: ['S1', 'S5'],
+    reference: 'Guideline §III, FAQ',
+  }),
 
   // After selection
   u({
@@ -459,18 +506,22 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     type: 'after-selection',
     title: 'Final graduation documents by 31 December 2026',
     description:
-      'Candidates who applied as expected graduates post the official graduation certificate and final transcript, apostilled or consular-confirmed, to NIIED by 31 December 2026.',
+      'Candidates who applied with a certificate of expected graduation, or a provisional certificate, submit the official graduation certificate and final transcript, apostilled or consular-confirmed (with a certified translation if they are not in English or Korean), by 31 December 2026. Embassy Track: by post to NIIED. University Track: through the university that ran the first round. Missing the deadline may lead to disqualification or cancellation of the scholarship.',
     scope: 'conditional',
-    sourceIds: ['S1', 'S2'],
-    reference: 'Guideline §II; notice of 2 Dec 2026',
+    sourceIds: ['S1', 'S5', 'S2'],
+    reference: 'Guideline §II, FAQ; notice of 2 Dec 2026',
+    note: 'The notice of 2 December 2026, for Embassy Track candidates, gives NIIED’s postal address. The guideline’s FAQ says the certificate reaches NIIED through the embassy or university, so University Track candidates follow their university.',
   }),
   u({
     id: 'U-S04',
     type: 'after-selection',
     title: 'Keep extra apostilled graduation certificates',
-    description: 'You will need several apostilled graduation certificates: for the university’s admission letter, the visa and immigration.',
+    description:
+      'Prepare several apostilled (or consular-confirmed) graduation certificates and bring them to Korea. They may be needed for the university’s standard admission letter, the visa and changes of residence status, and again when you move from the language programme to the degree.',
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §VI',
+    verification: 'confirmed-ko',
+    note: 'The English guideline says candidates "are required to prepare multiple copies"; the Korean guideline, which prevails, recommends it.',
   }),
   u({
     id: 'U-S05',
@@ -501,6 +552,27 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S2'],
     reference: 'Notice of 2 Dec 2026',
     verification: 'single-source',
+  }),
+  u({
+    id: 'U-S08',
+    type: 'after-selection',
+    title: 'Stay reachable during the third round',
+    description:
+      'During the third round, universities may interview candidates or ask for more documents. Check your e-mail regularly and be ready to answer phone calls from universities.',
+    levels: ['bachelor'],
+    tracks: ['embassy'],
+    setBy: 'Each university',
+    sourceIds: ['S2'],
+    reference: 'Notice of 2 Dec 2026',
+    verification: 'single-source',
+  }),
+  u({
+    id: 'U-S09',
+    type: 'after-selection',
+    title: 'Invitation letter and entry guidelines',
+    description: 'NIIED sends the invitation letter and entry guidelines within January 2027 to the personal e-mail address given in the application.',
+    sourceIds: ['S1', 'S5'],
+    reference: 'Guideline §III',
   }),
 
   // Benefits

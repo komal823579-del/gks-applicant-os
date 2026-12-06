@@ -142,9 +142,10 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     title: 'Final graduation documents to NIIED',
     date: kstDay('2026-12-31', 'By Thursday 31 December 2026'),
     track: 'all',
-    who: 'Candidates who applied as expected graduates',
-    detail: 'Post the official graduation certificate and final transcript, apostilled or consular-confirmed. Otherwise the acceptance is cancelled.',
-    sourceIds: ['S2', 'S1'],
+    who: 'Candidates who applied with a certificate of expected graduation or a provisional certificate',
+    detail:
+      'The official graduation certificate and final transcript, apostilled or consular-confirmed. Embassy Track: by post to NIIED, with your Candidate ID on the documents (notice of 2 December 2026). University Track: through your university, as the guideline’s FAQ says. Missing the deadline may lead to disqualification or cancellation.',
+    sourceIds: ['S2', 'S1', 'S5'],
   }),
   e({
     id: 'u27-university-round2',

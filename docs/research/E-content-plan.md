@@ -19,12 +19,12 @@ This plan answers PRD §2.3-E: what must be verified and published before the fi
 | R1 | 2027 GKS-U eligibility and restrictions (U-E01–E10, U-R01–R05) | Eligibility Guide, GKS 101, Tracks | S1, S5 | Verified (EN and KO) |
 | R2 | Programmes, tracks and quotas: 286 places; Embassy Track 156; UIC 100; Associate 30; India 2 General + 2 R-GKS + 0 O&A | GKS 101, Tracks, Home | S1 §I | Verified |
 | R3 | 2027 schedule and current stage (2nd round published 2 Dec; 3rd round results 24 Dec 10:00 tentative; TOPIK 24 Dec; final choice 29 Dec 18:00; graduation documents 31 Dec; final 7 Jan 2027 tentative) | Home, Timeline, Updates, Post-Selection | S1, S2, S4 | Verified. Re-check on 24 Dec 2026 and 7 Jan 2027 |
-| R4 | Application documents: Forms 1–7, Nos. 8–18; apostille, copies, translation, validity rules (U-D01–D16) | Checklist, Document Guide | S1, S5, S7 | Verified. Form 4 instruction conflict recorded in F |
+| R4 | Application documents: Forms 1–7, Nos. 8–18; apostille, copies, translation, validity rules; simplified first round; certificates that cannot be re-issued; submission rules and advice on choosing universities (U-D01–D16, U-D18, U-D19, U-A03–A08) | Checklist, Document Guide | S1, S5, S7 | Verified. Form 4 instruction conflict (C13) and the Korean-only first-round simplification (C21) recorded in F |
 | R5 | Form headings for the Personal Statement (Form 2) and Study Plan (Form 3); 3-page limit; English or Korean | Writing workspace, Application Guide | S7 | Verified |
-| R6 | Evaluation: review stages, language points, bonus points, preferences (U-V01–V04) | Application Guide, Interview Prep | S1 §V | Verified |
+| R6 | Evaluation: review stages, language points, bonus points, preferences; how results are announced (U-V01–V05) | Application Guide, Interview Prep | S1 §V | Verified |
 | R7 | Benefits and what is not covered (U-B01–B07), using the Korean wording where the editions differ | GKS 101, Expense Planner | S1 §VII, S5 | Verified |
 | R8 | Language programme and degree start rules (U-L01–L04) | GKS 101, Post-Selection | S1, S2 | Verified |
-| R9 | After-selection duties (U-S01–S07) and the 3-year withdrawal rule | Post-Selection, Updates | S2, S5 | Verified |
+| R9 | After-selection duties, the invitation letter and the 3-year withdrawal rule (U-S01–S09) | Post-Selection, Updates | S2, S5 | Verified |
 | R10 | India: places, embassy contacts, MEA apostille routes and fees (I-01–I-03) | Document Guide, India panels | S1 App. B, S16 | Verified. Embassy procedure withheld (see §3) |
 | R11 | 80 institutions and 3,089 department entries for 2027 | University and Department Explorer | S6 | Verified; 15 of 98 website links not confirmed (F §4) |
 | R12 | Each university's 2027 University Track selection plan | Timeline (university layer) | S3 | Verified file; all dates are past, shown as 2027-cycle history |

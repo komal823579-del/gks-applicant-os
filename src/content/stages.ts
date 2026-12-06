@@ -97,9 +97,9 @@ export const STAGES: Stage[] = [
     ],
     next: ['Work through the Master Checklist.', 'Open each document’s guide for who issues it and how to authenticate it.', 'Mark what you have finished.'],
     links: [
-      { label: 'Master Checklist', to: '/checklist' },
+      { label: 'Checklist: documents', to: '/checklist?stage=documents' },
       { label: 'Document Guide', to: '/documents' },
-      { label: 'Apostille in India (GKS 101 glossary)', to: '/gks-101#glossary' },
+      { label: 'Apostille in India', to: '/documents#india' },
     ],
     phases: ['application', 'first-round'],
     verify: ['S1', 'S5', 'S7', 'S16'],
@@ -116,6 +116,7 @@ export const STAGES: Stage[] = [
     next: ['Check the official dates below and on the timeline.', 'Keep your e-mail and phone reachable.', 'Prepare for a university interview if you are in a later round.'],
     links: [
       { label: 'Timeline', to: '/timeline' },
+      { label: 'Checklist: selection rounds', to: '/checklist?stage=selection' },
       { label: 'Official updates', to: '/updates' },
       { label: 'Interview preparation', to: '/interview' },
     ],
@@ -133,6 +134,7 @@ export const STAGES: Stage[] = [
     ],
     next: ['Check the deadlines below.', 'Read the after-selection guide.', 'Keep several apostilled graduation certificates.'],
     links: [
+      { label: 'Checklist: after selection', to: '/checklist?stage=after-selection' },
       { label: 'After selection', to: '/after-selection' },
       { label: 'Timeline', to: '/timeline' },
       { label: 'Official updates', to: '/updates' },
@@ -151,6 +153,7 @@ export const STAGES: Stage[] = [
     ],
     next: ['Follow the entry guidelines and the embassy.', 'Plan your first-month budget.', 'Read what happens in your first weeks in Korea.'],
     links: [
+      { label: 'Checklist: before departure', to: '/checklist?stage=pre-departure' },
       { label: 'After selection', to: '/after-selection' },
       { label: 'Expense planner', to: '/expenses' },
       { label: 'Korea arrival guide', to: '/arrival' },
@@ -168,7 +171,10 @@ export const STAGES: Stage[] = [
       'Every scholar must reach TOPIK 3 during the language year.',
     ],
     next: ['Register as a foreigner.', 'Open a bank account for the allowance.', 'Save the emergency numbers.'],
-    links: [{ label: 'Korea arrival guide', to: '/arrival' }],
+    links: [
+      { label: 'Checklist: arrival', to: '/checklist?stage=arrival' },
+      { label: 'Korea arrival guide', to: '/arrival' },
+    ],
     phases: ['arrival'],
     verify: ['S10', 'S14', 'S32'],
   },

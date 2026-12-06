@@ -16,8 +16,8 @@ Phase 1 is being built on the `phase-1` branch, one milestone at a time (see [do
 | M2 Implementation plan | Done |
 | M3 Content model, source registry, eligibility engine | Done |
 | M4a Home and Start Here, GKS 101, Eligibility Guide, Track comparison, Timeline, Source library, privacy, About | Done |
-| M4b Roadmap, Master Checklist, Document Guide | Next |
-| M4c University and Department explorers | Planned |
+| M4b Roadmap, Master Checklist, Document Guide | Done |
+| M4c University and Department explorers | Next |
 | M4d Application guide, writing workspace, interview preparation, expense planner | Planned |
 | M4e Official updates, after selection, Korea arrival | Planned |
 | M5 End-to-end and link tests, accessibility, deployment, completion report | Planned |
@@ -31,9 +31,9 @@ Phase 1 is being built on the `phase-1` branch, one milestone at a time (see [do
 - Dates are stored in Korea time and shown in Korea time and the user's own time. Past dates are shown as history, never as deadlines.
 - The app never estimates a chance of selection.
 
-Automated tests fail the build if, among other things, a citation points to a missing source, an official statement has no source, a date written in the text does not match its data (including weekdays and times), places do not add up to the published totals, the university dataset disagrees with the published counts, or any text estimates chances or calls one track better.
+Automated tests fail the build if, among other things, a citation points to a missing source, an official statement has no source, a date written in the text does not match its data (including weekdays and times), places do not add up to the published totals, the university dataset disagrees with the published counts, a checklist item, document or roadmap task points to a page, anchor, rule or document that does not exist, India-specific text appears outside items and notes limited to India, or any text estimates chances or calls one track better.
 
-Known gaps (also shown in the app): the website of the Embassy of the Republic of Korea in India could not be opened during research, so India's embassy-specific round-1 procedure is marked as not verified; the guideline does not say how Indian Class 10/12 board marks become the grade average it asks for; the 2027 graduate (GKS-G) guideline was not published when content was last checked (6 December 2026).
+Known gaps (also shown in the app): the website of the Embassy of the Republic of Korea in India could not be opened during research, so India's embassy-specific round-1 procedure is marked as not verified; the guideline does not say how Indian Class 10/12 board marks become the grade average it asks for; MEA's apostille page does not say whether it apostilles a notarised copy of a certificate that cannot be re-issued, which GKS allows; the guideline does not give the visa type, visa documents or fees for GKS scholars; the 2027 graduate (GKS-G) guideline was not published when content was last checked (6 December 2026).
 
 ## Tech stack
 

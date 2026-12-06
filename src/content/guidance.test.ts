@@ -14,51 +14,14 @@ import { SOURCES } from './sources'
 import { STAGES } from './stages'
 import { UNIVERSITIES, UNIVERSITY_DATA, getUniversity } from './universities'
 import { formatDay } from '../domain/dates'
+import { PLANNED_ROUTES, linkProblems } from '../test/links'
+import { WEEKDAYS, datesIn } from '../test/text'
 
-/** Every route the Phase 1 plan defines (docs/implementation-plan.md §5). */
-const PLANNED_ROUTES = new Set([
-  '/',
-  '/start',
-  '/guide',
-  '/gks-101',
-  '/eligibility',
-  '/tracks',
-  '/timeline',
-  '/apply',
-  '/after-selection',
-  '/arrival',
-  '/prepare',
-  '/roadmap',
-  '/checklist',
-  '/documents',
-  '/expenses',
-  '/writing',
-  '/interview',
-  '/universities',
-  '/departments',
-  '/more',
-  '/updates',
-  '/sources',
-  '/settings',
-  '/about',
-])
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const KST_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$/
 const isYmd = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s))
 const sourceExists = (id: SourceId) => id in SOURCES
 const ymdOf = (iso: string) => iso.slice(0, 10)
 const timeOf = (iso: string) => iso.slice(11, 16)
-
-/** All "16 October 2026" style dates in a text, as YYYY-MM-DD, with the weekday written before them, if any. */
-function datesIn(text: string): { ymd: string; weekday?: string }[] {
-  const re = new RegExp(`(?:(${WEEKDAYS.join('|')}) )?(\\d{1,2}) (${MONTHS.join('|')}) (\\d{4})`, 'g')
-  return [...text.matchAll(re)].map((m) => ({
-    ymd: `${m[4]}-${String(MONTHS.indexOf(m[3]) + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`,
-    weekday: m[1],
-  }))
-}
 
 function blockTexts(b: GuideBlock): string[] {
   switch (b.kind) {
@@ -294,22 +257,14 @@ describe('Start Here stages (PRD §6.1, §13.2)', () => {
     ])
   })
 
-  it('answer the four questions and link only to planned pages', () => {
-    const guideAnchors = new Set([...GKS_101.sections.map((s) => s.id), 'glossary'])
+  it('answer the four questions and link only to planned pages and existing anchors', () => {
     for (const s of STAGES) {
       expect(s.where, s.id).not.toBe('')
       expect(s.understand.length, s.id).toBeGreaterThan(0)
       expect(s.next.length, s.id).toBeGreaterThan(0)
       expect(s.verify.length, s.id).toBeGreaterThan(0)
       for (const id of s.verify) expect(sourceExists(id), `${s.id} ${id}`).toBe(true)
-      for (const l of s.links) {
-        const [path, hash] = l.to.split('#')
-        expect(PLANNED_ROUTES.has(path), `${s.id} → ${l.to}`).toBe(true)
-        if (hash) {
-          expect(path, l.to).toBe('/gks-101')
-          expect(guideAnchors.has(hash), l.to).toBe(true)
-        }
-      }
+      for (const l of s.links) expect(linkProblems(l.to), `${s.id} → ${l.to}`).toEqual([])
     }
   })
 })

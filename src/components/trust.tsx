@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { NOT_VERIFIED_MESSAGE } from '../content/config'
-import type { Fact, Requirement, SourceId, TrustClass, Verification } from '../content/model'
+import type { CountryNote, Fact, ProgramId, Requirement, SourceId, TrustClass, Verification } from '../content/model'
 import { getSource } from '../content/sources'
+import { audienceLabels } from '../domain/checklist'
 import { formatDay } from '../domain/dates'
 import { cx } from './cx'
 import { Icon } from './Icon'
@@ -178,6 +179,53 @@ export function BlockLabel({ trust, year }: { trust: TrustClass; year?: string }
     <div className="mb-2 flex flex-wrap items-center gap-1">
       <TrustBadge trust={trust} />
       {year && <YearBadge label={year} tone="neutral" />}
+    </div>
+  )
+}
+
+/**
+ * Notices for pages built on the 2027 GKS-U guideline: users who chose GKS-G,
+ * and anyone preparing for 2028, whose guideline is not published yet.
+ */
+export function GksuBasisNotices({ program, subject }: { program: ProgramId | null; subject: string }) {
+  return (
+    <>
+      {program === 'gks-g' && (
+        <NotVerifiedNotice title={`This ${subject} follows GKS-U`}>
+          You chose the graduate programme (GKS-G). Its documents and rules differ, and the 2027 GKS-G guideline is not published yet. This {subject} follows the 2027
+          GKS-U guideline.
+        </NotVerifiedNotice>
+      )}
+      <NotVerifiedNotice title="Applying for 2028?">
+        This {subject} follows the 2027 GKS-U guideline, the latest published. The 2028 guideline is not published yet, and its documents, dates and rules may
+        change: check again when it is posted.
+      </NotVerifiedNotice>
+    </>
+  )
+}
+
+/** Information that holds for one country only, labelled as such (PRD §6.8). */
+export function CountryNoteCard({ note }: { note: CountryNote }) {
+  return (
+    <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200">
+      <h3 className="font-semibold text-slate-900">{note.title}</h3>
+      <div className="mt-1 flex flex-wrap gap-1">
+        {audienceLabels({ countries: [note.country] }).map((l) => (
+          <Badge key={l} tone="warn">
+            {l}
+          </Badge>
+        ))}
+        <TrustBadge trust={note.trust} />
+        <YearBadge label={note.year} tone="neutral" />
+        <VerificationBadge verification={note.verification} />
+      </div>
+      {note.verification === 'not-verified' && <p className="mt-2 text-sm font-medium text-amber-900">{NOT_VERIFIED_MESSAGE}</p>}
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700">
+        {note.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      <Sources ids={note.sourceIds} />
     </div>
   )
 }

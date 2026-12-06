@@ -220,8 +220,13 @@ export type ChecklistCategory =
   | 'pre-departure'
   | 'arrival'
 
-/** PRD §6.7 statuses. */
-export type ChecklistRequirement = 'required' | 'conditional' | 'recommended' | 'not-applicable' | 'needs-verification'
+/**
+ * PRD §6.7 statuses, plus "optional" for documents the guideline itself calls
+ * optional (calling them "recommended" would put words in NIIED's mouth).
+ * "not-applicable" is never stored on an item: it is worked out from the
+ * user's choices.
+ */
+export type ChecklistRequirement = 'required' | 'conditional' | 'optional' | 'recommended' | 'not-applicable' | 'needs-verification'
 
 /** Who an item applies to; omitted keys mean everyone. */
 export interface Applicability {
@@ -231,24 +236,115 @@ export interface Applicability {
   countries?: Exclude<CountryScope, 'all'>[]
 }
 
+/** Roadmap stages (PRD §6.6), in order. */
+export type RoadmapStageId =
+  | 'understand'
+  | 'eligibility'
+  | 'choose'
+  | 'documents'
+  | 'writing'
+  | 'apply'
+  | 'selection'
+  | 'after-selection'
+  | 'pre-departure'
+  | 'arrival'
+
 export interface ChecklistItem {
   id: string
   title: string
   description: string
   category: ChecklistCategory
   /** Roadmap stage the item belongs to. */
-  stage: string
+  stage: RoadmapStageId
   /** Status for applicants it applies to. */
-  requirement: ChecklistRequirement
+  requirement: Exclude<ChecklistRequirement, 'not-applicable'>
   /** Plain-language condition for 'conditional' items. */
   condition?: string
   appliesTo?: Applicability
+  /** Items that should be done first. */
   dependencies?: string[]
-  /** Document guide entry with details, if any. */
+  /** Document Guide entry with details, if any. */
   documentId?: string
+  /** Timeline event that sets the official date, if any. */
+  eventId?: string
   requirementIds?: string[]
   sourceIds: SourceId[]
+  /** official: the item restates an official rule; platform-guidance: our advice. */
   trust: TrustClass
+}
+
+export type DocumentGroup = 'forms' | 'certificates' | 'other' | 'supporting' | 'after-selection'
+
+/**
+ * Information that holds only for one country. Kept apart from the general
+ * entry so that one country's procedure is never presented as universal
+ * (PRD §6.8).
+ */
+export interface CountryNote {
+  country: Exclude<CountryScope, 'all'>
+  title: string
+  points: string[]
+  trust: TrustClass
+  verification: Verification
+  /** Year or edition label, e.g. "Current". */
+  year: string
+  sourceIds: SourceId[]
+}
+
+/** One document in the Document Guide (PRD §6.8). */
+export interface DocumentGuideEntry {
+  id: string
+  /** Number on the Application Checklist of the guideline (1–18). */
+  number?: number
+  name: string
+  group: DocumentGroup
+  program: ProgramId
+  /** Year of entry the entry describes. */
+  year: number
+  requirement: Exclude<ChecklistRequirement, 'not-applicable' | 'needs-verification'>
+  /** When it is needed, for conditional and optional documents. */
+  condition?: string
+  appliesTo?: Applicability
+  purpose: string
+  who: string
+  /** How it is handled on each track, from the guideline. Omitted when both tracks are the same. */
+  byTrack?: Record<TrackId, string>
+  originalOrCopy: string
+  language: string
+  authentication: string
+  issuer: string
+  /** Official preparation notes. */
+  preparation: string[]
+  /** Mistakes the official documents warn about. */
+  mistakes: string[]
+  /** Our advice, labelled as Platform Guidance. */
+  tips?: string[]
+  countryNotes?: CountryNote[]
+  requirementIds: string[]
+  sourceIds: SourceId[]
+  verification: Verification
+  /** A difference between sources (docs/research/F). */
+  note?: string
+}
+
+export interface RoadmapTask {
+  text: string
+  /** App page that helps with the task. */
+  to?: string
+}
+
+/** One stage of the applicant roadmap (PRD §6.6). */
+export interface RoadmapStage {
+  id: RoadmapStageId
+  title: string
+  objective: string
+  tasks: RoadmapTask[]
+  /** Official facts that matter at this stage. */
+  info: Fact[]
+  dependsOn: RoadmapStageId[]
+  /** Suggested preparation period: our advice, built on official dates. */
+  timing: { text: string; sourceIds: SourceId[] }
+  sourceIds: SourceId[]
 }
 
 export type Coverage = 'covered' | 'potentially-covered' | 'not-covered' | 'unknown'

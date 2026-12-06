@@ -6,7 +6,7 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 20, all resolved or labelled (§1) |
+| Conflicts between sources found | 25, all resolved or labelled (§1) |
 | Questions no official source answers | 10 (§2) |
 | Sources that could not be read | 4: the Embassy of the ROK in India site, immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
@@ -42,12 +42,17 @@ Both guidelines say the Korean text prevails over the English translation.
 | C18 | UIC department at Ajou University | Pusan National University's file has a reference sheet "2026~2028 UIC" listing Ajou "소프트웨어학과" | S1, S5 and Ajou's own file: School of AI and Computer Engineering | Guideline and Ajou's file. The Pusan sheet is not used (it also gives a wrong "number of majors" for KOREATECH and Dong-Eui) |
 | C19 | Daegu University UIC major | English name "Division of Computer & Information Engineering (Electric Engineering)" | Korean name 전자전기공학부(전기공학전공), Electrical Engineering major of the Electronic and Electrical Engineering division | Both names shown as published |
 | C20 | University Track result dates | S1 (EN) schedule table: 1st round "In November", 2nd round "By mid-December"; S1 (EN) detailed timeline and §VI: 2nd round "within December" / "In December" | S5 (KO): 1st round "~ 11. 13.(금) 예정", by Friday 13 November, tentative and different for each university; 2nd round "12월 중", within December | Korean wording. The 1st-round date is past and shown as history; the 2nd round is shown as "expected within December 2026" (Q7) |
+| C21 | Simplified first round | S1 (EN): Embassy Track applicants upload scanned copies; first-round passers then submit originals. No general statement | S5 (KO) §IV.2 box "1차 심사 서류 구비절차 간소화 ★중요": at the first round, formalities such as the apostille may be skipped, as each embassy or university decides; first-round passers must then submit fully compliant documents | Korean rule (U-D18), with "ask your embassy or university which documents can be simplified". Found while building the Document Guide (M4b) |
+| C22 | University or department not in the University Information files | S1 (EN) §IV.3: such an application "may be disqualified in the evaluation" | S5 (KO): it can be disadvantaged (불이익) in the evaluation | Korean wording (U-A04), with a note |
+| C23 | Extra apostilled graduation certificates | S1 (EN) §VI: candidates "are required to prepare multiple copies" | S5 (KO): preparing enough copies and bringing them to Korea is recommended (권장); another may be needed for the move from the language programme to the degree | Korean wording (U-S04): shown as "Recommended" |
+| C24 | How expected graduates send the final graduation documents | S1 and S5 FAQ: to NIIED by 31 Dec 2026 "via an official document issued by the embassy (embassy track) or the university (university track)" | S2 (notice for Embassy Track 2nd-round candidates, 2 Dec 2026): by post to NIIED, with the Candidate ID on the documents | Embassy Track: S2 (later and specific). University Track: the FAQ route, through the university (U-S03) |
+| C25 | Certificates that cannot be re-issued | S1 (EN) §IV.2: keep the original and obtain an apostille or consular confirmation on a notarized copy | S5 (KO) §IV.2 ②: keep the original and obtain it on a copy or a notarised copy (복사본 또는 공증받은 복사본) | Korean wording (U-D19). Found while checking the Document Guide (M4b) |
 
 ## 2. Questions no official source answers
 
 | # | Question | Who can answer | What the app shows |
 | --- | --- | --- | --- |
-| Q1 | India 2027 round-1 procedure: interview format and dates, how and when originals are submitted | Embassy of the ROK in India | "Not verified" with embassy contacts |
+| Q1 | India 2027 round-1 procedure: interview format and dates, how and when originals are submitted, and which documents the first round accepted without an apostille (U-D18) | Embassy of the ROK in India | "Not verified" with embassy contacts |
 | Q2 | How Indian Class 10/12 board marks become the "entire curriculum" CGPA, and which grades count | Embassy / NIIED | The published scales; no conversion |
 | Q3 | Embassy Track recommendation letter: sealed (Form 4) or scanned (guideline)? (C13) | Embassy / NIIED (gksniied@korea.kr) | Both instructions quoted |
 | Q4 | R-GKS: if a Type A university is entered, is the whole application excluded or only that choice? | NIIED | The guideline sentence, quoted |
@@ -57,6 +62,8 @@ Both guidelines say the Korean text prevails over the English translation.
 | Q8 | 2027 GKS-G schedule and rules | NIIED notice board | "Not yet announced" |
 | Q9 | Whether the 2024 orientation-book rules still apply in 2027 | NIIED orientation material for 2027 scholars | "2024 edition; rules may have changed" |
 | Q10 | Whether the Korea Education Centre in New Delhi has any role in GKS | KEC / embassy | Not mentioned as a source of procedures |
+| Q11 | Whether MEA apostilles a notarised copy ("true copy") of an Indian certificate that cannot be re-issued, as GKS allows (U-D19). MEA's page says it attests "original documents/true copies" and does not legalise photocopies, without defining a true copy | MEA's authorised agencies / MEA | "Not verified" note, India only, on the certificate pages and in the Document Guide |
+| Q12 | Whether the school's certificate of class rank (top 20%) needs an apostille or consular confirmation | Embassy / university / NIIED | "The guideline does not say whether this letter needs an apostille. Ask your embassy or university." |
 
 ## 3. Sources that could not be read
 
