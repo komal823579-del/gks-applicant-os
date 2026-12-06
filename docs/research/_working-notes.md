@@ -42,3 +42,67 @@ Attachments (atchFileId FILE_000000000673717, fileSn 1–9): EN guideline "0914"
 ## University Track selection info (nttId 4527, 2026-09-23) — xlsx with per-university periods (Sep–Nov 2026), methods, addresses, contacts, extra docs, evaluation dates.
 
 ## Notice board history (scholarshipsList, 94 posts 2023–2026) — key: 2026 GKS-G guideline 2026-02-02 (4420); GKS-G available-univ changes 2026-02-12 (4422); GKS-G final 2026-07-01 (4509); GKS-G invitation letter schedule revised 2026-07-10 (4514); 2026 GKS-U final 2026-01-09 (4417); 2026 GKS-U embassy 3rd 2025-12-26 (4413); univ 2nd 2025-12-24 (4412); embassy 2nd 2025-12-12 (4406); 2026 GKS-U guideline 2025-09-05 (4385); notice 2025-10-30 (4396); 2024 GKS-G Orientation Book 2024-08-26 (4227); Important notice for prospective applicants 2024-07-22 (4209); official email change 2024-09-24 (4236).
+
+---
+
+## Korean-edition cross-check (2027 GKS-U, KO guideline "2026. 9.", 36 pp.) — Korean text prevails
+- Age: KO "2002. 3. 1. 이후 출생" = born on or after 2002-03-01 → matches revised EN.
+- Benefits (KO table): tuition 학기당 500만원 한도 (NIIED pays up to KRW 5M per semester; admission fee and any excess paid by the university); Korean language program 분기당 실비 130만원 (actual cost up to KRW 1.3M per quarter); airfare (entry & exit, economy); allowance 학부(어학) 13,560천원/연, 학부(학위) 14,400천원/연.
+- Allowance is all-inclusive (KO): living costs incl. accommodation, health insurance, Korean proficiency scholarship, TOPIK fee, settlement allowance 정착지원금 and **return-home allowance 귀국지원금**. EN says "degree completion grants" → translation discrepancy; use the Korean meaning.
+- Repayment (KO): withdrawing within 3 months after admission → repay the scholarship received, incl. entry airfare.
+- **Renouncing after final selection (KO §750–755): cannot reapply as a GKS scholar for 3 years.** The Dec 2 NIIED notice says the same ("following three years"). EN guideline says "cannot reapply for the GKS program in the future" → translation discrepancy; KO prevails → **3 years**. App must show this as a resolved conflict.
+- Recent-3-year rule (KO §294–295): those who were finally selected as GKS degree scholars in the last 3 years and gave up before admission, or whose selection was cancelled, are ineligible.
+
+## 2026 GKS-G (official, notice 4420 posted 2026-02-02; current file "2026 GKS-G Application Guidelines_0220", EN + KO)
+- The esteri.it mirror is the ORIGINAL version; the official revised 0220 version removes DGIST from Type A. Type A label says "(33 institutions)" but 34 names are listed (Hanyang ERICA and Hanyang Seoul listed separately) → inconsistency, flag.
+- India 2026 GKS-G: Embassy Track 26; University Track General 5 + R-GKS 42 = 47. Embassy total 776 (143 countries); O&A 24 (8 countries); University Track General 160 (54 countries), R-GKS 480 (56 countries/regions).
+- Age: under 40 (born after 1986-09-01); professors from ODA countries under 45 (born after 1981-09-01).
+- CGPA minimums same as GKS-U (2.64/4.0, 2.80/4.3, 2.91/4.5, 3.23/5.0; 80/100 per guideline).
+- 2027 GKS-G NOT published as of 2026-12-06. Past posting dates (official notice board): 2023-02-10, 2024-02-08, 2025-01-24, 2026-02-02. Past GKS-G final results: 2023-06-30, 2024-06-28, 2025-07-02, 2026-07-01. These are HISTORICAL only; never show as 2027 dates.
+
+## India-specific (Korean Embassy in India) — UNVERIFIED
+- Embassy website (overseas.mofa.go.kr/in-en, ind.mofa.go.kr) reset every connection from this environment (all hosts, 5+ retries). A fetch agent also failed ("too many redirects"). → Nothing India-embassy-specific can be confirmed from the primary source.
+- Leads from a web-search index only (NOT verified, do not publish as fact): embassy notice board m_22090; 2025 cycle interview notice (online interview 2024-10-15); 2025 1st-round result; 2026 guideline notice mentioning a Google Form submission, preparing apostilled documents once the interview is announced, and recommendation letters not uploaded online. No 2027 India notice found.
+- Other embassies run different procedures (e.g., one requires apostilled documents in round 1, another does not; interview dates/languages differ) → the app must NEVER present one country's procedure as universal, and must tell India applicants to follow the Embassy of India notice board.
+- What IS official for India: quota (2 General + 2 R-GKS + 0 O&A), embassy contacts (guideline Appendix B), and that India is an Apostille Convention member (MEA).
+
+## India apostille — Ministry of External Affairs (official, https://www.mea.gov.in/apostille-menu, page "Last Updated On 28 Nov 2026")
+- India has been a member of the Hague Apostille Convention since 2005. Educational documents (degree, diploma, matriculation and secondary certificates) can be apostilled.
+- Routes: (A) e-Sanad (online verification & attestation for covered documents); (B) documents not covered by e-Sanad: Step 1 authentication by the state/UT authority (Regional Authentication Centres), Step 2 deposit with an authorised outsourced service provider (BLS International Services, Superb Enterprises, IVS Global Services, Alhind Tours & Travels — page says "four" in one place and "five" in another → flag), Step 3 collect from the agency.
+- Since 2019-01-01 also available through Branch Secretariats/RPOs in 16 cities (Ahmedabad, Bengaluru, Bhopal, Chennai, Chandigarh, Cochin, New Delhi, Guwahati, Hyderabad, Kolkata, Lucknow, Mumbai, Panaji, Jaipur, Patna, Thiruvananthapuram).
+- MEA does not accept documents directly from individuals (since July 2012); it does not legalise photocopies; warns against touts. "Apply well in advance".
+- Fees: MEA Rs 50 per apostille sticker; agency Rs 84 per document; scanning Rs 3 per page. Normal attestation is free (agency fees apply). State-level authentication fees are separate and not stated on the page → do not quote totals.
+- Apostille Cell 011-23088404; Attestation 011-23088403.
+- Processing time: not stated by MEA. Applicant reports say "weeks" → Applicant Experience only.
+
+## Study in Korea official info pages (fetched 2026-12-06)
+- Visa (plan/visaAndStay): D-2 (degree; D-2-1 associate, D-2-2 bachelor, …) and D-4 (non-degree; D-4-1 Korean language training). General D-2 documents: passport copy, photo, institution business registration copy, standard admission letter, TB test (if applicable), family relationship docs (if parents' bank statements used), proof of highest education, proof of finances. D-4 adds certificate of enrollment and training plan. Fees approx. USD 40 (≤90 days single), USD 60 (≥91 days single), USD 70 (double), USD 90 (multiple). "Check with the Korean diplomatic mission in your country". GKS-specific visa type/documents are NOT stated here → refer to NIIED entry guidelines and the embassy (flag).
+- Arrival (life/immigration): arrival card (not required for those intending to stay over 90 days); fingerprints & face scan for foreigners 17+; allow 1–2 h for immigration; customs declaration (online QR available).
+- Residence (life/residenceAndStayInfo; source HiKorea): register (ARC) within 90 days of entry; documents: form, passport, photo, certificate of enrollment, fee (+ residence proof). Address change within 15 days (fine up to KRW 1,000,000). Extension before expiry. General part-time rules by visa/TOPIK level (e.g., language trainees after 6 months, TOPIK 2) — BUT GKS scholars are bound by stricter GKS rules (see orientation book) → app must show GKS rule first.
+- Living costs (life/livingExpense): average KRW 750,000–1,000,000/month; housing 500,000–700,000; food 200,000–300,000; transport 50,000–100,000; other 100,000–200,000. Price table sourced from Namu Wiki (June 2024) → do not reuse that table.
+- Tuition averages (plan/abroadExpenses; source Academy Info): undergrad national average KRW 6,820,243.8/yr etc. Not needed for GKS (tuition covered up to cap) except to explain the cap.
+- Official YouTube "GKS Undergraduate Orientation – March 2026" embed (https://www.youtube.com/embed/cvPvTGDo98o) on the Study in Korea GKS page.
+- Study in Korea GKS overview page contradicts the guideline (wrong university names, "graduation as of March 1", "final results in December") → guideline prevails; list in validation report.
+
+## Official NIIED notices on safety
+- 4209 (2024-07-22) "Important notice for prospective applicants": the GKS Center does not provide consulting; some SNS accounts are not official. → App must say it is independent and point to official channels.
+- 4236 (2024-09-24) official email address change.
+
+## 2024 GKS Orientation Book (official NIIED, notice 4227, Aug 2024) — label "2024 edition; rules may have changed"
+- Allowance table 2024: undergraduate language KRW 12,800,000/yr, degree 13,600,000/yr (2027 guideline now 13,560,000 / 14,400,000 → use 2027 guideline for amounts).
+- Allowance paid via the university into a Korean bank account (opened after ARC). Paid in full if in Korea 15+ days in a month, otherwise prorated; during the language program the whole temporary departure period is not counted; during degree, days over 30 per semester are not counted; unapproved absence days not counted.
+- Extra allowance: TOPIK 5+ and exempt from language training for a semester or more → up to 20% extra for 1 year; TOPIK Speaking level 5+ → one-time KRW 300,000.
+- ARC within 90 days of entry (enrollment certificate from language institute/university, 3.5×4.5 cm colour photo, passport, fee).
+- Temporary departure: language program — not allowed except emergencies (≤2 weeks, president's approval, form ≥7 days before); vacation ≤4 weeks within vacation period. Degree — with university approval; during semester ≤2 weeks per semester; vacation within university vacation period; must re-enter by the day before the semester starts.
+- Part-time work: only during vacations (language & degree) with advance university approval and immigration rules; degree-program exceptions during semester: on-campus work scholarship, university research/academic activities, curriculum-linked field placement, career-linked internship. Violations → warning. Full-time employment only after meeting graduation requirements; scholarship stops when hired.
+- Warnings: unexcused absence 3 consecutive days or 5 days in a month (language program); semester GPA below 70/100 (associate/undergrad) or 80/100 (grad); leaving Korea without permission or failing to enter in the permitted period.
+- Disqualification includes: expulsion; no TOPIK 3 by end of language program (unless approved to proceed/extend); failing to register; not re-entering after semester start; overstaying leave of absence; credit-exchange departures (except vacation courses run by the university); exceeding temporary-departure limits; 3+ warnings; certain criminal sentences; incapacity/no contact/end of stay; giving up the scholarship.
+- GKS alumni site: gksalumni.go.kr.
+
+## Applicant pain points (secondary sources; label Applicant Experience / Platform Guidance)
+- Apostille in India takes time (weeks) and has state-level steps → start early; avoid touts (MEA says the same).
+- Confusion between round-1 and round-2 document requirements, and between countries' embassy procedures.
+- Choosing only top Seoul universities; not understanding Type A/B rules (≥1 Type B for Embassy General).
+- Personal Statement vs Study Plan overlap.
+- CGPA conversion: Indian Class 10/12 marks vs "entire curriculum" CGPA — the guideline does not say how Indian board percentages map → UNRESOLVED: tell applicants to ask the embassy / university; never compute an official CGPA.
+- Reddit JSON blocked (403); used web-search summaries only → not quotable.
