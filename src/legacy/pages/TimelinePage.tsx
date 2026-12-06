@@ -8,10 +8,10 @@ import { Badge, Card, PageHeader, Segmented, SectionTitle } from '../components/
 import { cx } from '../components/cx'
 import { CURRENT_CYCLE_BY_PROGRAM } from '../content/cycles'
 import type { TrackId } from '../content/types'
-import { describeCountdown, eventStatus, nextEvent } from '../domain/dates'
+import { describeCountdown, eventStatus, nextEvent } from '../../domain/dates'
 import { eventsForTrack, TRACK_LABELS } from '../domain/timeline'
-import { useTrack } from '../storage/hooks'
-import { useNow } from '../pwa/usePwa'
+import { useTrack } from '../../storage/hooks'
+import { useNow } from '../../pwa/usePwa'
 
 export function TimelinePage() {
   const [program, setProgram] = useProgramView()

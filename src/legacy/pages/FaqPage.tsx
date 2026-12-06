@@ -3,7 +3,7 @@ import { SourceChips, VerifyBadge } from '../components/Facts'
 import { Icon } from '../components/Icon'
 import { Card, PageHeader } from '../components/ui'
 import { FAQ, GLOSSARY } from '../content/faq'
-import { useAppData } from '../storage/hooks'
+import { useAppData } from '../../storage/hooks'
 
 function matches(query: string, ...texts: string[]): boolean {
   const q = query.trim().toLowerCase()

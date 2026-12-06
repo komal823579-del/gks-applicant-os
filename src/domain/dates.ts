@@ -1,4 +1,9 @@
-import type { EventDate, TimelineEvent } from '../content/types'
+import type { EventDate } from '../content/model'
+
+/** Anything with a date, such as a timeline event. */
+export interface Dated {
+  date: EventDate
+}
 
 export type EventStatus = 'past' | 'ongoing' | 'upcoming'
 
@@ -13,7 +18,7 @@ export function eventStatus(date: EventDate, now: Date): EventStatus {
   return 'upcoming'
 }
 
-export function sortEvents<T extends TimelineEvent>(events: T[]): T[] {
+export function sortEvents<T extends Dated>(events: T[]): T[] {
   return [...events].sort((a, b) => {
     const byStart = Date.parse(a.date.start) - Date.parse(b.date.start)
     return byStart !== 0 ? byStart : Date.parse(a.date.end) - Date.parse(b.date.end)
@@ -21,7 +26,7 @@ export function sortEvents<T extends TimelineEvent>(events: T[]): T[] {
 }
 
 /** The first event that has not finished yet (ongoing or upcoming), in date order. */
-export function nextEvent<T extends TimelineEvent>(events: T[], now: Date): T | undefined {
+export function nextEvent<T extends Dated>(events: T[], now: Date): T | undefined {
   return sortEvents(events).find((e) => eventStatus(e.date, now) !== 'past')
 }
 
@@ -30,7 +35,7 @@ export function daysUntil(iso: string, now: Date): number {
   return Math.ceil((Date.parse(iso) - now.getTime()) / DAY_MS)
 }
 
-export function describeCountdown(event: TimelineEvent, now: Date): string {
+export function describeCountdown(event: Dated, now: Date): string {
   const { date } = event
   const status = eventStatus(date, now)
   if (status === 'past') return 'Passed'

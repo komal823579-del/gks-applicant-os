@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { TimelineEvent } from '../content/types'
+import type { EventDate } from '../content/model'
 import { ageOn, describeCountdown, differsFromKst, eventStatus, formatInstant, isStale, nextEvent, parseYmd } from './dates'
 
-const ev = (id: string, start: string, end: string, precision: TimelineEvent['date']['precision'] = 'exact'): TimelineEvent => ({
+const ev = (id: string, start: string, end: string, precision: EventDate['precision'] = 'exact') => ({
   id,
   title: id,
-  date: { start, end, display: id, precision },
-  track: 'all',
-  sourceIds: [],
-  verification: 'confirmed',
+  date: { start, end, display: id, precision } satisfies EventDate,
 })
 
 describe('eventStatus', () => {

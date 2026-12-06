@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { createLocalStore } from '../storage/kv'
 import { STORAGE_KEY } from '../storage/schema'
 import { AppStore, setStore } from '../storage/store'
-import { routes } from './routes'
+import { routes } from '../app/routes'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })

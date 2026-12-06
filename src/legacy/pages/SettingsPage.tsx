@@ -4,9 +4,9 @@ import { InstallCard } from '../components/InstallCard'
 import { Button, Callout, Card, PageHeader, Segmented, SectionTitle } from '../components/ui'
 import { CURRENT_CYCLE_BY_PROGRAM } from '../content/cycles'
 import type { ProgramId, TrackId } from '../content/types'
-import { useAppData, useProfile } from '../storage/hooks'
-import { parseImportFile, toExportFile } from '../storage/schema'
-import { getStore } from '../storage/store'
+import { useAppData, useProfile } from '../../storage/hooks'
+import { parseImportFile, toExportFile } from '../../storage/schema'
+import { getStore } from '../../storage/store'
 
 export function SettingsPage() {
   const data = useAppData()

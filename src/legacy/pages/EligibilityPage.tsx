@@ -8,7 +8,7 @@ import { Button, Callout, Card, PageHeader, SectionTitle } from '../components/u
 import { cx } from '../components/cx'
 import { ELIGIBILITY, GPA_SCALE_LABELS, type GpaScale } from '../content/eligibility'
 import type { ProgramId } from '../content/types'
-import { formatDay } from '../domain/dates'
+import { formatDay } from '../../domain/dates'
 import {
   evaluateEligibility,
   meetsGpaMinimum,

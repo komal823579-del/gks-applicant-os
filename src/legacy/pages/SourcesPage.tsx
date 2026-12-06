@@ -4,7 +4,7 @@ import { cx } from '../components/cx'
 import { LAST_VERIFIED } from '../content/meta'
 import { SOURCES } from '../content/sources'
 import type { Source } from '../content/types'
-import { formatDay } from '../domain/dates'
+import { formatDay } from '../../domain/dates'
 
 const KIND_LABELS: Record<Source['kind'], string> = {
   'official-site': 'Official website',

@@ -7,7 +7,7 @@ import { CURRENT_CYCLE_BY_PROGRAM, PROGRAM_LABELS } from '../content/cycles'
 import { DOCUMENT_GROUP_LABELS, DOCUMENT_RULES } from '../content/documents'
 import type { DocumentItem } from '../content/types'
 import { DOC_STATUS_LABELS, documentProgress, documentsFor, nextDocStatus, percent, type DocStatus } from '../domain/progress'
-import { useDocuments, useProfile } from '../storage/hooks'
+import { useDocuments, useProfile } from '../../storage/hooks'
 
 const STATUS_STYLE: Record<DocStatus, string> = {
   todo: 'bg-white text-slate-700 ring-slate-300',

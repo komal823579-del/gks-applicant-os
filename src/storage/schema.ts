@@ -1,5 +1,5 @@
-import type { ProgramId, TrackId } from '../content/types'
-import { DOC_STATUS_ORDER, type DocStatus } from '../domain/progress'
+import type { ProgramId, TrackId } from '../legacy/content/types'
+import { DOC_STATUS_ORDER, type DocStatus } from '../legacy/domain/progress'
 
 /**
  * Everything the app stores on the device. Only non-sensitive preferences and progress:

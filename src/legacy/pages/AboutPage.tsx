@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { Callout, Card, ExternalLink, PageHeader, SectionTitle } from '../components/ui'
 import { CONTENT_VERSION, DISCLAIMER, LAST_VERIFIED } from '../content/meta'
-import { formatDay } from '../domain/dates'
+import { formatDay } from '../../domain/dates'
 
 const FEEDBACK_URL = import.meta.env.VITE_FEEDBACK_URL as string | undefined
 

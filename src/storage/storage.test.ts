@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { documentsFor, nextDocStatus } from '../domain/progress'
+import { documentsFor, nextDocStatus } from '../legacy/domain/progress'
 import { createMemoryStore } from './kv'
 import { STORAGE_KEY, defaultData, parseAppData, parseImportFile, toExportFile } from './schema'
 import { AppStore } from './store'

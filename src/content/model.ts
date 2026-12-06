@@ -1,0 +1,294 @@
+/**
+ * Content model for GKS Applicant OS (PRD §9).
+ *
+ * Every statement a user reads is either Official (backed by a source in the
+ * registry), Platform Guidance (our own advice, always labelled), Applicant
+ * Experience or Unverified (PRD §11.1). Official statements carry source IDs,
+ * the year they apply to and a verification status taken from the research
+ * deliverables in docs/research.
+ */
+
+export type ProgramId = 'gks-u' | 'gks-g'
+export type TrackId = 'embassy' | 'university'
+/** Embassy Track: General, R-GKS, Overseas Koreans & Adoptees. University Track: UIC, Associate. */
+export type SubProgramId = 'general' | 'r-gks' | 'oa' | 'uic' | 'associate'
+export type LevelId = 'associate' | 'bachelor' | 'master' | 'doctoral'
+/** ISO 3166-1 alpha-2 code, or 'all' for rules that apply to every country. */
+export type CountryScope = 'all' | 'IN'
+
+/** Source IDs match docs/research/B-information-inventory.md (S1–S32). */
+export type SourceId = `S${number}`
+
+/** PRD §11.1 source classifications. */
+export type TrustClass = 'official' | 'applicant-experience' | 'platform-guidance' | 'unverified'
+
+/**
+ * How well an official statement is supported (docs/research/C):
+ * confirmed      the English and Korean guidelines agree (or a single official text is unambiguous)
+ * confirmed-ko   the editions differ; the Korean text, which prevails, is followed
+ * single-source  stated in one official document only
+ * varies         set by each embassy or university; no single answer
+ * not-verified   the primary source could not be read or does not say
+ * historical     an earlier year's rule, shown for reference only
+ */
+export type Verification = 'confirmed' | 'confirmed-ko' | 'single-source' | 'varies' | 'not-verified' | 'historical'
+
+/** PRD §6.16 source library categories. */
+export type SourceCategory =
+  | 'niied'
+  | 'study-in-korea'
+  | 'embassy'
+  | 'education-centre'
+  | 'universities'
+  | 'immigration'
+  | 'pre-departure'
+  | 'india'
+  | 'applicant-experiences'
+
+export interface Source {
+  id: SourceId
+  title: string
+  organization: string
+  category: SourceCategory
+  trust: TrustClass
+  /** Official link. Omitted only for groups of sources without one address (e.g. applicant discussions). */
+  url?: string
+  /** YYYY-MM-DD, when the source itself was published. */
+  publicationDate?: string
+  /** The scholarship year or edition the source applies to, e.g. "2027 GKS-U". */
+  applicableYear?: string
+  /** YYYY-MM-DD, when it was last opened and checked. */
+  lastVerified: string
+  /** Whether the source could be opened on lastVerified. */
+  reachable: 'yes' | 'no' | 'not-checked'
+  /** What the app uses it for. */
+  usedFor: string
+  note?: string
+}
+
+/** A single statement shown to users. */
+export interface Fact {
+  text: string
+  trust: TrustClass
+  /** Required for official facts. */
+  verification?: Verification
+  sourceIds: SourceId[]
+  /** Label of the year or edition the fact applies to, e.g. "2027 GKS-U", "2024 edition". */
+  year?: string
+  /** Extra context, e.g. a difference between the English and Korean guidelines. */
+  note?: string
+}
+
+export interface ScholarshipProgram {
+  id: ProgramId
+  name: string
+  shortName: string
+  /** Country offering the scholarship (ISO code). */
+  country: 'KR'
+  administeringOrganization: string
+  degreeLevels: LevelId[]
+  description: string
+  sourceIds: SourceId[]
+}
+
+/**
+ * current        guideline published and this is the cycle in progress
+ * previous       an earlier cycle, shown as history or as the latest published rules
+ * not-published  no guideline yet; nothing about it may be presented as a requirement
+ */
+export type YearStatus = 'current' | 'previous' | 'not-published'
+
+export interface ScholarshipYear {
+  programId: ProgramId
+  /** Year of entry to Korea, as used in the guideline title ("2027 GKS-U"). */
+  year: number
+  label: string
+  status: YearStatus
+  officialGuidelineSourceId?: SourceId
+  publicationDate?: string
+  lastVerified: string
+  /** One-line state of the cycle on lastVerified. */
+  summary: string
+}
+
+export type RequirementType =
+  | 'eligibility'
+  | 'restriction'
+  | 'application'
+  | 'document'
+  | 'evaluation'
+  | 'after-selection'
+  | 'benefit'
+  | 'language'
+  | 'country'
+  | 'life'
+
+/** One row of the requirement matrix (docs/research/C-requirement-matrix.md). */
+export interface Requirement {
+  id: string
+  program: ProgramId | 'all'
+  /** Year of entry, or 'current' for rules not tied to a scholarship year (e.g. immigration). */
+  year: number | 'current'
+  /** Edition label when the rule comes from a dated publication, e.g. "2024 edition". */
+  edition?: string
+  type: RequirementType
+  title: string
+  description: string
+  levels: LevelId[] | 'all'
+  tracks: TrackId[] | 'all'
+  country: CountryScope
+  setBy: string
+  scope: 'universal' | 'conditional' | 'optional'
+  sourceIds: SourceId[]
+  /** Where in the source, e.g. "Guideline §II.1". */
+  reference?: string
+  verification: Verification
+  note?: string
+}
+
+/**
+ * Dates are ISO strings with an explicit +09:00 offset, because the guidelines
+ * state every deadline in Korea Standard Time.
+ */
+export interface EventDate {
+  start: string
+  end: string
+  /** Wording shown to users, close to the official text. */
+  display: string
+  /** exact: has a time of day; day: whole day; month: only the month is known; approx: "early/late". */
+  precision: 'exact' | 'day' | 'month' | 'approx'
+}
+
+/** PRD §6.5 timeline layers. */
+export type TimelineLayer = 'current' | 'history' | 'country' | 'university' | 'after-arrival'
+
+export interface TimelineEvent {
+  id: string
+  program: ProgramId
+  year: number
+  layer: TimelineLayer
+  title: string
+  date: EventDate
+  track: TrackId | 'all'
+  detail?: string
+  /** Set when a later notice changed the date the guideline gave. */
+  updatedByNotice?: string
+  tentative?: boolean
+  sourceIds: SourceId[]
+  verification: Verification
+}
+
+export type ChecklistCategory =
+  | 'eligibility'
+  | 'identity'
+  | 'academic'
+  | 'certificates'
+  | 'language'
+  | 'universities'
+  | 'personal-statement'
+  | 'study-plan'
+  | 'recommendation'
+  | 'translation'
+  | 'authentication'
+  | 'forms'
+  | 'submission'
+  | 'interview'
+  | 'follow-up'
+  | 'pre-departure'
+  | 'arrival'
+
+/** PRD §6.7 statuses. */
+export type ChecklistRequirement = 'required' | 'conditional' | 'recommended' | 'not-applicable' | 'needs-verification'
+
+/** Who an item applies to; omitted keys mean everyone. */
+export interface Applicability {
+  programs?: ProgramId[]
+  levels?: LevelId[]
+  tracks?: TrackId[]
+  countries?: Exclude<CountryScope, 'all'>[]
+}
+
+export interface ChecklistItem {
+  id: string
+  title: string
+  description: string
+  category: ChecklistCategory
+  /** Roadmap stage the item belongs to. */
+  stage: string
+  /** Status for applicants it applies to. */
+  requirement: ChecklistRequirement
+  /** Plain-language condition for 'conditional' items. */
+  condition?: string
+  appliesTo?: Applicability
+  dependencies?: string[]
+  /** Document guide entry with details, if any. */
+  documentId?: string
+  requirementIds?: string[]
+  sourceIds: SourceId[]
+  trust: TrustClass
+}
+
+export type Coverage = 'covered' | 'potentially-covered' | 'not-covered' | 'unknown'
+
+export interface ExpenseCategory {
+  id: string
+  title: string
+  description: string
+  phase: 'before-application' | 'after-selection'
+  expenseType: 'required' | 'optional'
+  coverage: Coverage
+  coverageNote: string
+  /** Official amounts that help with estimating, each with its source. Never a universal estimate. */
+  officialFigures?: Fact[]
+  sourceIds: SourceId[]
+}
+
+/** Content blocks of a guide page; each block carries its own trust class. */
+export type GuideBlock =
+  | { kind: 'text'; text: string; trust: TrustClass; sourceIds?: SourceId[] }
+  | { kind: 'facts'; title?: string; facts: Fact[] }
+  | { kind: 'steps'; title?: string; trust: TrustClass; steps: { title: string; text: string; sourceIds?: SourceId[] }[] }
+  | { kind: 'callout'; tone: 'info' | 'warning'; title: string; text: string; trust: TrustClass; sourceIds?: SourceId[] }
+  | { kind: 'links'; title?: string; links: { label: string; href: string; sourceId?: SourceId }[] }
+
+export interface GuideSection {
+  id: string
+  title: string
+  blocks: GuideBlock[]
+}
+
+export interface GuidePage {
+  id: string
+  title: string
+  category: 'basics' | 'application' | 'after-selection' | 'arrival'
+  summary: string
+  applicableYear: string
+  sections: GuideSection[]
+  sourceIds: SourceId[]
+  lastVerified: string
+}
+
+export type UpdateType = 'guideline' | 'result' | 'schedule' | 'notice' | 'safety'
+
+export interface Update {
+  id: string
+  title: string
+  summary: string
+  sourceId: SourceId
+  url: string
+  publicationDate: string
+  /** e.g. "2027 GKS-U"; "All" for general notices. */
+  applicableYear: string
+  program: ProgramId | 'all'
+  /** Country or institution the update concerns; 'All' when general. */
+  scope: string
+  type: UpdateType
+  importance: 'high' | 'normal'
+  verification: Verification
+}
+
+export interface GlossaryTerm {
+  term: string
+  definition: string
+  sourceIds: SourceId[]
+}

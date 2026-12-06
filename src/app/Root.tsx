@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
-import { Layout } from '../components/Layout'
+import { Layout } from '../legacy/components/Layout'
 
 const TITLES: Record<string, string> = {
   '/': 'Home',

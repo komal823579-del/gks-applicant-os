@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react'
-import type { ProgramId, TrackId } from '../content/types'
-import type { DocStatus } from '../domain/progress'
+import type { ProgramId, TrackId } from '../legacy/content/types'
+import type { DocStatus } from '../legacy/domain/progress'
 import type { AppData, Profile } from './schema'
 import { getStore } from './store'
 

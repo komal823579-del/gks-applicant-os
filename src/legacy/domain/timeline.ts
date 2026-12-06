@@ -1,5 +1,5 @@
 import type { Cycle, TimelineEvent, TrackId } from '../content/types'
-import { sortEvents } from './dates'
+import { sortEvents } from '../../domain/dates'
 
 /** Events relevant to the applicant's track. Undecided applicants see everything. */
 export function eventsForTrack(cycle: Cycle, track: TrackId | 'undecided'): TimelineEvent[] {

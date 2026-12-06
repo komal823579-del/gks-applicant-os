@@ -1,5 +1,5 @@
 import type { TimelineEvent } from '../content/types'
-import { differsFromKst, formatInstant, userTimeZone } from '../domain/dates'
+import { differsFromKst, formatInstant, userTimeZone } from '../../domain/dates'
 
 /** For exact-time events, shows the start/end converted to the user's own time zone. */
 export function LocalTime({ event }: { event: TimelineEvent }) {

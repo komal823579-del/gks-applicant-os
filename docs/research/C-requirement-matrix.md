@@ -121,9 +121,14 @@ Status: **Confirmed** (S1 and S5 agree) · **Confirmed (KO)** (editions differ; 
 
 | ID | Requirement | Year | Level | Track | Country | Set by | Scope | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| G-01 | Under 40 (born after 1 Sep 1986); professors from ODA countries under 45 (born after 1 Sep 1981) | 2026 | Master's, Doctoral | All | All | NIIED | Universal | S8 | Historical |
+| G-01 | Under 40: born on or after 1 Sep 1986; current academic professors from ODA-recipient countries under 45: born on or after 1 Sep 1981 (the 2026 Appendix B list includes India) | 2026 | Master's, Doctoral | All | All | NIIED | Universal | S8 | Historical. EN says "born after"; KO says 이후 (on or after), and KO prevails |
 | G-02 | CGPA 80/100, top 20%, or 2.64/4.0, 2.80/4.3, 2.91/4.5, 3.23/5.0 | 2026 | Graduate | All | All | NIIED | Universal | S8 | Historical |
-| G-03 | India places: Embassy 26; University Track General 5 + R-GKS 42 | 2026 | Graduate | Both | India | NIIED | Universal for India | S8 | Historical |
+| G-03 | India places: Embassy 26; University Track General 5 + R-GKS 42 | 2026 | Graduate | Both | India | NIIED | Universal for India | S8 §3 | Historical |
+| G-04 | Bachelor's degree (master's applicants) or master's degree (doctoral applicants), held or expected by 31 Jul 2026; final certificate and transcript to NIIED by 31 Jul 2026 | 2026 | Graduate | All | All | NIIED | Universal | S8 §4 | Historical |
+| G-05 | Citizen of an invited country; applicant and parents not Korean citizens; no dual citizens. International Organization programme open to all countries | 2026 | Graduate | All | All | NIIED | Universal | S8 §4 | Historical |
+| G-06 | Graduates (or expected) of a high school in Korea (incl. international schools) or of a Korean university (undergraduate or graduate), incl. online programmes, cannot apply; nor final-year students at a Korean university | 2026 | Graduate | All | All | NIIED | Conditional | S8 §4 | Historical |
+| G-07 | Earlier Korean government scholarships: degree on another Korean government scholarship; GKS cancelled after starting a degree (incl. the language year) or IRTS; former GKS degree or research scholars cannot apply. Exchange and IRTS Korean-language scholars can | 2026 | Graduate | All | All | NIIED | Conditional | S8 §4 | Historical |
+| G-08 | Final successful GKS degree candidates of the past three years who withdrew or were disqualified before enrolment cannot apply | 2026 | Graduate | All | All | NIIED | Conditional | S8 §4 | Historical |
 
 ## Life in Korea (all scholars)
 
@@ -136,3 +141,7 @@ Status: **Confirmed** (S1 and S5 agree) · **Confirmed (KO)** (editions differ; 
 | P-05 | Part-time work only in vacations, with university approval; degree-programme exceptions (on-campus work scholarship, university research, curriculum placement, career internship) | 2024 ed. | All | All | All | NIIED | Universal | S10 | Single source; 2024 edition |
 | P-06 | Warnings: 3 consecutive or 5 monthly unexcused absences (language programme); semester GPA below 70/100 (undergraduate); leaving without permission | 2024 ed. | All | All | All | NIIED | Universal | S10 | Single source; 2024 edition |
 | P-07 | Loss of scholarship includes: no TOPIK 3 by the end of the language programme (unless approved), 3 warnings, expulsion, unauthorised departures beyond limits | 2024 ed. | All | All | All | NIIED | Universal | S10 | Single source; 2024 edition |
+| P-08 | National Health Insurance: automatic enrolment; D-2 from the date of foreigner registration on first entry, D-4 six months after entry | Current | All | All | All | NHIS | Universal | S32 | Single source (official) |
+| P-09 | Bank account: ID (passport, alien registration card or resident registration card), seal or signature, proof of the account's purpose; usual hours 9:00–16:00 | Current | All | All | All | Banks | Universal | S32 | Single source (official) |
+| P-10 | Mobile phone: passport for prepaid, alien registration card for postpaid, possibly a student ID; requirements differ by provider | Current | All | All | All | Providers | Universal | S32 | Single source (official) |
+| P-11 | Airport: no arrival card for stays over 90 days; fingerprints and face photo from age 17; customs declaration (online option) | Current | All | All | All | Immigration, Customs | Universal | S13 | Single source (official) |

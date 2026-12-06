@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useInstall } from '../pwa/usePwa'
+import { useInstall } from '../../pwa/usePwa'
 import { Icon } from './Icon'
 import { Button, Card } from './ui'
 

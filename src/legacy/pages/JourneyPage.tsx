@@ -5,7 +5,7 @@ import { Badge, Callout, Card, ExternalLink, PageHeader, ProgressBar, SectionTit
 import { cx } from '../components/cx'
 import { JOURNEY } from '../content/journey'
 import { percent, stageProgress, tasksFor } from '../domain/progress'
-import { useAppData, useTasks } from '../storage/hooks'
+import { useAppData, useTasks } from '../../storage/hooks'
 import { NotFoundPage } from './NotFoundPage'
 
 export function JourneyPage() {
