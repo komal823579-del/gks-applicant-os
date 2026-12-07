@@ -87,8 +87,8 @@ export const TRACK_ROWS: TrackRow[] = [
     id: 'choices',
     label: 'University choices',
     embassy: {
-      text: 'General and Overseas Koreans & Adoptees: up to 3 universities in order of preference, at least one of them Type B (28 Type A and 42 Type B universities). R-GKS: up to 2 Type B universities. Not two departments at the same university.',
-      sourceIds: G,
+      text: 'General and Overseas Koreans & Adoptees: up to 3 universities, at least one of them Type B, which goes in Choice 1 on Form 1 (28 Type A and 42 Type B universities). R-GKS: up to 2 Type B universities. Not two departments at the same university.',
+      sourceIds: ['S1', 'S5', 'S7'],
     },
     university: { text: 'One university and one department.', sourceIds: G },
   },

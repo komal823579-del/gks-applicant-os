@@ -26,7 +26,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     term: 'Type A and Type B universities',
-    definition: 'The two lists of Embassy Track universities in the guideline: 28 Type A and 42 Type B in 2027. Type B are the regional universities. General applicants must include at least one Type B university; R-GKS applicants choose only Type B.',
+    definition:
+      'The guideline’s two lists of Embassy Track universities: 28 Type A and 42 Type B in 2027. The guideline calls the Type B universities regional; a few Type A universities, such as POSTECH and UNIST, are outside Seoul, Incheon and Gyeonggi too. General and Overseas Koreans & Adoptees applicants must include at least one Type B university; R-GKS applicants choose only Type B universities.',
     sourceIds: ['S1', 'S5'],
   },
   {

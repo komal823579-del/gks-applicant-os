@@ -6,7 +6,7 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 25, all resolved or labelled (§1) |
+| Conflicts between sources found | 26, all resolved or labelled (§1) |
 | Questions no official source answers | 10 (§2) |
 | Sources that could not be read | 4: the Embassy of the ROK in India site, immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
@@ -47,6 +47,7 @@ Both guidelines say the Korean text prevails over the English translation.
 | C23 | Extra apostilled graduation certificates | S1 (EN) §VI: candidates "are required to prepare multiple copies" | S5 (KO): preparing enough copies and bringing them to Korea is recommended (권장); another may be needed for the move from the language programme to the degree | Korean wording (U-S04): shown as "Recommended" |
 | C24 | How expected graduates send the final graduation documents | S1 and S5 FAQ: to NIIED by 31 Dec 2026 "via an official document issued by the embassy (embassy track) or the university (university track)" | S2 (notice for Embassy Track 2nd-round candidates, 2 Dec 2026): by post to NIIED, with the Candidate ID on the documents | Embassy Track: S2 (later and specific). University Track: the FAQ route, through the university (U-S03) |
 | C25 | Certificates that cannot be re-issued | S1 (EN) §IV.2: keep the original and obtain an apostille or consular confirmation on a notarized copy | S5 (KO) §IV.2 ②: keep the original and obtain it on a copy or a notarised copy (복사본 또는 공증받은 복사본) | Korean wording (U-D19). Found while checking the Document Guide (M4b) |
+| C26 | Order of university choices, Embassy Track (General, Overseas Koreans & Adoptees) | S1 (EN) §I.4: up to three universities "in any order of preference", at least one Type B; S5 (KO): at least one Type B, no order stated | S7 Form 1 (Embassy Track): "Choice 1: Type B University only"; Choices 2 and 3: Type A or Type B | Both shown: at least one Type B, and on Form 1 it goes in Choice 1 (U-A03). Found while building the University Explorer (M4c) |
 
 ## 2. Questions no official source answers
 
@@ -115,6 +116,8 @@ All are logged with file, sheet and row in [`data/gksu-2027-data-quality.md`](da
 | Not a web address ("미개설", not yet opened) | 1 | Dropped |
 | Footnote rows (Kyung Hee English Track) | 2 | Kept as a university note |
 | Sheets without a department table (Pusan National University) | 2 | Not read as departments (see C18) |
+| Contact e-mail addresses in remarks (Gyeongkuk, Chungnam) | 42 rows | Removed, each logged: contacts are not copied (guideline Appendix C and D list them) |
+| Phone and e-mail columns of University Track departments | 114 rows | Not copied, for the same reason |
 
 ## 6. Errors in the earlier build of this app (main branch, commit 9b3837f)
 

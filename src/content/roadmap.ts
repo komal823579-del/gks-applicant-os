@@ -84,7 +84,7 @@ export const ROADMAP: RoadmapStage[] = [
       { text: 'Compare the two tracks.', to: '/tracks' },
       { text: 'Shortlist universities and departments in the University Information files.', to: '/universities' },
       { text: 'Check each department’s language level and any extra requirements.', to: '/checklist#universities' },
-      { text: 'Embassy Track: choose up to three universities, at least one of them Type B (R-GKS: up to two Type B).' },
+      { text: 'Embassy Track: choose up to three universities, at least one of them Type B, which goes in Choice 1 on Form 1 (R-GKS: up to two Type B).' },
     ],
     info: [
       {

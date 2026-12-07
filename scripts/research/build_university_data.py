@@ -299,7 +299,24 @@ def degree_key(s, program):
 
 
 URL_RE = re.compile(r"^https?://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$")
-EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+# Contact details are not copied: they change often, and the guideline's
+# Appendix C and D list each university's GKS contacts. A remarks line that is
+# only a contact e-mail address is removed (and logged); a line that mixes an
+# address with other text stops the build for a manual decision.
+EMAIL_IN_TEXT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+EMAIL_LINE = re.compile(r"^\W*(?:e-?mail\s*[:\uff1a]?\s*)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\W*$", re.I)
+
+
+def remove_contact_emails(text, log, where):
+    kept = []
+    for line in text.split("\n"):
+        if EMAIL_IN_TEXT.search(line):
+            if not EMAIL_LINE.match(line):
+                sys.exit(f"{where}: a remarks line mixes an e-mail address with other text; decide by hand: {line!r}")
+            log("email-removed", f"{where}: contact e-mail address removed from the remarks")
+            continue
+        kept.append(line)
+    return "\n".join(kept).strip()
 URL_IN_TEXT = re.compile(r"(?:https?://|www\.)[^\s,;<>\"'()\[\]]+", re.I)
 BARE_DOMAIN = re.compile(r"^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?:/\S*)?$")
 
@@ -376,6 +393,9 @@ def main():
 
     def log(kind, msg):
         log_entries[kind].append(msg)
+
+    # Department rows whose phone or e-mail columns were not copied.
+    contacts_skipped = [0]
 
     problems = []
     departments = []
@@ -526,16 +546,12 @@ def main():
                 apply_urls = clean_urls(rec.get("applyUrl", ""), log, where)
                 if apply_urls:
                     d["applyUrls"] = apply_urls
-                if rec.get("phone"):
-                    d["phone"] = one_line(rec["phone"])
-                em = one_line(rec.get("email", ""))
-                if em:
-                    if EMAIL_RE.match(em):
-                        d["email"] = em
-                    else:
-                        log("email-dropped", f"{where}: '{em}' is not a single e-mail address")
+                if rec.get("phone") or rec.get("email"):
+                    contacts_skipped[0] += 1
             if rec.get("remarks"):
-                d["remarks"] = rec["remarks"]
+                remarks = remove_contact_emails(rec["remarks"], log, where)
+                if remarks:
+                    d["remarks"] = remarks
             departments.append(d)
             applicable_in_sheet[si].append(d)
 
@@ -620,6 +636,11 @@ def main():
         "normalised keys for filtering (field, region, TOPIK minimum, English share, start month)",
         "and records each correction below.",
         "",
+        "Contact details are not copied, because they change often and the guideline's Appendix C",
+        "and D list each university's GKS contacts: the phone and e-mail columns of",
+        f"{contacts_skipped[0]} University Track department rows are left out, and contact e-mail",
+        "addresses in remarks are removed (listed below).",
+        "",
     ]
     if problems:
         lines += ["## Sheets without a department table", ""] + [f"- {p}" for p in problems] + [""]
@@ -637,7 +658,7 @@ def main():
         "topik-none": "Language requirement without a TOPIK level",
         "url-fixed": "Web addresses corrected",
         "url-dropped": "Web addresses dropped",
-        "email-dropped": "E-mail values dropped",
+        "email-removed": "Contact e-mail addresses removed from remarks (contacts: guideline Appendix C and D)",
     }
     for kind, title in titles.items():
         items = log_entries.get(kind)

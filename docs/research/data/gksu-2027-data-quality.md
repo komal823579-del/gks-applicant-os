@@ -10,6 +10,11 @@ Every value shown in the app is the text the university published. The build onl
 normalised keys for filtering (field, region, TOPIK minimum, English share, start month)
 and records each correction below.
 
+Contact details are not copied, because they change often and the guideline's Appendix C
+and D list each university's GKS contacts: the phone and e-mail columns of
+114 University Track department rows are left out, and contact e-mail
+addresses in remarks are removed (listed below).
+
 ## Sheets without a department table
 
 - Sheet '대학 유형' in 1. 2027 GKS-U Available Departments(Pusan National Univ.).xlsx has no department table (not read as departments)
@@ -126,3 +131,48 @@ and records each correction below.
 ## Web addresses dropped (1)
 
 - Silla University (embassy) sheet 'Silla University' row 20: '미개설' has no web address
+
+## Contact e-mail addresses removed from remarks (contacts: guideline Appendix C and D) (42)
+
+- Chungnam National University (embassy) sheet '충남대학교' row 40: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 4: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 5: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 6: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 7: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 8: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 9: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 10: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 11: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 12: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 13: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 14: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 15: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 16: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 17: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 18: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 19: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 20: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 21: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 22: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 23: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 24: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 25: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 26: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 27: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 28: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 29: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 30: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 31: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 32: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 33: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 34: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 35: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 36: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 37: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 38: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 39: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 40: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 41: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 42: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 43: contact e-mail address removed from the remarks
+- Gyeongkuk National University (embassy) sheet 'Gyeongkuk National University' row 44: contact e-mail address removed from the remarks

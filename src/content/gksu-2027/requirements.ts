@@ -190,12 +190,12 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     type: 'application',
     title: 'Choosing universities (Embassy Track)',
     description:
-      'General and Overseas Koreans & Adoptees: up to 3 universities, at least one of them Type B. The same department may be chosen at different universities, but not two departments at one university. R-GKS: up to 2 Type B universities.',
+      'General and Overseas Koreans & Adoptees: up to 3 universities, at least one of them Type B; on Form 1, Choice 1 is for a Type B university. The same department may be chosen at different universities, but not two departments at one university. R-GKS: up to 2 Type B universities.',
     levels: ['bachelor'],
     tracks: ['embassy'],
-    sourceIds: ['S1', 'S5'],
-    reference: 'Guideline §I.4',
-    note: 'For R-GKS the guideline says that if a Type A university is entered, "that application will be excluded from evaluation". It does not say whether this means that one choice or the whole application.',
+    sourceIds: ['S1', 'S5', 'S7'],
+    reference: 'Guideline §I.4; Form 1',
+    note: 'The English guideline says the universities may be chosen "in any order of preference"; Form 1 reserves Choice 1 for a Type B university. For R-GKS the guideline says that if a Type A university is entered, "that application will be excluded from evaluation". It does not say whether this means that one choice or the whole application.',
   }),
   u({
     id: 'U-A04',
