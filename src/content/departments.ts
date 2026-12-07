@@ -2,9 +2,9 @@ import type { ProgrammeKey } from './universities'
 
 /**
  * Department entries of the 2027 University Information files (S6), as
- * published (scripts/research/build_university_data.py). Contact details are
- * not copied. The file is large, so it is loaded only when an explorer needs
- * it, and kept in memory afterwards.
+ * published (scripts/research/build_university_data.py). The file is large,
+ * so it is loaded only when an explorer needs it, and kept in memory
+ * afterwards.
  */
 
 export type EnglishShare = 'none' | 'partial' | 'full'
@@ -38,8 +38,12 @@ export interface DepartmentRecord {
   campus: string
   region: string
   urls?: string[]
-  /** Remarks, as published; contact e-mail addresses are removed at build time. */
+  /** Remarks, as published (they may hold a contact e-mail address). */
   remarks?: string
+  /** Office phone given for a University Track department, as published. */
+  phone?: string
+  /** Office e-mail given for a University Track department, as published. */
+  email?: string
   /** Departments that can be chosen from the second year; reference only. */
   secondYearOptions?: string[]
   secondYearNote?: string

@@ -1,0 +1,350 @@
+# Text of Appendix C and D of the 2027 GKS-U Application Guidelines (English, revised file "0914"), as extracted with pdftotext -layout from the official PDF (Study in Korea notice 4522). Kept so tests can check the contacts in src/content/gksu-2027/university-contacts.ts. Do not edit.
+Appendix C. Contacts of Universities Staff (Embassy Track)
+                                                                            Phone             Fax
+No.   Type          University                 Department                                                       Email
+                                                                              (Country code: 82)
+                                           International
+1      A     Ajou University                                            31-219-2170     31-219-2924   podo1125@ajou.ac.kr
+                                           Admission Office
+             Busan University of Foreign   International Affairs
+2      B                                                                51-509-6855     51-509-5340   20266825@bufs.ac.kr
+             Studies                       Team
+             Changwon National             Office of International
+3      B                                                                55-213-2633     55-213-2639   admission@changwon.ac.kr
+             University                    Affairs
+                                           International Affairs
+4      B     Cheongju University                                        43-299-7422     43-229-8944   korea@cju.ac.kr
+                                           Team
+             Chonnam National              Office of International
+5      B                                                                62-530-1277     62-530-1269   cnugks@jnu.ac.kr
+             University                    Affairs
+                                           International affairs
+6      B     Chosun University                                          62-230-6494     62-608-5229   sykim21@chosun.ac.kr
+                                           team
+                                           Office of International
+7      A     Chung-Ang University                                       2-820-6574      2-813-8069    leesunho123@cau.ac.kr
+                                           Affairs
+             Chungbuk National             Office of International
+8      B                                                                43-249-1867     43-268-2068   jk.oia@cbnu.ac.kr
+             University                    Affairs
+             Chungnam National             Office of International
+9      B                                                                42-821-8825     42-821-5125   okcnu@cnu.ac.kr
+             University                    Affairs
+
+10     B     Daegu Catholic University     International Dept.          53-859-4227            -      k1004sally@cu.ac.kr
+
+                                           Office of International
+11     B     Daegu University                                           53-850-5684     53-850-5699   cym2435@daegu.ac.kr
+                                           Affairs
+                                           Institute of International
+12     B     Daejeon University                                         42-280-2182     24-272-8533   nayeon@dju.kr
+                                           Affairs
+                                           Office of International
+13     B     Dong-A University                                          51-200-6442     51-200-6445   bk1016@dau.ac.kr
+                                           Affairs
+                                           Office of International
+14     A     Dongguk University                                         2-2260-3440            -      kgsp@dongguk.edu
+                                           Students
+                                           International Student
+15     A     Ewha Womans University                                     2-3277-6988     2-3277-7175   rachel.law@ewha.ac.kr
+                                           Affairs Team
+             Gyeongkuk National            Office of International
+16     B                                                                54-820-7102     54-820-7108   anukorea@gknu.ac.kr
+             University                    Affairs
+             Gyeongsang National           Office of International
+17     B                                                                55-772-0273            -      gnugks@gnu.ac.kr
+             University                    Affairs
+             HANBAT NATIONAL               Office of International      42-821-1397                   seon@hanbat.ac.kr
+18     B                                                                                42-821-1566
+             UNIVERSITY                    Affairs                      42-828-8656                   choe@hanbat.ac.kr
+             Hankuk University of          OfficeofInt’alAdmissions     2-2173-2065,
+19     A                                                                                2-2173-2877   Internationalhufs@hufs.ac.kr
+             Foreign Studies               &Management                  2569
+                                           Center for International
+20     B     Hannam University                                          42-629-7710     42-629-7779   cir@hnu.kr
+                                           Relations
+                                           International
+21     A     Hansung University            Admission Student            2-760-5590      2-760-4299    sjbaek@hansung.kr
+                                           Services center
+                                           Office of International
+22     A     Hanyang University                                         2-2220-2845     2-2220-1798   hmyoo01@hanyang.ac.kr
+                                           Admission
+
+
+
+                                                                                                                                 28
+                                                                           Phone             Fax
+No.   Type          University                 Department                                                       Email
+                                                                             (Country code: 82)
+                                           Office of International
+23     A     Hongik University                                         2-320-3222             -      yunjin.L@hongik.ac.kr
+                                           Affairs
+                                           InternationalCooperation
+24     B     Hoseo University                                          41-540-9522     41-540-9718   jihyekim@hoseo.edu
+                                           &StudentSupportTeam
+                                           International Service
+25     A     Incheon National University                               32-835-9571     32-835-0736   admission@inu.ac.kr
+                                           Center
+                                           Global Talent
+26     A     Inha University                                           32-860-8252     32-863-2930   bowon@inha.ac.kr
+                                           Recruitment Team
+                                           Office of International
+27     B     Inje University                                           55-320-3605            -      bertrum@inje.ac.kr
+                                           Affairs
+                                           Office of International
+28     B     Jeju National University                                  64-754-8244     64-702-0563   intl1@jejunu.ac.kr
+                                           Affairs
+             Jeonbuk National              Office of International
+29     B                                                               63-270-4757     63-270-2099   kgsp@jbnu.ac.kr
+             University                    Affairs
+             KangwonNationalUniversity     Office of International
+                                                                       33-250-7615            -      enter@kangwon.ac.kr
+             (ChuncheonCampus)             Affairs
+                                           InternationalStudent
+                                           SupportTeam,Planning
+             KangwonNationalUniversity
+30     B                                   &ResearchSupport            33-570-6228            -      ll22ya@kangwon.ac.kr
+             (Samcheok·DogyeCampus)
+                                           Division,Samcheok
+                                           Campus
+                                           DivisionofPlanning
+             KangwonNationalUniversity
+                                           Support,Gangneung           33-640-2778     33-640-1703   intl_gks@kangwon.ac.kr
+             (Gangneung·WonjuCampus)
+                                           Campus
+                                           International
+31     B     Keimyung University                                       53-580-6596     53-715-2015   dkyoon@kmu.ac.kr
+                                           Cooperation Team
+                                           Office of International
+32     B     Kongju National University                                41-850-0862     41-850-8158   gks_oia@kongju.ac.kr
+                                           Affairs
+                                           International Education
+33     B     Konyang University                                        42-730-5134     41-730-5383   ghkd137@konyang.ac.kr
+                                           Dept.
+                                           International Affairs
+34     A     Kookmin University                                        2-910-5835      2-910-5835    gksa@kookmin.ac.kr
+                                           Division
+             Korea National University     Office of International
+35     B                                                               43-841-5779     43-841-5824   seji@ut.ac.kr
+             of Transportation             Affairs
+                                           International Education
+36     A     Korea University                                          2-3290-5156     2-922-5820    admission@korea.ac.kr
+                                           Team
+             Korea University of
+                                           GEC Global
+37     B     Technology and Education                                  41-560-1022     41-560-2509   inter@koreatech.ac.kr
+                                           Education Team Dept.
+             (KOREATECH)
+                                           InstituteofInt'l Affairs&
+38     B     Kunsan National University                                63-469-4928     63-469-4135   ksnugks@kunsan.ac.kr
+                                           LanguageEducation
+                                                                       2-961-9286~7    2-961-2230    gks_adm@khu.ac.kr
+39     A     Kyung Hee University          Global Admission
+                                                                       31-201-3961~4   31-201-3969   ciss_gc@khu.ac.kr
+                                           School of Global
+40     A     Kyungdong University                                      31-869-9711     31-869-9719   leeki21b@kduniv.ac.kr
+                                           Convergence Studies
+             Kyungpook National            Office of International
+41     B                                                               53-950-2434     53-950-2419   gks2000@knu.ac.kr
+             University                    Affairs
+                                           The office of
+42     B     Kyungsung Univ ersity                                     51-663-4062     51-663-4069   ksb08@ks.ac.kr
+                                           International Programs
+
+
+
+                                                                                                                              29
+                                                                           Phone             Fax
+No.   Type           University                 Department                                                          Email
+                                                                             (Country code: 82)
+
+43     B     Kyungwoon University           International Dept.        54-479-1232               -       syeon@ikw.ac.kr
+
+                                            International
+44     B     Mokwon University                                         42-892-7134        42-829-7139    clem90@mokwon.ac.kr
+                                            Cooperation
+                                            Office of International                                      ksh27@mju.ac.kr,
+45     A     Myongji University                                        2-300-1513                -
+                                            Affairs                                                      yjh134679@mju.ac.kr
+                                            Office of International
+46     B     Pai Chai University                                       42-520-5243        70-4850-8306   intl@pcu.ac.kr
+                                            Affairs
+             Pohang University of
+                                                                       54-279-3626,                      postech-iuadmission
+47     A     Science and Technology         Admissions Office                             54-279-3725
+                                                                       3029                              @postech.ac.kr
+             (POSTECH)
+             Pukyong National               Office of International
+48     B                                                               51-629-6846        51-629-6910    gks-admission@pknu.ac.kr
+             University                     Affairs
+
+49     B     Pusan National University      PNU International          51-510-3856        51-510-3851    gksapply@pusan.ac.kr
+
+                                            One-Stop Service
+                                                                                                         sos@sejong.ac.kr
+50     A     Sejong University              Center (Enrollment         2-6935-2620               -
+                                                                                                         hssong@sejong.ac.kr
+                                            Management Team)
+
+51     B     Semyung University             International Affairs      43-649-1182        43-644-7177    intl@semyung.ac.kr
+
+
+52     A     Seokyeong University           GKS Office                 2-940-2958         2-940-2959     skugks@skuniv.ac.kr
+
+
+53     A     Seoul National University      Office of Admissions       2-880-2060         2-873-5021     snuadmit2@snu.ac.kr
+
+                                            International Student
+             Seoul National University of
+54     A                                    Support Team, Office       2-970-9206         2-970-9229     admission@seoultech.ac.kr
+             Science and Technology
+                                            of International Affairs
+                                            International Affairs
+55     B     Silla University                                          51-999-5516        51-999-5519    interpro2@silla.ac.kr
+                                            Team
+                                            Office of International
+56     A     Sogang University                                         2-705-8268, 8045   2-705-8060     applysogang@sogang.ac.kr
+                                            Affairs
+                                            OfficeofGlobal
+57     B     Soonchunhyang University                                  41-530-1307        41-530-1381    pes@sch.ac.kr
+                                            Education &Exchange
+                                            Office of International                                      boy@ssu.ac.kr,
+58     A     Soongsil University                                       2-820-0782, 0777          -
+                                            Affairs                                                      soog.chun@ssu.ac.kr
+                                            International Support
+59     B     Sun Moon University                                       41-530-2078        41-530-2075    istudent@sunmoon.ac.kr
+                                            Team
+             Sunchon National               Office of International
+60     B                                                               61-750-3147        61-750-3149    411024@scnu.ac.kr
+             University                     Affairs
+                                            Office of International
+61     A     Sungkyunkwan University                                   2-760-0016         2-760-0030     fore@skku.edu
+                                            Student Services
+             Sungshin Women's               International Affairs
+62     A                                                               2-920-7994                -       intadmission@sungshin.ac.kr
+             University                     and Services Team
+             The Catholic University of     Office of International
+63     A                                                               2-2164-4823        2-2164-4391    ksy7557@catholic.ac.kr
+             Korea                          Affairs
+                                            Office of International
+64     B     Tongmyong University                                      51-629-3018        51-629-3019    chaepari@tu.ac.kr
+                                            Affairs
+             Ulsan National Institute of
+                                            Undergraduate
+65     A     Science and Technology                                    52-217-1122        52-217-1129    iadm@unist.ac.kr
+                                            Admissions Team
+             (UNIST)
+
+
+                                                                                                                                     30
+                                                                               Phone             Fax
+ No.    Type            University                Department                                                         Email
+                                                                                 (Country code: 82)
+                                             Office of International
+ 66       A      University of Seoul                                       2-6490-6662     2-6490-6664     iice-under@uos.ac.kr
+                                             Affairs
+
+ 67       B      University of Ulsan         International Office          52-220-5957     52-224-2061     uouinternational@naver.com
+
+                                             Office of International
+ 68       B      Wonkwang University                                       63-850-5843     63-850-5753     bon5752@wku.ac.kr
+                                             Affairs
+                                             International Student
+ 69       B      Yeungnam University                                       53-810-7883     53-810-4702     yuiss@yu.ac.kr
+                                             Services Team
+
+ 70       A      Yonsei University           Office of Admissions          2-2123-4131            -        ysadms@yonsei.ac.kr
+
+
+
+
+Appendix D. Contacts of Universities Staff (University Track)
+     ○ UIC
+                                                                                 Phone             Fax
+No.     Degree           University               Department                                                          Email
+                                                                                   (Country code: 82)
+                                           International Admission
+ 1                   Ajou University                                         31-219-2170     31-219-2924     podo1125@ajou.ac.kr
+                                           Office
+                                           Office of International
+ 2                   Daegu University                                        53-850-5684     53-850-5699     cym2435@daegu.ac.kr
+                                           Affairs
+                                           Office of International
+ 3                   Dong-A University                                       51-200-6442     51-200-6445     bk1016@dau.ac.kr
+                                           Affairs
+                                           Office of International
+ 4                   Inje University                                         55-320-3605     55-333-5208     bertrum@inje.ac.kr
+                                           Affairs
+                     Keimyung              International Cooperation
+ 5                                                                           53-580-6596     53-715-2015     dkyoon@kmu.ac.kr
+                     University            Team
+       Bachelor’s
+ 6                   Konyang University    International Affairs             41-730-5134     41-730-5383     ghkd137@konyang.ac.kr
+
+                                           International Affairs
+ 7                   Kookmin University                                      2-910-5835      2-910-5830      gksa@kookmin.ac.kr
+                                           Division
+                     Korea University of
+                     Technology and        GEC Global Education
+ 8                                                                           41-560-1022     41-560-2509     inter@koreatech.ac.kr
+                     Education             Team Dept.
+                     (KOREATECH)
+                     Sungshin Women's      Office of International
+ 9                                                                           2-920-7994               -      intadmission@sungshin.ac.kr
+                     University            Affairs and Services
+                     Yeungnam              International Student
+10                                                                           53-810-7883     53-810-4702     yuiss@yu.ac.kr
+                     University            Academic Affairs Team
+                     Dong-Eui Institute    Office of Global
+11                                                                           51-860-3183     51-860-3344     yebhin@dit.ac.kr
+                     of Technology         Cooperation
+                     Kyungbok
+12     Associate                           Dept of International Affairs     31-570-9884              -      ischung@kbu.ac.kr
+                     University
+                                           Office of International
+13                   Osan University                                         31-371-7423     31-371-7422     kth@osan.ac.kr
+                                           Affairs
+
+
+
+
+                                                                                                                                      31
+    ○ Associate Degree
+                                                                              Phone             Fax
+No.               University                     Department                                                       Email
+                                                                                (Country code: 82)
+      Busan Institute of Science and
+1                                         International Dept.             51-330-7009      51-330-7349   9225@go.bist.ac.kr
+      Technology
+
+                                          Office of International
+2     Cheju Halla University                                              64-741-6751      64-741-7434   oia@chu.ac.kr
+                                          Affairs
+                                          Office of Global
+3     Dong-Eui Institute of Technology                                    51-860-3183      51-860-3344   yebhin@dit.ac.kr
+                                          Cooperation
+                                          Office of International
+4     Induk University                                                    2-950-7196              -      yojhkim@induk.ac.kr
+                                          Affairs
+                                                                                                         sij781112@pro.ac.kr
+                                          Office of International
+5     Korea University of Media Arts                                      42-850-9142~44   42-850-9149   jwryu@pro.ac.kr
+                                          Affairs
+                                                                                                         qjatlr0206@pro.ac.kr
+
+6     Kyungbok University                 Dept of International Affairs   31-570-9884             -      ischung@kbu.ac.kr
+
+
+7     Kyung-In Women's University         Global Education Team           32-540-0402      32-546-9739   avande2000@kiwu.ac.kr
+
+      Kyungnam College of Information &   Office of International
+8                                                                         51-320-1291      51-328-9551   songhy@kit.ac.kr
+      Technology                          Affairs
+
+9     Yeungnam University College         International Affairs           53-650-9521      53-621-9847   yjb@ync.ac.kr
+
+
+
+
+                                                                                                                                 32
+Appendix E. 2027 GKS-U APPLICATION FAQS

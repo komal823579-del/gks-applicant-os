@@ -11,7 +11,7 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 | Sources that could not be read | 4: the Embassy of the ROK in India site, immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
 | Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
-| Contact details in the official data files | Not copied: 42 contact e-mail addresses in remarks, 114 phone/e-mail entries (§5) |
+| Contact details | Shown as published: university contacts from guideline Appendix C and D, department phones and e-mails from the university files (the owner asked on 7 Dec 2026 for every contact to be shown) |
 | Errors found in the earlier build of this app | 6, fixed in M3 (§6) |
 | Content withheld until verified | 11 items ([E §3](E-content-plan.md#3-withheld-or-labelled-content)) |
 
@@ -117,8 +117,7 @@ All are logged with file, sheet and row in [`data/gksu-2027-data-quality.md`](da
 | Not a web address ("미개설", not yet opened) | 1 | Dropped |
 | Footnote rows (Kyung Hee English Track) | 2 | Kept as a university note |
 | Sheets without a department table (Pusan National University) | 2 | Not read as departments (see C18) |
-| Contact e-mail addresses in remarks (Gyeongkuk, Chungnam) | 42 rows | Removed, each logged: contacts are not copied (guideline Appendix C and D list them) |
-| Phone and e-mail columns of University Track departments | 114 rows | Not copied, for the same reason |
+| E-mail address cut short (".ac.k", Gyeongkuk) | 1 | Completed as ".ac.kr" from the university's other addresses, logged |
 
 ## 6. Errors in the earlier build of this app (main branch, commit 9b3837f)
 
