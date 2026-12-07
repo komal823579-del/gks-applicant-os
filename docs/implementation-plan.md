@@ -120,7 +120,8 @@ Stored only in the browser (schema v2, migrated from v1): chosen stage, programm
 
 ## 10. Deployment
 
-- `main` holds the released app. A GitHub Actions workflow runs all checks on every push and publishes `main` to **GitHub Pages** (free for this public repository). One-time step for the owner: repository Settings → Pages → Source: "GitHub Actions".
+- `main` holds the released app. A GitHub Actions workflow runs all checks on every push and publishes `main` to **GitHub Pages**. One-time step for the owner: repository Settings → Pages → Source: "GitHub Actions".
+- Correction (7 Dec 2026): this plan first said Pages is free "for this public repository", but the repository is **private**. On GitHub's free plan, Pages needs a public repository; a private one needs a paid plan. The owner decides before M5: make the repository public, use a paid plan, or host on Netlify, Vercel or Cloudflare Pages (all can deploy from a private repository).
 - `netlify.toml` and `vercel.json` stay, so the repository can also be imported into Netlify or Vercel without changes.
 - The build works under a sub-path (`/gks-applicant-os/`) for GitHub Pages and at the root elsewhere.
 

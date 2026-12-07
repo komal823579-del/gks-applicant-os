@@ -7,10 +7,11 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 | Check | Result |
 | --- | --- |
 | Conflicts between sources found | 26, all resolved or labelled (§1) |
-| Questions no official source answers | 10 (§2) |
+| Questions no official source answers | 12 (§2; Q11 and Q12 added in M4b) |
 | Sources that could not be read | 4: the Embassy of the ROK in India site, immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
 | Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
+| Contact details in the official data files | Not copied: 42 contact e-mail addresses in remarks, 114 phone/e-mail entries (§5) |
 | Errors found in the earlier build of this app | 6, fixed in M3 (§6) |
 | Content withheld until verified | 11 items ([E §3](E-content-plan.md#3-withheld-or-labelled-content)) |
 
