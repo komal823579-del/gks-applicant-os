@@ -291,3 +291,64 @@ export function departmentsOf(list: DepartmentRecord[], universityId: string): P
 export function departmentAnchor(d: Pick<DepartmentRecord, 'id'>): string {
   return `dept-${d.id}`
 }
+
+const URL_USE = new WeakMap<DepartmentRecord[], Map<string, number>>()
+
+/** How many department entries give each web address; an address given for many is a general page. */
+export function urlUseCounts(list: DepartmentRecord[]): ReadonlyMap<string, number> {
+  let counts = URL_USE.get(list)
+  if (!counts) {
+    counts = new Map()
+    for (const d of list) for (const url of new Set(d.urls ?? [])) counts.set(url, (counts.get(url) ?? 0) + 1)
+    URL_USE.set(list, counts)
+  }
+  return counts
+}
+
+/** "26 Embassy Track departments · 1 UIC department", from the counts in the universities file. */
+export function departmentCountText(u: UniversityRecord): string {
+  const parts: string[] = []
+  const add = (n: number | undefined, label: string) => {
+    if (n) parts.push(`${n} ${label} department${n === 1 ? '' : 's'}`)
+  }
+  add(u.departmentCounts.embassy, 'Embassy Track')
+  add(u.departmentCounts.uic, 'UIC')
+  add(u.departmentCounts.associate, 'Associate Degree')
+  return parts.join(' · ')
+}
+
+// ------------------------------------------------------------- display
+
+/** A web address as text: without the scheme, shortened when very long. */
+export function shortUrl(url: string): string {
+  const text = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  return text.length > 64 ? `${text.slice(0, 61)}…` : text
+}
+
+/** The programme a department is listed under, e.g. "Embassy Track · Type B". */
+export function departmentProgrammeLabel(d: DepartmentRecord): string {
+  const u = getUniversity(d.uni)
+  if (d.program === 'embassy') return u?.embassyType ? `Embassy Track · Type ${u.embassyType}` : 'Embassy Track'
+  if (d.program === 'uic') return d.degree === 'associate' ? 'University Track · UIC (associate degree)' : 'University Track · UIC (bachelor’s)'
+  return 'University Track · Associate Degree'
+}
+
+/** "4" → "4 years"; "4 or 5(Architecture)" → "4 or 5 years (Architecture)". */
+export function formatYears(years: string): string {
+  const m = /^(.*?)\s*\((.+)\)$/.exec(years.trim())
+  return m ? `${m[1]} years (${m[2]})` : `${years} years`
+}
+
+export function regionsText(u: UniversityRecord): string {
+  return u.regions.map((r) => REGION_LABELS[r] ?? r).join(', ')
+}
+
+/** Campus names as published, without spelling variants of the same campus ("Gyeonggi/ Namyangju" and "Gyeonggi / Namyangju"). */
+export function campusList(u: UniversityRecord): string[] {
+  const seen = new Map<string, string>()
+  for (const c of u.campuses) {
+    const key = c.replace(/\s+/g, '').toLowerCase()
+    if (!seen.has(key)) seen.set(key, c.replace(/\s*\/\s*/g, ' / '))
+  }
+  return [...seen.values()]
+}

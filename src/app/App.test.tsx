@@ -183,6 +183,69 @@ describe('Document Guide (PRD §6.8)', () => {
   })
 })
 
+describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)', () => {
+  it('goes Home → University Explorer → filter → profile → department → official source', async () => {
+    const user = userEvent.setup()
+    await renderAt('/')
+    await user.click(screen.getAllByRole('link', { name: /University Explorer/ })[0])
+    await findPage('University Explorer')
+    expect(screen.getByRole('status')).toHaveTextContent('All 80 institutions')
+
+    await user.selectOptions(screen.getByLabelText('Programme'), 'uic')
+    expect(screen.getByText('13 of 80 institutions')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Find a university'), 'ajou')
+    await user.click(screen.getByRole('link', { name: /Ajou University/ }))
+    await findPage('Ajou University')
+
+    // GKS office contacts: Appendix C (Embassy Track) and the University Track plan.
+    const contacts = screen.getByRole('heading', { name: 'GKS office contacts' }).closest('section')!
+    expect(within(contacts).getByRole('link', { name: 'admission@ajou.ac.kr' })).toHaveAttribute('href', 'mailto:admission@ajou.ac.kr')
+    expect(within(contacts).getAllByRole('link', { name: /^\+82-31-219-/ }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'UIC places' })).toBeInTheDocument()
+
+    // Departments load on demand; each opens to its details and official web address.
+    const departments = screen.getByRole('heading', { name: 'Departments' }).closest('section')!
+    const ai = await within(departments).findByText('School of AI and Computer Engineering', undefined, { timeout: 5000 })
+    await user.click(ai)
+    const item = ai.closest('details')!
+    expect(item).toHaveAttribute('id', 'dept-ajou-u1-3')
+    expect(within(item).getByText('TOPIK 3 or above')).toBeInTheDocument()
+    expect(within(item).getByRole('link', { name: /software\.ajou\.ac\.kr/ })).toHaveAttribute('href', 'https://software.ajou.ac.kr/e_main.php')
+    expect(within(item).getByRole('link', { name: '+82-31-219-2170' })).toHaveAttribute('href', 'tel:+82312192170')
+  }, JOURNEY_TIMEOUT)
+
+  it('opens a department named in the address', async () => {
+    await renderAt('/universities/ajou#dept-ajou-u1-3')
+    await waitFor(() => expect(document.getElementById('dept-ajou-u1-3')).toHaveAttribute('open'), { timeout: 5000 })
+  })
+
+  it('shows a helpful page for an unknown university', async () => {
+    await renderAt('/universities/no-such-university')
+    expect(h1()).toHaveTextContent('University not found')
+    expect(screen.getByRole('link', { name: 'Open the University Explorer' })).toBeInTheDocument()
+  })
+
+  it('finds departments by name, says so when none is listed, and keeps filters in the address', async () => {
+    const user = userEvent.setup()
+    const { router } = await renderAt('/departments?topik=3')
+    await screen.findByText(/of 3,089 departments/, undefined, { timeout: 5000 })
+    expect(screen.getByLabelText('TOPIK requirement')).toHaveValue('3')
+    await user.type(screen.getByLabelText('Department or major'), 'nursing')
+    await waitFor(() => expect(router.state.location.search).toContain('q=nursing'))
+    expect(screen.getAllByText('Nursing').length).toBeGreaterThan(0)
+    await user.clear(screen.getByLabelText('Department or major'))
+    await user.type(screen.getByLabelText('Department or major'), 'zzqx')
+    expect(await screen.findByText('No listed department matches')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Clear search and filters' }))
+    expect(await screen.findByText('All 3,089 departments')).toBeInTheDocument()
+  }, JOURNEY_TIMEOUT)
+
+  it('links each university GKS office on the Contacts page to its profile', async () => {
+    await renderAt('/contacts')
+    expect(screen.getAllByRole('link', { name: 'University profile, departments and links' }).length).toBeGreaterThan(0)
+  })
+})
+
 describe('Eligibility Guide (PRD §6.3)', () => {
   async function answerAll(user: ReturnType<typeof userEvent.setup>) {
     const group = (name: string | RegExp) => screen.getByRole('group', { name })

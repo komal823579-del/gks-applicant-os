@@ -64,8 +64,11 @@ export const NAV_SECTIONS: NavSection[] = [
     label: 'Universities',
     icon: 'school',
     to: '/universities',
-    intro: '',
-    pages: [],
+    intro: 'Universities and departments in the official 2027 University Information files.',
+    pages: [
+      { to: '/universities', title: 'University Explorer', description: 'All 80 institutions: programmes, websites, GKS contacts and departments.', icon: 'school' },
+      { to: '/departments', title: 'Department Explorer', description: 'Search 3,089 departments by name, field, region, language and TOPIK.', icon: 'search' },
+    ],
   },
   {
     id: 'more',
@@ -88,7 +91,7 @@ export const VISIBLE_SECTIONS = NAV_SECTIONS.filter((s) => s.id === 'home' || s.
 const PAGE_PATHS = new Set(VISIBLE_SECTIONS.flatMap((s) => [s.to, ...s.pages.map((p) => p.to)]))
 
 /** Pages with one detail page per entry, e.g. /documents/form-1. */
-const DETAIL_PARENTS = ['/documents']
+const DETAIL_PARENTS = ['/documents', '/universities']
 
 /** True when the app has a page at this route (ignores ?queries and #fragments). */
 export function isAvailable(to: string): boolean {
@@ -110,6 +113,8 @@ export function sectionFor(pathname: string): SectionId {
 /** Page titles for document.title. */
 export function titleFor(pathname: string): string | undefined {
   if (pathname === '/') return undefined
+  const exact = NAV_SECTIONS.flatMap((s) => s.pages).find((p) => p.to === pathname)
+  if (exact) return exact.title
   for (const s of NAV_SECTIONS) {
     if (pathname === s.to) return s.label
     const page = s.pages.find((p) => pathname === p.to || pathname.startsWith(`${p.to}/`))

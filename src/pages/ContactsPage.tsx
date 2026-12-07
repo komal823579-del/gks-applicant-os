@@ -4,7 +4,7 @@ import { isAvailable } from '../app/nav'
 import { OfficeCard, UniversityContactBlock } from '../components/contacts'
 import { NextStep, PageIndex } from '../components/NextStep'
 import { CheckedOn, Sources, TrustBadge } from '../components/trust'
-import { Callout, Card, PageHeader, SectionTitle } from '../components/ui'
+import { Callout, Card, PageHeader, SearchField, SectionTitle } from '../components/ui'
 import { CONTACTS_CHECKED, EMBASSY_INDIA, KEC_INDIA, NIIED_CONTACT } from '../content/contacts'
 import { CONTACT_LIST_LABELS, UNIVERSITY_CONTACTS_2027, type ContactList, type UniversityContact } from '../content/gksu-2027/university-contacts'
 import { getUniversity } from '../content/universities'
@@ -119,18 +119,9 @@ export function ContactsPage() {
             university’s page.
           </p>
           <Sources ids={['S1', 'S5']} />
-          <label htmlFor="contact-search" className="mt-4 block text-sm font-medium text-slate-800">
-            Find a university
-          </label>
-          <input
-            id="contact-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Name in English or Korean"
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
-            autoComplete="off"
-          />
+          <div className="mt-4">
+            <SearchField id="contact-search" label="Find a university" value={query} onChange={setQuery} placeholder="Name in English or Korean" />
+          </div>
           <p className="mt-2 text-sm text-slate-600" role="status">
             {tokens.length === 0 ? `${found} entries in three lists.` : found === 0 ? 'No university matches your search.' : `${found} matching entries.`}
           </p>

@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { isAvailable } from '../app/nav'
 import { EventStatusBadge, EventTime } from '../components/EventTime'
+import { PlanDetails } from '../components/explorer'
 import { Icon } from '../components/Icon'
 import { NextStep, PageIndex } from '../components/NextStep'
 import { CheckedOn, FactList, NotVerifiedNotice, Sources, TrustBadge, VerificationBadge, YearBadge } from '../components/trust'
-import { Badge, Callout, Card, ExternalLink, KeyValue, PageHeader, SectionTitle, Segmented } from '../components/ui'
+import { Badge, Callout, Card, ExternalLink, PageHeader, SectionTitle, Segmented } from '../components/ui'
 import { cx } from '../components/cx'
 import { LAST_VERIFIED } from '../content/config'
 import { KEC_INDIA } from '../content/contacts'
@@ -124,19 +126,12 @@ function PlanList({ programme }: { programme: UniversityTrackProgramme }) {
                 <Icon name="chevronDown" className="h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180" />
               </summary>
               <div className="mt-2">
-                <KeyValue
-                  rows={[
-                    { label: 'Call announced', value: p.announced },
-                    { label: 'Application period', value: p.applicationPeriod },
-                    { label: 'How to apply', value: p.method },
-                    ...(p.extraDocuments ? [{ label: 'Extra documents', value: p.extraDocuments }] : []),
-                    { label: 'Document review', value: p.documentReview },
-                    { label: 'Interview', value: p.interview },
-                    { label: '1st-round results', value: p.results },
-                    { label: 'Results given by', value: p.resultMethod },
-                    ...(p.remarks ? [{ label: 'Remarks', value: p.remarks }] : []),
-                  ]}
-                />
+                <PlanDetails plan={p} />
+                {isAvailable(`/universities/${p.universityId}`) && (
+                  <Link to={`/universities/${p.universityId}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-brand-700 hover:underline">
+                    University profile and departments
+                  </Link>
+                )}
               </div>
             </details>
           </li>

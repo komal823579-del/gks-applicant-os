@@ -406,6 +406,15 @@ def main():
                 xlsx_files.append(os.path.join(dp, f))
     xlsx_files.sort()
 
+    # The overview PDF in each university folder is a source file too.
+    for dp, _, fn in os.walk(src):
+        for f in fn:
+            rel = os.path.relpath(os.path.join(dp, f), src)
+            top = rel.split(os.sep)[0]
+            folder = os.path.basename(dp)
+            if f.lower().endswith(".pdf") and folder in by_folder and top + ".zip" in SOURCE_ZIPS:
+                uni_files[by_folder[folder]].add((top + ".zip", os.path.relpath(os.path.join(dp, f), os.path.join(src, top)).replace(os.sep, "/")))
+
     for path in xlsx_files:
         rel = os.path.relpath(path, src)
         folder = os.path.basename(os.path.dirname(path))

@@ -3,6 +3,8 @@ import { DOCUMENT_GROUPS, DOCUMENT_GUIDE_SECTIONS, GKSU_2027_DOCUMENTS } from '.
 import { GKS_101 } from '../content/guides/gks101'
 import { ROADMAP } from '../content/roadmap'
 import { SOURCES } from '../content/sources'
+import { UNIVERSITIES } from '../content/universities'
+import { DEPARTMENT_PROGRAMMES, ENGLISH_FILTERS, FIELD_IDS, REGION_IDS, TOPIK_FILTERS, UNIVERSITY_PROGRAMMES } from '../domain/explorer'
 
 /** Every route the Phase 1 plan defines (docs/implementation-plan.md §5). */
 export const PLANNED_ROUTES = new Set([
@@ -44,13 +46,24 @@ const ANCHORS: Record<string, Set<string>> = {
 }
 
 /** Query parameters a page understands, with the values it accepts. */
+const UNIVERSITY_IDS = new Set(UNIVERSITIES.map((u) => u.id))
 const QUERIES: Record<string, Record<string, Set<string>>> = {
   '/checklist': { stage: new Set(ROADMAP.map((s) => s.id)) },
+  '/universities': { programme: new Set(UNIVERSITY_PROGRAMMES), region: new Set(REGION_IDS) },
+  '/departments': {
+    programme: new Set(DEPARTMENT_PROGRAMMES),
+    field: new Set(FIELD_IDS),
+    region: new Set(REGION_IDS),
+    english: new Set(ENGLISH_FILTERS),
+    topik: new Set(TOPIK_FILTERS),
+    uni: UNIVERSITY_IDS,
+  },
 }
 
 /** Detail pages: the parent path and the ids that exist under it. */
 const DETAILS: Record<string, Set<string>> = {
   '/documents': new Set(GKSU_2027_DOCUMENTS.map((d) => d.id)),
+  '/universities': UNIVERSITY_IDS,
 }
 
 /**
