@@ -4,13 +4,26 @@ import { InstallCard } from '../components/InstallCard'
 import { Button, Callout, Card, PageHeader, SectionTitle } from '../components/ui'
 import { getStage } from '../content/stages'
 import { useAppData } from '../storage/hooks'
-import { MAX_IMPORT_BYTES, parseImportFile, toExportFile } from '../storage/schema'
+import { MAX_IMPORT_BYTES, parseImportFile, toExportFile, type AppData } from '../storage/schema'
 import { getStore } from '../storage/store'
 
 const PROGRAM_LABELS = { 'gks-u': 'Undergraduate (GKS-U)', 'gks-g': 'Graduate (GKS-G)' } as const
 const LEVEL_LABELS = { associate: 'Associate degree', bachelor: 'Bachelor’s degree', master: 'Master’s degree', doctoral: 'Doctoral degree' } as const
 const COUNTRY_LABELS = { IN: 'India', other: 'Another country' } as const
 const TRACK_LABELS = { embassy: 'Embassy Track', university: 'University Track', undecided: 'Not decided' } as const
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+
+/** Counts of the drafts, notes and expense lines saved, without showing their text. */
+function typedSummary(data: AppData): string {
+  const parts = [
+    [Object.keys(data.writing).length, 'writing section', 'writing sections'],
+    [Object.keys(data.interview.notes).length, 'interview note', 'interview notes'],
+    [Object.keys(data.expenses.lines).length, 'expense line', 'expense lines'],
+  ] as const
+  const filled = parts.filter(([n]) => n > 0).map(([n, one, many]) => plural(n, one, many))
+  return filled.length ? filled.join(', ') : 'Nothing yet'
+}
 
 export function SettingsPage() {
   const data = useAppData()
@@ -92,10 +105,15 @@ export function SettingsPage() {
                 : `Checklist ${Object.keys(data.checklist).length}, documents ${Object.keys(data.documents).length}, roadmap stages ${Object.keys(data.roadmap).length}`}
             </dd>
           </div>
+          <div className="grid gap-1 py-2 sm:grid-cols-[12rem_1fr]">
+            <dt className="text-slate-500">What you typed</dt>
+            <dd className="text-slate-900">{typedSummary(data)}</dd>
+          </div>
         </dl>
         <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
           <li>Nothing is sent to a server. The app has no account, no analytics and no advertising.</li>
           <li>Answers to the Eligibility Guide, such as your date of birth and grades, are never saved: they disappear when you leave that page.</li>
+          <li>Your writing drafts, interview notes and expense estimates stay in this browser too. They are included in a backup file, so keep backups somewhere private.</li>
           <li>Do not type passwords, passport numbers or other sensitive details into the app. It never asks for them, and it has no place to upload documents.</li>
           <li>Clearing your browser’s data also deletes what the app saved. Download a backup if you switch devices.</li>
           <li>The app does not use artificial intelligence. If a later version ever processes personal information with AI, it will say so clearly first.</li>

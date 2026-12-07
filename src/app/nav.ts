@@ -45,6 +45,9 @@ export const NAV_SECTIONS: NavSection[] = [
       { to: '/eligibility', title: 'Eligibility Guide', description: 'Compare your situation with the published rules.', icon: 'checkCircle' },
       { to: '/tracks', title: 'Embassy vs University Track', description: 'How the two ways to apply differ.', icon: 'scale' },
       { to: '/timeline', title: 'Timeline', description: 'Official dates in Korea time and your own, with past years as history.', icon: 'calendar' },
+      { to: '/apply', title: 'Application guide', description: 'How applying works, step by step: the official rule and our advice, kept apart.', icon: 'map' },
+      { to: '/after-selection', title: 'After selection', description: 'What selected scholars must do: final choice, documents, invitation letter, visa.', icon: 'check' },
+      { to: '/arrival', title: 'Korea arrival', description: 'Official steps after landing (registration, insurance, emergency numbers) and practical tips.', icon: 'plane' },
     ],
   },
   {
@@ -57,6 +60,9 @@ export const NAV_SECTIONS: NavSection[] = [
       { to: '/roadmap', title: 'Roadmap', description: 'Ten stages from understanding GKS to arriving in Korea, and what comes next for you.', icon: 'route' },
       { to: '/checklist', title: 'Master Checklist', description: 'Everything to prepare, marked Required, Conditional or Needs verification.', icon: 'clipboard' },
       { to: '/documents', title: 'Document Guide', description: 'Each document: who issues it, original or copy, translation and apostille.', icon: 'doc' },
+      { to: '/writing', title: 'Writing workspace', description: 'Draft your Personal Statement and Study Plan under the official form headings.', icon: 'pen' },
+      { to: '/interview', title: 'Interview preparation', description: 'What the guideline says about interviews, practice questions and your notes.', icon: 'mic' },
+      { to: '/expenses', title: 'Expense planner', description: 'Costs before and after selection, what GKS covers, and your own estimates.', icon: 'wallet' },
     ],
   },
   {
@@ -78,6 +84,7 @@ export const NAV_SECTIONS: NavSection[] = [
     intro: 'Contacts, sources, your data and information about this app.',
     pages: [
       { to: '/contacts', title: 'Contacts', description: 'KEC India, the embassy, NIIED and every university’s GKS office.', icon: 'phone' },
+      { to: '/updates', title: 'Official updates', description: 'Dated official notices that matter to applicants, entered by hand.', icon: 'bell' },
       { to: '/sources', title: 'Source library', description: 'Every official source used, with links and the date checked.', icon: 'link' },
       { to: '/settings', title: 'Your data and privacy', description: 'What is stored on this device; export, import or delete it.', icon: 'shield' },
       { to: '/about', title: 'About this app', description: 'Who made it, how information is checked, and how to report a problem.', icon: 'info' },

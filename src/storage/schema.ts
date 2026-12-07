@@ -2,9 +2,11 @@ import type { LevelId, ProgramId, TrackId } from '../content/model'
 import type { StageId } from '../content/stages'
 
 /**
- * Everything the app stores on the device (PRD §10.5, §12). Only choices and
- * progress: no names, dates of birth, grades, passport numbers or document
- * contents. Eligibility answers are never stored.
+ * Everything the app stores on the device (PRD §10.5, §12): choices and
+ * progress, plus what the user types into the Writing workspace, the
+ * Interview notes and the Expense planner. The app never asks for names,
+ * dates of birth, grades or passport numbers, and eligibility answers are
+ * never stored. Nothing leaves the device unless the user exports it.
  *
  * Version 2 replaces version 1 (the earlier build). Data from version 1 is
  * migrated when it is read or imported.
@@ -12,7 +14,17 @@ import type { StageId } from '../content/stages'
 export const SCHEMA_VERSION = 2
 export const STORAGE_KEY = 'gks-applicant-os:data'
 export const EXPORT_APP_ID = 'gks-applicant-os'
-export const MAX_IMPORT_BYTES = 1_000_000
+export const MAX_IMPORT_BYTES = 2_000_000
+/** Longest text kept for one writing section (about 3,000 words). */
+export const MAX_DRAFT_CHARS = 20_000
+/** Longest text kept for one interview note. */
+export const MAX_NOTE_CHARS = 4_000
+/** Longest label of an expense line the user adds. */
+export const MAX_LABEL_CHARS = 80
+/** Most entries kept in each of writing, interview notes and expense lines. */
+export const MAX_ENTRIES = 60
+/** Largest amount accepted in the Expense planner. */
+export const MAX_AMOUNT = 1_000_000_000
 
 export type CountryChoice = 'IN' | 'other'
 
@@ -23,6 +35,33 @@ export interface Profile {
   level: LevelId | null
   track: TrackId | 'undecided'
   country: CountryChoice | null
+}
+
+/** Currencies the Expense planner offers for the user's own estimates. */
+export type Currency = 'INR' | 'KRW' | 'USD'
+export const CURRENCIES: Currency[] = ['INR', 'KRW', 'USD']
+
+/** One line of the user's budget. Amounts are the user's own estimates. */
+export interface ExpenseLine {
+  /** The user's name for a line they added ("custom-…" ids); planner categories use their own title. */
+  label?: string
+  /** The user's estimate in the chosen currency; null until entered. */
+  amount: number | null
+  /** The user marked the line as not needed. */
+  skip?: true
+}
+
+export interface ExpensePlan {
+  currency: Currency
+  /** By planner category id, or "custom-…" for lines the user added. */
+  lines: Record<string, ExpenseLine>
+}
+
+export interface InterviewNotes {
+  /** The user's notes, by practice question id. */
+  notes: Record<string, string>
+  /** Practice questions the user marked as practised. */
+  practised: Record<string, true>
 }
 
 /** Progress of a checklist item or document. 'todo' is never stored. */
@@ -37,6 +76,10 @@ export interface AppData {
   roadmap: Record<string, true>
   /** Document preparation statuses, by document id. */
   documents: Record<string, ProgressStatus>
+  /** Writing workspace drafts (Personal Statement, Study Plan), by section id. */
+  writing: Record<string, string>
+  interview: InterviewNotes
+  expenses: ExpensePlan
   ui: {
     installHintDismissed: boolean
     lastSeenContentVersion: string | null
@@ -51,6 +94,9 @@ export function defaultData(): AppData {
     checklist: {},
     roadmap: {},
     documents: {},
+    writing: {},
+    interview: { notes: {}, practised: {} },
+    expenses: { currency: 'INR', lines: {} },
     ui: { installHintDismissed: false, lastSeenContentVersion: null },
     updatedAt: null,
   }
@@ -88,6 +134,50 @@ function parseStatuses(raw: unknown): Record<string, ProgressStatus> {
     if (ID_PATTERN.test(k) && status && status !== 'todo') out[k] = status
   }
   return out
+}
+
+/** Text entries by id: unknown ids and non-text values are dropped, long texts are cut to `max`. */
+function parseTexts(raw: unknown, max: number): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!isRecord(raw)) return out
+  for (const [k, v] of Object.entries(raw)) {
+    if (Object.keys(out).length >= MAX_ENTRIES) break
+    if (ID_PATTERN.test(k) && typeof v === 'string' && v.trim() !== '') out[k] = v.slice(0, max)
+  }
+  return out
+}
+
+function parseFlags(raw: unknown): Record<string, true> {
+  const out: Record<string, true> = {}
+  if (!isRecord(raw)) return out
+  for (const [k, v] of Object.entries(raw)) {
+    if (Object.keys(out).length >= MAX_ENTRIES * 2) break
+    if (v === true && ID_PATTERN.test(k)) out[k] = true
+  }
+  return out
+}
+
+/** An amount the user typed: a finite number from 0 to MAX_AMOUNT, or null. */
+export function validAmount(v: unknown): number | null {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= MAX_AMOUNT ? v : null
+}
+
+function parseExpenses(raw: unknown): ExpensePlan {
+  const plan: ExpensePlan = { currency: 'INR', lines: {} }
+  if (!isRecord(raw)) return plan
+  plan.currency = oneOf(raw.currency, CURRENCIES) ?? 'INR'
+  if (!isRecord(raw.lines)) return plan
+  for (const [k, v] of Object.entries(raw.lines)) {
+    if (Object.keys(plan.lines).length >= MAX_ENTRIES) break
+    if (!ID_PATTERN.test(k) || !isRecord(v)) continue
+    const line: ExpenseLine = { amount: validAmount(v.amount) }
+    if (typeof v.label === 'string' && v.label.trim() !== '') line.label = v.label.trim().slice(0, MAX_LABEL_CHARS)
+    if (v.skip === true) line.skip = true
+    // A line the user added needs a name; an empty planner line is not worth keeping.
+    if (k.startsWith('custom-') ? line.label === undefined : line.amount === null && !line.skip) continue
+    plan.lines[k] = line
+  }
+  return plan
 }
 
 /** Brings data written by an older version to the current shape, before it is validated. */
@@ -129,6 +219,12 @@ export function parseAppData(input: unknown): AppData {
       if (v === true && ID_PATTERN.test(k)) data.roadmap[k] = true
     }
   }
+
+  data.writing = parseTexts(raw.writing, MAX_DRAFT_CHARS)
+  if (isRecord(raw.interview)) {
+    data.interview = { notes: parseTexts(raw.interview.notes, MAX_NOTE_CHARS), practised: parseFlags(raw.interview.practised) }
+  }
+  data.expenses = parseExpenses(raw.expenses)
 
   if (isRecord(raw.ui)) {
     data.ui.installHintDismissed = raw.ui.installHintDismissed === true

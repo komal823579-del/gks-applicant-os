@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createMemoryStore } from './kv'
-import { STORAGE_KEY, defaultData, parseAppData, parseImportFile, toExportFile } from './schema'
+import { MAX_DRAFT_CHARS, MAX_ENTRIES, STORAGE_KEY, defaultData, parseAppData, parseImportFile, toExportFile } from './schema'
 import { AppStore } from './store'
 
 describe('parseAppData', () => {
@@ -109,5 +109,65 @@ describe('AppStore', () => {
     store.reset()
     expect(store.getSnapshot()).toEqual(defaultData())
     expect(kv.get(STORAGE_KEY)).toBeNull()
+  })
+})
+
+describe('writing, interview and expenses', () => {
+  it('keeps valid entries and drops the rest', () => {
+    const parsed = parseAppData({
+      schemaVersion: 2,
+      writing: { 'ps-motivation': 'I want to study in Korea.', 'bad id!': 'x', 'sp-goals': 42, 'sp-plan': '   ' },
+      interview: { notes: { 'q-why-korea': 'Culture and research', 'q-2': { x: 1 } }, practised: { 'q-why-korea': true, 'q-3': 'yes' } },
+      expenses: {
+        currency: 'KRW',
+        lines: {
+          apostille: { amount: 500 },
+          flight: { amount: -3 },
+          medical: { amount: null, skip: true },
+          'custom-1': { label: '  Courier to the embassy  ', amount: 800 },
+          'custom-2': { amount: 100 },
+          'bad id!': { amount: 1 },
+          huge: { amount: 1e15, skip: true },
+        },
+      },
+    })
+    expect(parsed.writing).toEqual({ 'ps-motivation': 'I want to study in Korea.' })
+    expect(parsed.interview).toEqual({ notes: { 'q-why-korea': 'Culture and research' }, practised: { 'q-why-korea': true } })
+    expect(parsed.expenses.currency).toBe('KRW')
+    expect(parsed.expenses.lines).toEqual({
+      apostille: { amount: 500 },
+      medical: { amount: null, skip: true },
+      'custom-1': { label: 'Courier to the embassy', amount: 800 },
+      huge: { amount: null, skip: true },
+    })
+  })
+
+  it('cuts over-long texts and limits the number of entries', () => {
+    const long = 'a'.repeat(MAX_DRAFT_CHARS + 50)
+    const many = Object.fromEntries(Array.from({ length: MAX_ENTRIES + 10 }, (_, i) => [`s-${i}`, 'text']))
+    const parsed = parseAppData({ schemaVersion: 2, writing: { 'ps-1': long, ...many } })
+    expect(parsed.writing['ps-1']).toHaveLength(MAX_DRAFT_CHARS)
+    expect(Object.keys(parsed.writing)).toHaveLength(MAX_ENTRIES)
+    expect(parseAppData({ schemaVersion: 2, expenses: { currency: 'EUR' } }).expenses).toEqual({ currency: 'INR', lines: {} })
+  })
+
+  it('defaults for data saved before these fields existed', () => {
+    const parsed = parseAppData({ schemaVersion: 2, profile: { stage: 'preparing' } })
+    expect(parsed.writing).toEqual({})
+    expect(parsed.interview).toEqual({ notes: {}, practised: {} })
+    expect(parsed.expenses).toEqual({ currency: 'INR', lines: {} })
+  })
+
+  it('round-trips through a backup file', () => {
+    const data = {
+      ...defaultData(),
+      writing: { 'ps-motivation': 'Draft' },
+      interview: { notes: { 'q-1': 'Note' }, practised: { 'q-1': true as const } },
+      expenses: { currency: 'USD' as const, lines: { 'custom-1': { label: 'Laptop', amount: 700 } } },
+    }
+    const result = parseImportFile(JSON.stringify(toExportFile(data)))
+    expect(result.ok && result.data.writing).toEqual(data.writing)
+    expect(result.ok && result.data.interview).toEqual(data.interview)
+    expect(result.ok && result.data.expenses).toEqual(data.expenses)
   })
 })
