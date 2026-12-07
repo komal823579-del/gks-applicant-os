@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { EventStatusBadge, EventTime } from '../components/EventTime'
 import { Icon } from '../components/Icon'
 import { NextStep, PageIndex } from '../components/NextStep'
@@ -6,6 +7,7 @@ import { CheckedOn, FactList, NotVerifiedNotice, Sources, TrustBadge, Verificati
 import { Badge, Callout, Card, ExternalLink, KeyValue, PageHeader, SectionTitle, Segmented } from '../components/ui'
 import { cx } from '../components/cx'
 import { LAST_VERIFIED } from '../content/config'
+import { KEC_INDIA } from '../content/contacts'
 import { GKSU_2027_TIMELINE } from '../content/gksu-2027/timeline'
 import { INDIA_2027_PLACES } from '../content/gksu-2027/programme'
 import {
@@ -339,27 +341,32 @@ function UndergraduateTimeline({ now }: { now: Date }) {
         <FactList
           facts={[
             {
-              text: `India has ${INDIA_2027_PLACES.total} Embassy Track places in 2027: ${INDIA_2027_PLACES.general} General and ${INDIA_2027_PLACES.rgks} R-GKS. Embassy Track applicants from India apply through the Embassy of the Republic of Korea in India.`,
+              text: `India has ${INDIA_2027_PLACES.total} Embassy Track places in 2027: ${INDIA_2027_PLACES.general} General and ${INDIA_2027_PLACES.rgks} R-GKS.`,
               trust: 'official',
               verification: 'confirmed',
               sourceIds: ['S1', 'S5'],
             },
+            ...KEC_INDIA.facts,
           ]}
         />
         <div className="mt-3">
-          <NotVerifiedNotice title="India’s round-1 schedule is not verified">
-            The embassy sets its own round-1 dates (interviews, and when and how originals are collected). Its website could not be opened during our research,
-            so these dates are not shown. Check the embassy’s own notices and contact it directly.
+          <NotVerifiedNotice title="Interview format and the originals procedure are not published">
+            India’s first round included an interview stage, but neither the Korean Education Centre in India nor the embassy pages that could be read give
+            the interview format and dates, or how and by when first-round passers hand in their originals. Ask the centre.
           </NotVerifiedNotice>
         </div>
         <p className="mt-3 text-sm text-slate-700">
-          Embassy contact given in the guideline (Appendix B): telephone +91-11-4200-7000, e-mail{' '}
-          <a href="mailto:india@mofa.go.kr" className="font-medium text-brand-700 underline underline-offset-2">
-            india@mofa.go.kr
+          Korean Education Centre in India: phone{' '}
+          <a href="tel:+911145019360" className="font-medium text-brand-700 underline underline-offset-2">
+            +91-11-4501-9360
           </a>
+          . Its GKS e-mail is printed two ways, and the embassy is listed too:{' '}
+          <Link to="/contacts#india" className="font-medium text-brand-700 underline underline-offset-2">
+            all contacts
+          </Link>
           .
         </p>
-        <Sources ids={['S1', 'S20']} />
+        <Sources ids={['S27', 'S5', 'S1', 'S20']} />
         <div className="mt-3">
           <Callout tone="good" icon="clock" title="Allow time for apostilles">
             <p>

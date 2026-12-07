@@ -33,8 +33,8 @@ export const TRACK_ROWS: TrackRow[] = [
     id: 'route',
     label: 'Application route',
     embassy: {
-      text: 'Through the Korean embassy in your country (for India, the Embassy of the Republic of Korea in India), with an online application on Study in Korea. Programmes: General, R-GKS, Overseas Koreans & Adoptees.',
-      sourceIds: G,
+      text: 'Through the Korean embassy in your country (for India, the Korean Education Centre in India, which works with the Embassy of the Republic of Korea in India), with an online application on Study in Korea. Programmes: General, R-GKS, Overseas Koreans & Adoptees.',
+      sourceIds: [...G, 'S27'],
     },
     university: {
       text: 'Directly to one participating university, which recommends the applicants it selects to NIIED. Programmes: UIC and Associate Degree.',

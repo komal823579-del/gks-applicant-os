@@ -72,8 +72,9 @@ export const NAV_SECTIONS: NavSection[] = [
     label: 'More',
     icon: 'more',
     to: '/more',
-    intro: 'Sources, your data and information about this app.',
+    intro: 'Contacts, sources, your data and information about this app.',
     pages: [
+      { to: '/contacts', title: 'Contacts', description: 'KEC India, the embassy, NIIED and every university’s GKS office.', icon: 'phone' },
       { to: '/sources', title: 'Source library', description: 'Every official source used, with links and the date checked.', icon: 'link' },
       { to: '/settings', title: 'Your data and privacy', description: 'What is stored on this device; export, import or delete it.', icon: 'shield' },
       { to: '/about', title: 'About this app', description: 'Who made it, how information is checked, and how to report a problem.', icon: 'info' },

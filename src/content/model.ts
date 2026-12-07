@@ -25,7 +25,7 @@ export type TrustClass = 'official' | 'applicant-experience' | 'platform-guidanc
 /**
  * How well an official statement is supported (docs/research/C):
  * confirmed      the English and Korean guidelines agree (or a single official text is unambiguous)
- * confirmed-ko   the editions differ; the Korean text, which prevails, is followed
+ * confirmed-ko   the editions differ; the Korean original is followed (the English is its translation)
  * single-source  stated in one official document only
  * varies         set by each embassy or university; no single answer
  * not-verified   the primary source could not be read or does not say

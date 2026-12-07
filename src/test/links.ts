@@ -27,6 +27,7 @@ export const PLANNED_ROUTES = new Set([
   '/departments',
   '/more',
   '/updates',
+  '/contacts',
   '/sources',
   '/settings',
   '/about',
@@ -39,6 +40,7 @@ const ANCHORS: Record<string, Set<string>> = {
   '/documents': new Set([...DOCUMENT_GROUPS.map((g) => g.id), ...DOCUMENT_GUIDE_SECTIONS.map((s) => s.id)]),
   '/roadmap': new Set(ROADMAP.map((s) => s.id)),
   '/sources': new Set(Object.keys(SOURCES)),
+  '/contacts': new Set(['india', 'kec-india', 'embassy-india', 'niied', 'universities']),
 }
 
 /** Query parameters a page understands, with the values it accepts. */

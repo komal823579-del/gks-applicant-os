@@ -2,7 +2,7 @@ import type { Requirement } from '../model'
 
 /**
  * 2027 GKS-U requirements, one record per row of docs/research/C-requirement-matrix.md.
- * Every S1 row was checked against the Korean guideline (S5), which prevails.
+ * Every S1 row was checked against the Korean guideline (S5), the original that the app follows.
  */
 
 type Draft = Pick<Requirement, 'id' | 'type' | 'title' | 'description' | 'sourceIds'> & Partial<Requirement>
@@ -206,7 +206,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §IV',
     verification: 'confirmed-ko',
-    note: 'The English guideline says such an application "may be disqualified"; the Korean guideline, which prevails, says it can be disadvantaged.',
+    note: 'The English guideline says such an application "may be disqualified"; the Korean original, which the app follows, says it can be disadvantaged.',
   }),
   u({
     id: 'U-A05',
@@ -394,14 +394,14 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
   u({
     id: 'U-D17',
     type: 'document',
-    title: 'Submitting originals to the Embassy in India',
-    description: 'When and how first-round passers submit original documents to the Embassy of the Republic of Korea in India (deadline, post or in person).',
+    title: 'Submitting originals in India',
+    description: 'When and how first-round passers in India submit their original documents (deadline, post or in person).',
     tracks: ['embassy'],
     country: 'IN',
-    setBy: 'Embassy of the Republic of Korea in India',
+    setBy: 'Korean Education Centre in India',
     verification: 'not-verified',
-    sourceIds: ['S20'],
-    note: 'The embassy website could not be opened during research. Ask the embassy.',
+    sourceIds: ['S27', 'S20'],
+    note: 'Not published on the centre’s website or on the embassy pages that could be read. Ask the centre.',
   }),
   u({
     id: 'U-D18',
@@ -413,7 +413,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5'],
     reference: 'Korean guideline §IV.2',
     verification: 'confirmed-ko',
-    note: 'This box appears only in the Korean guideline, which prevails. The English guideline says Embassy Track applicants upload scanned copies and first-round passers then submit originals.',
+    note: 'This box appears only in the Korean guideline, the original the app follows. The English guideline says Embassy Track applicants upload scanned copies and first-round passers then submit originals.',
   }),
   u({
     id: 'U-D19',
@@ -425,7 +425,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §IV.2',
     verification: 'confirmed-ko',
-    note: 'The English guideline mentions only a notarised copy; the Korean guideline, which prevails, says a copy or a notarised copy.',
+    note: 'The English guideline mentions only a notarised copy; the Korean original, which the app follows, says a copy or a notarised copy.',
   }),
 
   // Evaluation
@@ -521,7 +521,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §VI',
     verification: 'confirmed-ko',
-    note: 'The English guideline says candidates "are required to prepare multiple copies"; the Korean guideline, which prevails, recommends it.',
+    note: 'The English guideline says candidates "are required to prepare multiple copies"; the Korean original, which the app follows, recommends it.',
   }),
   u({
     id: 'U-S05',
@@ -694,12 +694,15 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
   u({
     id: 'I-02',
     type: 'country',
-    title: 'India: embassy contact',
-    description: 'Embassy of the Republic of Korea in India: phone +91-11-4200-7000, fax +91-11-2688-4840, e-mail india@mofa.go.kr.',
+    title: 'India: GKS office and contacts',
+    description:
+      'Korean Education Centre in India, named in the revised Korean guideline: phone +91-11-4501-9360, e-mail ikecgks@kecindia.org. The English guideline names the Embassy of the Republic of Korea in India: phone +91-11-4200-7000, fax +91-11-2688-4840, e-mail india@mofa.go.kr.',
     tracks: ['embassy'],
     country: 'IN',
-    sourceIds: ['S1'],
+    sourceIds: ['S5', 'S1', 'S27'],
     reference: 'Guideline Appendix B',
+    verification: 'confirmed-ko',
+    note: 'The centre’s own 2027 GKS-U poster prints the GKS e-mail as kecgks@kecindia.org; one of the two may be a misprint.',
   }),
   u({
     id: 'I-03',
@@ -717,14 +720,14 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
   u({
     id: 'I-04',
     type: 'country',
-    title: 'India: embassy first-round procedure',
+    title: 'India: first-round procedure',
     description: 'Interview format and dates, how documents are submitted, and deadlines for India.',
     tracks: ['embassy'],
     country: 'IN',
-    setBy: 'Embassy of the Republic of Korea in India',
-    sourceIds: ['S20'],
+    setBy: 'Korean Education Centre in India',
+    sourceIds: ['S27', 'S20'],
     verification: 'not-verified',
-    note: 'The embassy website could not be opened during research.',
+    note: 'The centre published the application deadline (30 September 2026, online only) and the results (15 October 2026, after an interview stage), but not the interview format and dates or how originals are handed in.',
   }),
   u({
     id: 'I-05',

@@ -26,7 +26,11 @@ export function AboutPage() {
         <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
           <li>Rules come from NIIED’s guidelines and notices, the universities’ official files, and Korean and Indian government pages.</li>
           <li>Each rule shows its source, the scholarship year it applies to and the date it was last checked.</li>
-          <li>Where the English and Korean guidelines differ, the Korean text is followed, because the guidelines say it prevails.</li>
+          <li>
+            Where the English and Korean guidelines differ, the Korean text is followed: the English guideline is NIIED’s translation of it. The
+            first edition of the 2027 GKS-U English guideline and the 2026 GKS-G English guideline say the Korean text prevails; the revised 2027
+            GKS-U file no longer prints that sentence.
+          </li>
           <li>Dates of past years are shown as history only, never as deadlines.</li>
           <li>
             Anything we could not confirm says so. For a current-year rule that could not be verified, the app shows: “{NOT_VERIFIED_MESSAGE}”
@@ -58,8 +62,13 @@ export function AboutPage() {
         <SectionTitle>Known gaps</SectionTitle>
         <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
           <li>
-            The website of the Embassy of the Republic of Korea in India could not be opened during research, so India’s embassy-specific procedure (round-1
-            interview, document collection) is marked as not verified.
+            India’s first round is run by the Korean Education Centre in India. Neither the centre nor the embassy pages that could be read publish the
+            round-1 interview format or how originals are collected, so these are marked as not verified. The embassy’s own website does not open from our
+            research environment.
+          </li>
+          <li>
+            The Korean guideline names the Korean Education Centre in India as India’s office; the English guideline still names the embassy. The centre’s GKS
+            e-mail is printed two ways (ikecgks@ and kecgks@kecindia.org). All of them are on the Contacts page.
           </li>
           <li>The guideline does not say how Indian Class 10 and Class 12 board marks become the grade average it asks for. Ask the embassy.</li>
           <li>

@@ -98,10 +98,12 @@ Past GKS-G guideline posting dates: 10 Feb 2023, 8 Feb 2024, 24 Jan 2025, 2 Feb 
 | Topic | What is known | Status |
 | --- | --- | --- |
 | Places | 2 General + 2 R-GKS (Embassy Track 2027) | Confirmed (S1) |
-| Embassy contact | Embassy of the Republic of Korea in India, +91-11-4200-7000, fax +91-11-2688-4840, india@mofa.go.kr | Confirmed (S1 Appendix B) |
-| Embassy procedure (interviews, submission format, document deadline) | Not readable: the embassy site resets every connection from the research environment | **Not verified** |
+| India's office | **Korean Education Centre in India** (KEC India), B-3/61, Safdarjung Enclave, New Delhi 110029; +91-11-4501-9360; GKS e-mail ikecgks@kecindia.org (Korean guideline) or kecgks@kecindia.org (the centre's poster); general kecofficial@kecindia.org | Confirmed by the revised Korean guideline (S5 Appendix B) and the centre's own announcements (S27); the English guideline still lists the embassy (C27); e-mail conflict C28 |
+| Embassy contact | Embassy of the Republic of Korea in India, 9 Chandragupta Marg, Chanakyapuri Extension, New Delhi 110021; +91-11-4200-7000, fax +91-11-2688-4840, india@mofa.go.kr; hours 9 AM–12:30 PM and 2–5 PM, Monday–Friday | Phone, fax, e-mail: S1 Appendix B. Address and hours: embassy website footer, read through a web reader on 7 Dec 2026 (single source) |
+| 2027 round 1 in India | KEC India announced the 2027 GKS-U on 11 Sep 2026: online application on Study in Korea by 30 Sep 2026, offline not accepted, selected candidates contacted individually. It posted the first-round and interview results on 15 Oct 2026, with reserve candidates (S27) | Confirmed (S27) |
+| Interview format and dates; how and when originals are submitted | Not published on the centre's or (readable) embassy pages | **Not verified** (Q1) |
 | Apostille | India is in the Apostille Convention (since 2005). Education documents: state authentication, then MEA apostille through authorised agencies, or e-Sanad | Confirmed (S16) |
-| Korea Education Centre, New Delhi | Reported opened 15 Jan 2026 (news reports only) | **Not verified**; not used |
+| 2026 cycle (history) | After the fire at the National Information Resources Service the 2026 GKS-U moved to paper applications; the embassy asked applicants in India to post them to KEC India (notice of 6 Oct 2025) | Historical (S20, read through a web reader) |
 | CGPA from Indian marks | The guideline accepts a 100-point percentage, top-20% rank, or CGPA scales. It does not say how Class 10/12 board marks map to "entire curriculum" | **Unresolved** (see F) |
 
 ## 7. Past cycles (history only)

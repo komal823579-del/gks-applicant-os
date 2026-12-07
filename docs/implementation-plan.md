@@ -86,7 +86,7 @@ Five sections in the bottom bar on phones (top bar on desktop), so the 18 PRD ar
 | Guide (hub `/guide`) | GKS 101 with glossary (`/gks-101`), Eligibility (`/eligibility`), Tracks (`/tracks`), Timeline (`/timeline`), Application guide (`/apply`), After selection (`/after-selection`), Korea arrival (`/arrival`) |
 | Prepare (hub `/prepare`) | Roadmap (`/roadmap`), Checklist (`/checklist`), Documents (`/documents`, `/documents/:id`), Expenses (`/expenses`), Writing (`/writing`), Interview (`/interview`) |
 | Universities | University explorer (`/universities`, `/universities/:id`), Department search (`/departments`) |
-| More (hub `/more`) | Updates (`/updates`), Sources (`/sources`), Your data and privacy (`/settings`), About (`/about`) |
+| More (hub `/more`) | Contacts (`/contacts`, added 7 Dec 2026: KEC India, the embassy, NIIED and every university GKS office), Updates (`/updates`), Sources (`/sources`), Your data and privacy (`/settings`), About (`/about`) |
 
 The eight Start Here stages (PRD §6.1) link into these pages. Old routes (`/journey`, `/journey/:id`, `/programs`, `/benefits`, `/faq`, `/glossary`) redirect to their new homes (`/start`, `/tracks`, `/gks-101#benefits`, `/gks-101`, `/gks-101#glossary`).
 

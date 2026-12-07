@@ -4,7 +4,7 @@ import type { CountryNote, DocumentGroup, DocumentGuideEntry } from '../model'
  * Document Guide for 2027 GKS-U (PRD §6.8).
  *
  * Every field except `tips` restates the English guideline (S1), checked
- * against the Korean guideline (S5, which prevails), the application forms
+ * against the Korean guideline (S5, the original the app follows), the application forms
  * (S7) or the notice of 2 December 2026 (S2). `tips` are our advice and are
  * shown as Platform Guidance. Rules for one country sit in `countryNotes`, so
  * India's procedure is never presented as universal.
@@ -57,18 +57,18 @@ export const INDIA_COPIES: CountryNote = {
   sourceIds: ['S16', 'S5'],
 }
 
-/** How Indian first-round passers hand originals to the embassy: not verified (U-D17, I-04). */
+/** How Indian first-round passers hand in originals: not published (U-D17, I-04). */
 export const INDIA_ORIGINALS: CountryNote = {
   country: 'IN',
-  title: 'India: handing originals to the embassy',
+  title: 'India: handing in originals after the first round',
   points: [
-    'How and by when Embassy Track applicants in India who pass the first round submit their originals (post or in person, deadline) could not be verified: the embassy’s website could not be opened.',
-    'Embassy of the Republic of Korea in India, as listed in the guideline: phone +91-11-4200-7000, e-mail india@mofa.go.kr.',
+    'How and by when Embassy Track applicants in India who pass the first round hand in their originals (post or in person, deadline) is not published on the Korean Education Centre in India’s website or on the embassy pages that could be read.',
+    'Ask the Korean Education Centre in India, which handles India’s first round: phone +91-11-4501-9360, e-mail ikecgks@kecindia.org as printed in the Korean guideline (the centre’s poster prints kecgks@kecindia.org). The English guideline lists the embassy instead: +91-11-4200-7000, india@mofa.go.kr.',
   ],
   trust: 'unverified',
   verification: 'not-verified',
   year: '2027 GKS-U',
-  sourceIds: ['S20', 'S1'],
+  sourceIds: ['S27', 'S5', 'S20', 'S1'],
 }
 
 /** Which Indian school records the guideline means: not stated (I-05). */
@@ -709,7 +709,7 @@ export const GKSU_2027_DOCUMENTS: DocumentGuideEntry[] = [
     requirementIds: ['U-S04'],
     sourceIds: ['S1', 'S5'],
     verification: 'confirmed-ko',
-    note: 'The English guideline says candidates "are required to prepare multiple copies"; the Korean guideline, which prevails, recommends it.',
+    note: 'The English guideline says candidates "are required to prepare multiple copies"; the Korean original, which the app follows, recommends it.',
   },
 ]
 

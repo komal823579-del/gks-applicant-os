@@ -647,15 +647,15 @@ export const GKSU_2027_CHECKLIST: ChecklistItem[] = [
   }),
   item({
     id: 'sub-india-originals',
-    title: 'India: handing originals to the embassy',
+    title: 'India: handing in originals after the first round',
     description:
-      'How and by when first-round passers in India hand in their originals could not be verified. Ask the Embassy of the Republic of Korea in India: +91-11-4200-7000, india@mofa.go.kr.',
+      'How and by when first-round passers in India hand in their originals is not published. Ask the Korean Education Centre in India, which handles India’s first round: +91-11-4501-9360 (all contacts on the Contacts page).',
     category: 'submission',
     stage: 'selection',
     requirement: 'needs-verification',
     appliesTo: { tracks: ['embassy'], countries: ['IN'] },
     requirementIds: ['U-D17', 'I-04', 'I-02'],
-    sourceIds: ['S20', 'S1'],
+    sourceIds: ['S27', 'S5', 'S20'],
   }),
   item({
     id: 'sub-keep-copies',
@@ -684,13 +684,14 @@ export const GKSU_2027_CHECKLIST: ChecklistItem[] = [
   item({
     id: 'int-india',
     title: 'India: interview format and dates',
-    description: 'How the embassy in India runs its first-round interviews could not be verified. Ask the embassy.',
+    description:
+      'India’s first round included an interview stage (results posted on 15 October 2026), but its format and dates were not published. Ask the Korean Education Centre in India.',
     category: 'interview',
     stage: 'selection',
     requirement: 'needs-verification',
     appliesTo: { tracks: ['embassy'], countries: ['IN'] },
     requirementIds: ['I-04'],
-    sourceIds: ['S20', 'S1'],
+    sourceIds: ['S27', 'S20'],
   }),
   item({
     id: 'int-reachable',

@@ -36,7 +36,7 @@ export const VERIFICATION_LABELS: Record<Verification, string | null> = {
 
 export const VERIFICATION_HINTS: Record<Verification, string> = {
   confirmed: '',
-  'confirmed-ko': 'The English and Korean guidelines differ here. The Korean text prevails and is followed.',
+  'confirmed-ko': 'The English and Korean guidelines differ here. The Korean original is followed; the English is a translation of it.',
   'single-source': 'Stated in one official source only.',
   varies: 'Each embassy or university decides. Check the one you apply to.',
   'not-verified': 'The official source could not be read or does not say.',

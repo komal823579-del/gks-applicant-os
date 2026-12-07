@@ -99,7 +99,7 @@ export function SourcesPage() {
         </ul>
         <div className="mt-3">
           <Callout icon="info">
-            Where the English and Korean versions of a guideline differ, the Korean text is followed, because the guideline says it prevails. Every conflict
+            Where the English and Korean versions of a guideline differ, the Korean text is followed: the English is NIIED’s translation of it, and NIIED’s guidelines have said the Korean text prevails. Every conflict
             found during research is recorded in the{' '}
             <ExternalLink href={RESEARCH_URL}>research report</ExternalLink>.
           </Callout>

@@ -42,6 +42,7 @@ export const routes: RouteObject[] = [
       { path: 'checklist', lazy: () => import('../pages/ChecklistPage').then((m) => ({ Component: m.ChecklistPage })) },
       { path: 'documents', lazy: () => import('../pages/DocumentsPage').then((m) => ({ Component: m.DocumentsPage })) },
       { path: 'documents/:docId', lazy: () => import('../pages/DocumentPage').then((m) => ({ Component: m.DocumentPage })) },
+      { path: 'contacts', lazy: () => import('../pages/ContactsPage').then((m) => ({ Component: m.ContactsPage })) },
       { path: 'sources', lazy: () => import('../pages/SourcesPage').then((m) => ({ Component: m.SourcesPage })) },
       { path: 'settings', lazy: () => import('../pages/SettingsPage').then((m) => ({ Component: m.SettingsPage })) },
       { path: 'about', lazy: () => import('../pages/AboutPage').then((m) => ({ Component: m.AboutPage })) },

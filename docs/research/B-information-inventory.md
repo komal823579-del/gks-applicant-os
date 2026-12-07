@@ -1,6 +1,6 @@
 # B. Official information inventory
 
-Checked on **6 December 2026**. "Reachable" means the page or file was opened from the research environment on that date.
+Checked on **6 December 2026**; S20 and S27 re-checked on **7 December 2026**. "Reachable" means the page or file was opened from the research environment on that date.
 
 Classification follows PRD §11: **Official**, **Applicant Experience**, **Platform Guidance**, **Unverified**.
 
@@ -14,7 +14,7 @@ Study in Korea notice links have the form
 | ID | Source | Published | Version used | Reachable | Used for |
 | --- | --- | --- | --- | --- | --- |
 | S1 | Notice 4522 "2027 Global Korea Scholarship for Undergraduate Degrees": **English guideline** (attachment 1) | 9 Sep 2026 | File "0914", PDF created 28 Sep 2026, SHA-256 `de133f3f…` | Yes | All 2027 GKS-U rules, quotas, schedule, documents, benefits, FAQ, contacts (Appendix B–D) |
-| S5 | Same notice: **Korean guideline** (attachment 2) | 9 Sep 2026 | File "0914", 36 pages, SHA-256 `fab5b6ab…` | Yes | Cross-check of every rule; the guideline says the Korean text prevails |
+| S5 | Same notice: **Korean guideline** (attachment 2) | 9 Sep 2026 | File "0914", 36 pages, SHA-256 `fab5b6ab…` | Yes | Cross-check of every rule; the Korean original is followed where the two differ. The revised Korean file changed India's office in Appendix B to the Korean Education Centre in India (C27). The first edition (8 Sep 2026, posted by KEC India) still named the Embassy and the typo address gkspniied@korea.kr |
 | S7 | Same notice: application forms (attachment 3) | 9 Sep 2026 | "0914" zip: Embassy Track and University Track forms (.docx) | Yes | Form numbers and names (Forms 1–7); Form 2 and Form 3 headings and the 3-page limit; Form 4 instructions for recommenders |
 | S6 | Same notice: six "University Information" zips (attachments 4–9) | 9 Sep 2026 | Checksums in `scripts/research/fetch_gksu_2027.sh` | Yes | University and Department Explorer (80 institutions, 3,089 department entries) |
 | S2 | Notice 4546 "[Embassy Track-2nd Round Result] 2027 GKS Undergraduate Degree Program" with PDF "Important notice for successful candidates of the 2nd round" | 2 Dec 2026 | — | Yes | Current status; 3rd round, final choice, TOPIK and graduation deadlines; withdrawal rule |
@@ -51,8 +51,8 @@ Study in Korea notice links have the form
 
 | ID | Source | Reachable | Classification | Notes |
 | --- | --- | --- | --- | --- |
-| S20 | Embassy of the Republic of Korea in India — website and GKS notice board (overseas.mofa.go.kr/in-en, board m_22090) | **No**: every connection was reset (direct, with retries, and through a fetch agent) | Official, **not read** | Contact details come from S1 Appendix B instead. Search-engine snippets mention 2025 and 2026 cycle notices but are not quoted |
-| S27 | Korea Education Centre, New Delhi | Only news reports found (reported opening 15 Jan 2026) | **Unverified** | Not used. The PRD's "Korean Education Centre India" item cannot be confirmed from an official page |
+| S20 | Embassy of the Republic of Korea in India — website and GKS notice board (overseas.mofa.go.kr/in-en, board m_22090) | **Partly**: direct connections reset (6 and 7 Dec 2026); on 7 Dec a web reader opened two notice pages (seq 761560 "Update on GKS-UG Application Submission", 6 Oct 2025; seq 761565, 2026 GKS-G announcement, 3 Feb 2026). The contact page (m_2656) and the notice list failed (too many redirects) | Official, single source for the address and hours | Footer of the notice pages: "9 Chandragupta Marg, chanakyapuri Extension, New Delhi-110021, India", Tel +91-11-4200-7000, hours 9 AM–12:30 PM, 2–5 PM (Monday–Friday). Notice of 6 Oct 2025: after the fire at the National Information Resources Service the 2026 GKS-U moved to paper applications, sent in India to the Korean Education Centre, B-3/61 Safdarjung Enclave, New Delhi 110029. Phone, fax and e-mail also from S1 Appendix B |
+| S27 | Korean Education Centre in India (KEC India), kecindia.org — website and announcements board | **Yes** (7 Dec 2026). Set up by Korea's Ministry of Education in New Delhi on 21 Mar 2025 (its welcome page) | **Official** | Named as India's office in the revised Korean guideline (S5 Appendix B: +91-11-4501-9360, ikecgks@kecindia.org). Notice 50 (11 Sep 2026): 2027 GKS-U announcement — apply online on Study in Korea by 30 Sep 2026, offline not accepted, selected candidates contacted individually, later announcements on the embassy and KEC websites; attached poster gives phone 011-4501-9360 and e-mail **kecgks@kecindia.org** (C28) and the guideline files of the first edition. Notice 56 (15 Oct 2026): first round and interview stage results, with reserve candidates. Website footer: 011-4501-9360, kecofficial@kecindia.org, B-3/61, Safdarjung Enclave, New Delhi (110029). Also runs TOPIK in India (notices 10 and 43: Delhi, Bengaluru, Manipur) and held a GKS India orientation for 2026 GKS-G scholars (notice 46, alumni advice) |
 
 ## Universities
 
@@ -66,7 +66,7 @@ Study in Korea notice links have the form
 | ID | Source | Classification | Use |
 | --- | --- | --- | --- |
 | S28 | Public applicant discussions and blogs found through web search (forums, guides, video summaries) | Applicant Experience / Unverified | Only to identify pain points (D). No claim from them is shown as fact. Several guides still show the superseded "born after 1 March 2002" wording |
-| S29 | Mirror copies of the 2027 GKS-U guideline (kecmx.net, an Ewha page) and of the 2026 GKS-G guideline (esteri.it) | Unverified copies | **Not used.** They are the original 9 Sep 2026 (GKS-U) and pre-20 Feb 2026 (GKS-G) versions, which NIIED has since revised. The earlier app build cited them; M3 replaces those citations with S1 and S8 |
+| S29 | Mirror copies of the 2027 GKS-U guideline (kecmx.net, an Ewha page; also the copy attached to KEC India's notice 50) and of the 2026 GKS-G guideline (esteri.it) | First-edition copies | **Not used.** They are the original 9 Sep 2026 (GKS-U) and pre-20 Feb 2026 (GKS-G) versions, which NIIED has since revised. The earlier app build cited them; M3 replaces those citations with S1 and S8 |
 
 ## Contacts confirmed in official sources
 

@@ -6,9 +6,9 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 26, all resolved or labelled (§1) |
-| Questions no official source answers | 12 (§2; Q11 and Q12 added in M4b) |
-| Sources that could not be read | 4: the Embassy of the ROK in India site, immigration.go.kr, nhis.or.kr, KDI School (§3) |
+| Conflicts between sources found | 29, all resolved or labelled (§1; C27–C29 added on 7 Dec 2026) |
+| Questions no official source answers | 13 (§2; Q11 and Q12 added in M4b, Q13 on 7 Dec 2026); Q10 answered on 7 Dec 2026, Q1 partly |
+| Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026), immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
 | Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
 | Contact details | Shown as published: university contacts from guideline Appendix C and D, department phones and e-mails from the university files (the owner asked on 7 Dec 2026 for every contact to be shown) |
@@ -19,14 +19,14 @@ Decision: the research gate is complete enough to start building (§8). Every ga
 
 ## 1. Conflicting sources and how the app handles them
 
-Both guidelines say the Korean text prevails over the English translation.
+The English guidelines are NIIED's translations of the Korean ones. The first edition of the 2027 GKS-U English guideline (8 Sep 2026) and the 2026 GKS-G English guideline say on the cover that the Korean text prevails if they conflict; the revised 2027 GKS-U English file ("0914") no longer prints that sentence. The app follows the Korean original wherever the two differ (corrected on 7 Dec 2026: this report earlier said both guidelines state it).
 
 | # | Topic | One source says | Another says | Handling |
 | --- | --- | --- | --- | --- |
 | C1 | Reapplying after giving up a final selection | S1 §VI (EN): "cannot reapply for the GKS program in the future" | S5 (KO) and S2: not for **3 years** | 3 years, with a note that the English text differs |
 | C2 | Allowance components | S1: "degree completion grants" | S5: 귀국지원금, a **return-home allowance** | Korean meaning, with a note |
 | C3 | Weekday of the TOPIK certificate deadline | Revised S1: "Friday, December 24" | S2 and the calendar: **Thursday** 24 December 2026 | Date only, plus "Thursday" |
-| C4 | First (9 Sep) vs revised ("0914") English guideline | First file: age "born after 1 March 2002", TOEFL level-1 band 42, FAQ "FORM 5" for the recommendation, "GKS Team" | Revised file: "on or after", 44, FORM 4, "GKS Center"; plus the Korean-prevails statement | Only the revised official file is used. Copies elsewhere online are the first version (S29) |
+| C4 | First (9 Sep) vs revised ("0914") English guideline | First file: age "born after 1 March 2002", TOEFL level-1 band 42, FAQ "FORM 5" for the recommendation, "GKS Team" | Revised file: "on or after", 44, FORM 4, "GKS Center"; the cover sentence saying the Korean text prevails is gone | Only the revised official file is used. Copies elsewhere online, including the one attached to KEC India's announcement, are the first version (S29) |
 | C5 | Embassy Track 2nd-round results | S1: "within November" | Published **2 December 2026** (S2) | "Updated by notice" |
 | C6 | Embassy Track 3rd-round results | S1: by 23 Dec 18:00 | S2: evaluation until 23 Dec 18:00, results **24 Dec 10:00 (tentative)** | S2 (later, more specific) |
 | C7 | Airfare | S1: economy airfare (direction not explicit) | S5: entry **and** exit airfare (입ㆍ출국) | Korean wording |
@@ -49,12 +49,15 @@ Both guidelines say the Korean text prevails over the English translation.
 | C24 | How expected graduates send the final graduation documents | S1 and S5 FAQ: to NIIED by 31 Dec 2026 "via an official document issued by the embassy (embassy track) or the university (university track)" | S2 (notice for Embassy Track 2nd-round candidates, 2 Dec 2026): by post to NIIED, with the Candidate ID on the documents | Embassy Track: S2 (later and specific). University Track: the FAQ route, through the university (U-S03) |
 | C25 | Certificates that cannot be re-issued | S1 (EN) §IV.2: keep the original and obtain an apostille or consular confirmation on a notarized copy | S5 (KO) §IV.2 ②: keep the original and obtain it on a copy or a notarised copy (복사본 또는 공증받은 복사본) | Korean wording (U-D19). Found while checking the Document Guide (M4b) |
 | C26 | Order of university choices, Embassy Track (General, Overseas Koreans & Adoptees) | S1 (EN) §I.4: up to three universities "in any order of preference", at least one Type B; S5 (KO): at least one Type B, no order stated | S7 Form 1 (Embassy Track): "Choice 1: Type B University only"; Choices 2 and 3: Type A or Type B | Both shown: at least one Type B, and on Form 1 it goes in Choice 1 (U-A03). Found while building the University Explorer (M4c) |
+| C27 | India's office for the 2027 GKS-U (Appendix B) | S1 (EN, revised file) and the first edition of both guidelines: **Embassy of the Republic of Korea in India**, 91-11-4200-7000, fax 91-11-2688-4840, india@mofa.go.kr | S5 (KO, revised file, created 13 Sep 2026): **Korean Education Centre in India**, 91-11-4501-9360, ikecgks@kecindia.org. The centre announced the 2027 GKS-U in India and posted India's first-round results (S27) | The Korean original: the centre is shown as India's office, with the embassy's contacts as well (Contacts page, Timeline India section) |
+| C28 | KEC India's GKS e-mail address | S5 Appendix B: **ikecgks@kecindia.org** (checked on the rendered page) | KEC India's 2027 GKS-U poster (S27, notice 50): **kecgks@kecindia.org**; the website footer gives kecofficial@kecindia.org | All three shown, each with its source and a note that one GKS address may be a misprint (Q13) |
+| C29 | First (8 Sep) vs revised ("0914") Korean guideline | First file: Syria 2 General places; Ajou UIC 소프트웨어학과; expected graduates send final documents "by the date NIIED sets"; University Track applications "9~10월"; giving up a final selection bars reapplying "in the future"; contact gkspniied@korea.kr; India: the Embassy | Revised file: Syria 1 + 1; AI 컴퓨터공학부; by **31 Dec 2026**; "9~11월"; **3 years** (C1); gksniied@korea.kr; India: KEC India (C27) | Revised file used throughout; each of these matches the app |
 
 ## 2. Questions no official source answers
 
 | # | Question | Who can answer | What the app shows |
 | --- | --- | --- | --- |
-| Q1 | India 2027 round-1 procedure: interview format and dates, how and when originals are submitted, and which documents the first round accepted without an apostille (U-D18) | Embassy of the ROK in India | "Not verified" with embassy contacts |
+| Q1 | India 2027 round-1 procedure: interview format and dates, how and when originals are submitted, and which documents the first round accepted without an apostille (U-D18). **Partly answered 7 Dec 2026** (S27): online application only, by 30 Sep 2026; the first round included an interview stage; results posted 15 Oct 2026 with reserve candidates. Interview format and dates and the originals procedure are still not published | KEC India (or the embassy) | The published facts, and "Not verified" for the rest, with the centre's and embassy's contacts |
 | Q2 | How Indian Class 10/12 board marks become the "entire curriculum" CGPA, and which grades count | Embassy / NIIED | The published scales; no conversion |
 | Q3 | Embassy Track recommendation letter: sealed (Form 4) or scanned (guideline)? (C13) | Embassy / NIIED (gksniied@korea.kr) | Both instructions quoted |
 | Q4 | R-GKS: if a Type A university is entered, is the whole application excluded or only that choice? | NIIED | The guideline sentence, quoted |
@@ -63,20 +66,22 @@ Both guidelines say the Korean text prevails over the English translation.
 | Q7 | Date of the University Track 2nd-round results ("within December") | NIIED notice board | "Expected within December 2026" |
 | Q8 | 2027 GKS-G schedule and rules | NIIED notice board | "Not yet announced" |
 | Q9 | Whether the 2024 orientation-book rules still apply in 2027 | NIIED orientation material for 2027 scholars | "2024 edition; rules may have changed" |
-| Q10 | Whether the Korea Education Centre in New Delhi has any role in GKS | KEC / embassy | Not mentioned as a source of procedures |
+| Q10 | Whether the Korea Education Centre in New Delhi has any role in GKS | **Answered 7 Dec 2026**: the revised Korean guideline names it as India's office (C27), and it announced the 2027 GKS-U in India and posted the first-round results (S27) | The centre as India's office, with its contacts |
 | Q11 | Whether MEA apostilles a notarised copy ("true copy") of an Indian certificate that cannot be re-issued, as GKS allows (U-D19). MEA's page says it attests "original documents/true copies" and does not legalise photocopies, without defining a true copy | MEA's authorised agencies / MEA | "Not verified" note, India only, on the certificate pages and in the Document Guide |
 | Q12 | Whether the school's certificate of class rank (top 20%) needs an apostille or consular confirmation | Embassy / university / NIIED | "The guideline does not say whether this letter needs an apostille. Ask your embassy or university." |
+| Q13 | Which GKS e-mail address KEC India uses: ikecgks@kecindia.org (Korean guideline) or kecgks@kecindia.org (the centre's poster) (C28) | KEC India (+91-11-4501-9360, kecofficial@kecindia.org) | Both addresses, with the note |
 
 ## 3. Sources that could not be read
 
-| Source | Result on 6 Dec 2026 | Impact |
-| --- | --- | --- |
-| S20 Embassy of the ROK in India (overseas.mofa.go.kr) | Connection reset on every attempt (direct, with retries, through a fetch agent) | India procedure withheld (Q1) |
-| S25 Korea Immigration Service (immigration.go.kr) | Connection reset | Linked only; immigration facts come from S13, S14 and HiKorea (S24) |
-| National Health Insurance Service (nhis.or.kr) | Connection reset | Health-insurance facts come from Study in Korea (S32), which cites NHIS |
-| KDI School (kdis.ac.kr) | Proxy error 502 | GKS-G only; not needed for GKS-U 2027 |
-| S26 TOPIK (topik.go.kr) | Not checked yet | Linked only; checked in the M5 link test |
-| S27 Korea Education Centre, New Delhi | No official page found; news reports only | Not used (Q10) |
+| Source | Result on 6 Dec 2026 | Result on 7 Dec 2026 | Impact |
+| --- | --- | --- | --- |
+| S20 Embassy of the ROK in India (overseas.mofa.go.kr) | Connection reset on every attempt (direct, with retries, through a fetch agent) | Direct connections still reset. A web reader opened two notice pages (6 Oct 2025 and 3 Feb 2026); the contact page and the notice list failed ("too many redirects") | Address and hours shown from the page footer, labelled single source. India's round-1 details partly come from KEC India (S27); the rest stays withheld (Q1) |
+| S25 Korea Immigration Service (immigration.go.kr) | Connection reset | Connection reset | Linked only; immigration facts come from S13, S14 and HiKorea (S24, which opened) |
+| National Health Insurance Service (nhis.or.kr) | Connection reset | Connection reset | Health-insurance facts come from Study in Korea (S32), which cites NHIS |
+| KDI School (kdis.ac.kr) | Proxy error 502 | Connection failed | GKS-G only; not needed for GKS-U 2027 |
+| S26 TOPIK (topik.go.kr) | Not checked yet | Opened (HTTP 200) | Linked |
+| S27 Korean Education Centre in India | No official page found; news reports only | **Opened**: kecindia.org, the centre's official website, with its announcements and attachments | Used: India's office and contacts (C27, C28), 2027 India announcement and first-round results |
+| Guideline's "other useful websites" (§VIII) | Not checked | niied.go.kr 200; gksalumni.go.kr 200; korea.net redirect (302); sejonghakdang.org 403 (blocks automated requests); academyinfo.go.kr and mofa.go.kr connection failed | Linked only, with the guideline as source |
 
 ## 4. University website links not confirmed
 

@@ -72,7 +72,7 @@ export function HomePage() {
         <SectionTitle>Official information first</SectionTitle>
         <p className="text-sm leading-relaxed text-slate-700">
           Rules come from NIIED’s own guidelines and notices, the embassy and university files, and government pages. Where the English and Korean
-          guidelines differ, the Korean text is followed, because the guidelines say it prevails. Anything we could not confirm is marked, and our own
+          guidelines differ, the Korean original is followed and the difference is shown. Anything we could not confirm is marked, and our own
           advice is always labelled.
         </p>
         <ul className="mt-3 space-y-2 text-sm">
