@@ -352,10 +352,18 @@ function UndergraduateTimeline({ now }: { now: Date }) {
         </div>
         <p className="mt-3 text-sm text-slate-700">
           Korean Education Centre in India: phone{' '}
-          <a href="tel:+911145019360" className="font-medium text-brand-700 underline underline-offset-2">
+          <a href="tel:+911145019360" className="whitespace-nowrap font-medium text-brand-700 underline underline-offset-2">
             +91-11-4501-9360
           </a>
-          . Its GKS e-mail is printed two ways, and the embassy is listed too:{' '}
+          . Its GKS e-mail is printed two ways:{' '}
+          <a href="mailto:ikecgks@kecindia.org" className="break-words font-medium text-brand-700 underline underline-offset-2">
+            ikecgks@kecindia.org
+          </a>{' '}
+          in the Korean guideline and{' '}
+          <a href="mailto:kecgks@kecindia.org" className="break-words font-medium text-brand-700 underline underline-offset-2">
+            kecgks@kecindia.org
+          </a>{' '}
+          on the centre’s 2027 poster. One of the two may be a misprint; until it is confirmed, you can write to both. The embassy is listed too:{' '}
           <Link to="/contacts#india" className="font-medium text-brand-700 underline underline-offset-2">
             all contacts
           </Link>

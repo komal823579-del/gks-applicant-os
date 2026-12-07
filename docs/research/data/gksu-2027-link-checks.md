@@ -405,3 +405,5 @@ Opened only when retried by hand: http://astro.snu.ac.kr (curl, 7 Dec 2026: redi
 | http://www.ync.ac.kr | Yeungnam University College | it did not answer in time | it did not answer in time |
 
 University links not listed above opened in every run. The first check, on 6 December 2026, is in F-validation-report.md §4: the 15 links that failed then failed again here; the others that fail here opened on 6 December.
+
+Later on 7 December 2026 the 15 were tried through a web reader outside this environment: 5 opened (Seokyeong, Sungkyunkwan ×2, UNIST, Kongju) and count as confirmed; the other 10 stay flagged in the app (F-validation-report.md §4).

@@ -73,7 +73,7 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     track: 'university',
     tentative: true,
     detail:
-      'The Korean guideline gives 13 November (tentative, different for each university); the English text says "in November". Each university told its applicants directly.',
+      'The Korean guideline gives “by 13 November (Friday)”, tentative, with each university telling its own applicants; the English text says "in November". Each university told its applicants directly.',
     sourceIds: ['S5', 'S1', 'S3'],
     verification: 'confirmed-ko',
   }),

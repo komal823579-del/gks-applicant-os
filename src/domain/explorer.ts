@@ -320,6 +320,11 @@ export function departmentCountText(u: UniversityRecord): string {
 // ------------------------------------------------------------- display
 
 /** A web address as text: without the scheme, shortened when very long. */
+/** The address to open: scheme-less addresses as printed ("www.…") get http://, which sites redirect to https themselves. */
+export function webHref(url: string): string {
+  return /^https?:\/\//i.test(url) ? url : `http://${url}`
+}
+
 export function shortUrl(url: string): string {
   const text = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
   return text.length > 64 ? `${text.slice(0, 61)}…` : text

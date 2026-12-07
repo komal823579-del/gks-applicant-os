@@ -20,6 +20,12 @@ python3 -I scripts/research/build_university_data.py /tmp/gksu27
 git diff --stat src/content/data docs/research/data
 ```
 
+To check the overview contacts after a rebuild, or when NIIED replaces a file:
+
+```bash
+python3 -I scripts/research/check_overview_contacts.py /tmp/gksu27
+```
+
 `fetch_gksu_2027.sh` downloads the nine attachments of the official notice and compares each with the checksum of the copy verified on 2026-12-06. `CHANGED` means NIIED has replaced the file: read the new version before trusting the rebuilt data.
 
 The build stops, and changes nothing, when:
@@ -35,6 +41,8 @@ The build stops, and changes nothing, when:
 | `fetch_gksu_2027.sh` | Download and checksum the official attachments; unzip the University Information files |
 | `build_university_data.py` | Read the Excel files and write the JSON and the data quality log |
 | `gksu-2027-universities.meta.json` | Hand-checked list of the 80 institutions from the guideline: names, programmes, folder names, website links, UIC seats |
+| `check_overview_contacts.py` | Re-reads the 92 overview PDFs and checks every value in `src/content/data/gksu-2027-overview-contacts.json` (copied by hand from each file's contact section) against them; also lists e-mail addresses in the files that the app does not show. Requires `pdftotext` (poppler-utils) |
+| `check_links.py`, `summarize_link_checks.py` | Try every department web address and write the link-check data and report |
 
 ## Rules the build follows
 

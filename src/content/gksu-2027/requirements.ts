@@ -696,13 +696,13 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     type: 'country',
     title: 'India: GKS office and contacts',
     description:
-      'Korean Education Centre in India, named in the revised Korean guideline: phone +91-11-4501-9360, e-mail ikecgks@kecindia.org. The English guideline names the Embassy of the Republic of Korea in India: phone +91-11-4200-7000, fax +91-11-2688-4840, e-mail india@mofa.go.kr.',
+      'Korean Education Centre in India, named in the revised Korean guideline: phone +91-11-4501-9360, e-mail ikecgks@kecindia.org as printed there, or kecgks@kecindia.org as printed on the centre’s 2027 poster. The English guideline names the Embassy of the Republic of Korea in India: phone +91-11-4200-7000, fax +91-11-2688-4840, e-mail india@mofa.go.kr.',
     tracks: ['embassy'],
     country: 'IN',
     sourceIds: ['S5', 'S1', 'S27'],
     reference: 'Guideline Appendix B',
     verification: 'confirmed-ko',
-    note: 'The centre’s own 2027 GKS-U poster prints the GKS e-mail as kecgks@kecindia.org; one of the two may be a misprint.',
+    note: 'The guideline and the centre’s poster print the GKS e-mail differently (ikecgks@ and kecgks@kecindia.org); one of the two may be a misprint, so both are shown until it is confirmed.',
   }),
   u({
     id: 'I-03',

@@ -70,7 +70,7 @@ const LIST: RegistrySource[] = [
     applicableYear: '2027 GKS-U',
     lastVerified: CHECKED,
     reachable: 'yes',
-    usedFor: 'Each university’s 2027 University Track application period and method',
+    usedFor: 'Each university’s 2027 University Track application period and method, and its contact details (call link, postal address, phone, e-mail)',
   },
   {
     id: 'S4',
@@ -122,7 +122,7 @@ const LIST: RegistrySource[] = [
     applicableYear: '2027 GKS-U',
     lastVerified: CHECKED,
     reachable: 'yes',
-    usedFor: 'University and Department Explorer: 80 institutions and 3,089 department entries',
+    usedFor: 'University and Department Explorer: 80 institutions and 3,089 department entries; each university’s contacts and postal address from the contact section of its overview PDF',
     note: 'Large files (up to 33 MB). The explorer shows the same information as published.',
   },
   {

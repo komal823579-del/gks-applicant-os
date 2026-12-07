@@ -72,8 +72,12 @@ export const UNIVERSITY_CONTACTS_2027: UniversityContact[] = [
   c('embassy', 16, 'gyeongkuk', 'Office of International Affairs', ['54-820-7102'], '54-820-7108', ['anukorea@gknu.ac.kr']),
   c('embassy', 17, 'gyeongsang', 'Office of International Affairs', ['55-772-0273'], undefined, ['gnugks@gnu.ac.kr']),
   c('embassy', 18, 'hanbat', 'Office of International Affairs', ['42-821-1397', '42-828-8656'], '42-821-1566', ['seon@hanbat.ac.kr', 'choe@hanbat.ac.kr']),
-  c('embassy', 19, 'hufs', 'Office of Int’al Admissions & Management', ['2-2173-2065, 2569'], '2-2173-2877', ['Internationalhufs@hufs.ac.kr']),
-  c('embassy', 20, 'hannam', 'Center for International Relations', ['42-629-7710'], '42-629-7779', ['cir@hnu.kr']),
+  c('embassy', 19, 'hufs', 'Office of Int’al Admissions & Management', ['2-2173-2065, 2569'], '2-2173-2877', ['Internationalhufs@hufs.ac.kr'], {
+    note: 'The university’s overview prints the second extension as 2659, not 2569: one of the two may be a misprint.',
+  }),
+  c('embassy', 20, 'hannam', 'Center for International Relations', ['42-629-7710'], '42-629-7779', ['cir@hnu.kr'], {
+    note: 'The university’s overview gives the phone as 42-629-7510, not 7710: one of the two may be a misprint.',
+  }),
   c('embassy', 21, 'hansung', 'International Admission Student Services center', ['2-760-5590'], '2-760-4299', ['sjbaek@hansung.kr']),
   c('embassy', 22, 'hanyang', 'Office of International Admission', ['2-2220-2845'], '2-2220-1798', ['hmyoo01@hanyang.ac.kr']),
   c('embassy', 23, 'hongik', 'Office of International Affairs', ['2-320-3222'], undefined, ['yunjin.L@hongik.ac.kr']),
@@ -116,10 +120,14 @@ export const UNIVERSITY_CONTACTS_2027: UniversityContact[] = [
   c('embassy', 41, 'kyungpook', 'Office of International Affairs', ['53-950-2434'], '53-950-2419', ['gks2000@knu.ac.kr']),
   c('embassy', 42, 'kyungsung', 'The office of International Programs', ['51-663-4062'], '51-663-4069', ['ksb08@ks.ac.kr']),
   c('embassy', 43, 'kyungwoon', 'International Dept.', ['54-479-1232'], undefined, ['syeon@ikw.ac.kr']),
-  c('embassy', 44, 'mokwon', 'International Cooperation', ['42-892-7134'], '42-829-7139', ['clem90@mokwon.ac.kr']),
+  c('embassy', 44, 'mokwon', 'International Cooperation', ['42-892-7134'], '42-829-7139', ['clem90@mokwon.ac.kr'], {
+    note: 'The university’s overview prints the phone as 42-829-7134, and the fax here starts with 829 too: 892 may be a misprint.',
+  }),
   c('embassy', 45, 'myongji', 'Office of International Affairs', ['2-300-1513'], undefined, ['ksh27@mju.ac.kr', 'yjh134679@mju.ac.kr']),
   c('embassy', 46, 'pai-chai', 'Office of International Affairs', ['42-520-5243'], '70-4850-8306', ['intl@pcu.ac.kr']),
-  c('embassy', 47, 'postech', 'Admissions Office', ['54-279-3626, 3029'], '54-279-3725', ['postech-iuadmission@postech.ac.kr']),
+  c('embassy', 47, 'postech', 'Admissions Office', ['54-279-3626, 3029'], '54-279-3725', ['postech-iuadmission@postech.ac.kr'], {
+    note: 'The university’s overview prints the second number as 3629, not 3029: one of the two may be a misprint.',
+  }),
   c('embassy', 48, 'pukyong', 'Office of International Affairs', ['51-629-6846'], '51-629-6910', ['gks-admission@pknu.ac.kr']),
   c('embassy', 49, 'pusan', 'PNU International', ['51-510-3856'], '51-510-3851', ['gksapply@pusan.ac.kr']),
   c('embassy', 50, 'sejong', 'One-Stop Service Center (Enrollment Management Team)', ['2-6935-2620'], undefined, ['sos@sejong.ac.kr', 'hssong@sejong.ac.kr']),
@@ -169,7 +177,7 @@ export const UNIVERSITY_CONTACTS_2027: UniversityContact[] = [
   c('associate', 3, 'dong-eui', 'Office of Global Cooperation', ['51-860-3183'], '51-860-3344', ['yebhin@dit.ac.kr']),
   c('associate', 4, 'induk', 'Office of International Affairs', ['2-950-7196'], undefined, ['yojhkim@induk.ac.kr']),
   c('associate', 5, 'kuma', 'Office of International Affairs', ['42-850-9142~44'], '42-850-9149', ['sij781112@pro.ac.kr', 'jwryu@pro.ac.kr', 'qjatlr0206@pro.ac.kr'], {
-    note: 'The University Track plan file gives the phone as 44-850-9141~4, and the institution’s address there is in Sejong (area code 44), so the area code 42 here may be a misprint.',
+    note: 'The University Track plan file and the institution’s own overview give the phone as 44-850-9141~4 (and the overview the fax as 44-850-9149); the institution is in Sejong (area code 44), so the area code 42 here may be a misprint.',
   }),
   c('associate', 6, 'kyungbok', 'Dept of International Affairs', ['31-570-9884'], undefined, ['ischung@kbu.ac.kr']),
   c('associate', 7, 'kyung-in', 'Global Education Team', ['32-540-0402'], '32-546-9739', ['avande2000@kiwu.ac.kr']),

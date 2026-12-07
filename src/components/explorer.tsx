@@ -1,13 +1,15 @@
 import { Fragment, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { DepartmentRecord } from '../content/departments'
+import type { OverviewContact } from '../content/gksu-2027/overview-contacts'
+import type { ContactList } from '../content/gksu-2027/university-contacts'
 import { UNIVERSITY_TRACK_PROGRAMME_LABELS, type UniversityTrackPlan } from '../content/gksu-2027/university-track-plans'
 import { isMissing, problemText, type LinkCheckData, type LinkProblem } from '../content/linkChecks'
-import { FIELD_LABELS, REGION_LABELS, UNCONFIRMED_LINKS, getUniversity, programmeLabels, type UniversityRecord } from '../content/universities'
-import { departmentAnchor, departmentProgrammeLabel, formatYears, shortUrl } from '../domain/explorer'
+import { FIELD_LABELS, REGION_LABELS, getUniversity, programmeLabels, unconfirmedLink, type UniversityRecord } from '../content/universities'
+import { departmentAnchor, departmentProgrammeLabel, formatYears, shortUrl, webHref } from '../domain/explorer'
 import { parseKoreanPhone } from '../domain/phone'
 import { cx } from './cx'
-import { Icon } from './Icon'
+import { Icon, type IconName } from './Icon'
 import { Badge, KeyValue } from './ui'
 
 const linkClass = 'break-all font-medium text-brand-700 underline underline-offset-2'
@@ -17,21 +19,33 @@ const linkClass = 'break-all font-medium text-brand-700 underline underline-offs
 /**
  * An official web address with what happened when it was checked. Missing
  * pages (404, no such host) are marked as such; other failures may be local
- * to our network and are described more mildly.
+ * to our network and are described more mildly. Addresses that did not open in
+ * our checks (UNCONFIRMED_LINKS) are flagged wherever they appear.
  */
-export function WebLink({ url, problem, result, note }: { url: string; problem?: LinkProblem; result?: string; note?: string }) {
+export function WebLink({ url, problem, label }: { url: string; problem?: LinkProblem; label?: string }) {
   const missing = problem ? isMissing(problem) : false
+  const check = problem ? undefined : unconfirmedLink(url)
   return (
     <span className="block">
-      <a href={url} target="_blank" rel="noopener noreferrer" className={cx(linkClass, 'inline-flex items-baseline gap-1')}>
+      {label && <span className="block text-xs text-slate-500">{label}</span>}
+      <a href={webHref(url)} target="_blank" rel="noopener noreferrer" className={cx(linkClass, 'inline-flex items-baseline gap-1')}>
         <span>{shortUrl(url)}</span>
         <Icon name="external" className="h-3 w-3 shrink-0 self-center" />
         <span className="sr-only">(opens in a new tab)</span>
       </a>
       {problem && <span className={cx('mt-0.5 block text-xs leading-relaxed', missing ? 'text-amber-900' : 'text-slate-500')}>{problemText(problem)}</span>}
-      {result && (
-        <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
-          Did not open in our checks: {result}. {note ?? 'It may still open in your browser.'}
+      {check && (
+        <span className="mt-0.5 block text-xs leading-relaxed text-amber-900">
+          {check.overseasBlocked ? (
+            <>
+              <span className="font-semibold">Not accessible from outside Korea:</span> when we tried it, {check.result}.{' '}
+            </>
+          ) : (
+            <>
+              <span className="font-semibold">Flagged:</span> it did not open in our checks ({check.result}).{' '}
+            </>
+          )}
+          {check.note ?? 'It may still open in your browser.'}
         </span>
       )}
     </span>
@@ -42,14 +56,11 @@ export function WebLink({ url, problem, result, note }: { url: string; problem?:
 export function UniversityLinks({ u }: { u: UniversityRecord }) {
   return (
     <ul className="space-y-2 text-sm">
-      {u.links.map((url) => {
-        const check = UNCONFIRMED_LINKS[url]
-        return (
-          <li key={url}>
-            <WebLink url={url} result={check?.result} note={check?.note} />
-          </li>
-        )
-      })}
+      {u.links.map((url) => (
+        <li key={url}>
+          <WebLink url={url} />
+        </li>
+      ))}
     </ul>
   )
 }
@@ -96,6 +107,24 @@ export function PhoneLinks({ printed }: { printed: string }) {
           </span>
         ))}
       </span>
+      {!entry.shownAsPrinted && <span className="mt-0.5 block text-xs text-slate-500">Printed as: {printed}</span>}
+    </span>
+  )
+}
+
+/** A fax number as printed, in international form, without a call link. */
+function PhoneText({ printed }: { printed: string }) {
+  const entry = parseKoreanPhone(printed)
+  if (entry.numbers.length === 0) return <span>{printed}</span>
+  return (
+    <span>
+      {entry.numbers.map((n, i) => (
+        <Fragment key={n.href}>
+          {i > 0 && ', '}
+          {n.display}
+          {i === 0 && entry.range}
+        </Fragment>
+      ))}
       {!entry.shownAsPrinted && <span className="mt-0.5 block text-xs text-slate-500">Printed as: {printed}</span>}
     </span>
   )
@@ -288,5 +317,100 @@ export function PlanDetails({ plan, showProgramme = false, contacts = true }: { 
         { label: plan.emails.length > 1 ? 'E-mails' : 'E-mail', value: <EmailLinks emails={plan.emails} /> },
       ]}
     />
+  )
+}
+
+// ------------------------------------------------- overview contacts (S6)
+
+const OVERVIEW_LABELS: Record<ContactList, string> = {
+  embassy: 'Overview for the Embassy Track',
+  uic: 'Overview of the UIC programme',
+  associate: 'Overview for the Associate Degree',
+}
+
+function Row({ icon, children }: { icon: IconName; children: ReactNode }) {
+  return (
+    <li className="flex gap-2">
+      <Icon name={icon} className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+      <span className="min-w-0 flex-1">{children}</span>
+    </li>
+  )
+}
+
+/** The contact section of a university's overview PDF, as printed. */
+export function OverviewContactBlock({ contact: c }: { contact: OverviewContact }) {
+  return (
+    <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200">
+      <p className="text-xs font-medium text-slate-500">
+        {OVERVIEW_LABELS[c.programme]}
+        {c.campus && ` · ${c.campus}`}
+      </p>
+      {c.about && <p className="mt-0.5 text-sm font-medium text-slate-800">{c.about}</p>}
+      {c.office && <p className="mt-0.5 font-semibold text-slate-900">{c.office}</p>}
+      {!c.noContactSection && (
+        <ul className="mt-2 space-y-2 text-sm">
+          {c.phones.map((p, i) => (
+            <Row key={p} icon="phone">
+              {c.phoneLabels?.[i] && <span className="block text-xs text-slate-500">{c.phoneLabels[i]}</span>}
+              <span className="sr-only">Phone:</span>
+              <PhoneLinks printed={p} />
+            </Row>
+          ))}
+          {(c.fax ?? []).map((f) => (
+            <Row key={f} icon="doc">
+              <span className="text-slate-700">
+                Fax <PhoneText printed={f} />
+              </span>
+            </Row>
+          ))}
+          {c.emails.map((e) => (
+            <Row key={e} icon="mail">
+              <span className="sr-only">E-mail:</span>
+              <a href={`mailto:${e}`} className={linkClass}>
+                {e}
+              </a>
+            </Row>
+          ))}
+          {(c.websites ?? []).map((w) => (
+            <Row key={w.url} icon="link">
+              <WebLink url={w.url} label={w.label} />
+            </Row>
+          ))}
+          {c.mailing && (
+            <Row icon="map">
+              <span className="block text-xs text-slate-500">{c.mailingLabel ?? 'Where to send application documents'}</span>
+              {c.mailingKo?.map((line) => (
+                <span key={line} lang="ko" className="block text-slate-800">
+                  {line}
+                </span>
+              ))}
+              {c.mailing.map((line) => (
+                <span key={line} className="block text-slate-800">
+                  {line}
+                </span>
+              ))}
+            </Row>
+          )}
+          {c.hours && (
+            <Row icon="clock">
+              <span className="text-slate-800">{c.hours}</span>
+            </Row>
+          )}
+          {(c.other ?? []).map((line) => (
+            <Row key={line} icon="info">
+              <LinkifiedText text={line} className="text-slate-800" />
+            </Row>
+          ))}
+        </ul>
+      )}
+      {c.note &&
+        (c.noContactSection ? (
+          <p className="mt-1 text-sm leading-relaxed text-slate-700">{c.note}</p>
+        ) : (
+          <p className="mt-2 text-xs leading-relaxed text-amber-800">
+            <span className="font-medium">Check:</span> {c.note}
+          </p>
+        ))}
+    </div>
   )
 }

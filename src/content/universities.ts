@@ -64,34 +64,56 @@ export interface LinkCheck {
   result: string
   /** What it means for an applicant, when more than "try it in your browser". */
   note?: string
+  /** The site answered that it refuses visitors from outside Korea. */
+  overseasBlocked?: boolean
 }
 
 /**
- * University website links that did not open during research on 6 December
- * 2026 (docs/research/F §4), nor in two more checks on 7 December 2026
- * (docs/research/data/gksu-2027-link-checks.md). They are shown as
- * published, with the result next to them; most probably work in a normal
- * browser.
+ * Official web addresses that did not open in our checks, with what happened.
+ * University website links (from the overview PDFs) were tried on 6 December
+ * 2026 (docs/research/F §4) and twice on 7 December 2026, the second time
+ * through a web reader outside our network (docs/research/data/
+ * gksu-2027-link-checks.md). The addresses from the overview contact sections
+ * were tried once, on 7 December 2026. They stay in the app as published,
+ * flagged; most probably open in a normal browser. Keys are written without
+ * the scheme or a final slash (see unconfirmedLink).
  */
 export const UNCONFIRMED_LINKS: Readonly<Record<string, LinkCheck>> = {
-  'http://www.hanyang.ac.kr': { result: 'blocked by a bot check (error 403)' },
-  'http://www.sogang.ac.kr': { result: 'its security certificate could not be verified' },
-  'http://www.dju.ac.kr': { result: 'server error (503)' },
-  'http://www.ajou.ac.kr/oia': { result: 'server error (503)' },
-  'https://www.skuniv.ac.kr/': { result: 'a secure connection could not be made' },
-  'http://www.skku.edu': { result: 'a secure connection could not be made' },
-  'http://admission-global.skku.edu/': { result: 'a secure connection could not be made' },
-  'http://www.hoseo.ac.kr/Home/Main.mbz': { result: 'bad request (error 400)' },
-  'https://www.kmu.ac.kr': { result: 'its security certificate could not be verified' },
-  'https://intl.jejunu.ac.kr/intl/admission/noticeforeigner.htm': { result: 'its security certificate could not be verified' },
-  'http://www.unist.ac.kr': { result: 'server error (503)' },
-  'https://www.ut.ac.kr/': { result: 'the server sent an empty reply' },
-  'http://www.mokwon.ac.kr': {
+  'www.hanyang.ac.kr': { result: 'blocked by a bot check (error 403), also through a web reader' },
+  'www.sogang.ac.kr': { result: 'its security certificate could not be verified; through a web reader, a server error (503)' },
+  'www.dju.ac.kr': { result: 'a server error (503), also through a web reader' },
+  'www.ajou.ac.kr/oia': { result: 'a server error (503), also through a web reader' },
+  'www.hoseo.ac.kr/home/main.mbz': { result: 'bad request (error 400), also through a web reader' },
+  'www.kmu.ac.kr': { result: 'its security certificate could not be verified; through a web reader, a server error (503)' },
+  'intl.jejunu.ac.kr/intl/admission/noticeforeigner.htm': {
+    result: 'its security certificate could not be verified; through a web reader, a server error (503)',
+  },
+  'www.ut.ac.kr': { result: 'the server sent an empty reply; through a web reader, a server error (503)' },
+  'www.mokwon.ac.kr': {
     result: 'the site answered that access from overseas is restricted (error 403)',
     note: 'It may not open from India or other countries outside Korea.',
+    overseasBlocked: true,
   },
-  'https://www.kit.ac.kr': { result: 'its security certificate could not be verified' },
-  'http://www.kongju.ac.kr': { result: 'it did not answer in time' },
+  'www.kit.ac.kr': { result: 'its security certificate could not be verified; through a web reader, a server error (503)' },
+  // In the overview contact sections; tried once, on 7 December 2026.
+  'www.ajou.ac.kr': { result: 'a server error (503)' },
+  'www.ajou.ac.kr/iadmissions': { result: 'a server error (503)' },
+  'sgee.sch.ac.kr': { result: 'a server error (503)' },
+  'www.dju.ac.kr/global/main.do': { result: 'it did not answer in time' },
+}
+
+/** An address as UNCONFIRMED_LINKS writes it: no scheme, no final slash, in lower case. */
+export function linkKey(url: string): string {
+  return url
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/+$/, '')
+    .toLowerCase()
+}
+
+/** What happened when we tried an official address, if it did not open. */
+export function unconfirmedLink(url: string): LinkCheck | undefined {
+  return UNCONFIRMED_LINKS[linkKey(url)]
 }
 
 /** Dates of the link checks behind UNCONFIRMED_LINKS. */

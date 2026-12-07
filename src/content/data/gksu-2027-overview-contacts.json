@@ -1,0 +1,2046 @@
+{
+ "_comment": "Contacts from the contact section of each university overview PDF (S6), copied as printed. Checked with scripts/research/check_overview_contacts.py.",
+ "checked": "2026-12-07",
+ "entries": [
+  {
+   "universityId": "ajou",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Ajou University/2. 2027 GKS-U Overview of University(Ajou Univ.).pdf"
+   },
+   "office": "International Admissions, Office of International Affairs",
+   "phones": [
+    "031-219-2170"
+   ],
+   "fax": [
+    "031-219-2924"
+   ],
+   "emails": [
+    "admission@ajou.ac.kr"
+   ],
+   "websites": [
+    {
+     "url": "www.ajou.ac.kr"
+    },
+    {
+     "url": "www.ajou.ac.kr/iadmissions"
+    }
+   ],
+   "mailing": [
+    "153, Yulgok Hall, 206 World cup-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do 16499, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "chung-ang",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Chung-Ang University/2. 2027 GKS-U Overview of University(Chung-Ang Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "82-2-820-6574"
+   ],
+   "fax": [
+    "82-2-813-8069"
+   ],
+   "emails": [
+    "ba@cau.ac.kr"
+   ],
+   "mailing": [
+    "Building 310, Room 210, Office of International Affairs, Chung-Ang University, 84 Heukseok-ro, Dongjak-gu, Seoul, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "dongguk",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Dongguk University/2. 2027 GKS-U Overview of University(Dongguk Univ.).pdf"
+   },
+   "phones": [
+    "+82-2-2260-3440"
+   ],
+   "emails": [
+    "kgsp@dongguk.edu"
+   ],
+   "mailing": [
+    "Office of International Students, #9139, New-Engineering Building, Dongguk University, 30, Pildong-ro 1-gil, Jung-gu, Seoul, 04620, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "ewha",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Ewha Womans University/2. 2027 GKS-U Overview of University(Ewha Womans Univ.).pdf"
+   },
+   "office": "International Student Affairs",
+   "phones": [
+    "+82-2-3277-6988"
+   ],
+   "emails": [
+    "rachel.law@ewha.ac.kr"
+   ],
+   "websites": [
+    {
+     "url": "http://isa.ewha.ac.kr"
+    }
+   ],
+   "mailingLabel": "Where to send the additional documents (by post)",
+   "mailing": [
+    "GKS Program Manager, International Student Affairs Team, ECC B329, Ewha Womans University",
+    "Ewhayeodae-gil 52, Seodaemun-gu, Seoul, Republic of Korea (Zip code 03760)"
+   ],
+   "hours": "Walk-in hours: Weekdays, 9:00 am - 12:00 pm, 1:00 - 5:00 pm"
+  },
+  {
+   "universityId": "hufs",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Hankuk Univ. of Foreign Studies/2. 2027 GKS-U Overview of University(Hankuk Univ. of Foreign Studies).pdf"
+   },
+   "office": "Office of International Admissions & Management",
+   "phones": [
+    "+82-2-2173-2065, 2659"
+   ],
+   "emails": [
+    "internationalhufs@hufs.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Admissions and Management #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450, South Korea"
+   ],
+   "note": "The guideline (Appendix C) prints the second extension as 2569, not 2659: one of the two is probably a misprint."
+  },
+  {
+   "universityId": "hansung",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Hansung University/2. 2027 GKS-U Overview of University(Hansung Univ.).pdf"
+   },
+   "phones": [
+    "+82-2-760-5592"
+   ],
+   "emails": [
+    "admission@hansung.ac.kr"
+   ],
+   "mailing": [
+    "Office of Global & Local Affairs, Hansung University 116 Samseongyoro-16gil, Seongbuk-gu,Seoul, 02876, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "hanyang",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Hanyang University/2. 2027 GKS-U Overview of University(Hanyang Univ.).pdf"
+   },
+   "phones": [
+    "+82-2-2220-2845"
+   ],
+   "emails": [
+    "gksadmission@hanyang.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "HYU Website",
+     "url": "https://www.hanyang.ac.kr/"
+    },
+    {
+     "label": "HYU Office of International Affairs Website",
+     "url": "http://oia.hanyang.ac.kr/"
+    },
+    {
+     "label": "HYU Dormitory Website",
+     "url": "http://eng.dormitory.hanyang.ac.kr/"
+    }
+   ],
+   "mailing": [
+    "#218 International Building, 222 Wangsimni-ro, Seongdong-gu, Seoul, Korea (04763)"
+   ]
+  },
+  {
+   "universityId": "hongik",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Hongik University/2. 2027 GKS-U Overview of University(Hongik Univ.).pdf"
+   },
+   "office": "International Student Support Division, Office of International Affairs",
+   "phones": [
+    "+82-2-320-3222"
+   ],
+   "emails": [
+    "yunjin.L@hongik.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "Homepage",
+     "url": "https://oia.hongik.ac.kr"
+    }
+   ],
+   "mailing": [
+    "(04066) Room 107 (Q107), Hongik University IT Center, 94 (Sangsu-dong), Wausan-ro, Mapo-gu, Seoul, Korea"
+   ]
+  },
+  {
+   "universityId": "inha",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "INHA University/2. 2027 GKS-U Overview of University(INHA Univ.).pdf"
+   },
+   "office": "Global Talent Recruitment Team",
+   "phones": [
+    "+82-32-860-8252"
+   ],
+   "emails": [
+    "bowon@inha.ac.kr"
+   ],
+   "mailing": [
+    "oom502, 5th floor, Kimhyuntaeinhadreamcenter, Inha university, 100, Inha-ro, Michuhol-gu, Incheon, Republic of Korea (22212)"
+   ],
+   "note": "The address begins “oom502” as printed, probably “Room 502”.",
+   "other": [
+    "Additional Documents submission period : submit by e-mail(apply@inha.ac.kr) only at the application period of Inha University"
+   ]
+  },
+  {
+   "universityId": "incheon-national",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Incheon National/2. 2027 GKS-U Overview of University(Incheon National Univ.).pdf"
+   },
+   "phones": [
+    "+82-32-835-9856/9859"
+   ],
+   "emails": [
+    "admission@inu.ac.kr"
+   ],
+   "mailing": [
+    "119 Academy-ro, Yeonsu-gu, Incheon, 22012, South Korea Incheon National University, International Service Center (Office #107, BLDG 1)"
+   ]
+  },
+  {
+   "universityId": "kookmin",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Kookmin University/2. 2027 GKS-U Overview of University(Kookmin Univ.).pdf"
+   },
+   "office": "International Affairs Division GKS Admission team",
+   "phones": [
+    "82-2-910-5835"
+   ],
+   "fax": [
+    "82-2-910-5830"
+   ],
+   "emails": [
+    "gksa@kookmin.ac.kr"
+   ],
+   "mailing": [
+    "International Affairs Division (Global Center # 202), #77, Jeongneung-ro, Seongbuk-gu, Seoul, 02707 Republic of Korea"
+   ],
+   "hours": "Office hours : 9AM~5PM (Semester Time) / 9:30AM~4PM (Vacation Time)"
+  },
+  {
+   "universityId": "korea",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Korea University/2. 2027 GKS-U Overview of University(Korea Univ).pdf"
+   },
+   "office": "International Education Team",
+   "phones": [
+    "+82-2-3290-5156~7"
+   ],
+   "emails": [
+    "admission@korea.ac.kr"
+   ],
+   "websites": [
+    {
+     "url": "https://oia.korea.ac.kr"
+    }
+   ],
+   "mailing": [
+    "#301, International Education Team, Dongwon Global Leadership Hall, Korea University",
+    "145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea"
+   ]
+  },
+  {
+   "universityId": "korea",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Korea University/2. 2027 GKS-U Overview of University(Korea Univ).pdf"
+   },
+   "about": "Inquiries about the Global Open Major (College of International Studies)",
+   "office": "College of International Studies",
+   "phones": [
+    "+82-2-3290-1391, 1392"
+   ],
+   "emails": [
+    "gkss@korea.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "Korean URL",
+     "url": "https://int.korea.ac.kr/kuis_ko/about/brochure.do"
+    },
+    {
+     "label": "English URL",
+     "url": "https://int.korea.edu/kuis/about/brochure.do"
+    }
+   ]
+  },
+  {
+   "universityId": "kyung-hee",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "KyungHee University/2. 2027 GKS-U Overview of University(KyungHee Univ.).pdf"
+   },
+   "campus": "Seoul Campus",
+   "office": "Global Admissions",
+   "phones": [
+    "02-961-9286~7"
+   ],
+   "emails": [
+    "gks_adm@khu.ac.kr"
+   ]
+  },
+  {
+   "universityId": "kyung-hee",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "KyungHee University/2. 2027 GKS-U Overview of University(KyungHee Univ.).pdf"
+   },
+   "campus": "Global campus",
+   "office": "Global Admissions",
+   "phones": [
+    "031-201-3961~4"
+   ],
+   "emails": [
+    "ciss_gc@khu.ac.kr"
+   ]
+  },
+  {
+   "universityId": "kyungdong",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Kyungdong University/2. 2027 GKS-U Overview of University(Kyungdong Univ.).pdf"
+   },
+   "office": "Office of International Affairs, Kyungdong University",
+   "phones": [
+    "+82-31-869-9711"
+   ],
+   "emails": [],
+   "mailing": [
+    "Office of International Affairs, Kyungdong University, 27 Kyungdongdaehak-ro, Yangju-si, Gyeonggi-do 11458, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "myongji",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Myognji University/2. 2027 GKS-U Overview of University(Myongji Univ.).pdf"
+   },
+   "phones": [],
+   "emails": [
+    "ksh27@mju.ac.kr",
+    "yjh134679@mju.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "university website",
+     "url": "https://enter.mju.ac.kr/en"
+    }
+   ],
+   "note": "The overview says the confirmed screening dates will be posted on the university website."
+  },
+  {
+   "universityId": "postech",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "POSTECH University/2. 2027 GKS-U Overview of University(POSTECH).pdf"
+   },
+   "phones": [
+    "+82-54-279-3626, 3629"
+   ],
+   "emails": [
+    "postech-iuadmission@postech.ac.kr"
+   ],
+   "mailingLabel": "Where to send application documents (if requested)",
+   "mailing": [
+    "Admissions Office, #231 Tae-Joon Park Digital Library, 77 Cheongam-Ro, Nam-gu, Pohang, Gyeongbuk, 37673 Republic of Korea"
+   ],
+   "note": "The guideline (Appendix C) prints the second number as 3029, not 3629: one of the two is probably a misprint."
+  },
+  {
+   "universityId": "sejong",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Sejong Univ University/2. 2027 GKS-U Overview of University(Sejong Univ.).pdf"
+   },
+   "phones": [
+    "+82-2-6935-2645"
+   ],
+   "emails": [
+    "intadmission@sejong.ac.kr"
+   ],
+   "mailing": [
+    "One Stop Service Center (Admissions Team), Room 209, Student Union Building, Sejong University, 209 Neungdong-ro, Gwangjin-gu, Seoul, 05006, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "seokyeong",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Seokyeong University/2. 2027 GKS-U Overview of University(Seokyeong Univ.).pdf"
+   },
+   "office": "GKS Language Program",
+   "phones": [
+    "02-940-2958"
+   ],
+   "emails": [
+    "skugks@skuniv.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "GKS Language Program-Korean Language Program",
+     "url": "http://skugks.com"
+    },
+    {
+     "label": "2027 GKS-U Application Guide | Seokyeong University",
+     "url": "https://litt.ly/skugks_u"
+    }
+   ],
+   "mailing": [
+    "124 Seokyeong-ro Seongbuk-gu Seoul, Yudam Building, 10F 1010, GKS Language Program"
+   ],
+   "other": [
+    "Instagram: @skugks_official",
+    "Facebook: @Gks Sku"
+   ]
+  },
+  {
+   "universityId": "seoultech",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Seoul National University of Science and Technology/2. 2027 GKS-U Overview of University(Seoul National Univ. of Science and Technology).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-2-970-9206"
+   ],
+   "emails": [
+    "admission@seoultech.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, International Hall (Building No.38), Room 115, 232 Gongneung-ro, Nowon-gu, Seoul, 01811, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "snu",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Seoul National University/2. 2027 GKS-U Overview of University(Seoul National Univ.).pdf"
+   },
+   "office": "Office of Admissions",
+   "phones": [
+    "+82-2-880-6971, 6977"
+   ],
+   "fax": [
+    "+82-2-873-5021"
+   ],
+   "emails": [
+    "snuadmit2@snu.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "Korean",
+     "url": "https://admission.snu.ac.kr"
+    },
+    {
+     "label": "English",
+     "url": "http://en.snu.ac.kr/apply/info"
+    },
+    {
+     "label": "GKS NOTICE",
+     "url": "https://en.snu.ac.kr/admission/overview/notice"
+    }
+   ],
+   "mailing": [
+    "GKS Manger, Office of Admissions, Seoul National University, Room 401, Building 150, Gwanak-ro 1, Gwanak-gu, Seoul, Republic of Korea (Zip code: 08826)"
+   ],
+   "note": "“GKS Manger” as printed, probably “GKS Manager”."
+  },
+  {
+   "universityId": "sogang",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Sogang University/2. 2027 GKS-U Overview of University(Sogang Univ.).pdf"
+   },
+   "office": "Office of International Student Affiars",
+   "phones": [
+    "+82-2-705-8268",
+    "+82-2-705-8045"
+   ],
+   "fax": [
+    "+82-2-705-8060"
+   ],
+   "emails": [
+    "applysogang@sogang.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Student Affairs, #201 Berchmans Woojung Hall (BW 201), 35, Baekbeom-ro, Mapo-gu, Seoul, Republic of Korea"
+   ],
+   "note": "The contact table prints the office name as “Affiars”."
+  },
+  {
+   "universityId": "soongsil",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Soongsil University/2. 2027 GKS-U Overview of University(Soongsil Univ.).pdf"
+   },
+   "phones": [
+    "02-820-0782",
+    "02-820-0777"
+   ],
+   "emails": [
+    "boy@ssu.ac.kr",
+    "soog.chun@ssu.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Shinyang Hall #203, Soongsil University, 369 Sangdo-ro, Dongjak-gu, Seoul, 06978, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "skku",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Sungkyunkwan University/2. 2027 GKS-U Overview of University(Sungkyunkwan Univ.).pdf"
+   },
+   "phones": [],
+   "emails": [
+    "fore@skku.edu"
+   ],
+   "mailing": [
+    "Office of International Student Services(Room #90213), International Hall, Sungkyunkwan-ro 25-2, Jongno-gu, Seoul, Korea (03063)"
+   ],
+   "mailingKo": [
+    "(우)03063 서울특별시 종로구 성균관로 25-2(명륜동 3가 53) 성균관대학교 국제관 2층 외국인유학생지원팀(90213호)"
+   ]
+  },
+  {
+   "universityId": "sungshin",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Sungshin Women's University/2. 2027 GKS-U Overview of University(Sungshin Women's Univ.).pdf"
+   },
+   "phones": [
+    "82-2-920-7994"
+   ],
+   "emails": [
+    "intadmission@sungshin.ac.kr"
+   ],
+   "mailing": [
+    "(02844) 2, Bomun-ro 34da-gil, Seongbuk-gu, Seoul, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "catholic",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "The Catholic University Of Korea/2. 2027 GKS-U Overview of University((The Catholic Univ Of Korea).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-2-2164-4823"
+   ],
+   "emails": [
+    "ksy7557@catholic.ac.kr"
+   ],
+   "websites": [
+    {
+     "url": "https://oia.catholic.ac.kr/oia"
+    }
+   ],
+   "mailing": [
+    "(14662) Room 340(K340), Kim Soo-Hwan Hall, 43 Jibong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do"
+   ]
+  },
+  {
+   "universityId": "unist",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Ulsan National Inst. of Science and Technology, UNIST/2. 2027 GKS-U Overview of University(Ulsan National Inst. of Science and Technology, UNIST).pdf"
+   },
+   "office": "UNIST Undergraduate Admissions team",
+   "phones": [
+    "+82-52-217-1122"
+   ],
+   "fax": [
+    "+82-52-217-1129"
+   ],
+   "emails": [
+    "iadm@unist.ac.kr"
+   ],
+   "websites": [
+    {
+     "url": "www.unist.ac.kr"
+    },
+    {
+     "url": "https://admu-intl.unist.ac.kr/"
+    }
+   ],
+   "mailing": [
+    "Undergraduate Admissions Team, Room #105, Main Administration Building(201), 105, UNIST-gil 50, Eonyang-eup, Ulju-gun, Ulsan, 44919, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "uos",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "University of Seoul/2. 2027 GKS-U Overview of University(Univ. of Seoul).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-2-6490-6662"
+   ],
+   "fax": [
+    "+82-2-6490-6664"
+   ],
+   "emails": [
+    "uosgks@uos.ac.kr",
+    "iice-under@uos.ac.kr"
+   ],
+   "websites": [
+    {
+     "url": "http://uos.ac.kr"
+    },
+    {
+     "url": "http://oia.uos.ac.kr"
+    }
+   ],
+   "mailing": [
+    "Office of International Affairs, #506 University Administration Building, University of Seoul, Seoulsiripdae-ro 163, Dongdaemun-gu, Seoul, 02504, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "yonsei",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type A).zip",
+    "file": "Yonsei University/2. 2027 GKS-U Overview of University(Yonsei Univ.).pdf"
+   },
+   "phones": [
+    "+82-2-2123-4131"
+   ],
+   "emails": [
+    "ysadms@yonsei.ac.kr"
+   ],
+   "mailing": [
+    "Office of Admissions, 3rd floor, Centennial Hall, Yonsei University, 50 Yonsei-ro Seodaemun-gu, Seoul, 03722, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "bufs",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) A-C.zip",
+    "file": "Busan University of Foreign Studies/2. 2027 GKS-U Overview of University(Busan University of Foreign Studies).pdf"
+   },
+   "phones": [
+    "+82-51-509-6855"
+   ],
+   "emails": [
+    "20266825@bufs.ac.kr"
+   ],
+   "mailing": [
+    "To. manger of GKS-U",
+    "Office of International Affairs, Room F201, Busan University of Foreign Studies, 65, Geumsaem-ro 485beon-gil, Geumjeong-gu, Busan 46234, Republic of Korea"
+   ],
+   "note": "“manger” as printed, probably “manager”."
+  },
+  {
+   "universityId": "changwon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) A-C.zip",
+    "file": "Changwon National University/2. 2027 GKS-U Overview of University(Changwon National Univ.).pdf"
+   },
+   "phones": [
+    "055-213-2633"
+   ],
+   "emails": [
+    "admission@changwon.ac.kr"
+   ],
+   "mailing": [
+    "313 BAC, Changwon National University, 20 Changwon Univ. Road, Changwon, Gyeongsangnam-do, Korea (51140)"
+   ]
+  },
+  {
+   "universityId": "cheongju",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) A-C.zip",
+    "file": "Cheongju University/2. 2027 GKS-U Overview of University(Cheongju Univ.).pdf"
+   },
+   "phones": [
+    "+82-43-299-7422"
+   ],
+   "emails": [
+    "korea@cju.ac.kr"
+   ],
+   "mailing": [
+    "298, Daeseong-ro, Cheongwon-gu, Cheongju-si, Chungcheongbuk-do(International Affairs)"
+   ]
+  },
+  {
+   "universityId": "chonnam",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) A-C.zip",
+    "file": "Chonnam Natoinal University/2. 2027 GKS-U Overview of University(Chonnam National Univ.).pdf"
+   },
+   "phones": [
+    "+82 62-530-1277"
+   ],
+   "fax": [
+    "062-530-1269"
+   ],
+   "emails": [
+    "cnugks@jnu.ac.kr"
+   ]
+  },
+  {
+   "universityId": "chosun",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) A-C.zip",
+    "file": "Chosun University/2. 2027 GKS-U Overview of University(Chosun Univ).pdf"
+   },
+   "phones": [
+    "+82-62-230-6497~8"
+   ],
+   "emails": [
+    "admission@chosun.ac.kr"
+   ],
+   "mailing": [
+    "Int’l team office, 9, Chosundae-5gil, Dong-gu, Jeonnam-Gwangju,, Republic of Korea(61452)"
+   ]
+  },
+  {
+   "universityId": "chungbuk",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) A-C.zip",
+    "file": "Chungbuk Natoinal University/2. 2027 GKS-U Overview of University(Chungbuk Nat'l Univ.).pdf"
+   },
+   "phones": [
+    "+82-43-249-1869"
+   ],
+   "emails": [
+    "hc0320@cbnu.ac.kr"
+   ],
+   "mailing": [
+    "(28644) N10(OIA)-#151, Chungbuk National University, 1 Chungdae-ro, Seowon-gu, Cheongju, Chungbuk, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "chungnam",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) A-C.zip",
+    "file": "Chungnam National University/2. 2027 GKS-U Overview of University(Chungnam National Univ.).pdf"
+   },
+   "phones": [
+    "+82-42-821-8825"
+   ],
+   "fax": [
+    "+82-42-821-5125"
+   ],
+   "emails": [
+    "okcnu@cnu.ac.kr"
+   ],
+   "other": [
+    "Admissions Counseling is held by email, phone and visiting frequently year-round"
+   ]
+  },
+  {
+   "universityId": "daegu-catholic",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) D-G.zip",
+    "file": "Daegu Catholic University/2. 2027 GKS-U Overview of University(Daegu Catholic Univ.).pdf"
+   },
+   "phones": [
+    "053-859-4227"
+   ],
+   "emails": [
+    "k1004sally@cu.ac.kr"
+   ],
+   "mailing": [
+    "B4-302, Hayang-Ro 13-13, Hayang-Eup, Gyeongsan-si, Gyeongbuk, Rep.of Korea 38430"
+   ]
+  },
+  {
+   "universityId": "daegu",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) D-G.zip",
+    "file": "Daegu University/2. 2027 GKS-U Overview of University(Daegu Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-53-850-5684"
+   ],
+   "fax": [
+    "+82-53-850-5699"
+   ],
+   "emails": [
+    "cym2435@daegu.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Daegu University Daegudae-ro 201, Gyeongsan, Gyeongbuk South Korea (Zip-Code: 38453)"
+   ]
+  },
+  {
+   "universityId": "daejeon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) D-G.zip",
+    "file": "Daejeon University/2. 2027 GKS-U Overview of University(Daejeon Univ.).pdf"
+   },
+   "office": "Institute of International Affairs",
+   "phones": [
+    "+82-42-280-2182"
+   ],
+   "fax": [
+    "+82-24-272-8533"
+   ],
+   "emails": [
+    "nayeon@dju.kr"
+   ],
+   "websites": [
+    {
+     "url": "www.dju.ac.kr"
+    },
+    {
+     "label": "university website",
+     "url": "https://www.dju.ac.kr/global/main.do"
+    }
+   ],
+   "mailing": [
+    "Institute of International Affairs, #409 Hyehwa Cultural Center, Daejeon University, 62 Daehak-ro, Dong-gu, Daejeon, Korea (Postal code : 34520)"
+   ],
+   "note": "The English contact section says “Same as above”: these details are from the contact table in the Korean part of the file. The fax is printed as +82-24-272-8533 here and in the guideline; Daejeon’s area code is 42, so it is probably a misprint."
+  },
+  {
+   "universityId": "dong-a",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) D-G.zip",
+    "file": "Dong-A University/2. 2027 GKS-U Overview of University(Dong-A Univ.).pdf"
+   },
+   "phones": [
+    "+8251 200 6442"
+   ],
+   "emails": [
+    "bk1016@dau.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Dong-A University, 225 Gudeok-ro Seo-gu, Busan, South Korea (zip: 49236)"
+   ]
+  },
+  {
+   "universityId": "gyeongkuk",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) D-G.zip",
+    "file": "Gyeongkuk National University/2. 2027 GKS-U Overview of University(Gyeongkuk National Univ.).pdf"
+   },
+   "phones": [
+    "+82-54-820-7102"
+   ],
+   "fax": [
+    "+82-54-820-7108"
+   ],
+   "emails": [
+    "anukorea@gknu.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Gyeongkuk National University, 1375, Gyeongdong-ro, Andong, Gyeongsangbuk-do, 36729, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "gyeongsang",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) D-G.zip",
+    "file": "Gyeongsang National University/2. 2027 GKS-U Overview of University(Gyeongsang National Univ.).pdf"
+   },
+   "office": "Gyeongsang National Univ. Global Korea Scholarship",
+   "phones": [],
+   "emails": [
+    "gnugks@gnu.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs (Building 1, Room 214),",
+    "Gyeongsang National University, 501 Jinju-daero, Jinju-si, Gyeongnam, 52828, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "hanbat",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Hanbat National University/2. 2027 GKS-U Overview of University(Hanbat National Unversity).pdf"
+   },
+   "phones": [],
+   "emails": [
+    "choe@hanbat.ac.kr"
+   ]
+  },
+  {
+   "universityId": "hannam",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Hannam University/2. 2027 GKS-U Overview of University(Hannam Univ.).pdf"
+   },
+   "office": "Center for International Relations",
+   "phones": [
+    "+82-42-629-7510"
+   ],
+   "emails": [
+    "cir@hnu.kr"
+   ],
+   "mailing": [
+    "Center for International Relations #50309, 70 Hannam-ro, Daedeok-gu, Daejeon, Republic of"
+   ],
+   "note": "The address stops at “Republic of” in the overview. The guideline (Appendix C) gives the phone as 42-629-7710, not 7510: one of the two may be a misprint."
+  },
+  {
+   "universityId": "hoseo",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Hoseo University/2. 2027 GKS-U Overview of University(Hoseo Univ.).pdf"
+   },
+   "phones": [
+    "+82-41-540-9522"
+   ],
+   "emails": [
+    "jihyekim@hoseo.edu"
+   ],
+   "mailing": [
+    "(31498) 20, Hoseo-ro 79beon-gil, Baebang-eup, Asan-si, Chungcheongnam-do Republic of Korea",
+    "#101, Kangseokgyu Hall, Hoseo University"
+   ]
+  },
+  {
+   "universityId": "inje",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Inje University/2. 2027 GKS-U Overview of University(Inje Univ.).pdf"
+   },
+   "phones": [
+    "+82-55-320-3605"
+   ],
+   "fax": [
+    "+82-55-333-5208"
+   ],
+   "emails": [
+    "gksapply@inje.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs (Biotech Village 317), Inje University,",
+    "#197 Inje-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea",
+    "Zip code 50834"
+   ]
+  },
+  {
+   "universityId": "jeju",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Jeju National University/2. 2027 GKS-U Overview of University(Jeju National Univ.).pdf"
+   },
+   "phones": [
+    "+82-64-754-8280"
+   ],
+   "emails": [
+    "intl1@jejunu.ac.kr"
+   ],
+   "mailing": [
+    "(63243) Office of International Affairs(3rd Floor Ara Muse Hall),",
+    "102 Jejudaehak-ro, Jeju-si, Jeju Special Self-Governing Province, South Korea"
+   ],
+   "mailingKo": [
+    "63243 제주특별자치도 제주시 제주대학로 102 제주대학교 아라뮤즈홀 3층 국제교류처"
+   ]
+  },
+  {
+   "universityId": "jeonbuk",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Jeonbuk National University/2. 2027 GKS-U Overview of University(Jeonbuk National Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-63-270-4757"
+   ],
+   "fax": [
+    "+82-63-270-2099"
+   ],
+   "emails": [
+    "kgsp@jbnu.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "Main",
+     "url": "https://www.jbnu.ac.kr/web/index.do"
+    },
+    {
+     "label": "English",
+     "url": "https://www.jbnu.ac.kr/en/index.do"
+    }
+   ],
+   "mailing": [
+    "Office of International Affairs, JBNU International Center 3rd Floor, Jeonbuk National University",
+    "567 Baekje-daero, Deokjin-gu, Jeonju-si, Jeonbuk State (Zip code : 54896)"
+   ]
+  },
+  {
+   "universityId": "koreatech",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "KOREATECH University/2. 2027 GKS-U Overview of University(KOREATECH Univ.).pdf"
+   },
+   "office": "GKS Admission screening and foreign student staff",
+   "phones": [
+    "041-560-1022"
+   ],
+   "fax": [
+    "041-560-2509"
+   ],
+   "emails": [
+    "inter@koreatech.ac.kr",
+    "lim9901@koreatech.ac.kr"
+   ],
+   "mailing": [
+    "(postcode 31253)",
+    "GEC External Affairs Team, KOREATECH.",
+    "1600, Chungjeol-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan-si, Chungnam, South Korea"
+   ]
+  },
+  {
+   "universityId": "kangwon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kangwon National University/2. 2027 GKS-U Overview of University(Kangwon National Univ.).pdf"
+   },
+   "phones": [],
+   "emails": [],
+   "noContactSection": true,
+   "note": "Kangwon’s overview has no contact section, in English or in Korean. Use the guideline’s contacts for its campuses (Appendix C) above."
+  },
+  {
+   "universityId": "keimyung",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Keimyung University/2. 2027 GKS-U Overview of University(Keimyung Univ.).pdf"
+   },
+   "office": "Center for International Cooperation",
+   "phones": [
+    "+82-53-580-6596"
+   ],
+   "fax": [
+    "+82-53-715-2015"
+   ],
+   "emails": [
+    "dkyoon@kmu.ac.kr"
+   ],
+   "mailing": [
+    "1095 Dalgubeol-daero, Dalseo-gu, Daegu 42601, Republic of Korea",
+    "Center for International Cooperation"
+   ]
+  },
+  {
+   "universityId": "kongju",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kongju National University/2. 2027 GKS-U Overview of University(Kongju National Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-41-850-0862"
+   ],
+   "fax": [
+    "+82-41-850-8158"
+   ],
+   "emails": [
+    "gks_oia@kongju.ac.kr"
+   ],
+   "mailingLabel": "Office address",
+   "mailing": [
+    "2F, Sejong Hanminjeok Education & Culture Center, Kongju National University, 56 Gongjudaehak-ro, Gongju-si, Chungcheongnam-do, 32588, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "konyang",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Konyang University/2. 2027 GKS-U Overview of University(Konyang Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-41-730-5134"
+   ],
+   "emails": [
+    "ghkd137@konyang.ac.kr"
+   ],
+   "mailing": [
+    "(32992) 121, Daehak-ro, Nonsan-si, Chungnam, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "knut",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Korea National University of Transportation/2. 2027 GKS-U Overview of University(Korea National Univ. of Transportation).pdf"
+   },
+   "phones": [
+    "043-841-5779"
+   ],
+   "emails": [
+    "seji@ut.ac.kr"
+   ],
+   "mailing": [
+    "International Youth Cooperation Center, #409, 50, Daehak-ro, Chungju-si, Chungbuk 27469, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "kunsan",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kunsan National University/2. 2027 GKS-U Overview of University(Kunsan National Univ.).pdf"
+   },
+   "phones": [
+    "+82-63-469-4931"
+   ],
+   "emails": [
+    "d1dydqls@kunsan.ac.kr",
+    "ksnugks@kunsan.ac.kr"
+   ],
+   "mailing": [
+    "Institute of International Affairs & Language Education Administrative Office, 558 Daehak-ro, Gunsan-si, Jeonbuk State 54150, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "kyungpook",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kyungpook National University/2. 2027 GKS-U Overview of University(Kyungpook National Univ.).pdf"
+   },
+   "phones": [
+    "+82-53-950-2434"
+   ],
+   "fax": [
+    "+82-53-950-2419"
+   ],
+   "emails": [
+    "gks2000@knu.ac.kr"
+   ],
+   "mailing": [
+    "(Postal Number: 41566)",
+    "Cheomseongin Student Futures Support Bldg 108, 2F",
+    "Office of International Affairs, Kyungpook National University",
+    "80, Daehak-ro, Buk-gu, Daegu"
+   ],
+   "other": [
+    "Youtube: youtube.com/@knuoia466",
+    "Instagram: @studyatknu",
+    "Facebook: facebook.com/studyatKNU"
+   ]
+  },
+  {
+   "universityId": "kyungsung",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kyungsung University/2. 2027 GKS-U Overview of University(Kyungsung Univ.).pdf"
+   },
+   "phones": [
+    "+82-51-663-4062"
+   ],
+   "phoneLabels": [
+    "Overseas"
+   ],
+   "emails": [
+    "ksb08@ks.ac.kr"
+   ],
+   "mailingLabel": "University Address",
+   "mailing": [
+    "The Genesis Building (Bldg. 30), #201-2, International Programs Office, Kyungsung University, 309 Suyeong-ro, Namgu, Busan, Republic of Korea"
+   ],
+   "other": [
+    "If you wish to receive detailed answers to your inquiries, please send your questions via email. We will respond within 4-5 days. (It is recommended to contact us via email, as it allows us to respond more efficiently.)"
+   ]
+  },
+  {
+   "universityId": "kyungwoon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kyungwoon University/2. 2027 GKS-U Overview of University(Kyungwoon Univ.).pdf"
+   },
+   "phones": [
+    "+82-54-479-4058"
+   ],
+   "fax": [
+    "+82-54-479-1059"
+   ],
+   "emails": [
+    "intl@ikw.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Kyungwoon University, 730, Gangdong-ro, Sandong-eup, Gumi-si, Gyeongsangbuk-do, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "kyungwoon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kyungwoon University/2. 2027 GKS-U Overview of University(Kyungwoon Univ.).pdf"
+   },
+   "about": "International Business: programme chair (department questions)",
+   "phones": [
+    "+82-54-479-4058"
+   ],
+   "emails": [
+    "lej@ikw.ac.kr"
+   ]
+  },
+  {
+   "universityId": "kyungwoon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kyungwoon University/2. 2027 GKS-U Overview of University(Kyungwoon Univ.).pdf"
+   },
+   "about": "Global Korean Studies: programme chair (department questions)",
+   "phones": [
+    "+82-54-479-4058"
+   ],
+   "emails": [
+    "sunhyun412@ikw.ac.kr"
+   ]
+  },
+  {
+   "universityId": "kyungwoon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) H-K.zip",
+    "file": "Kyungwoon University/2. 2027 GKS-U Overview of University(Kyungwoon Univ.).pdf"
+   },
+   "about": "Department of Airline Service: programme chair (department questions)",
+   "phones": [
+    "+82-54-479-1342"
+   ],
+   "emails": [
+    "whgwak@ikw.ac.kr"
+   ]
+  },
+  {
+   "universityId": "mokwon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Mokwon University/2. 2027 GKS-U Overview of University(Mokwon Univ.).pdf"
+   },
+   "office": "International Cooperation",
+   "phones": [
+    "+82-42-829-7134"
+   ],
+   "emails": [
+    "clem90@mokwon.ac.kr"
+   ],
+   "mailingLabel": "Address for Documents Submission",
+   "mailing": [
+    "ZV201, Mokwon Haksa(New)",
+    "88, Doanbuk-ro, Seo-gu, Daejeon, 35349 Republic of Korea"
+   ],
+   "note": "The guideline (Appendix C) prints this phone as 42-892-7134, while its fax there is 42-829-7139: the 892 there is probably a misprint."
+  },
+  {
+   "universityId": "pai-chai",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Pai Chai University/2. 2027 GKS-U Overview of University(Pai Chai Univ.).pdf"
+   },
+   "phones": [
+    "042-520-5243"
+   ],
+   "emails": [
+    "intl@pcu.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Pai Chai University B411-2, 155-40, Baejae-ro, Seo-gu, Daejeon, Rupublic of Korea (35345)"
+   ],
+   "note": "“Rupublic” as printed."
+  },
+  {
+   "universityId": "pukyong",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Pukyong National University/2. 2026 GKS-U Overview of University(Pukyong National Univ.).pdf"
+   },
+   "phones": [
+    "+82-(0)51-629-6846"
+   ],
+   "emails": [
+    "gks-admission@pknu.ac.kr"
+   ],
+   "mailing": [
+    "#101, Mirae bldg.(A21), GKS Team of Pukyong National University, 45 Yongso-ro, Nam-gu, Busan, 48513, Republic of Korea"
+   ],
+   "note": "From a file named “2026 GKS-U Overview”, published with the 2027 files."
+  },
+  {
+   "universityId": "pusan",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Pusan National University/2. 2027 GKS-U Overview of University(Pusan National Univ.).pdf"
+   },
+   "phones": [],
+   "emails": [
+    "gksapply@pusan.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "PNU",
+     "url": "http://pusan.ac.kr"
+    },
+    {
+     "label": "PNU International",
+     "url": "http://international.pusan.ac.kr"
+    }
+   ],
+   "mailing": [
+    "Sangnam International Hall 1F, 92, Geumgang-ro 279 beongil, Geumjeong-gu, Busan, Republic of Korea",
+    "(Postal code: 46287), GKS undergraduate manager"
+   ]
+  },
+  {
+   "universityId": "semyung",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Semyung University/2. 2027 GKS-U Overview of University(Semyung Univ.).pdf"
+   },
+   "phones": [
+    "+82 43 649 1182"
+   ],
+   "fax": [
+    "+82 43 644 7177"
+   ],
+   "emails": [
+    "intl@semyung.ac.kr"
+   ],
+   "mailing": [
+    "Moonhwakwan No.303, 65 Semyung-ro, Jechoen-city, Chungcheongbuk-do, Republic of Korea (27136)"
+   ],
+   "note": "“Jechoen-city” as printed (Jecheon)."
+  },
+  {
+   "universityId": "silla",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Silla University/2. 2027 GKS-U Overview of University(Silla Univ.).pdf"
+   },
+   "phones": [
+    "+82-51-999-5516"
+   ],
+   "emails": [
+    "interpro2@silla.ac.kr"
+   ],
+   "mailing": [
+    "Office 316, International Education Building, Silla University, 140 Baegyang-daero 700beon-gil, Sasang-gu, Busan 46958, Republic of Korea."
+   ]
+  },
+  {
+   "universityId": "soonchunhyang",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Soonchunhyang University/2. 2027 GKS-U Overview of University(Soonchunhyang Univ.).pdf"
+   },
+   "office": "Office of Global Education & Exchange",
+   "phones": [
+    "+82-41-530-1307"
+   ],
+   "fax": [
+    "+82-41-530-1381"
+   ],
+   "emails": [
+    "pes@sch.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "Office of Global Education & Exchange",
+     "url": "http://sgee.sch.ac.kr"
+    },
+    {
+     "label": "Soonchunhyang University",
+     "url": "www.sch.ac.kr"
+    }
+   ],
+   "mailing": [
+    "Soonchunhyang University, Office of Global Education & Exchange",
+    "BI 301, BRIX Building, 22-9 Soonchunhyang-ro, Asan-si, Chungnam, Republic of Korea, Postal Code: 31538"
+   ]
+  },
+  {
+   "universityId": "sun-moon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Sun Moon University/2. 2027 GKS-U Overview of University(SunMoon Univ.).pdf"
+   },
+   "office": "International Student Support Team",
+   "phones": [
+    "+82-41-530-2078"
+   ],
+   "fax": [
+    "+82-41-530-2075"
+   ],
+   "emails": [
+    "istudent@sunmoon.ac.kr"
+   ],
+   "mailing": [
+    "International Student Support Team, Room 117, Main Building, Sun Moon University",
+    "70, Sunmoon-ro 221beon-gil, Tangjeong-myeon, Asan-si, Chungcheongnam-do 31460, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "sunchon",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Sunchon University/2. 2027 GKS-U Overview of University(Sunchon Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-61-750-3147"
+   ],
+   "fax": [
+    "+82-61-750-3149"
+   ],
+   "emails": [
+    "411024@scnu.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Sunchon National University, 255 Jungang-ro, Sunchon-si, Jeonnam, Republic of Korea (57922)"
+   ]
+  },
+  {
+   "universityId": "tongmyong",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Tongmyong University/2. 2027 GKS-U Overview of University(Tongmyong Univ.).pdf"
+   },
+   "phones": [
+    "+82-51-629-3018"
+   ],
+   "emails": [
+    "chaepari@tu.ac.kr"
+   ],
+   "mailing": [
+    "GKS Admissions, Office of International Affairs, Tongmyong University 428 Sinseon-ro, Nam-gu, Busan (48520)"
+   ]
+  },
+  {
+   "universityId": "ulsan",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Univ. of Ulsan University/2. 2027 GKS-U Overview of University(Univ. of Ulsan).pdf"
+   },
+   "phones": [
+    "+82-52-220-5953",
+    "+82-52-220-5957"
+   ],
+   "phoneLabels": [
+    "Scholarship/Programme",
+    "Admission Process"
+   ],
+   "fax": [
+    "+82-52-224-2061"
+   ],
+   "emails": [
+    "uouinternational@naver.com"
+   ],
+   "mailing": [
+    "International Office, Room 203, International Hall(Bldg 43), 93 Daehak-ro, Nam-gu, Ulsan 44610, Republic of KOREA"
+   ],
+   "mailingKo": [
+    "(44610) 대한민국 울산광역시 남구 대학로 93, 국제관(43호관) 203호 국제교류처"
+   ]
+  },
+  {
+   "universityId": "wonkwang",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Wonkwang University/2. 2027 GKS-U Overview of University(Wonkwang Univ.).pdf"
+   },
+   "phones": [
+    "+82 63-850-5752"
+   ],
+   "emails": [
+    "bon5752@wku.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "Instagram",
+     "url": "https://www.instagram.com/wonkwang_univ/"
+    },
+    {
+     "label": "Youtube",
+     "url": "https://www.youtube.com/WonkwangUniversity"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/WonkwangUniversity"
+    }
+   ],
+   "mailing": [
+    "460, Iksan-daero, Iksan-si, Jeonbuk-do, Republic of Korea (54538)"
+   ]
+  },
+  {
+   "universityId": "yeungnam",
+   "programme": "embassy",
+   "source": {
+    "zip": "University Information_Embassy Track (Type B) M-Y.zip",
+    "file": "Yeungnam University/2. 2027 GKS-U Overview of University(Yeungnam Univ.).pdf"
+   },
+   "phones": [
+    "82-53-810-7886"
+   ],
+   "emails": [
+    "yuiss@yu.ac.kr"
+   ],
+   "mailing": [
+    "International Student Academic Affairs Team, Yeungnam University",
+    "280 Daehak-ro, Gyeongsan, Gyeongbuk, 38541, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "bist",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Busan Inst. of Science and Technology/2. 2027 GKS-U Overview of University(Busan Inst. of Science and Technology).pdf"
+   },
+   "phones": [
+    "+82-51-330-7009"
+   ],
+   "emails": [
+    "9225@go.bist.ac.kr"
+   ],
+   "mailing": [
+    "International Education Building (Building No. 6), 1st Floor, International Education Office, Busan Institute of Science and Technology, 88 Sirang-ro 132beon-gil, Buk-gu, Busan, Republic of Korea (Zip code: 46639)"
+   ]
+  },
+  {
+   "universityId": "cheju-halla",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Cheju Halla University/2. 2027 GKS-U Overview of University(Cheju Halla Univ.).pdf"
+   },
+   "phones": [
+    "+82-64-741-7426",
+    "+82-64-741-6751"
+   ],
+   "phoneLabels": [
+    "Admissions Officer",
+    "Administrative Support Officer"
+   ],
+   "fax": [
+    "+82-64-741-7434"
+   ],
+   "emails": [
+    "oia@chu.ac.kr"
+   ],
+   "mailing": [
+    "(63092) Office of International Affairs, Cheju Halla University, 38 Halladae-ro (Nohyeong-dong), Jeju-si, Jeju Special Self-Governing Province, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "dong-eui",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/DONG-EUI inst. of Technology/2. 2027 GKS-U Overview of University(DONG-EUI INST. OF TECHNOLOGY).pdf"
+   },
+   "phones": [
+    "+82-51-860-3183"
+   ],
+   "fax": [
+    "051-860-3344"
+   ],
+   "emails": [
+    "yebhin@dit.ac.kr"
+   ],
+   "mailing": [
+    "(Zip code) 47230 Office of Global Cooperation 54, Yangji-ro Busanjin-gu, Busan, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "induk",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Induk University/2. 2027 GKS-U Overview of University(Induk Univ.).pdf"
+   },
+   "phones": [
+    "02-950-7196"
+   ],
+   "phoneLabels": [
+    "Admissions Officer"
+   ],
+   "emails": [
+    "yojhkim@induk.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Induk University, 12 Choansan-ro, Nowon-gu, Seoul, 01878, Korea"
+   ]
+  },
+  {
+   "universityId": "kuma",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Korea University of Media Arts/2. 2027 GKS-U Overview of University(Korea University of Media Arts).pdf"
+   },
+   "phones": [
+    "+82-44-850-9141 ~ 9144"
+   ],
+   "fax": [
+    "+82-44-850-9149"
+   ],
+   "emails": [
+    "kumaglocal@pro.ac.kr"
+   ],
+   "mailing": [
+    "G207, International Building, Korea University of Media Arts, #300, Daehak-gil, Janggun-myeon, Sejong-si, 30056, Republic of KOREA"
+   ],
+   "note": "Area code 44 (Sejong, where the college is) here and in the University Track plan file; the guideline (Appendix D) prints 42."
+  },
+  {
+   "universityId": "kyung-in",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Kyung-In Women's University/2. 2027 GKS-U Overview of University(Kyung-In Women's Univ.).pdf"
+   },
+   "phones": [
+    "+82-32-540-0402"
+   ],
+   "fax": [
+    "+82-32-546-9739"
+   ],
+   "emails": [
+    "avande2000@kiwu.ac.kr"
+   ],
+   "mailing": [
+    "Global Education Team, 1F, Sportopia, Kyungin Women's University, 63 Gyeyangsan-ro, Gyeyang-gu, Incheon 21041, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "kyungbok",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Kyungbok University/2. 2027 GKS-U Overview of University(Kyungbok Univ.).pdf"
+   },
+   "phones": [
+    "+82-31-570-9884/9880"
+   ],
+   "emails": [
+    "intedu@kbu.ac.kr"
+   ],
+   "mailing": [
+    "Dept of International Affairs, Kyungbok University",
+    "425 Kyungbokdae-ro, Jinjeop-eup, Namyangju-si, Gyeonggi-do, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "kit",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Kyungnam College of Information and Technology/2. 2027 GKS-U Overview of College(Kyungnam College of Information and Technology).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-51-320-1291"
+   ],
+   "fax": [
+    "+82-51-328-9551"
+   ],
+   "emails": [
+    "songhy@kit.ac.kr"
+   ],
+   "mailing": [
+    "1st Floor, Mirae Hall, Kyungnam College of Information & Technology",
+    "Attn: GKS Coordinator, Office of International Affairs",
+    "45 Juryero, Sasang-gu, Busan, Republic of Korea (Postal code: 47011)"
+   ]
+  },
+  {
+   "universityId": "ync",
+   "programme": "associate",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(Associate Degree)/Yeungnam University College/2. 2027 GKS-U Overview of University(Yeungnam University College).pdf"
+   },
+   "phones": [
+    "+82-53-650-9521/9541"
+   ],
+   "fax": [
+    "+82-53-621-9847"
+   ],
+   "emails": [
+    "yjb@ync.ac.kr",
+    "ysk@ync.ac.kr"
+   ],
+   "mailing": [
+    "International Affairs, 1st Floor of Global House, Yeungnam University College, 170, Hyeonchung-ro, Nam-gu, Daegu, 42415, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "ajou",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Ajou University/2. 2027 GKS-U Overview of UIC Program(Ajou Univ.).pdf"
+   },
+   "office": "International Admissions, Ajou University",
+   "phones": [
+    "82-31-219-2925/2170"
+   ],
+   "fax": [
+    "82-31-219-2924"
+   ],
+   "emails": [
+    "admission@ajou.ac.kr"
+   ],
+   "websites": [
+    {
+     "url": "www.ajou.ac.kr"
+    },
+    {
+     "url": "www.ajou.ac.kr/iadmissions"
+    }
+   ],
+   "mailing": [
+    "#153 Yulgok Hall, International Admissions, Ajou University, 206 World cup-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do 16499, Republic of KOREA"
+   ],
+   "mailingKo": [
+    "(16499) 경기도 수원시 영통구 월드컵로 206 아주대학교 율곡관 153호 유학생입학팀"
+   ],
+   "note": "The contact section in the Korean part of the file gives two numbers (2925/2170); the English part gives 031-219-2170 only."
+  },
+  {
+   "universityId": "dong-eui",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/DONG-EUI inst. of Technology/2. 2027 GKS-U Overview of UIC Program(DONG-EUI inst. of Technology).pdf"
+   },
+   "phones": [
+    "+82-51-860-3183"
+   ],
+   "fax": [
+    "+82-51-860-3344"
+   ],
+   "emails": [
+    "yebhin@dit.ac.kr"
+   ],
+   "mailing": [
+    "(Zip code) 47230 Office of Global Cooperation 54, Yangji-ro Busanjin-gu, Busan, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "daegu",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Daegu University/2. 2027 GKS-U Overview of UIC Program(Daegu Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-53-850-5684"
+   ],
+   "fax": [
+    "+82-53-850-5699"
+   ],
+   "emails": [
+    "cym2435@daegu.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Daegu University Daegudae-ro 201, Gyeongsan, Gyeongbuk South Korea (Zip-Code: 38453)"
+   ]
+  },
+  {
+   "universityId": "dong-a",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Dong-A University/2. 2027 GKS-U Overview of UIC Program(Dong-A Univ.).pdf"
+   },
+   "phones": [
+    "+8251 200 6442"
+   ],
+   "emails": [
+    "bk1016@dau.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs, Dong-A University, 225 Gudeok-ro Seo-gu, Busan, South Korea (zip: 49236)"
+   ]
+  },
+  {
+   "universityId": "inje",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Inje University/2. 2027 GKS-U Overview of UIC Program(Inje Univ.).pdf"
+   },
+   "phones": [
+    "+82-55-320-3605"
+   ],
+   "fax": [
+    "+82-55-333-5208"
+   ],
+   "emails": [
+    "gksapply@inje.ac.kr"
+   ],
+   "mailing": [
+    "Office of International Affairs (Biotech Village 317), Inje University,",
+    "#197 Inje-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea",
+    "Zip code 50834"
+   ]
+  },
+  {
+   "universityId": "keimyung",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Keimyung University/2. 2027 GKS-U Overview of UIC Program(Keimyung Univ.).pdf"
+   },
+   "office": "Center for International Cooperation",
+   "phones": [
+    "+82-53-580-6596"
+   ],
+   "fax": [
+    "+82-53-715-2015"
+   ],
+   "emails": [
+    "dkyoon@kmu.ac.kr"
+   ],
+   "mailing": [
+    "1095 Dalgubeol-daero, Dalseo-gu, Daegu 42601, Republic of Korea",
+    "Center for International Cooperation"
+   ]
+  },
+  {
+   "universityId": "konyang",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Konyang University/2. 2027 GKS-U Overview of UIC Program(Konyang Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-41-730-5134"
+   ],
+   "emails": [
+    "ghkd137@konyang.ac.kr"
+   ],
+   "mailing": [
+    "(32992) 121, Daehak-ro, Nonsan-si, Chungnam, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "kookmin",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Kookmin University/2. 2027 GKS-U Overview of UIC Program(Kookmin Univ.).pdf"
+   },
+   "office": "International Affairs Division GKS Admission team",
+   "phones": [
+    "82-2-910-5835"
+   ],
+   "fax": [
+    "82-2-910-5830"
+   ],
+   "emails": [
+    "gksa@kookmin.ac.kr"
+   ],
+   "mailing": [
+    "International Affairs Division (Global Center # 202), #77, Jeongneung-ro, Seongbuk-gu, Seoul, 02707 Republic of Korea"
+   ],
+   "hours": "Office hours : 9AM~5PM (Semester Time) / 9:30AM~4PM (Vacation Time)"
+  },
+  {
+   "universityId": "koreatech",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Korea University of Technology and Education/2. 2027 GKS-U Overview of UIC Program(Korea Univ. of Technology and Education).pdf"
+   },
+   "office": "GKS Admission screening and foreign student staff",
+   "phones": [
+    "041-560-1022"
+   ],
+   "fax": [
+    "041-560-2509"
+   ],
+   "emails": [
+    "inter@koreatech.ac.kr",
+    "lim9901@koreatech.ac.kr"
+   ],
+   "mailing": [
+    "(postcode 31253)",
+    "GEC External Affairs Team, KOREATECH.",
+    "1600, Chungjeol-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan-si, Chungnam, South Koreauth Korea"
+   ],
+   "note": "The address ends “South Koreauth Korea” as printed in this file."
+  },
+  {
+   "universityId": "kyungbok",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Kyungbok University/2. 2027 GKS-U Overview of UIC Program(Kyungbok Univ.).pdf"
+   },
+   "phones": [
+    "+82-31-570-9884/9880"
+   ],
+   "emails": [
+    "intedu@kbu.ac.kr"
+   ],
+   "mailing": [
+    "Dept of International Affairs, Kyungbok University",
+    "425 Kyungbokdae-ro, Jinjeop-eup, Namyangju-si, Gyeonggi-do, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "osan",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Osan University/2. 2027 GKS-U Overview of UIC Program(Osan Univ.).pdf"
+   },
+   "office": "Office of International Affairs",
+   "phones": [
+    "+82-31-371-7423"
+   ],
+   "fax": [
+    "+82-31-371-7422"
+   ],
+   "emails": [
+    "kth@osan.ac.kr"
+   ],
+   "mailing": [
+    "H601 Student Union, Osan University 45 Cheonghak-ro, Osan-si, Gyeonggi-do 18119, Republic of KOREA"
+   ]
+  },
+  {
+   "universityId": "sungshin",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Sungshin Women's University/2. 2027 GKS-U Overview of UIC Program(Sungshin Women's Univ.).pdf"
+   },
+   "phones": [
+    "02-920-7994"
+   ],
+   "emails": [
+    "intadmission@sungshin.ac.kr"
+   ],
+   "websites": [
+    {
+     "label": "Online Application Link",
+     "url": "https://forms.gle/mpswjT6rvDXxUvSs9"
+    }
+   ],
+   "mailing": [
+    "International Affairs and Services Team, 2 Bomun-ro 34da-gil, Seongbuk-gu, Seoul, 02844, Republic of Korea"
+   ]
+  },
+  {
+   "universityId": "yeungnam",
+   "programme": "uic",
+   "source": {
+    "zip": "University Information_University Track.zip",
+    "file": "University Information_University Track/University Track(UIC)/Yeungnam University/2. 2027 GKS-U Overview of UIC Program(Yeungnam Univ.).pdf"
+   },
+   "phones": [
+    "82-53-810-7886"
+   ],
+   "emails": [
+    "yuiss@yu.ac.kr"
+   ],
+   "mailing": [
+    "International Student Academic Affairs Team, Yeungnam University",
+    "280 Daehak-ro, Gyeongsan, Gyeongbuk, 38541, Republic of Korea"
+   ],
+   "mailingKo": [
+    "(38541) 경상북도 경산시 대학로 280, 국제교류센터 211호 유학생학사팀"
+   ]
+  }
+ ]
+}

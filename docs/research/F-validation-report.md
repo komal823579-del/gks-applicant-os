@@ -6,12 +6,12 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 30, all resolved or labelled (§1; C27–C30 added on 7 Dec 2026) |
+| Conflicts between sources found | 31, all resolved or labelled (§1; C27–C31 added on 7 Dec 2026) |
 | Questions no official source answers | 13 (§2; Q11 and Q12 added in M4b, Q13 on 7 Dec 2026); Q10 answered on 7 Dec 2026, Q1 partly |
 | Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026), immigration.go.kr, nhis.or.kr, KDI School (§3) |
-| University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
+| University website links not confirmed | 10 of 98 links, flagged in the app (§4); 5 more opened through a web reader on 7 Dec 2026. 4 of the 33 addresses in the overview contact sections did not open either |
 | Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
-| Contact details | Shown as published: university contacts from guideline Appendix C and D, department phones and e-mails from the university files (the owner asked on 7 Dec 2026 for every contact to be shown) |
+| Contact details | Shown as published: university contacts from guideline Appendix C and D, the contact sections of the 92 university overview PDFs (§5a), department phones and e-mails from the university files (the owner asked on 7 Dec 2026 for every contact to be shown) |
 | Errors found in the earlier build of this app | 6, fixed in M3 (§6) |
 | Content withheld until verified | 11 items ([E §3](E-content-plan.md#3-withheld-or-labelled-content)) |
 
@@ -53,6 +53,7 @@ The English guidelines are NIIED's translations of the Korean ones. The first ed
 | C28 | KEC India's GKS e-mail address | S5 Appendix B: **ikecgks@kecindia.org** (checked on the rendered page) | KEC India's 2027 GKS-U poster (S27, notice 50): **kecgks@kecindia.org**; the website footer gives kecofficial@kecindia.org | All three shown, each with its source and a note that one GKS address may be a misprint (Q13) |
 | C29 | First (8 Sep) vs revised ("0914") Korean guideline | First file: Syria 2 General places; Ajou UIC 소프트웨어학과; expected graduates send final documents "by the date NIIED sets"; University Track applications "9~10월"; giving up a final selection bars reapplying "in the future"; contact gkspniied@korea.kr; India: the Embassy | Revised file: Syria 1 + 1; AI 컴퓨터공학부; by **31 Dec 2026**; "9~11월"; **3 years** (C1); gksniied@korea.kr; India: KEC India (C27) | Revised file used throughout; each of these matches the app |
 | C30 | University Track contacts | S1 Appendix D (guideline) | S3 University Track plans (23 Sep 2026), contact columns: differ for 11 of 22 plans. Possible misprints: Kookmin e-mail **gska@** (S3) vs **gksa@** (Appendix C and D); Korea University of Media Arts phone **44**-850-9141~4 (S3; its address is in Sejong, area code 44) vs **42**-850-9142~44 (Appendix D). Other differences are other mailboxes or numbers of the same office (Ajou, Inje, KOREATECH, Kyungbok, Osan, Cheju Halla, Induk, YNC) | Both shown, each with its source; the two possible misprints carry a note. University Track applicants send documents to the postal address in S3 |
+| C31 | University contacts: guideline vs the universities' own overviews | S1 Appendix C and D | S6 overview PDFs, contact sections (checked 7 Dec 2026): other numbers or e-mail addresses for about 30 institutions, mostly another person or a general mailbox of the same office. Possible misprints, one digit apart: Mokwon phone **42-892-7134** (Appendix C, whose fax is 42-829-7139) vs **42-829-7134** (overview); HUFS second extension **2569** (Appendix C) vs **2659** (overview); POSTECH second number **3029** (Appendix C) vs **3629** (overview); Hannam **42-629-7710** (Appendix C) vs **42-629-7510** (overview). Confirmed by the overviews: KUMA area code 44 (C30), Konyang 41 (Appendix D), Kookmin fax 2-910-5830 (Appendix D) | Both lists shown on each university profile, each with its source; the four possible misprints carry a “Check” note on both sides |
 
 ## 2. Questions no official source answers
 
@@ -86,27 +87,26 @@ The English guidelines are NIIED's translations of the Korean ones. The first ed
 
 ## 4. University website links not confirmed
 
-98 website links come from the universities' own overview PDFs (S6). On 6 Dec 2026, 76 opened at the first check; a second check with retries and a browser user agent opened 5 more (Seoul National University www, Chosun, Chonnam International, Osan, Catholic University of Korea); 2 were replaced with a working page on the same site (Jeonbuk National University, Yeungnam University; reason stored in `linkNote`). The 15 below were not confirmed. The likely causes are bot protection, geographic blocking and certificate chains this environment cannot verify, so most probably work in a normal browser; the app shows them as published with "not checked successfully on 6 Dec 2026".
+98 website links come from the universities' own overview PDFs (S6). On 6 Dec 2026, 76 opened at the first check; a second check with retries and a browser user agent opened 5 more (Seoul National University www, Chosun, Chonnam International, Osan, Catholic University of Korea); 2 were replaced with a working page on the same site (Jeonbuk National University, Yeungnam University; reason stored in `linkNote`). 15 were not confirmed.
 
-| Institution | Link | Result | Other confirmed link? |
-| --- | --- | --- | --- |
-| Hanyang University | http://www.hanyang.ac.kr | 403, bot-check page ("Just a moment...") | Yes (oia.hanyang.ac.kr) |
-| Sogang University | http://www.sogang.ac.kr | Certificate could not be verified | No |
-| Daejeon University | http://www.dju.ac.kr | 503 | No |
-| Ajou University | http://www.ajou.ac.kr/oia | 503 | No |
-| Seokyeong University | https://www.skuniv.ac.kr/ | TLS handshake failed | No |
-| Sungkyunkwan University | http://www.skku.edu | TLS handshake failed | No |
-| Sungkyunkwan University | http://admission-global.skku.edu/ | TLS handshake failed | No |
-| Hoseo University | http://www.hoseo.ac.kr/Home/Main.mbz | 400 Bad Request | No |
-| Keimyung University | https://www.kmu.ac.kr | Certificate could not be verified | No |
-| Jeju National University | https://intl.jejunu.ac.kr/intl/admission/noticeforeigner.htm | Certificate could not be verified | No |
-| UNIST | http://www.unist.ac.kr | 503 | Yes (admu-intl.unist.ac.kr) |
-| Korea National University of Transportation | https://www.ut.ac.kr/ | Empty reply | No |
-| Mokwon University | http://www.mokwon.ac.kr | 403 with the page title "해외 접속 제한 안내" (notice: access from overseas restricted) | No |
-| Kyungnam College of Information & Technology | https://www.kit.ac.kr | Certificate could not be verified | No |
-| Kongju National University | http://www.kongju.ac.kr | Timeout | Yes (oia.kongju.ac.kr) |
+On 7 Dec 2026 the 15 were tried twice more from this environment (none opened) and once through a web reader outside it, which opened 5: Seokyeong (www.skuniv.ac.kr), Sungkyunkwan (www.skku.edu and admission-global.skku.edu), UNIST (www.unist.ac.kr) and Kongju (www.kongju.ac.kr). Those 5 now count as confirmed. The 10 below stay flagged in the app ("Flagged: it did not open in our checks … It may still open in your browser"); Mokwon's link is marked "Not accessible from outside Korea". The likely causes are bot protection, geographic blocking and certificate chains this environment cannot verify. The owner asked on 7 Dec 2026 to leave them flagged and try again in a later phase.
+
+| Institution | Link | Direct (6–7 Dec) | Web reader (7 Dec) | Other confirmed link? |
+| --- | --- | --- | --- | --- |
+| Hanyang University | http://www.hanyang.ac.kr | 403, bot-check page ("Just a moment...") | 403 | Yes (oia.hanyang.ac.kr) |
+| Sogang University | http://www.sogang.ac.kr | Certificate could not be verified | 503 | No |
+| Daejeon University | http://www.dju.ac.kr | 503 | 503 | No |
+| Ajou University | http://www.ajou.ac.kr/oia | 503 | 503 | No |
+| Hoseo University | http://www.hoseo.ac.kr/Home/Main.mbz | 400 Bad Request | 400 | No |
+| Keimyung University | https://www.kmu.ac.kr | Certificate could not be verified | 503 | No |
+| Jeju National University | https://intl.jejunu.ac.kr/intl/admission/noticeforeigner.htm | Certificate could not be verified | 503 | No |
+| Korea National University of Transportation | https://www.ut.ac.kr/ | Empty reply | 503 | No |
+| Mokwon University | http://www.mokwon.ac.kr | 403 with the page title "해외 접속 제한 안내" (notice: access from overseas restricted) | 403 | No |
+| Kyungnam College of Information & Technology | https://www.kit.ac.kr | Certificate could not be verified | 503 | No |
 
 Mokwon's page states that access from overseas is restricted, so applicants in India may not be able to open it. The app says so next to that link.
+
+The overview contact sections (§5a) give 33 web addresses. They were tried once, directly, on 7 Dec 2026: 24 opened; 2 are social media pages that ask automated visitors to sign in (Facebook, Instagram); 3 are university links covered above (Hanyang and Daejeon, flagged; UNIST, which opened through the web reader); 4 did not open and are flagged the same way: www.ajou.ac.kr and www.ajou.ac.kr/iadmissions (503), sgee.sch.ac.kr (503), www.dju.ac.kr/global/main.do (no answer).
 
 ## 5. Problems in the official data files
 
@@ -124,6 +124,18 @@ All are logged with file, sheet and row in [`data/gksu-2027-data-quality.md`](da
 | Footnote rows (Kyung Hee English Track) | 2 | Kept as a university note |
 | Sheets without a department table (Pusan National University) | 2 | Not read as departments (see C18) |
 | E-mail address cut short (".ac.k", Gyeongkuk) | 1 | Completed as ".ac.kr" from the university's other addresses, logged |
+
+## 5a. Contact sections of the university overviews
+
+Each of the 92 overview PDFs follows NIIED's template, with a section on who to ask and where to send documents. The app shows each section on the university's profile, copied as printed (97 entries: two Kyung Hee campuses, Korea University's College of International Studies, and three Kyungwoon programme contacts). `scripts/research/check_overview_contacts.py` re-reads every PDF and checks each of the 471 values; 2 are split across table cells in the PDF and were checked by eye (HUFS). Staff names are left out; so is an alumnus's private e-mail address printed in INHA's file.
+
+| Found in the files | Handling |
+| --- | --- |
+| Kangwon National University's overview has no contact section, in English or Korean | The profile says so and points to the guideline's contacts for its three campuses (Appendix C) |
+| Daejeon's English section says "Same as above" | Contacts taken from the table in the Korean part of the same file; its fax +82-24-272-8533 is probably a misprint (area code 42), as in Appendix C |
+| Misprints and typos, kept as printed with a note: SNU "GKS Manger", BUFS "manger", Pai Chai "Rupublic", INHA "oom502" (Room 502), Sogang "Affiars", Semyung "Jechoen-city", KOREATECH UIC "South Koreauth Korea"; Hannam's address stops at "Republic of" | Shown as printed; "Check" note where it matters |
+| Pukyong's file is named "2026 GKS-U Overview" although it came with the 2027 files | Noted on the profile |
+| Numbers that differ from the guideline | C31 |
 
 ## 6. Errors in the earlier build of this app (main branch, commit 9b3837f)
 

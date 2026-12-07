@@ -41,6 +41,19 @@ describe('parseKoreanPhone', () => {
     expect(parseKoreanPhone('041-560-1701').shownAsPrinted).toBe(false)
   })
 
+  it('reads spaces between the parts and bracketed prefixes', () => {
+    expect(numbers('+8251 200 6442')).toEqual(['+82-51-200-6442'])
+    expect(numbers('+82 43 649 1182')).toEqual(['+82-43-649-1182'])
+    expect(numbers('+82 62-530-1277')).toEqual(['+82-62-530-1277'])
+    expect(numbers('+82-(0)51-629-6846')).toEqual(['+82-51-629-6846'])
+    expect(numbers('(+82) 2-880-6971')).toEqual(['+82-2-880-6971'])
+    expect(numbers('+82-2-880-6971, 6977')).toEqual(['+82-2-880-6971', '+82-2-880-6977'])
+    const range = parseKoreanPhone('+82-44-850-9141 ~ 9144')
+    expect(range.numbers.map((n) => n.display)).toEqual(['+82-44-850-9141'])
+    expect(range.range).toBe('~9144')
+    expect(parseKoreanPhone('+82 43 649 1182').shownAsPrinted).toBe(false)
+  })
+
   it('gives no numbers for text that is not a phone number', () => {
     expect(parseKoreanPhone('see the website').numbers).toEqual([])
     expect(parseKoreanPhone('').numbers).toEqual([])
@@ -51,6 +64,12 @@ describe('parseKoreanPhone', () => {
       for (const line of c.lines)
         for (const p of line.phones) expect(parseKoreanPhone(p).numbers.length, `${c.universityId} ${p}`).toBeGreaterThan(0)
     for (const p of UNIVERSITY_TRACK_PLANS_2027) expect(parseKoreanPhone(p.phone).numbers.length, `${p.universityId} ${p.phone}`).toBeGreaterThan(0)
+  })
+
+  it('reads every phone and fax number in the university overviews', async () => {
+    const { default: data } = await import('../content/data/gksu-2027-overview-contacts.json')
+    for (const e of data.entries)
+      for (const p of [...e.phones, ...(('fax' in e && e.fax) || [])]) expect(parseKoreanPhone(p).numbers.length, `${e.universityId} ${p}`).toBeGreaterThan(0)
   })
 
   it('reads every department phone number in the University Information files', async () => {

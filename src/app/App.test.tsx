@@ -197,9 +197,12 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
     await user.click(screen.getByRole('link', { name: /Ajou University/ }))
     await findPage('Ajou University')
 
-    // GKS office contacts: Appendix C (Embassy Track) and the University Track plan.
+    // GKS office contacts: Appendix C (Embassy Track), the University Track plan and the two overviews.
     const contacts = screen.getByRole('heading', { name: 'GKS office contacts' }).closest('section')!
-    expect(within(contacts).getByRole('link', { name: 'admission@ajou.ac.kr' })).toHaveAttribute('href', 'mailto:admission@ajou.ac.kr')
+    const ajouMail = within(contacts).getAllByRole('link', { name: 'admission@ajou.ac.kr' })
+    expect(ajouMail.length).toBe(3)
+    for (const link of ajouMail) expect(link).toHaveAttribute('href', 'mailto:admission@ajou.ac.kr')
+    expect(within(contacts).getAllByRole('link', { name: 'podo1125@ajou.ac.kr' }).length).toBe(2)
     expect(within(contacts).getAllByRole('link', { name: /^\+82-31-219-/ }).length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { name: 'UIC places' })).toBeInTheDocument()
 
@@ -217,6 +220,20 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
   it('opens a department named in the address', async () => {
     await renderAt('/universities/ajou#dept-ajou-u1-3')
     await waitFor(() => expect(document.getElementById('dept-ajou-u1-3')).toHaveAttribute('open'), { timeout: 5000 })
+  })
+
+  it('shows the overview contacts, and flags what could not be checked', async () => {
+    await renderAt('/universities/mokwon')
+    expect(screen.getByText('In the university’s own overview')).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'clem90@mokwon.ac.kr' }).length).toBe(2)
+    expect(screen.getByText('Not accessible from outside Korea:')).toBeInTheDocument()
+    expect(screen.getByText(/892 may be a misprint/)).toBeInTheDocument()
+  })
+
+  it('points to the guideline’s contacts where an overview has no contact section', async () => {
+    await renderAt('/universities/kangwon')
+    expect(screen.getByText(/Kangwon’s overview has no contact section/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'enter@kangwon.ac.kr' })).toBeInTheDocument()
   })
 
   it('shows a helpful page for an unknown university', async () => {

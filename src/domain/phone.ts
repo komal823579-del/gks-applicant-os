@@ -11,6 +11,8 @@
  *   is dropped after +82.
  * - "+8251-200-6442", "-82-55-320-3182": a missing hyphen or a misprinted
  *   plus sign before the country code.
+ * - "+82 43 649 1182", "+8251 200 6442", "+82-(0)51-629-6846", "(+82) 2-…":
+ *   spaces between the parts, and the trunk 0 or country code in brackets.
  */
 
 export interface PhoneNumber {
@@ -32,8 +34,11 @@ export interface PhoneEntry {
 function national(text: string): string {
   return text
     .trim()
+    .replace(/^\(\s*\+?\s*82\s*\)[-\s]*/, '')
     .replace(/^[+-]?\s*82[-\s]?/, '')
+    .replace(/^\(0\)[-\s]*/, '')
     .replace(/^0/, '')
+    .replace(/(\d)\s+(?=\d)/g, '$1-')
 }
 
 function toNumber(nationalNumber: string): PhoneNumber {

@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { UniversityContactBlock } from '../components/contacts'
-import { DepartmentItem, LinkifiedText, PhoneLinks, PlanDetails, ProgrammeBadges, UniversityLinks, WebLink } from '../components/explorer'
+import { DepartmentItem, LinkifiedText, OverviewContactBlock, PhoneLinks, PlanDetails, ProgrammeBadges, UniversityLinks, WebLink } from '../components/explorer'
 import { Icon } from '../components/Icon'
 import { NextStep, PageIndex } from '../components/NextStep'
 import { CheckedOn, RequirementItem, Sources, TrustBadge, YearBadge } from '../components/trust'
 import { useDepartments } from '../components/useDepartments'
 import { Button, ButtonLink, Callout, Card, ExternalLink, KeyValue, PageHeader, SearchField, SectionTitle } from '../components/ui'
 import { APP_NAME } from '../content/config'
+import { overviewContactsFor } from '../content/gksu-2027/overview-contacts'
 import { contactsFor } from '../content/gksu-2027/university-contacts'
 import { GKSU_2027_REQUIREMENTS } from '../content/gksu-2027/requirements'
 import { UNIVERSITY_TRACK_PLANS_2027, UNIVERSITY_TRACK_PROGRAMME_LABELS, type UniversityTrackPlan } from '../content/gksu-2027/university-track-plans'
@@ -189,6 +190,7 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
     document.title = `${u.nameEn} · ${APP_NAME}`
   }, [u])
   const contacts = contactsFor(u.id)
+  const overview = overviewContactsFor(u.id)
   const plans = UNIVERSITY_TRACK_PLANS_2027.filter((p) => p.universityId === u.id)
   const choosing = GKSU_2027_REQUIREMENTS.filter((r) => ['U-A03', 'U-A04', 'U-A07', 'U-A08'].includes(r.id) && (u.embassyType || !['U-A03', 'U-A08'].includes(r.id)))
   const index = [
@@ -291,6 +293,21 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
             ))}
           </div>
           <Sources ids={plans.length ? ['S1', 'S5', 'S3'] : ['S1', 'S5']} />
+          {overview.length > 0 && (
+            <>
+              <h3 className="mt-5 font-semibold text-slate-900">In the university’s own overview</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                The contact section of the overview PDF that came with the 2027 files: who to ask, and where to send documents. It often gives another person
+                or a general address in the same office. Both lists are shown as published; “Check” marks a number that may be misprinted.
+              </p>
+              <div className="mt-3 space-y-2">
+                {overview.map((c, i) => (
+                  <OverviewContactBlock key={i} contact={c} />
+                ))}
+              </div>
+              <Sources ids={['S6']} />
+            </>
+          )}
           <p className="mt-3 text-sm leading-relaxed text-slate-700">
             Department offices: where a department’s file gives a phone number or an e-mail address, it is in that department’s details below. On the Embassy
             Track in India, questions about the application go to the Korean Education Centre in India.
