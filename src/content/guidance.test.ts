@@ -176,10 +176,17 @@ describe('University Track plans (S3)', () => {
     expect(count('associate')).toBe(GKSU_2027_TOTALS.associateInstitutions)
   })
 
-  it('copy no e-mail addresses, phone numbers or links (privacy rule)', () => {
+  it('keep contact details in the contact fields only, as published', () => {
     for (const p of UNIVERSITY_TRACK_PLANS_2027) {
-      const text = Object.values(p).join(' ')
+      const { callUrls, postalAddress, phone, emails, ...rest } = p
+      const text = Object.values(rest).join(' ')
       expect(text, p.universityId).not.toMatch(/@|https?:|www\.|\+\d|\d{2,4}-\d{3,4}-\d{4}/)
+      expect(callUrls.length, p.universityId).toBeGreaterThan(0)
+      for (const url of callUrls) expect(url, p.universityId).toMatch(/^https?:\/\/[^\s/]+\.[a-z]{2,}/)
+      expect(postalAddress.length, p.universityId).toBeGreaterThan(0)
+      expect(phone, p.universityId).toMatch(/^0?\d{1,2}-\d{3,4}-\d{4}/)
+      expect(emails.length, p.universityId).toBeGreaterThan(0)
+      for (const e of emails) expect(e, p.universityId).toMatch(/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/)
     }
   })
 })

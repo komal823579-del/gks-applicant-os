@@ -6,7 +6,7 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 29, all resolved or labelled (§1; C27–C29 added on 7 Dec 2026) |
+| Conflicts between sources found | 30, all resolved or labelled (§1; C27–C30 added on 7 Dec 2026) |
 | Questions no official source answers | 13 (§2; Q11 and Q12 added in M4b, Q13 on 7 Dec 2026); Q10 answered on 7 Dec 2026, Q1 partly |
 | Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026), immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | University website links not confirmed | 15 of 98 links; 11 institutions have no confirmed link (§4) |
@@ -52,6 +52,7 @@ The English guidelines are NIIED's translations of the Korean ones. The first ed
 | C27 | India's office for the 2027 GKS-U (Appendix B) | S1 (EN, revised file) and the first edition of both guidelines: **Embassy of the Republic of Korea in India**, 91-11-4200-7000, fax 91-11-2688-4840, india@mofa.go.kr | S5 (KO, revised file, created 13 Sep 2026): **Korean Education Centre in India**, 91-11-4501-9360, ikecgks@kecindia.org. The centre announced the 2027 GKS-U in India and posted India's first-round results (S27) | The Korean original: the centre is shown as India's office, with the embassy's contacts as well (Contacts page, Timeline India section) |
 | C28 | KEC India's GKS e-mail address | S5 Appendix B: **ikecgks@kecindia.org** (checked on the rendered page) | KEC India's 2027 GKS-U poster (S27, notice 50): **kecgks@kecindia.org**; the website footer gives kecofficial@kecindia.org | All three shown, each with its source and a note that one GKS address may be a misprint (Q13) |
 | C29 | First (8 Sep) vs revised ("0914") Korean guideline | First file: Syria 2 General places; Ajou UIC 소프트웨어학과; expected graduates send final documents "by the date NIIED sets"; University Track applications "9~10월"; giving up a final selection bars reapplying "in the future"; contact gkspniied@korea.kr; India: the Embassy | Revised file: Syria 1 + 1; AI 컴퓨터공학부; by **31 Dec 2026**; "9~11월"; **3 years** (C1); gksniied@korea.kr; India: KEC India (C27) | Revised file used throughout; each of these matches the app |
+| C30 | University Track contacts | S1 Appendix D (guideline) | S3 University Track plans (23 Sep 2026), contact columns: differ for 11 of 22 plans. Possible misprints: Kookmin e-mail **gska@** (S3) vs **gksa@** (Appendix C and D); Korea University of Media Arts phone **44**-850-9141~4 (S3; its address is in Sejong, area code 44) vs **42**-850-9142~44 (Appendix D). Other differences are other mailboxes or numbers of the same office (Ajou, Inje, KOREATECH, Kyungbok, Osan, Cheju Halla, Induk, YNC) | Both shown, each with its source; the two possible misprints carry a note. University Track applicants send documents to the postal address in S3 |
 
 ## 2. Questions no official source answers
 

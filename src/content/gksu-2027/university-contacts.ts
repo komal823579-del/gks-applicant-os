@@ -153,7 +153,9 @@ export const UNIVERSITY_CONTACTS_2027: UniversityContact[] = [
   c('uic', 4, 'inje', 'Office of International Affairs', ['55-320-3605'], '55-333-5208', ['bertrum@inje.ac.kr']),
   c('uic', 5, 'keimyung', 'International Cooperation Team', ['53-580-6596'], '53-715-2015', ['dkyoon@kmu.ac.kr']),
   c('uic', 6, 'konyang', 'International Affairs', ['41-730-5134'], '41-730-5383', ['ghkd137@konyang.ac.kr']),
-  c('uic', 7, 'kookmin', 'International Affairs Division', ['2-910-5835'], '2-910-5830', ['gksa@kookmin.ac.kr']),
+  c('uic', 7, 'kookmin', 'International Affairs Division', ['2-910-5835'], '2-910-5830', ['gksa@kookmin.ac.kr'], {
+    note: 'The University Track plan file prints the e-mail as gska@kookmin.ac.kr; Appendix C and D both print gksa@kookmin.ac.kr.',
+  }),
   c('uic', 8, 'koreatech', 'GEC Global Education Team Dept.', ['41-560-1022'], '41-560-2509', ['inter@koreatech.ac.kr']),
   c('uic', 9, 'sungshin', 'Office of International Affairs and Services', ['2-920-7994'], undefined, ['intadmission@sungshin.ac.kr']),
   c('uic', 10, 'yeungnam', 'International Student Academic Affairs Team', ['53-810-7883'], '53-810-4702', ['yuiss@yu.ac.kr']),
@@ -166,7 +168,9 @@ export const UNIVERSITY_CONTACTS_2027: UniversityContact[] = [
   c('associate', 2, 'cheju-halla', 'Office of International Affairs', ['64-741-6751'], '64-741-7434', ['oia@chu.ac.kr']),
   c('associate', 3, 'dong-eui', 'Office of Global Cooperation', ['51-860-3183'], '51-860-3344', ['yebhin@dit.ac.kr']),
   c('associate', 4, 'induk', 'Office of International Affairs', ['2-950-7196'], undefined, ['yojhkim@induk.ac.kr']),
-  c('associate', 5, 'kuma', 'Office of International Affairs', ['42-850-9142~44'], '42-850-9149', ['sij781112@pro.ac.kr', 'jwryu@pro.ac.kr', 'qjatlr0206@pro.ac.kr']),
+  c('associate', 5, 'kuma', 'Office of International Affairs', ['42-850-9142~44'], '42-850-9149', ['sij781112@pro.ac.kr', 'jwryu@pro.ac.kr', 'qjatlr0206@pro.ac.kr'], {
+    note: 'The University Track plan file gives the phone as 44-850-9141~4, and the institution’s address there is in Sejong (area code 44), so the area code 42 here may be a misprint.',
+  }),
   c('associate', 6, 'kyungbok', 'Dept of International Affairs', ['31-570-9884'], undefined, ['ischung@kbu.ac.kr']),
   c('associate', 7, 'kyung-in', 'Global Education Team', ['32-540-0402'], '32-546-9739', ['avande2000@kiwu.ac.kr']),
   c('associate', 8, 'kit', 'Office of International Affairs', ['51-320-1291'], '51-328-9551', ['songhy@kit.ac.kr']),

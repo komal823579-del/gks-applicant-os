@@ -68,8 +68,10 @@ export interface LinkCheck {
 
 /**
  * University website links that did not open during research on 6 December
- * 2026 (docs/research/F §4). They are shown as published, with the result
- * next to them; most probably work in a normal browser.
+ * 2026 (docs/research/F §4), nor in two more checks on 7 December 2026
+ * (docs/research/data/gksu-2027-link-checks.md). They are shown as
+ * published, with the result next to them; most probably work in a normal
+ * browser.
  */
 export const UNCONFIRMED_LINKS: Readonly<Record<string, LinkCheck>> = {
   'http://www.hanyang.ac.kr': { result: 'blocked by a bot check (error 403)' },
@@ -92,8 +94,8 @@ export const UNCONFIRMED_LINKS: Readonly<Record<string, LinkCheck>> = {
   'http://www.kongju.ac.kr': { result: 'it did not answer in time' },
 }
 
-/** Date of the link check behind UNCONFIRMED_LINKS. */
-export const LINKS_CHECKED = '2026-12-06'
+/** Dates of the link checks behind UNCONFIRMED_LINKS. */
+export const LINKS_CHECKED = ['2026-12-06', '2026-12-07']
 
 /** The programmes an institution takes part in, as short labels. */
 export function programmeLabels(u: UniversityRecord): string[] {

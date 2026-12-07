@@ -119,10 +119,15 @@ def fetch(url, opener):
     with opener.open(req, timeout=TIMEOUT) as r:
         body = r.read(MAX_BYTES)
         enc = (r.headers.get("Content-Encoding") or "").lower()
-        if enc == "gzip":
-            body = gzip.decompress(body)
-        elif enc == "deflate":
-            body = zlib.decompress(body)
+        try:
+            if enc == "gzip":
+                body = gzip.decompress(body)
+            elif enc == "deflate":
+                body = zlib.decompress(body)
+        except (EOFError, OSError, zlib.error):
+            # Body cut at MAX_BYTES (very large page) or malformed: the server
+            # still answered, so the status counts; the text is not read.
+            body = b""
         return r.status, r.geturl(), r.headers.get("Content-Type", ""), body
 
 
@@ -153,6 +158,11 @@ def check(url):
                 rec["textLength"] = len(text)
             return rec
         except urllib.error.HTTPError as e:
+            location = e.headers.get("Location") if e.headers else None
+            if e.code in (301, 302, 303, 307, 308) and location and attempt == 0:
+                # urllib gave up on this redirect (e.g. a cookie loop); follow it once by hand.
+                url = urllib.parse.urljoin(url, location)
+                continue
             rec.update(status=e.code, error=f"HTTP {e.code}")
             if e.code in (404, 410):
                 return rec
