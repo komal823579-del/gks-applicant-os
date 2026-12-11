@@ -1,6 +1,6 @@
 # B. Official information inventory
 
-Checked on **6 December 2026**; S20 and S27 re-checked on **7 December 2026**. "Reachable" means the page or file was opened from the research environment on that date.
+Checked on **6 December 2026**; S20 and S27 re-checked on **7 December 2026**; every source re-checked on **11 December 2026** (see F §9). "Reachable" means the page or file was opened from the research environment on that date.
 
 Classification follows PRD §11: **Official**, **Applicant Experience**, **Platform Guidance**, **Unverified**.
 
@@ -42,8 +42,8 @@ Study in Korea notice links have the form
 | S32 | Study in Korea — Living in Korea (housing, transport, health insurance, medical care, banking, mobile phone, safety) | https://www.studyinkorea.go.kr/ko/life/livingAndHousing.do | Yes | Health-insurance enrolment (D-2 from foreigner registration, D-4 six months after entry), bank-account and phone documents, police 112 (with interpretation) and 182. Cites NHIS, the National Police Agency and the Ministry of Government Legislation |
 | S16 | Ministry of External Affairs, India — Attestation / Apostille | https://www.mea.gov.in/apostille-menu | Yes ("Last updated 28 Nov 2026") | Apostille steps, fees, agencies, warning about touts |
 | S24 | HiKorea | https://www.hikorea.go.kr | Yes | Named by the guideline for visa and immigration rules. Home page: Immigration Contact Center 1345 (Mon–Fri 09:00–22:00, not on public holidays, charged call; from abroad +82-2-1345) |
-| S25 | Korea Immigration Service | https://www.immigration.go.kr | **No** (connection reset) | Named by the guideline; linked, not quoted |
-| S26 | TOPIK | https://www.topik.go.kr | Not checked | Named by the guideline for score reports; linked, not quoted |
+| S25 | Korea Immigration Service | https://www.immigration.go.kr | **No** (connection reset, also on 11 Dec 2026) | Named by the guideline; linked, not quoted |
+| S26 | TOPIK | https://www.topik.go.kr | Yes (7 and 11 Dec 2026) | Named by the guideline for score reports; linked, not quoted |
 | S31 | GKS Alumni | https://www.gksalumni.go.kr | Yes | Named in the orientation book |
 | S30 | NIIED | https://www.niied.go.kr | Yes | NIIED describes itself as an executive agency directly under the Ministry of Education ("책임운영기관 교육부 국립국제교육원"); it also runs TOPIK |
 
@@ -51,7 +51,7 @@ Study in Korea notice links have the form
 
 | ID | Source | Reachable | Classification | Notes |
 | --- | --- | --- | --- | --- |
-| S20 | Embassy of the Republic of Korea in India — website and GKS notice board (overseas.mofa.go.kr/in-en, board m_22090) | **Partly**: direct connections reset (6 and 7 Dec 2026); on 7 Dec a web reader opened two notice pages (seq 761560 "Update on GKS-UG Application Submission", 6 Oct 2025; seq 761565, 2026 GKS-G announcement, 3 Feb 2026). The contact page (m_2656) and the notice list failed (too many redirects) | Official, single source for the address and hours | Footer of the notice pages: "9 Chandragupta Marg, chanakyapuri Extension, New Delhi-110021, India", Tel +91-11-4200-7000, hours 9 AM–12:30 PM, 2–5 PM (Monday–Friday). Notice of 6 Oct 2025: after the fire at the National Information Resources Service the 2026 GKS-U moved to paper applications, sent in India to the Korean Education Centre, B-3/61 Safdarjung Enclave, New Delhi 110029. Phone, fax and e-mail also from S1 Appendix B |
+| S20 | Embassy of the Republic of Korea in India — website and GKS notice board (overseas.mofa.go.kr/in-en, board m_22090) | **Partly**: direct connections reset (6, 7, 8 and 11 Dec 2026); on 7 Dec a web reader opened two notice pages (seq 761560 "Update on GKS-UG Application Submission", 6 Oct 2025; seq 761565, 2026 GKS-G announcement, 3 Feb 2026). The contact page (m_2656) and the notice list failed (too many redirects) | Official, single source for the address and hours | Footer of the notice pages: "9 Chandragupta Marg, chanakyapuri Extension, New Delhi-110021, India", Tel +91-11-4200-7000, hours 9 AM–12:30 PM, 2–5 PM (Monday–Friday). Notice of 6 Oct 2025: after the fire at the National Information Resources Service the 2026 GKS-U moved to paper applications, sent in India to the Korean Education Centre, B-3/61 Safdarjung Enclave, New Delhi 110029. Phone, fax and e-mail also from S1 Appendix B |
 | S27 | Korean Education Centre in India (KEC India), kecindia.org — website and announcements board | **Yes** (7 Dec 2026). Set up by Korea's Ministry of Education in New Delhi on 21 Mar 2025 (its welcome page) | **Official** | Named as India's office in the revised Korean guideline (S5 Appendix B: +91-11-4501-9360, ikecgks@kecindia.org). Notice 50 (11 Sep 2026): 2027 GKS-U announcement — apply online on Study in Korea by 30 Sep 2026, offline not accepted, selected candidates contacted individually, later announcements on the embassy and KEC websites; attached poster gives phone 011-4501-9360 and e-mail **kecgks@kecindia.org** (C28) and the guideline files of the first edition. Notice 56 (15 Oct 2026): first round and interview stage results, with reserve candidates. Website footer: 011-4501-9360, kecofficial@kecindia.org, B-3/61, Safdarjung Enclave, New Delhi (110029). Also runs TOPIK in India (notices 10 and 43: Delhi, Bengaluru, Manipur) and held a GKS India orientation for 2026 GKS-G scholars (notice 46, alumni advice) |
 
 ## Universities

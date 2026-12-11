@@ -15,7 +15,7 @@ import type { Fact, SourceId, Verification } from './model'
  * - NIIED (S1, S5, S2): guideline section VIII and the notice of 2 Dec 2026.
  */
 
-export const CONTACTS_CHECKED = '2026-12-07'
+export const CONTACTS_CHECKED = '2026-12-11'
 
 export type ContactKind = 'phone' | 'fax' | 'email' | 'address' | 'website' | 'hours' | 'social'
 

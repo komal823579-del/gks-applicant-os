@@ -6,9 +6,10 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 31, all resolved or labelled (§1; C27–C31 added on 7 Dec 2026) |
+| Conflicts between sources found | 32, all resolved or labelled (§1; C27–C31 added on 7 Dec 2026, C32 on 11 Dec 2026) |
 | Questions no official source answers | 13 (§2; Q11 and Q12 added in M4b, Q13 on 7 Dec 2026); Q10 answered on 7 Dec 2026, Q1 partly |
-| Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026), immigration.go.kr, nhis.or.kr, KDI School (§3) |
+| Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026; still unreachable on 8 and 11 Dec), immigration.go.kr, nhis.or.kr, KDI School (§3) |
+| Re-check after each phase | Latest: 11 Dec 2026, after M4c. No official source changed (§9) |
 | University website links not confirmed | 10 of 98 links, flagged in the app (§4); 5 more opened through a web reader on 7 Dec 2026. 4 of the 33 addresses in the overview contact sections did not open either |
 | Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
 | Contact details | Shown as published: university contacts from guideline Appendix C and D, the contact sections of the 92 university overview PDFs (§5a), department phones and e-mails from the university files (the owner asked on 7 Dec 2026 for every contact to be shown) |
@@ -54,6 +55,7 @@ The English guidelines are NIIED's translations of the Korean ones. The first ed
 | C29 | First (8 Sep) vs revised ("0914") Korean guideline | First file: Syria 2 General places; Ajou UIC 소프트웨어학과; expected graduates send final documents "by the date NIIED sets"; University Track applications "9~10월"; giving up a final selection bars reapplying "in the future"; contact gkspniied@korea.kr; India: the Embassy | Revised file: Syria 1 + 1; AI 컴퓨터공학부; by **31 Dec 2026**; "9~11월"; **3 years** (C1); gksniied@korea.kr; India: KEC India (C27) | Revised file used throughout; each of these matches the app |
 | C30 | University Track contacts | S1 Appendix D (guideline) | S3 University Track plans (23 Sep 2026), contact columns: differ for 11 of 22 plans. Possible misprints: Kookmin e-mail **gska@** (S3) vs **gksa@** (Appendix C and D); Korea University of Media Arts phone **44**-850-9141~4 (S3; its address is in Sejong, area code 44) vs **42**-850-9142~44 (Appendix D). Other differences are other mailboxes or numbers of the same office (Ajou, Inje, KOREATECH, Kyungbok, Osan, Cheju Halla, Induk, YNC) | Both shown, each with its source; the two possible misprints carry a note. University Track applicants send documents to the postal address in S3 |
 | C31 | University contacts: guideline vs the universities' own overviews | S1 Appendix C and D | S6 overview PDFs, contact sections (checked 7 Dec 2026): other numbers or e-mail addresses for about 30 institutions, mostly another person or a general mailbox of the same office. Possible misprints, one digit apart: Mokwon phone **42-892-7134** (Appendix C, whose fax is 42-829-7139) vs **42-829-7134** (overview); HUFS second extension **2569** (Appendix C) vs **2659** (overview); POSTECH second number **3029** (Appendix C) vs **3629** (overview); Hannam **42-629-7710** (Appendix C) vs **42-629-7510** (overview). Confirmed by the overviews: KUMA area code 44 (C30), Konyang 41 (Appendix D), Kookmin fax 2-910-5830 (Appendix D) | Both lists shown on each university profile, each with its source; the four possible misprints carry a “Check” note on both sides |
+| C32 | NIIED's GKS e-mail address | Notice 4236 (S19, 24 Sep 2024) and the notice of 2 Dec 2026 (S2): **gksniied@korea.kr** | GKS e-Newsletter Vol. 52 (notice 4547, 4 Dec 2026), footer: **kgspniied@korea.kr** | The app uses gksniied@korea.kr, from the two notices. The Updates page flags the newsletter's address on the 4236 entry; it is probably a misprint ("KGSP" was the programme's name before 2010) |
 
 ## 2. Questions no official source answers
 
@@ -77,8 +79,8 @@ The English guidelines are NIIED's translations of the Korean ones. The first ed
 
 | Source | Result on 6 Dec 2026 | Result on 7 Dec 2026 | Impact |
 | --- | --- | --- | --- |
-| S20 Embassy of the ROK in India (overseas.mofa.go.kr) | Connection reset on every attempt (direct, with retries, through a fetch agent) | Direct connections still reset. A web reader opened two notice pages (6 Oct 2025 and 3 Feb 2026); the contact page and the notice list failed ("too many redirects") | Address and hours shown from the page footer, labelled single source. India's round-1 details partly come from KEC India (S27); the rest stays withheld (Q1) |
-| S25 Korea Immigration Service (immigration.go.kr) | Connection reset | Connection reset | Linked only; immigration facts come from S13, S14 and HiKorea (S24, which opened) |
+| S20 Embassy of the ROK in India (overseas.mofa.go.kr); also reset on 8 and 11 Dec 2026 (web reader: HTTP 503 on 8 Dec) | Connection reset on every attempt (direct, with retries, through a fetch agent) | Direct connections still reset. A web reader opened two notice pages (6 Oct 2025 and 3 Feb 2026); the contact page and the notice list failed ("too many redirects") | Address and hours shown from the page footer, labelled single source. India's round-1 details partly come from KEC India (S27); the rest stays withheld (Q1) |
+| S25 Korea Immigration Service (immigration.go.kr); also reset on 11 Dec 2026 | Connection reset | Connection reset | Linked only; immigration facts come from S13, S14 and HiKorea (S24, which opened) |
 | National Health Insurance Service (nhis.or.kr) | Connection reset | Connection reset | Health-insurance facts come from Study in Korea (S32), which cites NHIS |
 | KDI School (kdis.ac.kr) | Proxy error 502 | Connection failed | GKS-G only; not needed for GKS-U 2027 |
 | S26 TOPIK (topik.go.kr) | Not checked yet | Opened (HTTP 200) | Linked |
@@ -166,3 +168,25 @@ Listed with the reason and the replacement text in [E §3](E-content-plan.md#3-w
 | Unknown or conflicting information is documented | Met: this report |
 
 Building starts with these limits in place. Items in §2 and §3 are re-checked at each update checkpoint in [E §4](E-content-plan.md#4-update-checkpoints).
+
+## 9. Re-checks after each phase
+
+The owner's rule (CLAUDE.md): after every phase, every official source is opened again and compared with the app.
+
+### 11 December 2026, after M4c (checked on 7, 8 and 11 December 2026)
+
+| Check | Result |
+| --- | --- |
+| GKS notice board (S4) | 94 posts. Newest: 4547, "GKS Newsletter(December, 2026)", 4 Dec 2026 (alumni news; no selection dates or rules). No notice for applicants after 4546 (2 Dec 2026). The University Track 2nd-round results (Q7) are not published yet. The board has no separate English version (`/en/` returns 404) |
+| Notice of 2 Dec 2026 (S2) against the Timeline | All seven dates match `timeline.ts` |
+| Guideline files (notice 4522: S1, S5, S6, S7) | All 9 files match the SHA-256 checksums in `scripts/research/fetch_gksu_2027.sh` (7 and 11 Dec) |
+| Other files | S2 PDF, S3 Excel file, S8 zip and S10 PDF are byte-identical to the copies of 6 Dec |
+| KEC India (S27) | 31 posts in English and Korean, nothing new since 7 Dec; the newest GKS post is still the first-round results of 15 Oct 2026. Footer contacts match the Contacts page. Its own footer phone link (`tel:+910114501936`) is one digit short; the printed number 011-4501-9360 and the app's link are correct |
+| Study in Korea pages S12–S18, S32 | No text change; every fact the app takes from them (90-day registration, 15-day address report, health insurance start dates, bank and phone documents, arrival card and fingerprint rules, emergency numbers, D-2/D-4 definitions) matches |
+| MEA apostille (S16) | No word changed ("Last Updated On : 28 Nov 2026"); fees Rs 50 / Rs 84 / Rs 3 and the procedure match. The Document Guide's "does not apostille photocopies" now reads "does not legalise photocopies", as MEA words it |
+| Reachability | 43 of the 45 source links open; S20 (embassy) and S25 (immigration.go.kr) still reset the connection. S26 (TOPIK) opened and is now marked reachable |
+| New conflict | C32: NIIED e-mail in the December newsletter |
+| University links | The 98 links were tested on 7 Dec 2026 (§4); not re-tested |
+
+Check dates in the app moved to 11 Dec 2026 (`LAST_VERIFIED`, the source registry, the Contacts page).
+

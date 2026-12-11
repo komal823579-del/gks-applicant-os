@@ -33,7 +33,7 @@ export const INDIA_APOSTILLE: CountryNote = {
   points: [
     'India has been part of the Apostille Convention since 2005. The Ministry of External Affairs (MEA) apostilles personal documents, such as birth certificates, and educational documents, such as degree, diploma and secondary-level certificates.',
     'Documents covered by e-Sanad go through e-Sanad. Other documents are first authenticated at state level (MEA links to a list of Regional Authentication Centres), then handed to one of MEA’s authorised outsourced agencies. MEA does not accept documents from individuals.',
-    'Give the agency the original document (or a true copy) with a photocopy of it and a photocopy of your passport. MEA does not apostille photocopies.',
+    'Give the agency the original document (or a true copy) with a photocopy of it and a photocopy of your passport. MEA does not legalise photocopies.',
     'Fees: MEA Rs 50 per apostille sticker; agency Rs 84 per document; scanning Rs 3 per page.',
     'MEA asks applicants to apply well in advance, because it needs time to verify documents, and warns against unauthorised agents (touts).',
   ],
