@@ -33,7 +33,7 @@ function StepCard({ step, number }: { step: ApplyStep; number: number }) {
           <NotPublishedNotice key={n.text} item={n} />
         ))}
         <AdviceBlock advice={step.advice} />
-        <PageLinkList links={step.links} />
+        <PageLinkList links={step.links} label={`Related pages: ${step.title}`} />
       </div>
     </Card>
   )
@@ -118,7 +118,10 @@ export function ApplyPage() {
             </ul>
             <Sources ids={['S1', 'S5']} />
           </div>
-          <PageLinkList links={[{ label: 'Compare the two tracks', to: '/tracks' }, { label: 'Timeline', to: '/timeline' }]} />
+          <PageLinkList
+            links={[{ label: 'Compare the two tracks', to: '/tracks' }, { label: 'Timeline', to: '/timeline' }]}
+            label="Related pages: the two tracks"
+          />
         </div>
       </Card>
 
@@ -136,6 +139,7 @@ export function ApplyPage() {
           ))}
           <AdviceBlock advice={APPLY_INDIA.advice} />
           <PageLinkList
+            label="Related pages: applying from India"
             links={[
               { label: 'KEC India and embassy contacts', to: '/contacts#india' },
               { label: 'Checklist: apostille in India', to: '/checklist#item-auth-india' },

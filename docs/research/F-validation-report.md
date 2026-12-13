@@ -8,8 +8,8 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 | --- | --- |
 | Conflicts between sources found | 39, all resolved or labelled (§1; C27–C31 added on 7 Dec 2026, C32 on 11 Dec 2026, C33–C39 on 13 Dec 2026) |
 | Questions no official source answers | 13 (§2; Q11 and Q12 added in M4b, Q13 on 7 Dec 2026); Q10 answered on 7 Dec 2026, Q1 partly |
-| Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026; still unreachable on 8 and 11 Dec), immigration.go.kr, nhis.or.kr, KDI School (§3) |
-| Re-check after each phase | Latest: 11 Dec 2026, after M4c. No official source changed (§9) |
+| Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026; still unreachable on 8, 11 and 13 Dec), immigration.go.kr, nhis.or.kr, KDI School (§3) |
+| Re-check after each phase | Latest: 13 Dec 2026, after M4d, M4e and M5. One source changed since 11 Dec: MEA's apostille page, rewritten on 11 Dec and followed in the app on 13 Dec (§9) |
 | University website links not confirmed | 10 of 98 links, flagged in the app (§4); 5 more opened through a web reader on 7 Dec 2026. 4 of the 33 addresses in the overview contact sections did not open either |
 | Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
 | Contact details | Shown as published: university contacts from guideline Appendix C and D, the contact sections of the 92 university overview PDFs (§5a), department phones and e-mails from the university files (the owner asked on 7 Dec 2026 for every contact to be shown) |
@@ -181,6 +181,22 @@ Building starts with these limits in place. Items in §2 and §3 are re-checked 
 ## 9. Re-checks after each phase
 
 The owner's rule (CLAUDE.md): after every phase, every official source is opened again and compared with the app.
+
+### 13 December 2026, after M4d, M4e and M5
+
+| Check | Result |
+| --- | --- |
+| GKS notice board (S4) | Still 94 posts; newest 4547, "GKS Newsletter(December, 2026)", 4 Dec 2026. Nothing new since 4 Dec: the University Track 2nd-round results (Q7) and the 2027 GKS-G guideline are not published. The app's "not yet published" notes now say 13 December 2026 |
+| Guideline files (notice 4522: S1, S5, S6, S7) | All 9 files match the SHA-256 checksums in `scripts/research/fetch_gksu_2027.sh` |
+| Other files | S2 PDF, S3 Excel file, S8 zip and S10 PDF are byte-identical to the copies of 6 and 11 Dec |
+| KEC India (S27) | 31 posts in English; the newest is still 2 Dec 2026 (Konkuk winter school), and the newest GKS post is still the first-round results of 15 Oct 2026. Footer: kecofficial@kecindia.org and 011-4501-9360, as in the app; its own phone link is still one digit short |
+| Study in Korea pages S12–S15, S17, S18, S32 | No text change against the copies of 8 and 11 Dec |
+| MEA apostille (S16) | Rewritten on 11 Dec ("Last Updated On : 11 Dec 2026"); found and followed in the app on 13 Dec (Document Guide, requirement I-03, checklist, Expense planner): fees Rs 50 / Rs 84 / Rs 3 through an outsourced service provider (OSP), Rs 50 + Rs 56 Speed Post = Rs 106 through e-Sanad, four named OSPs, a pre-authenticated original or colour copy accepted. Opened again in the evening of 13 Dec: no further change. C12 resolved |
+| Reachability | 46 of the 49 source and update links open. S20 (embassy) and S25 (immigration.go.kr) still reset the connection; NIIED's English main page (`/eng/main.do`) returns 404 as on 11 Dec, and the app does not link to it |
+| New conflicts and flags | C33–C39 (C39: Study in Korea's living-cost total against its own breakdown); Form 3 "Plan(Plans" misprint (§5); translation check T11–T24 |
+| University links | All links in the app (189 addresses) were run through `scripts/check-links.mjs` on 13 Dec: 162 opened, 16 failed that are already flagged, 2 flagged links opened (sgee.sch.ac.kr; topik.go.kr, already marked reachable), and 11 failed that are not flagged (8 timeouts or resets: cu.ac.kr, kongju, unist, ync, ic.ync, jnu, skuniv, chosun; 2 certificate-chain errors: iec.kit.ac.kr, inco.kmu.ac.kr; Facebook returned 400). This check ran from a sandbox outside India. On 6–7 Dec, cu.ac.kr, www.ync.ac.kr, www.jnu.ac.kr and Chosun opened directly, and Kongju, UNIST and Seokyeong opened only through a web reader (§4); ic.ync.ac.kr, the two University Track plan links with certificate errors and the Facebook page were not in the 6–7 Dec website check. All 11 are on the manual-check list |
+
+Check dates in the app moved to 13 Dec 2026 (`LAST_VERIFIED`, `CONTENT_VERSION` 2026.12.13, the source registry, the Contacts page, Official updates, program status).
 
 ### 11 December 2026, after M4c (checked on 7, 8 and 11 December 2026)
 

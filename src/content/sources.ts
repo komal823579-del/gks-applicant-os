@@ -11,7 +11,7 @@ export const noticeUrl = (id: number) => `${SIK}/ko/notice/scholarshipsRead.do?n
 const notice = noticeUrl
 const file = (atchFileId: string, fileSn: number) => `${SIK}/cmm/fms/FileDown.do?atchFileId=${atchFileId}&fileSn=${fileSn}`
 const GKSU27_FILES = 'FILE_000000000673717'
-const CHECKED = '2026-12-11'
+const CHECKED = '2026-12-13'
 
 export interface SourceFile {
   label: string
@@ -83,7 +83,7 @@ const LIST: RegistrySource[] = [
     lastVerified: CHECKED,
     reachable: 'yes',
     usedFor: 'Current status of each cycle; dates of past cycles (history only)',
-    note: '94 posts on 6 December 2026; the newest was the December 2026 GKS newsletter (4 Dec 2026).',
+    note: '94 posts on 13 December 2026, as on 6 December; the newest is still the December 2026 GKS newsletter (4 Dec 2026).',
   },
   {
     id: 'S5',
@@ -154,7 +154,7 @@ const LIST: RegistrySource[] = [
     lastVerified: CHECKED,
     reachable: 'yes',
     usedFor: 'Last year’s graduate rules, labelled as 2026',
-    note: 'Revised on 20 February 2026 (file "0220"). The Korean text prevails. The 2027 GKS-G guideline had not been published on 6 December 2026.',
+    note: 'Revised on 20 February 2026 (file "0220"). The Korean text prevails. The 2027 GKS-G guideline had not been published on 13 December 2026.',
   },
   {
     id: 'S9',
@@ -312,7 +312,7 @@ const LIST: RegistrySource[] = [
     lastVerified: '2026-12-07',
     reachable: 'no',
     usedFor: 'The embassy’s address and hours, and its notice of 6 October 2025 on paper applications for the 2026 GKS-U',
-    note: 'The site does not open from our research environment (connections reset on 6, 7, 8 and 11 December 2026; a web reader got HTTP 503 on 8 December). On 7 December 2026 a web reader opened two of its notice pages ("Update on GKS-UG Application Submission", 6 October 2025, and the 2026 GKS-G announcement, 3 February 2026); their footer gives the address, phone and hours. The contact page and the notice list did not open. Phone, fax and e-mail also come from the English guideline (S1, Appendix B).',
+    note: 'The site does not open from our research environment (connections reset on 6, 7, 8, 11 and 13 December 2026; a web reader got HTTP 503 on 8 December). On 7 December 2026 a web reader opened two of its notice pages ("Update on GKS-UG Application Submission", 6 October 2025, and the 2026 GKS-G announcement, 3 February 2026); their footer gives the address, phone and hours. The contact page and the notice list did not open. Phone, fax and e-mail also come from the English guideline (S1, Appendix B).',
   },
   {
     id: 'S21',
@@ -379,7 +379,7 @@ const LIST: RegistrySource[] = [
     lastVerified: CHECKED,
     reachable: 'no',
     usedFor: 'Named by the guideline; linked, not quoted',
-    note: 'The connection was reset during research (6, 7 and 11 December 2026).',
+    note: 'The connection was reset during research (6, 7, 11 and 13 December 2026).',
   },
   {
     id: 'S26',
@@ -403,7 +403,7 @@ const LIST: RegistrySource[] = [
     trust: 'official',
     url: 'https://kecindia.org/en/newsroom/announcements',
     applicableYear: '2027 GKS-U',
-    lastVerified: '2026-12-11',
+    lastVerified: '2026-12-13',
     reachable: 'yes',
     usedFor: 'India’s 2027 GKS-U announcement (11 September 2026) and first-round results (15 October 2026), the centre’s contact details, and TOPIK in India',
     note: 'The Korean guideline (S5, revised file) names this centre as India’s office: +91-11-4501-9360, ikecgks@kecindia.org. Its 2027 GKS-U poster prints kecgks@kecindia.org (C28). The guideline files attached to its announcement are the first edition (8 September 2026), so the app uses NIIED’s revised files instead.',

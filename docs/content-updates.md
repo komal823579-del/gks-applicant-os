@@ -95,7 +95,7 @@ Record the run (date, counts, what changed) in F §9.
 
 ## 7. End-to-end tests
 
-The Playwright tests in `e2e/` build the app under `/gks-applicant-os/` and serve it the way GitHub Pages does (`e2e/server.mjs`, including 404.html for deep links), plus once with the Netlify and Vercel security headers. They cover flows A–C, empty and error states, offline reload, the sub-path, the Content Security Policy on every page and an accessibility scan (axe) of every page; flows D–F are written down as skipped tests until their pages exist. The first time, install Chromium with `npx playwright install --with-deps chromium`. The report is in `e2e/.output/report` (`npx playwright show-report e2e/.output/report`).
+The Playwright tests in `e2e/` build the app under `/gks-applicant-os/` and serve it the way GitHub Pages does (`e2e/server.mjs`, including 404.html for deep links), plus once with the Netlify and Vercel security headers. They cover flows A–F, empty and error states, offline reload, the sub-path, the Content Security Policy on every page and an accessibility scan (axe) of every page. The first time, install Chromium with `npx playwright install --with-deps chromium`. The report is in `e2e/.output/report` (`npx playwright show-report e2e/.output/report`).
 
 ## 8. Publishing
 

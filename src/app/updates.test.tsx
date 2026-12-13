@@ -33,7 +33,7 @@ const entryTitles = () => within(noticeList()).queryAllByRole('heading', { level
 describe('Official updates page (PRD §6.15)', () => {
   it('says it is updated by hand, when it was checked, and that nothing is monitored automatically', async () => {
     await renderAt('/updates')
-    expect(screen.getByText('Updated by hand; last checked 11 December 2026')).toBeInTheDocument()
+    expect(screen.getByText('Updated by hand; last checked 13 December 2026')).toBeInTheDocument()
     expect(screen.getByText('No automatic monitoring')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /GKS notice board on Study in Korea/ })).toHaveAttribute('href', getSource('S4').url)
     expect(screen.getByRole('link', { name: /Korean Education Centre in India: announcements/ })).toHaveAttribute('href', getSource('S27').url)

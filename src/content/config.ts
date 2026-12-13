@@ -6,8 +6,8 @@ import type { ProgramId } from './model'
  * users see that the content was updated. See docs/content-updates.md.
  */
 export const APP_NAME = 'GKS Applicant OS'
-export const CONTENT_VERSION = '2026.12.06'
-export const LAST_VERIFIED = '2026-12-11'
+export const CONTENT_VERSION = '2026.12.13'
+export const LAST_VERIFIED = '2026-12-13'
 
 /** After this many days without re-checking, pages warn that content may be out of date. */
 export const STALE_AFTER_DAYS = 90

@@ -7,22 +7,15 @@ import { expect, NAV_ROUTES, open, OTHER_ROUTES, test } from './fixtures.ts'
  * violations fail the test; every violation found is attached to the report.
  */
 
-const FAILING_IMPACTS = new Set(['serious', 'critical'])
+const FAILING_IMPACTS = new Set(['moderate', 'serious', 'critical'])
 
 /**
  * Known violations, waiting for a fix in a shared component. Each is matched
  * exactly (rule, the text of axe's finding, the pages), so anything else still
  * fails, and so does an entry that no longer occurs: delete it with the fix.
  */
-const KNOWN: { rule: string; finding: RegExp; paths: string[]; fix: string }[] = [
-  {
-    rule: 'color-contrast',
-    // Grey text (text-slate-500) on a selected or highlighted pale-indigo background (bg-brand-50): 4.26:1, below 4.5:1.
-    finding: /foreground color: #62748e, background color: #eef2ff/,
-    paths: ['/gks-101', '/eligibility', '/universities', '/departments'],
-    fix: 'text-slate-500 → text-slate-600 in the source chip (src/components/trust.tsx, Sources summary) and the option hint (src/components/ui.tsx, ChoiceGroup)',
-  },
-]
+// None open. The last one (color-contrast, text-slate-500 on bg-brand-50, 4.26:1) was fixed on 13 Dec 2026.
+const KNOWN: { rule: string; finding: RegExp; paths: string[]; fix: string }[] = []
 
 for (const path of [...NAV_ROUTES, ...OTHER_ROUTES]) {
   test(`accessibility: ${path}`, async ({ page }, testInfo) => {
@@ -48,7 +41,7 @@ for (const path of [...NAV_ROUTES, ...OTHER_ROUTES]) {
     }
     expect(
       found.filter((v) => FAILING_IMPACTS.has(v.impact ?? '') && !isKnown(v)),
-      'serious or critical accessibility violations',
+      'moderate, serious or critical accessibility violations',
     ).toEqual([])
   })
 }

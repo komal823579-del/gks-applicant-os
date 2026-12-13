@@ -159,11 +159,14 @@ export function NotPublishedNotice({ item, title = 'Not verified' }: { item: Not
   )
 }
 
-/** Links to related pages of the app. */
-export function PageLinkList({ links, title = 'Related pages' }: { links: PageLink[]; title?: string }) {
+/**
+ * Links to related pages of the app. `label` names the navigation landmark for screen readers;
+ * give it when a page shows more than one list, so each landmark has its own name.
+ */
+export function PageLinkList({ links, title = 'Related pages', label }: { links: PageLink[]; title?: string; label?: string }) {
   if (!links.length) return null
   return (
-    <nav aria-label={title}>
+    <nav aria-label={label ?? title}>
       <p className="text-sm font-semibold text-slate-900">{title}</p>
       <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
         {links.map((l) => (

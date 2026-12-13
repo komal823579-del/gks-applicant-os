@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Temporary git worktrees made by coding agents
+.claude/worktrees/

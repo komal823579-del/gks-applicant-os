@@ -19,10 +19,10 @@ Phase 1 is being built on the `phase-1` branch, one milestone at a time (see [do
 | M3 Content model, source registry, eligibility engine | Done |
 | M4a Home and Start Here, GKS 101, Eligibility Guide, Track comparison, Timeline, Source library, privacy, About | Done |
 | M4b Roadmap, Master Checklist, Document Guide | Done |
-| M4c University and Department explorers | Next |
-| M4d Application guide, writing workspace, interview preparation, expense planner | Planned |
-| M4e Official updates, after selection, Korea arrival | Planned |
-| M5 End-to-end and link tests, accessibility, deployment, completion report | In progress: end-to-end tests, accessibility scan, link checker, content update guide and deployment workflows added |
+| M4c University and Department explorers | Done |
+| M4d Application guide, writing workspace, interview preparation, expense planner | Done |
+| M4e Official updates, after selection, Korea arrival | Done |
+| M5 End-to-end and link tests, accessibility, deployment, completion report | Done (13 December 2026); see `docs/completion-report.md` |
 
 ## How information is checked
 
@@ -69,7 +69,7 @@ npm run test:e2e                               # end-to-end tests (Playwright)
 npm run check-links                            # opens every official and university link; prints a Markdown report
 ```
 
-The end-to-end tests build the app under `/gks-applicant-os/` and serve it the way GitHub Pages does, then run in Chromium at phone (390 × 844) and desktop (1280 × 800) size: user flows A–C (flows D–F are written down as skipped tests until their pages exist), empty and error states, deep links and offline reload, the Content Security Policy on every page (and the Netlify/Vercel headers), and an accessibility scan of every page with axe (serious and critical findings fail). The HTML report is in `e2e/.output/report` (`npx playwright show-report e2e/.output/report`). Options: `npx playwright test --project=phone`, `E2E_BASE_PATH=/ npm run test:e2e` for a root build, `E2E_PORT` for other ports (default 4183 and 4184).
+The end-to-end tests build the app under `/gks-applicant-os/` and serve it the way GitHub Pages does, then run in Chromium at phone (390 × 844) and desktop (1280 × 800) size: user flows A–F, empty and error states, deep links and offline reload, the Content Security Policy on every page (and the Netlify/Vercel headers), and an accessibility scan of every page with axe (moderate, serious and critical findings fail). The HTML report is in `e2e/.output/report` (`npx playwright show-report e2e/.output/report`). Options: `npx playwright test --project=phone`, `E2E_BASE_PATH=/ npm run test:e2e` for a root build, `E2E_PORT` for other ports (default 4183 and 4184).
 
 The link checker (`scripts/check-links.mjs`; `npm run check-links -- --out link-report.md` writes the report to a file) is run before each content release; see [docs/content-updates.md](docs/content-updates.md).
 

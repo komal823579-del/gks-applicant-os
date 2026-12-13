@@ -215,7 +215,7 @@ export function ChoiceGroup<T extends string>({
               />
               <span className="min-w-0">
                 <span className="block font-medium text-slate-900">{o.label}</span>
-                {o.hint && <span className="block text-xs text-slate-500">{o.hint}</span>}
+                {o.hint && <span className="block text-xs text-slate-600">{o.hint}</span>}
               </span>
             </label>
           )

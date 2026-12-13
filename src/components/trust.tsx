@@ -54,7 +54,7 @@ export function Sources({ ids, className }: { ids: SourceId[]; className?: strin
   const first = sources[0]
   return (
     <details className={cx('group mt-1 text-xs text-slate-600', className)}>
-      <summary className="inline-flex min-h-8 items-center gap-1 rounded-md py-1 text-slate-500 hover:text-slate-800">
+      <summary className="inline-flex min-h-8 items-center gap-1 rounded-md py-1 text-slate-600 hover:text-slate-800">
         <Icon name="link" className="h-3.5 w-3.5" />
         <span>
           Source: {first.short}

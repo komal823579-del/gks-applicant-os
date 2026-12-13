@@ -72,7 +72,7 @@ export const GKSU_ROUNDS_2026_VS_2027: RoundComparison[] = [
   {
     label: 'University Track 2nd-round results',
     previous: { date: '2025-12-24', display: '24 December 2025', noticeUrl: noticeUrl(4412) },
-    current: { display: 'Expected within December 2026 (not yet published on 6 December 2026)' },
+    current: { display: 'Expected within December 2026 (not yet published on 13 December 2026)' },
   },
   {
     label: 'Embassy Track 3rd-round results',
