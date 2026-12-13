@@ -713,7 +713,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     type: 'country',
     title: 'India: apostille',
     description:
-      'India has been in the Apostille Convention since 2005. Use e-Sanad where your documents are covered; otherwise the documents are first authenticated by the state, then apostilled by the Ministry of External Affairs through an authorised agency. MEA fee Rs 50 per apostille sticker; agency fee Rs 84 per document; scanning Rs 3 per page. MEA does not accept documents directly from individuals.',
+      'India is a member of the Hague Apostille Convention. Use e-Sanad where the document’s issuing authority is linked to it (Rs 50 MEA fee plus Rs 56 Speed Post, Rs 106 per document); otherwise the document is pre-authenticated by the State authority or a Regional Authentication Centre where required, then apostilled by the Ministry of External Affairs through an authorised agency (MEA fee Rs 50 per apostille sticker, agency fee Rs 84 per document, scanning Rs 3 per page). MEA accepts a pre-authenticated original or a colour copy.',
     year: 'current',
     country: 'IN',
     setBy: 'Ministry of External Affairs, India',

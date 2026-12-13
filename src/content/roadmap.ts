@@ -135,7 +135,7 @@ export const ROADMAP: RoadmapStage[] = [
         year: Y27,
       },
       {
-        text: 'In India, apostilles come from the Ministry of External Affairs, through e-Sanad or after state-level authentication, via authorised agencies. MEA asks applicants to apply well in advance.',
+        text: 'In India, apostilles come from the Ministry of External Affairs, through e-Sanad or, after pre-authentication where required, via authorised agencies. MEA asks applicants to apply well in advance.',
         trust: 'official',
         verification: 'single-source',
         sourceIds: ['S16'],

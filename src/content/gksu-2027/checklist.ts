@@ -533,7 +533,7 @@ export const GKSU_2027_CHECKLIST: ChecklistItem[] = [
     id: 'auth-india',
     title: 'India: apostille through e-Sanad or MEA',
     description:
-      'Documents covered by e-Sanad go through it. Others are authenticated at state level, then apostilled by the Ministry of External Affairs through an authorised agency. MEA asks applicants to apply well in advance.',
+      'Documents whose issuing authority is linked to e-Sanad can go through it. Others are pre-authenticated by the State authority or a Regional Authentication Centre where required, then apostilled by the Ministry of External Affairs through an authorised agency. MEA asks applicants to apply well in advance.',
     category: 'authentication',
     stage: 'documents',
     requirement: 'required',

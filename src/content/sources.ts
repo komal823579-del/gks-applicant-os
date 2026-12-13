@@ -257,10 +257,10 @@ const LIST: RegistrySource[] = [
     category: 'india',
     trust: 'official',
     url: 'https://www.mea.gov.in/apostille-menu',
-    lastVerified: CHECKED,
+    lastVerified: '2026-12-13',
     reachable: 'yes',
-    usedFor: 'Apostille steps, fees and authorised agencies in India; warning about touts',
-    note: 'Page shown as last updated 28 November 2026. It says "four" agencies in one place and "five" in another; four are named.',
+    usedFor: 'Apostille steps, fees and authorised agencies in India',
+    note: 'Page shown as last updated 11 December 2026: MEA rewrote it after our check on the morning of 11 December, and the app was updated on 13 December 2026. It names four authorised agencies plus two state agencies (NORKA Roots, OMCL). The earlier version said "four" agencies in one place and "five" in another (C12).',
   },
   {
     id: 'S17',
