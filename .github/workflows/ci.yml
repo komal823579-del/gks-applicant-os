@@ -1,0 +1,66 @@
+# Checks for every change: type checks, lint, unit and content tests, the production build,
+# and the end-to-end tests in Chromium at phone and desktop size (playwright.config.ts).
+#
+# Runs on pull requests and on pushes to any branch except main. On main, the deploy workflow
+# (deploy.yml) runs these same checks first and publishes only when they pass.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Type check, lint, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  e2e:
+    name: End-to-end tests (Chromium, phone and desktop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run the end-to-end tests
+        run: npm run test:e2e
+      - name: Keep the test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          # The HTML report (open index.html), and screenshots and traces of failed tests.
+          path: |
+            e2e/.output/report
+            e2e/.output/results
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
