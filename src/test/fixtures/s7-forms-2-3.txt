@@ -1,0 +1,29 @@
+# 2027 GKS-U application forms (S7), Forms 2 and 3, as extracted from the Word files in "2027 GKS-U Application Forms_0914.zip" (SHA-256 60dfe9f87bac2bc5…; the same file was downloaded again on 13 Dec 2026).
+# Each line: <line in the Embassy Track text> <line in the University Track text> | <text as printed>.
+# The two track versions of Forms 2 and 3 are identical. Signature lines (Date / Applicant's Full Name / Signature) follow each form at E337/U322 and E351/U336.
+E322 U307 |FORM 2. PERSONAL STATEMENT
+E323 U308 |Instructions: Please write your personal statement in English or Korean. The personal statement must not exceed THREE (3) Pages.
+E324 U309 |Your personal statement may include, but is not limited to, the following:
+E325 U310 |Motivations with which you apply for this program
+E326 U311 |Educational background
+E327 U312 |Significant experiences and achievements
+E328 U313 |Awards received, publications, or skills acquired (if applicable)
+E329 U314 |Other relevant activities (e.g., extracurricular activities, community service, work experience)
+E330 U315 |※ Supporting Documents (Optional)
+E331 U316 |- Supporting documents should relate to activities or achievements from high school onward.
+E332 U317 |- You may submit up to FIVE (5) supporting documents.
+E333 U318 |- Please number each document.
+E334 U319 |- Submit them under “Other Documents.”
+E335 U320 |- Simple photocopies are acceptable; consular authentication or Apostille is not required.
+E338 U323 |FORM 3. STUDY PLAN
+E339 U324 |Instructions: Please write your study plan in English or Korean. The study plan must not exceed THREE (3) Pages.
+E340 U325 |Your Study Plan may include, but is not limited to, the following:
+E341 U326 |Language Study Plan(Plans to improve your Korean and/or English language proficiency, as required for pursuing your degree program prior to and after arrival in Korea)
+E342 U327 |Study Goals and Detailed Study Plan (Your academic goals and specific study plans during the degree program)
+E343 U328 |Future Plan after Completion of the GKS Program (Your future plans in Korea or abroad after completing the GKS Program)
+E344 U329 |※ Supporting Documents (Optional)
+E345 U330 |- Supporting documents should relate to activities or achievements from high school onward.
+E346 U331 |- You may submit up to FIVE (5) supporting documents.
+E347 U332 |- Please number each document.
+E348 U333 |- Submit them under “Other Documents.”
+E349 U334 |- Simple photocopies are acceptable; consular authentication or Apostille is not required.
