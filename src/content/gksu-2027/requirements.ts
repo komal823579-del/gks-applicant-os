@@ -606,11 +606,11 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     type: 'benefit',
     title: 'Airfare',
     description:
-      'Airfare to Korea and home at the end of the scholarship: the actual cost of the ticket. Not paid to scholars who are in Korea at the final announcement or who enter Korea from a third country. Domestic travel and travel insurance are not covered.',
+      'Airfare to Korea and home at the end of the scholarship: the actual cost of the ticket. The ticket to Korea is not paid to scholars living in Korea on the day of the final announcement. Visa and travel costs are not paid to scholars who get the visa in, or enter Korea from, a country other than their own. Travel within the home country and travel insurance for the trip to Korea are not covered.',
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §VII',
     verification: 'confirmed-ko',
-    note: 'The Korean guideline names entry and exit airfare at actual cost (입ㆍ출국 항공료, 실비); the English text says “Economy class flight ticket” and is less specific about the direction (C7).',
+    note: 'The Korean guideline names entry and exit airfare at actual cost (입ㆍ출국 항공료, 실비); the English text says “Economy class flight ticket” and is less specific about the direction (C7). The visa sentence follows the Korean (본국이 아닌 국가에서의 사증 발급과 입국 경비는 지원하지 않음) and the English (“Entry airfare or visa application support will NOT be provided…”); see translation check T24.',
   }),
   u({
     id: 'U-B05',
@@ -713,7 +713,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     type: 'country',
     title: 'India: apostille',
     description:
-      'India is a member of the Hague Apostille Convention. Use e-Sanad where the document’s issuing authority is linked to it (Rs 50 MEA fee plus Rs 56 Speed Post, Rs 106 per document); otherwise the document is pre-authenticated by the State authority or a Regional Authentication Centre where required, then apostilled by the Ministry of External Affairs through an authorised agency (MEA fee Rs 50 per apostille sticker, agency fee Rs 84 per document, scanning Rs 3 per page). MEA accepts a pre-authenticated original or a colour copy.',
+      'India is a member of the Hague Apostille Convention. Use e-Sanad where the document’s issuing authority is linked to it (Rs 50 MEA fee plus Rs 56 Speed Post, Rs 106 per document); otherwise the document is pre-authenticated by the State authority or a Regional Authentication Centre where required, then apostilled by the Ministry of External Affairs through one of its authorised outsourced service providers (MEA fee Rs 50 per apostille sticker, OSP service charge Rs 84 per document, scanning charge Rs 3 per page). MEA accepts a pre-authenticated original or a colour copy.',
     year: 'current',
     country: 'IN',
     setBy: 'Ministry of External Affairs, India',

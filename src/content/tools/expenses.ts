@@ -95,7 +95,7 @@ export const LIVING_COST: Fact = {
   verification: 'single-source',
   sourceIds: ['S15'],
   year: 'Current (Study in Korea page)',
-  note: 'As stated on the page, which gives no date or basis for the estimate. The same page also lists monthly estimates for housing, food, transport and other costs that add up to 850,000–1,300,000 KRW, more than this total. The app shows only the total, as published.',
+  note: 'As stated on the page, which gives no date or basis for the estimate. The same page also lists monthly estimates for housing, food, transport and other costs that add up to 850,000–1,300,000 KRW, more than this total (C39). The app shows only the total, as published.',
 }
 
 /** S16 lines 334–350 (page last updated 11 December 2026, checked 13 December 2026). */

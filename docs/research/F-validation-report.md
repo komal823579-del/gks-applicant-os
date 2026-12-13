@@ -6,7 +6,7 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 
 | Check | Result |
 | --- | --- |
-| Conflicts between sources found | 38, all resolved or labelled (§1; C27–C31 added on 7 Dec 2026, C32 on 11 Dec 2026, C33–C38 on 13 Dec 2026) |
+| Conflicts between sources found | 39, all resolved or labelled (§1; C27–C31 added on 7 Dec 2026, C32 on 11 Dec 2026, C33–C39 on 13 Dec 2026) |
 | Questions no official source answers | 13 (§2; Q11 and Q12 added in M4b, Q13 on 7 Dec 2026); Q10 answered on 7 Dec 2026, Q1 partly |
 | Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026; still unreachable on 8 and 11 Dec), immigration.go.kr, nhis.or.kr, KDI School (§3) |
 | Re-check after each phase | Latest: 11 Dec 2026, after M4c. No official source changed (§9) |
@@ -61,7 +61,8 @@ The English guidelines are NIIED's translations of the Korean ones. The first ed
 | C35 | Who tells applicants their results | S1 §III: "NIIED does not inform applicants individually of each round of selection results" (EN 576–577) | S5: no such sentence | Shown as an English-only sentence (note on U-V05; single-source in the Interview page) |
 | C36 | GKS Orientation Book (S10, 2024): vacation and approvals during the language programme | English, p. on vacations: "designated by the university"; English Art. 15: "Korean language institution-designated", and names the language institution as approver for degree students | Korean: vacation set by the language institution; approver for degree students is the university (수학대학장) | Korean followed on the Arrival page, with notes; the whole book is labelled "2024 edition; rules may have changed" |
 | C37 | GKS Orientation Book (S10, 2024): line 182 | English: "General and unurgent" | Korean: missing persons and crime counselling (실종, 범죄상담) | The Arrival page uses Study in Korea's description (S32) and shows the book's two wordings in a note |
-| C38 | Certainty words | S1: converted transcripts — without them ability "cannot be evaluated" (EN 870–871); FAQ: TOPIK level 4 holders "may not" enter some departments (EN 2432–2434) | S5: "may be difficult to judge" (판단이 어려울 수 있음, KO 766–770); "cannot" (불가능) | Korean wording in both places; listed for the Korean-speaker check (translation-check T13, T19) |
+| C38 | Certainty words | S1: converted transcripts — without them ability "cannot be evaluated" (EN 870–871); FAQ: TOPIK level 4 holders "may not" enter some departments (EN 2432–2434) | S5: "may be difficult to judge" (판단이 어려울 수 있음, KO 766–770); "cannot" (불가능). Also: a missing required document or signature "may result in exclusion from evaluation" (EN 936–937) against "in principle excluded" (원칙적으로 심사 대상에서 제외, KO 824) | Korean wording in all three places; listed for the Korean-speaker check (translation-check T13, T19, T22) |
+| C39 | Study in Korea living costs (S15) | Total: "Approx. 750,000–1,000,000 KRW" a month (lines 78–81) | The same page's breakdown (housing 500,000–700,000, food 200,000–300,000, transport 50,000–100,000, other 100,000–200,000 KRW; lines 82–92) adds up to 850,000–1,300,000 KRW | The Expense planner shows the published total only, with a note that the breakdown adds up to more; the breakdown figures are not shown |
 
 ## 2. Questions no official source answers
 
@@ -132,6 +133,8 @@ All are logged with file, sheet and row in [`data/gksu-2027-data-quality.md`](da
 | Footnote rows (Kyung Hee English Track) | 2 | Kept as a university note |
 | Sheets without a department table (Pusan National University) | 2 | Not read as departments (see C18) |
 | E-mail address cut short (".ac.k", Gyeongkuk) | 1 | Completed as ".ac.kr" from the university's other addresses, logged |
+
+Also in the application forms (S7, Word files): Form 3 prints "Language Study Plan(Plans to improve …" with no space before the bracket, in both track versions (Embassy Track text line 341, University Track line 326). The Writing workspace shows the line as printed, with a flag.
 
 ## 5a. Contact sections of the university overviews
 

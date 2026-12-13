@@ -533,7 +533,7 @@ export const GKSU_2027_CHECKLIST: ChecklistItem[] = [
     id: 'auth-india',
     title: 'India: apostille through e-Sanad or MEA',
     description:
-      'Documents whose issuing authority is linked to e-Sanad can go through it. Others are pre-authenticated by the State authority or a Regional Authentication Centre where required, then apostilled by the Ministry of External Affairs through an authorised agency. MEA asks applicants to apply well in advance.',
+      'Documents whose issuing authority is linked to e-Sanad can go through it. Others are pre-authenticated by the State authority or a Regional Authentication Centre where required, then apostilled by the Ministry of External Affairs through one of its authorised outsourced service providers. MEA asks applicants to apply well in advance.',
     category: 'authentication',
     stage: 'documents',
     requirement: 'required',
@@ -826,7 +826,7 @@ export const GKSU_2027_CHECKLIST: ChecklistItem[] = [
     id: 'pd-flight',
     title: 'Flight to Korea',
     description:
-      'NIIED pays an economy ticket to Korea, except for scholars already in Korea or entering from a third country. How the ticket is arranged is not in the guideline: follow the entry guidelines.',
+      'NIIED pays the ticket to Korea at actual cost (the English guideline says economy class), except for scholars already in Korea or entering from a country other than their own. How the ticket is arranged is not in the guideline: follow the entry guidelines.',
     category: 'pre-departure',
     stage: 'pre-departure',
     requirement: 'needs-verification',

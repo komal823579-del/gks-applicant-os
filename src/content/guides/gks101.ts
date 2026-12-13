@@ -99,9 +99,9 @@ export const GKS_101: GuidePage = {
           facts: [
             off('Tuition: NIIED pays up to KRW 5,000,000 per semester. The university pays anything above that, and the admission fee.'),
             off('Korean language programme fee: the actual cost, up to KRW 1,300,000 per quarter (KRW 5,200,000 per year).', ['S5', 'S1']),
-            off('Airfare: an economy ticket to Korea, and home at the end of the scholarship.', ['S5', 'S1'], {
+            off('Airfare: the ticket to Korea, and home at the end of the scholarship, at actual cost.', ['S5', 'S1'], {
               verification: 'confirmed-ko',
-              note: 'The Korean guideline names both entry and exit airfare; the English text is less specific.',
+              note: 'The Korean guideline names both entry and exit airfare at actual cost; the English text says “Economy class flight ticket” and is less specific about the direction (C7).',
             }),
             off(
               'Monthly allowance: KRW 13,560,000 per year during the language programme and KRW 14,400,000 per year during the degree. It is all-inclusive: living costs including housing, health insurance, the Korean proficiency scholarship, the TOPIK fee, the settlement allowance and the return-home allowance.',

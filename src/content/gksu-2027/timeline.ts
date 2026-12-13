@@ -186,7 +186,7 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     track: 'all',
     who: 'Selected scholars',
     detail:
-      'Follow the entry guidelines and the embassy. NIIED pays economy airfare to Korea, except for scholars already in Korea or entering from a third country. The exact arrival dates and the visa documents are in the entry guidelines.',
+      'Follow the entry guidelines and the embassy. NIIED pays the airfare to Korea at actual cost (the English guideline says economy class), except for scholars already in Korea or entering from a country other than their own. The exact arrival dates and the visa documents are in the entry guidelines.',
     sourceIds: ['S1', 'S5'],
   }),
   e({

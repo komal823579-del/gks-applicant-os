@@ -73,7 +73,7 @@ export function AboutPage() {
           <li>The guideline does not say how Indian Class 10 and Class 12 board marks become the grade average it asks for. Ask the embassy.</li>
           <li>
             GKS lets you submit an apostilled copy of a certificate that cannot be re-issued, but MEA’s page does not say whether it apostilles a notarised copy. Ask
-            MEA’s authorised agency.
+            MEA’s authorised outsourced service provider.
           </li>
           <li>
             The guideline does not give the visa type, visa documents or fees for GKS scholars. Selected scholars receive an invitation letter and entry guidelines

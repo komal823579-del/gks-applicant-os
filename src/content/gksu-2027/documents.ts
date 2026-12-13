@@ -35,7 +35,7 @@ export const INDIA_APOSTILLE: CountryNote = {
     'Online: through the e-Sanad portal, for documents whose issuing authority is linked to e-Sanad; MEA sends the processed document by Speed Post.',
     'Offline: the document is first pre-authenticated where required (by the State authority or a Regional Authentication Centre, RAC), then submitted through one of MEA’s four authorised outsourced service providers (BLS International, Superb Enterprises, IVS Global Services, Alhind Tours & Travels; centres in 17 cities). NORKA Roots (Kerala) and OMCL (Tamil Nadu, educational documents) also collect documents.',
     'MEA accepts a pre-authenticated original document or a colour copy of it.',
-    'Fees through an agency: MEA Rs 50 per apostille sticker, agency Rs 84 per document, scanning Rs 3 per page. Through e-Sanad: Rs 50 plus Rs 56 Speed Post, Rs 106 per document. MEA asks applicants to confirm the current charges before submitting.',
+    'Fees: through an outsourced service provider, MEA fee Rs 50 per apostille sticker, OSP service charge Rs 84 per document and scanning charge Rs 3 per page. Through e-Sanad: MEA fee Rs 50 plus Speed Post Rs 56, Rs 106 per document. MEA asks applicants to confirm the current charges before submitting.',
     'An apostille confirms the signature, seal and capacity of the official who signed, not the contents, and the receiving authority may have its own requirements. MEA asks applicants to apply well in advance, because it needs time to verify documents.',
   ],
   trust: 'official',
@@ -50,7 +50,7 @@ export const INDIA_COPIES: CountryNote = {
   title: 'India: apostille on a copy',
   points: [
     'GKS lets you keep a certificate that cannot be re-issued and submit a copy, or a notarised copy, that carries the apostille (Korean guideline).',
-    'MEA’s page (updated 11 December 2026) says it accepts a pre-authenticated original document or a colour copy of it. It does not say whether a notarised copy counts, or how a copy is pre-authenticated. Ask the authorised agency or your Regional Authentication Centre before you rely on it.',
+    'MEA’s page (updated 11 December 2026) says it accepts a pre-authenticated original document or a colour copy of it. It does not say whether a notarised copy counts, or how a copy is pre-authenticated. Ask MEA’s outsourced service provider or your Regional Authentication Centre before you rely on it.',
   ],
   trust: 'unverified',
   verification: 'not-verified',

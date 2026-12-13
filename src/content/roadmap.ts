@@ -292,7 +292,7 @@ export const ROADMAP: RoadmapStage[] = [
         year: Y27,
       },
       {
-        text: 'NIIED pays an economy ticket to Korea, except for scholars already in Korea or entering from a third country.',
+        text: 'NIIED pays the ticket to Korea at actual cost (the English guideline says economy class), except for scholars already in Korea or entering from a country other than their own.',
         trust: 'official',
         verification: 'confirmed-ko',
         sourceIds: ['S5', 'S1'],

@@ -34,7 +34,7 @@ export const STAGES: Stage[] = [
     title: 'Just exploring GKS',
     where: 'You are finding out what GKS is and whether it suits you.',
     understand: [
-      'GKS pays tuition (up to a limit), a monthly allowance, the Korean language year and economy airfare. Costs before selection are yours.',
+      'GKS pays tuition (up to a limit), a monthly allowance, the Korean language year and airfare. Costs before selection are yours.',
       'There are two ways to apply, the Embassy Track and the University Track, with different rules.',
       'Each year has its own guideline. Rules for a year that is not published yet are unknown; last year’s rules are only a reference.',
     ],
@@ -148,7 +148,7 @@ export const STAGES: Stage[] = [
     where: 'You have your invitation and are getting ready to travel.',
     understand: [
       'The entry guidelines from NIIED decide the visa type, documents and arrival dates.',
-      'NIIED pays an economy ticket to Korea, except for scholars already in Korea or travelling from a third country.',
+      'NIIED pays the ticket to Korea at actual cost (the English guideline says economy class), except for scholars already in Korea or entering from a country other than their own.',
       'The monthly allowance has to cover housing and health insurance, so plan your first weeks’ money.',
     ],
     next: ['Follow the entry guidelines and the embassy.', 'Plan your first-month budget.', 'Read what happens in your first weeks in Korea.'],

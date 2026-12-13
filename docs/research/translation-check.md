@@ -4,7 +4,7 @@ The app uses official English wherever it exists: NIIED's English guideline (S1)
 
 **For a Korean speaker:** compare the app's English with the Korean original in each row, and note anything that changes the meaning, especially obligation and certainty (해야 함 "must", 할 수 있음 "may", 권장 "recommended", 예정 "planned"). Record corrections in this file and in the item it names.
 
-Last listed: 13 December 2026 (T11–T21 added with the Application guide, Interview, After selection and Korea arrival pages). Korean text quoted from the revised Korean guideline (S5).
+Last listed: 13 December 2026 (T11–T21 added with the Application guide, Interview, After selection and Korea arrival pages; T22–T24 with the Writing workspace and Expense planner). Korean text quoted from the revised Korean guideline (S5), except T23, which is from the Korean text of the English guideline's FAQ (S1).
 
 | # | Where in the app | App wording (our translation) | Korean original (S5) | NIIED's English (S1) | Check |
 | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Last listed: 13 December 2026 (T11–T21 added with the Application guide, Inter
 | T9 | Requirement U-B06; GKS 101, "What the scholarship pays for" | "Scholars exempt from the Korean language programme are planned to receive an allowance supplement. The amount and conditions are not stated." | ※ 한국어연수과정 면제자에게는 학업장려금 가산금을 지급할 예정임 | Received "automatically" | 예정 = planned |
 | T10 | Timeline, "1st-round results (universities)" | "By Friday 13 November 2026 (tentative; each university differs)"; "The Korean guideline gives “by 13 November (Friday)”, tentative, with each university telling its own applicants." | (대학전형) 1차심사 ~ 11. 13.(금) 예정 ▸지원한 대학에서 지원자에게 개별 안내 | "In November" | "~" read as "by" |
 | T11 | Requirement U-L04; Application guide (C33) | "Moving to another field of study is strictly restricted." | 최종 합격 후 타 전공계열로의 전과는 엄격히 제한 | "transfer to a different field of study is NOT PERMITTED" | Is "strictly restricted" the right strength? |
-| T12 | Application guide, step "Forms" (C34) | "If you pass the first round, submit one original of each form, with a handwritten signature in every signature field." (both tracks) | 1차 심사 합격자는 … 모든 서명란에 자필 서명한 원본 1부 제출 | "(Embassy Track only) Print the online application forms … original handwritten signatures" | Does the Korean apply to both tracks? |
+| T12 | Application guide, step "Forms"; Writing workspace, "Official rules for Forms 2 and 3" (C34) | "If you pass the first round, submit one original of each form, with a handwritten signature in every signature field." (both tracks) | 1차 심사 합격자는 … 모든 서명란에 자필 서명한 원본 1부 제출 | "(Embassy Track only) Print the online application forms … original handwritten signatures" | Does the Korean apply to both tracks? |
 | T13 | Application guide, step "Academic records" (C38) | Without a converted transcript, eligibility and ability "may be difficult to judge" | 판단이 어려울 수 있음 | "cannot be evaluated" | Certainty |
 | T14 | Interview preparation, official part | Competency is assessed as a whole "through documents, an interview and other means" | 서류 및 면접 등을 통해 … 종합적으로 평가 | "document screening and an oral interview" | Does 등 ("and other means") read right? |
 | T15 | Interview preparation, official part | "Detailed evaluation methods may differ by evaluating body." | 세부 심사방법은 심사기관별로 다를 수 있음 | Not in the English | Translation of a Korean-only sentence |
@@ -29,6 +29,9 @@ Last listed: 13 December 2026 (T11–T21 added with the Application guide, Inter
 | T19 | After selection, TOPIK level 4 (C38) | Holders "cannot enter" the departments that require a higher level | 입학이 불가능 | "may not" | Certainty |
 | T20 | Korea arrival, GKS scholar rules (S10, 2024 Orientation Book; C36, C37) | Vacation set by the language institution; leave approved by the university (수학대학장); 119 "fire, rescue and emergency medical help" (구급); 110 public-service counselling (민원상담); 182 missing persons and crime counselling (실종, 범죄상담) | Book, Korean pages | The book's English differs in places (C36, C37) | Each translation |
 | T21 | Korea arrival, "Basic Korean" (Platform guidance) | 12 phrases with Hangul, romanisation and meaning (`src/content/guides/arrival.ts`) | — | — | Spelling, romanisation and meaning of each phrase |
+| T22 | Writing workspace, "Official rules for Forms 2 and 3" (C38) | An application missing a required document or signature is "in principle, excluded from evaluation" | ※ 필수서류 미제출 또는 서명 누락 시 원칙적으로 심사 대상에서 제외 (KO 824) | "may result in exclusion from evaluation" (EN 936–937) | Is "in principle" the right strength for 원칙적으로? |
+| T23 | Expense planner, "Initial accommodation-related expenses" | GKS scholars pay "room and board, such as dormitory fees" from the monthly allowance | GKS 장학생들은 매달 지급되는 생활비로 기숙사비 등 숙식비를 부담합니다 (S1 FAQ, Korean text, EN file 2312–2313; not in S5) | "responsible for their accommodation expenses using the monthly allowance" (EN 2301–2302) | Does 숙식비 mean accommodation and meals? |
+| T24 | Requirement U-B04; Expense planner, "Visa-related expenses" and "Flight" | "Visa and travel costs are not paid to scholars who get the visa in, or enter Korea from, a country other than their own" | ◦ 본국이 아닌 국가에서의 사증 발급과 입국 경비는 지원하지 않음 (KO 1053) | "Entry airfare or visa application support will NOT be provided to scholars who enter Korea from a country other than the scholar’s own country of citizenship" (EN 1216–1217) | Does the Korean cover a visa issued in a third country, entry from one, or both? |
 
 Not translations, listed for completeness:
 
