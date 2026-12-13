@@ -1,0 +1,2 @@
+# Build, results and report of the end-to-end tests (playwright.config.ts).
+.output/

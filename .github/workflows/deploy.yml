@@ -1,0 +1,73 @@
+# Publishes main to GitHub Pages: https://<owner>.github.io/gks-applicant-os/
+#
+# One-time step for the owner: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Until then the "Build for GitHub Pages" job fails at "Configure Pages".
+#
+# Order: the CI checks (ci.yml: type checks, lint, unit tests, build, end-to-end tests) → a build under the
+# site's sub-path → deployment. Nothing is published unless every check passes.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, in order; a run waiting behind another is replaced by a newer one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build for GitHub Pages
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          # The site's path on Pages: "/gks-applicant-os" for this repository ("" with a custom domain).
+          # vite.config.ts turns it into Vite's base ("/gks-applicant-os/"); the router, the manifest, the
+          # service worker and 404.html (deep links) follow it.
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

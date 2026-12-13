@@ -120,10 +120,12 @@ Stored only in the browser (schema v2, migrated from v1): chosen stage, programm
 
 ## 10. Deployment
 
-- `main` holds the released app. A GitHub Actions workflow runs all checks on every push and publishes `main` to **GitHub Pages**. One-time step for the owner: repository Settings → Pages → Source: "GitHub Actions".
-- Correction (7 Dec 2026): this plan first said Pages is free "for this public repository", but the repository is **private**. On GitHub's free plan, Pages needs a public repository; a private one needs a paid plan. The owner decides before M5: make the repository public, use a paid plan, or host on Netlify, Vercel or Cloudflare Pages (all can deploy from a private repository).
-- `netlify.toml` and `vercel.json` stay, so the repository can also be imported into Netlify or Vercel without changes.
-- The build works under a sub-path (`/gks-applicant-os/`) for GitHub Pages and at the root elsewhere.
+- `main` holds the released app. Two GitHub Actions workflows: `.github/workflows/ci.yml` runs all checks (`npm run check` and the Playwright tests) on every pull request and every push to other branches; `.github/workflows/deploy.yml` runs the same checks on every push to `main`, builds under `/gks-applicant-os/` and publishes to **GitHub Pages** (https://komal823579-del.github.io/gks-applicant-os/) with the official Pages actions. Nothing is published if a check fails. One-time step for the owner: repository Settings → Pages → Source: "GitHub Actions".
+- The repository is public (noted 13 Dec 2026), so GitHub Pages works on the free plan.
+- Earlier note (7 Dec 2026, kept for the record): this plan first said Pages is free "for this public repository", but the repository was then **private**. On GitHub's free plan, Pages needs a public repository; a private one needs a paid plan. The owner was to decide before M5: make the repository public, use a paid plan, or host on Netlify, Vercel or Cloudflare Pages. The repository has since been made public.
+- `netlify.toml` and `vercel.json` stay, so the repository can also be imported into Netlify or Vercel without changes. They send the security headers: the same Content Security Policy as `index.html` plus `frame-ancestors 'none'`, and `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`. GitHub Pages cannot send headers, so the policy is also a meta tag in `index.html`.
+- The build works under a sub-path (`BASE_PATH=/gks-applicant-os/` for GitHub Pages) and at the root elsewhere: Vite's `base`, the router's basename, the web app manifest (scope, start URL, shortcuts) and the service worker follow it. The build writes `404.html`, a copy of `index.html`, so deep links and reloads work on Pages.
+- How to re-check content, update it and publish: [content-updates.md](content-updates.md).
 
 ## 11. Build order (push after each)
 

@@ -4,6 +4,8 @@ A mobile-first Progressive Web App that guides Global Korea Scholarship (GKS) ap
 
 It is a public website with no account. Where the browser supports it, it can be installed to the home screen and used offline.
 
+Live site (once GitHub Pages is switched on, see [Deployment](#deployment)): https://komal823579-del.github.io/gks-applicant-os/
+
 > Independent guide. Not affiliated with NIIED, the Ministry of Education or the Government of the Republic of Korea.
 
 ## Status
@@ -20,7 +22,7 @@ Phase 1 is being built on the `phase-1` branch, one milestone at a time (see [do
 | M4c University and Department explorers | Next |
 | M4d Application guide, writing workspace, interview preparation, expense planner | Planned |
 | M4e Official updates, after selection, Korea arrival | Planned |
-| M5 End-to-end and link tests, accessibility, deployment, completion report | Planned |
+| M5 End-to-end and link tests, accessibility, deployment, completion report | In progress: end-to-end tests, accessibility scan, link checker, content update guide and deployment workflows added |
 
 ## How information is checked
 
@@ -42,18 +44,49 @@ Known gaps (also shown in the app): the website of the Embassy of the Republic o
 - React Router (pages other than Home and Start Here load on demand)
 - `vite-plugin-pwa` (Workbox) for the service worker and manifest
 - `localStorage` behind a small key-value layer, with a versioned schema, export, import and delete
-- Vitest and Testing Library
+- Vitest and Testing Library; Playwright with axe-core for the end-to-end and accessibility tests
 
 ## Getting started
 
+Requires Node 22 (22.22.2 or newer) or Node 24.15 or newer.
+
 ```bash
-npm install
+npm ci             # install exactly the versions in package-lock.json
 npm run dev        # http://localhost:5173
-npm run check      # typecheck + lint + tests + production build
-npm run preview    # serve the production build, including the service worker
+npm run check      # type checks, lint, unit and content tests, production build
+npm run build      # production build in dist/
+npm run preview    # serve dist/, including the service worker (http://localhost:4173)
 ```
 
-Requires Node 20.19 or newer.
+To build for a sub-path, as on GitHub Pages: `BASE_PATH=/gks-applicant-os/ npm run build`, then `BASE_PATH=/gks-applicant-os/ npm run preview` and open http://localhost:4173/gks-applicant-os/. Without `BASE_PATH` the app is built for the root (`/`).
+
+## Testing
+
+```bash
+npm run test                                   # unit and content-integrity tests (Vitest)
+npx playwright install --with-deps chromium    # once: the browser for the end-to-end tests
+npm run test:e2e                               # end-to-end tests (Playwright)
+npm run check-links                            # opens every official and university link; prints a Markdown report
+```
+
+The end-to-end tests build the app under `/gks-applicant-os/` and serve it the way GitHub Pages does, then run in Chromium at phone (390 × 844) and desktop (1280 × 800) size: user flows A–C (flows D–F are written down as skipped tests until their pages exist), empty and error states, deep links and offline reload, the Content Security Policy on every page (and the Netlify/Vercel headers), and an accessibility scan of every page with axe (serious and critical findings fail). The HTML report is in `e2e/.output/report` (`npx playwright show-report e2e/.output/report`). Options: `npx playwright test --project=phone`, `E2E_BASE_PATH=/ npm run test:e2e` for a root build, `E2E_PORT` for other ports (default 4183 and 4184).
+
+The link checker (`scripts/check-links.mjs`; `npm run check-links -- --out link-report.md` writes the report to a file) is run before each content release; see [docs/content-updates.md](docs/content-updates.md).
+
+## Deployment
+
+`main` is published to GitHub Pages by GitHub Actions:
+
+- `.github/workflows/ci.yml` runs `npm run check` and the end-to-end tests on every pull request and every push to other branches.
+- `.github/workflows/deploy.yml` runs on every push to `main` (or by hand from the Actions tab): the same checks, then a build under `/gks-applicant-os/`, then deployment to https://komal823579-del.github.io/gks-applicant-os/. Nothing is published if a check fails.
+
+**One-time step for the owner:** repository Settings → Pages → Build and deployment → Source: **GitHub Actions**. Until then the deploy workflow stops at "Configure Pages".
+
+Deep links work on Pages because the build also writes `404.html` (a copy of `index.html`); after the first visit the service worker serves every page, also offline. Pages cannot send HTTP headers, so the Content Security Policy is also in `index.html`.
+
+The repository can also be imported into Netlify or Vercel without changes: `netlify.toml` and `vercel.json` build the app at the root and send the security headers (the same Content Security Policy plus `frame-ancestors 'none'`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`).
+
+How to update content and publish it: [docs/content-updates.md](docs/content-updates.md).
 
 ## Project structure
 
@@ -65,12 +98,17 @@ src/
   domain/       pure logic: eligibility, dates and time zones, timeline
   storage/      on-device data: schema, migration, export and import
   pages/        one file per page
+e2e/            end-to-end tests (Playwright) and the GitHub Pages-like test server
 docs/
   research/     research deliverables A–F
   implementation-plan.md
-scripts/research/  rebuilds the university and department dataset
+  content-updates.md   how to re-check, update and publish content
+scripts/
+  research/     rebuilds the university and department dataset
+  check-links.mjs      link checker
+.github/workflows/     CI and GitHub Pages deployment
 ```
 
 ## Privacy
 
-No account, no analytics, no tracking. Choices are saved only in the browser on the device. Eligibility answers are never saved. Users can export, import and delete their data on the "Your data and privacy" page.
+No account, no analytics, no tracking, no third-party scripts; a strict Content Security Policy allows only the app's own files. Choices are saved only in the browser on the device. Eligibility answers are never saved. Users can export, import and delete their data on the "Your data and privacy" page.
