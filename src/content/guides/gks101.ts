@@ -192,9 +192,9 @@ export const GKS_101: GuidePage = {
           title: 'Embassy Track',
           trust: 'official',
           steps: [
-            { title: 'Round 1: the embassy', text: 'Reviews documents and holds an interview. Each embassy sets its own procedure.', sourceIds: G },
+            { title: 'Round 1: the embassy', text: 'Reviews applications. The guideline says competency is evaluated through documents and an interview, but not which round holds the interview: each embassy sets its own procedure. In India, the 2027 first round included an interview stage (KEC India, 15 October 2026).', sourceIds: [...G, 'S27'] },
             { title: 'Round 2: NIIED', text: 'Reviews the candidates the embassies recommend.', sourceIds: G },
-            { title: 'Round 3: the universities you chose', text: 'Each university reviews and may interview you. If none accepts you, you are not selected.', sourceIds: G },
+            { title: 'Round 3: the universities you chose', text: 'Each university reviews your application. If none accepts you, you are not selected.', sourceIds: G },
             { title: 'Final results', text: 'Posted by NIIED; accepted candidates choose one university.', sourceIds: G },
           ],
         },

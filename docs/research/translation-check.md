@@ -4,7 +4,7 @@ The app uses official English wherever it exists: NIIED's English guideline (S1)
 
 **For a Korean speaker:** compare the app's English with the Korean original in each row, and note anything that changes the meaning, especially obligation and certainty (해야 함 "must", 할 수 있음 "may", 권장 "recommended", 예정 "planned"). Record corrections in this file and in the item it names.
 
-Last listed: 7 December 2026. Korean text quoted from the revised Korean guideline (S5).
+Last listed: 13 December 2026 (T11–T21 added with the Application guide, Interview, After selection and Korea arrival pages). Korean text quoted from the revised Korean guideline (S5).
 
 | # | Where in the app | App wording (our translation) | Korean original (S5) | NIIED's English (S1) | Check |
 | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,17 @@ Last listed: 7 December 2026. Korean text quoted from the revised Korean guideli
 | T8 | GKS 101, "What it does not cover" | "Housing, health insurance and the TOPIK fee are not paid separately: they come out of the monthly allowance." | Same note as T7 | Same as T7 | Our summary of T7 |
 | T9 | Requirement U-B06; GKS 101, "What the scholarship pays for" | "Scholars exempt from the Korean language programme are planned to receive an allowance supplement. The amount and conditions are not stated." | ※ 한국어연수과정 면제자에게는 학업장려금 가산금을 지급할 예정임 | Received "automatically" | 예정 = planned |
 | T10 | Timeline, "1st-round results (universities)" | "By Friday 13 November 2026 (tentative; each university differs)"; "The Korean guideline gives “by 13 November (Friday)”, tentative, with each university telling its own applicants." | (대학전형) 1차심사 ~ 11. 13.(금) 예정 ▸지원한 대학에서 지원자에게 개별 안내 | "In November" | "~" read as "by" |
+| T11 | Requirement U-L04; Application guide (C33) | "Moving to another field of study is strictly restricted." | 최종 합격 후 타 전공계열로의 전과는 엄격히 제한 | "transfer to a different field of study is NOT PERMITTED" | Is "strictly restricted" the right strength? |
+| T12 | Application guide, step "Forms" (C34) | "If you pass the first round, submit one original of each form, with a handwritten signature in every signature field." (both tracks) | 1차 심사 합격자는 … 모든 서명란에 자필 서명한 원본 1부 제출 | "(Embassy Track only) Print the online application forms … original handwritten signatures" | Does the Korean apply to both tracks? |
+| T13 | Application guide, step "Academic records" (C38) | Without a converted transcript, eligibility and ability "may be difficult to judge" | 판단이 어려울 수 있음 | "cannot be evaluated" | Certainty |
+| T14 | Interview preparation, official part | Competency is assessed as a whole "through documents, an interview and other means" | 서류 및 면접 등을 통해 … 종합적으로 평가 | "document screening and an oral interview" | Does 등 ("and other means") read right? |
+| T15 | Interview preparation, official part | "Detailed evaluation methods may differ by evaluating body." | 세부 심사방법은 심사기관별로 다를 수 있음 | Not in the English | Translation of a Korean-only sentence |
+| T16 | Application guide, first round | Each embassy or university announces its own first-round schedule, application method and how results are given | KO lines 482, 495–496 | "schedule" only (EN 515) | Scope of the Korean sentence |
+| T17 | Application guide, Embassy Track | "Every stage after you apply can be followed on My Page." | 접수 이후 모든 상황 | My Page mentioned round by round | Meaning of 모든 상황 |
+| T18 | After selection, "Giving up the scholarship" | The statement goes to "the institution that recommended you" (the embassy or university) | 추천기관 (공관, 대학) | "the embassy/university that conducted the first round of selection" | Translation of 추천기관 |
+| T19 | After selection, TOPIK level 4 (C38) | Holders "cannot enter" the departments that require a higher level | 입학이 불가능 | "may not" | Certainty |
+| T20 | Korea arrival, GKS scholar rules (S10, 2024 Orientation Book; C36, C37) | Vacation set by the language institution; leave approved by the university (수학대학장); 119 "fire, rescue and emergency medical help" (구급); 110 public-service counselling (민원상담); 182 missing persons and crime counselling (실종, 범죄상담) | Book, Korean pages | The book's English differs in places (C36, C37) | Each translation |
+| T21 | Korea arrival, "Basic Korean" (Platform guidance) | 12 phrases with Hangul, romanisation and meaning (`src/content/guides/arrival.ts`) | — | — | Spelling, romanisation and meaning of each phrase |
 
 Not translations, listed for completeness:
 

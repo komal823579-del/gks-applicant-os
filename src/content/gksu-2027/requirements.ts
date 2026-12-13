@@ -477,6 +477,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
       'First-round results come individually from the embassy or university. Second-round and final results are posted as lists on Study in Korea; Embassy Track applicants can also see each result on My Page, and universities tell third-round candidates individually. NIIED does not inform applicants individually of each round’s results.',
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §III, FAQ',
+    note: 'The last sentence (NIIED does not tell applicants their results individually) is in the English guideline only.',
   }),
 
   // After selection
@@ -605,11 +606,11 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     type: 'benefit',
     title: 'Airfare',
     description:
-      'Economy airfare to Korea and home at the end of the scholarship. Not paid to scholars who are in Korea at the final announcement or who enter Korea from a third country. Domestic travel and travel insurance are not covered.',
+      'Airfare to Korea and home at the end of the scholarship: the actual cost of the ticket. Not paid to scholars who are in Korea at the final announcement or who enter Korea from a third country. Domestic travel and travel insurance are not covered.',
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §VII',
     verification: 'confirmed-ko',
-    note: 'The Korean guideline names entry and exit airfare (입ㆍ출국 항공료); the English text is less specific.',
+    note: 'The Korean guideline names entry and exit airfare at actual cost (입ㆍ출국 항공료, 실비); the English text says “Economy class flight ticket” and is less specific about the direction (C7).',
   }),
   u({
     id: 'U-B05',
@@ -674,9 +675,12 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     id: 'U-L04',
     type: 'language',
     title: 'No change of university or field',
-    description: 'The university and field of study cannot be changed after final selection.',
-    sourceIds: ['S1', 'S5'],
-    reference: 'Guideline §I.4, FAQ',
+    description:
+      'After final selection, the university chosen cannot be changed and scholars cannot transfer to another university. Moving to another field of study is strictly restricted.',
+    sourceIds: ['S5', 'S1'],
+    reference: 'Guideline §I.4, §V, FAQ',
+    verification: 'confirmed-ko',
+    note: 'On the field of study, the English guideline says a transfer is “NOT PERMITTED”; the Korean original says it is strictly restricted (엄격히 제한). The app follows the Korean (C33).',
   }),
 
   // India
