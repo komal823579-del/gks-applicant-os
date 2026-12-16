@@ -1,7 +1,9 @@
 import { Link } from 'react-router'
 import { VISIBLE_SECTIONS } from '../app/nav'
 import { CycleStatus } from '../components/CycleStatus'
+import { Fold } from '../components/fold'
 import { Icon } from '../components/Icon'
+import { GksuKeyNumbers } from '../components/keyNumbers'
 import { InstallCard } from '../components/InstallCard'
 import { StageCard } from '../components/Stage'
 import { TRUST_DESCRIPTIONS } from '../components/labels'
@@ -36,13 +38,16 @@ export function HomePage() {
           Your Global Korea Scholarship journey, step by step
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-700">
-          GKS Applicant OS helps applicants understand the Global Korea Scholarship, check the published rules, prepare documents and plan for life in
-          Korea. Every rule shows its official source, the year it applies to and the date it was checked.
+          Understand GKS, check the published rules, prepare your documents and plan life in Korea. Every rule shows its official source, its year and the date
+          it was checked.
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          For applicants to GKS undergraduate (GKS-U) and graduate (GKS-G) programmes, with extra detail for applicants from India. Free, no account,
-          works offline. Your progress stays on this device.
-        </p>
+        <ul className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium text-slate-700" aria-label="About this app">
+          {['GKS-U and GKS-G', 'Extra detail for India', 'Free, no account', 'Works offline', 'Progress stays on this device'].map((t) => (
+            <li key={t} className="rounded-full bg-white px-2.5 py-1 ring-1 ring-inset ring-slate-200">
+              {t}
+            </li>
+          ))}
+        </ul>
         <div className="mt-4 flex flex-wrap gap-2">
           <ButtonLink to="/start">
             <Icon name="flag" className="h-4 w-4" />
@@ -68,14 +73,18 @@ export function HomePage() {
 
       <CycleStatus now={now} />
 
-      <Card>
-        <SectionTitle>Official information first</SectionTitle>
+      <GksuKeyNumbers />
+
+      <Fold id="trust" icon="shield" title="Official information first" hint="Where the rules come from, and how our own advice is labelled.">
         <p className="text-sm leading-relaxed text-slate-700">
-          Rules come from NIIED’s own guidelines and notices, the embassy and university files, and government pages. Where the English and Korean
-          guidelines differ, the Korean original is followed and the difference is shown. Anything we could not confirm is marked, and our own
-          advice is always labelled.
+          Rules come from NIIED’s own guidelines and notices, the embassy and university files, and government pages. Where the English and Korean guidelines
+          differ, the Korean original is followed and both versions are on the{' '}
+          <Link to="/differences" className="font-medium text-brand-700 underline underline-offset-2">
+            Korean vs English
+          </Link>{' '}
+          page. Anything we could not confirm is marked, and our own advice is always labelled.
         </p>
-        <ul className="mt-3 space-y-2 text-sm">
+        <ul className="space-y-2 text-sm">
           {(['official', 'platform-guidance', 'unverified'] as const).map((t) => (
             <li key={t} className="flex flex-wrap items-center gap-2">
               <TrustBadge trust={t} />
@@ -83,13 +92,13 @@ export function HomePage() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="text-sm text-slate-600">
           This app is independent and not affiliated with NIIED. It never estimates your chance of selection.{' '}
           <Link to="/sources" className="font-medium text-brand-700 underline underline-offset-2">
             See all sources
           </Link>
         </p>
-      </Card>
+      </Fold>
 
       <Card>
         <SectionTitle>The journey</SectionTitle>

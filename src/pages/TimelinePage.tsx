@@ -4,7 +4,9 @@ import { isAvailable } from '../app/nav'
 import { EventStatusBadge, EventTime } from '../components/EventTime'
 import { PlanDetails } from '../components/explorer'
 import { Icon } from '../components/Icon'
-import { NextStep, PageIndex } from '../components/NextStep'
+import { Fold } from '../components/fold'
+import { plural } from '../components/foldCounts'
+import { NextStep } from '../components/NextStep'
 import { CheckedOn, FactList, NotVerifiedNotice, Sources, TrustBadge, VerificationBadge, YearBadge } from '../components/trust'
 import { Badge, Callout, Card, ExternalLink, PageHeader, SectionTitle, Segmented } from '../components/ui'
 import { cx } from '../components/cx'
@@ -214,21 +216,13 @@ function Pattern({ program }: { program: ProgramId }) {
 
 function History({ program }: { program: ProgramId }) {
   return (
-    <Card className="scroll-mt-20">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <SectionTitle id="history" className="mb-0">
-          Earlier years (history)
-        </SectionTitle>
-        <Badge>History · not a deadline</Badge>
-      </div>
+    <Fold id="history" icon="clock" title="Earlier years (history)" hint="Past guideline and results dates, to see how long each step took." counts={[{ label: 'History · not a deadline' }]}>
       <PastCyclesTable program={program} />
-      <div className="mt-3">
-        <Pattern program={program} />
-      </div>
+      <Pattern program={program} />
       <Sources ids={['S4']} />
 
       {program === 'gks-u' && (
-        <div className="mt-5">
+        <div className="mt-2">
           <h3 className="mb-2 font-semibold text-slate-900">Selection rounds: 2026 cycle next to 2027</h3>
           <div className="-mx-1 overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -266,7 +260,7 @@ function History({ program }: { program: ProgramId }) {
           <Sources ids={['S4', 'S22', 'S2']} />
         </div>
       )}
-    </Card>
+    </Fold>
   )
 }
 
@@ -298,17 +292,6 @@ function UndergraduateTimeline({ now }: { now: Date }) {
 
   return (
     <>
-      <PageIndex
-        items={[
-          { id: 'current', label: '2027 official dates' },
-          { id: 'india', label: 'India' },
-          { id: 'universities', label: 'University Track universities' },
-          { id: 'after', label: 'After selection and arrival' },
-          { id: 'history', label: 'Earlier years' },
-          { id: 'next-cycle', label: 'The next cycle' },
-        ]}
-      />
-
       <Card className="scroll-mt-20">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <SectionTitle id="current" className="mb-0">
@@ -332,13 +315,8 @@ function UndergraduateTimeline({ now }: { now: Date }) {
         <EventList events={current} now={now} />
       </Card>
 
-      <Card className="scroll-mt-20">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <SectionTitle id="india" className="mb-0">
-            India
-          </SectionTitle>
-          <YearBadge label="2027 GKS-U" tone="neutral" />
-        </div>
+      <div className="space-y-3">
+      <Fold id="india" icon="map" title="India" hint="India’s places, the Korean Education Centre and what is not published." counts={[{ label: '2027 GKS-U', tone: 'official' }, { label: 'Not verified', tone: 'warn' }]}>
         <FactList
           facts={[
             {
@@ -350,13 +328,13 @@ function UndergraduateTimeline({ now }: { now: Date }) {
             ...KEC_INDIA.facts,
           ]}
         />
-        <div className="mt-3">
+        <div>
           <NotVerifiedNotice title="Interview format and the originals procedure are not published">
             India’s first round included an interview stage, but neither the Korean Education Centre in India nor the embassy pages that could be read give
             the interview format and dates, or how and by when first-round passers hand in their originals. Ask the centre.
           </NotVerifiedNotice>
         </div>
-        <p className="mt-3 text-sm text-slate-700">
+        <p className="text-sm text-slate-700">
           Korean Education Centre in India: phone{' '}
           <a href="tel:+911145019360" className="whitespace-nowrap font-medium text-brand-700 underline underline-offset-2">
             +91-11-4501-9360
@@ -376,7 +354,7 @@ function UndergraduateTimeline({ now }: { now: Date }) {
           .
         </p>
         <Sources ids={['S27', 'S5', 'S1', 'S20']} />
-        <div className="mt-3">
+        <div>
           <Callout tone="good" icon="clock" title="Allow time for apostilles">
             <p>
               In India, educational documents are authenticated by the state and then apostilled by the Ministry of External Affairs, unless they can go
@@ -389,16 +367,10 @@ function UndergraduateTimeline({ now }: { now: Date }) {
             <Sources ids={['S16', 'S1']} />
           </Callout>
         </div>
-      </Card>
+      </Fold>
 
-      <Card className="scroll-mt-20">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <SectionTitle id="universities" className="mb-0">
-            University Track universities
-          </SectionTitle>
-          <Badge>2027 cycle · periods closed</Badge>
-        </div>
-        <p className="mb-4 text-sm leading-relaxed text-slate-700">
+      <Fold id="universities" icon="school" title="University Track universities" hint="Each university’s own dates and method, as NIIED published them." counts={[{ label: '2027 cycle · periods closed' }]}>
+        <p className="text-sm leading-relaxed text-slate-700">
           Each University Track university set its own dates and method. These are the plans NIIED published on 23 September 2026, as written there. All dates
           are in 2026, Korea time, and all of these periods have now passed. Some plans were marked “expected” or “subject to change”: the university’s own call
           was the final word.
@@ -408,30 +380,24 @@ function UndergraduateTimeline({ now }: { now: Date }) {
           <PlanList programme="uic-associate" />
           <PlanList programme="associate" />
         </div>
-        <p className="mt-4 text-sm">
+        <p className="text-sm">
           <ExternalLink href={noticeUrl(4527)}>University Track selection plans (notice of 23 September 2026)</ExternalLink>
         </p>
         <Sources ids={['S3']} />
-      </Card>
+      </Fold>
 
-      <Card className="scroll-mt-20">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <SectionTitle id="after" className="mb-0">
-            After selection and arrival
-          </SectionTitle>
-          <YearBadge label="2027 GKS-U" tone="neutral" />
-        </div>
+      <Fold id="after" icon="plane" title="After selection and arrival" hint="Final choice, documents, entry and the start of the language programme." counts={[{ label: plural(after.length, 'date'), tone: 'official' }]}>
         <EventList events={after} now={now} collapsePast={false} />
-      </Card>
+      </Fold>
 
       <History program="gks-u" />
 
-      <Card className="scroll-mt-20">
-        <SectionTitle id="next-cycle">The next cycle (2028 GKS-U)</SectionTitle>
+      <Fold id="next-cycle" icon="calendar" title="The next cycle (2028 GKS-U)" counts={[{ label: 'Not verified', tone: 'warn' }]}>
         <NotVerifiedNotice title="2028 GKS-U guideline not published">
           No 2028 dates exist yet. Use the dates above to see how long each step took, not as deadlines.
         </NotVerifiedNotice>
-      </Card>
+      </Fold>
+      </div>
 
       <WhereToCheck />
     </>
@@ -454,7 +420,9 @@ function GraduateTimeline() {
         )}
         <Sources ids={['S4', 'S8', 'S21']} />
       </Card>
-      <History program="gks-g" />
+      <div className="space-y-3">
+        <History program="gks-g" />
+      </div>
       <WhereToCheck />
     </>
   )
@@ -467,7 +435,7 @@ export function TimelinePage() {
     <div className="space-y-5">
       <PageHeader
         title="GKS Timeline"
-        intro="Official dates in Korea time (KST), the time the guidelines use. Where a time of day is given, your own time is shown too. Dates that have passed are shown as history, never as open deadlines."
+        intro="Official dates in Korea time (KST), with your own time where a time of day is given. Past dates are history, never open deadlines."
         meta={
           <>
             <YearBadge label={program === 'gks-u' ? '2027 GKS-U' : 'GKS-G'} />

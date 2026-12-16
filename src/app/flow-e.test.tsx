@@ -22,7 +22,7 @@ afterEach(() => {
 const JOURNEY_TIMEOUT = 30_000
 
 const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
-const step = (name: RegExp) => screen.getByRole('heading', { level: 2, name }).closest('article')!
+const step = (name: RegExp) => screen.getByRole('heading', { level: 2, name }).closest('section')!
 
 describe('Flow E: applicant preparing an application (PRD §7)', () => {
   it('goes Home → Application guide → Personal Statement and Study Plan workspace → Checklist → Interview preparation', async () => {

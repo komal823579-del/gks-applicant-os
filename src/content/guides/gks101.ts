@@ -80,7 +80,7 @@ export const GKS_101: GuidePage = {
             off('Associate degree: 3–4 years in total, made up of 1 year of Korean language study and 2–3 years of degree study.'),
             off('Scholars who already have TOPIK level 5 or 6 skip the language year and start the degree directly.'),
             {
-              text: 'Master’s and doctoral degrees are covered by GKS-G, which has its own rules and schedule. The 2027 GKS-G guideline had not been published on 13 December 2026.',
+              text: 'Master’s and doctoral degrees are covered by GKS-G, which has its own rules and schedule. The 2027 GKS-G guideline had not been published on 16 December 2026.',
               trust: 'official',
               verification: 'historical',
               sourceIds: ['S8', 'S4'],

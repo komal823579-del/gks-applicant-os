@@ -77,7 +77,7 @@ export const AFTER_SELECTION: LifeGuidePage = {
           kind: 'not-verified',
           id: 'university-track-instructions',
           title: 'University Track: instructions after the 2nd round',
-          text: 'NIIED’s notice of 2 December 2026 is addressed to Embassy Track candidates. The University Track 2nd-round result is due within December 2026. By 13 December 2026 it had not been posted on the GKS notice board, and no instructions for University Track candidates had been published. Follow NIIED’s notice when it appears, and your university.',
+          text: 'NIIED’s notice of 2 December 2026 is addressed to Embassy Track candidates. The University Track 2nd-round result is due within December 2026. By 16 December 2026 it had not been posted on the GKS notice board, and no instructions for University Track candidates had been published. Follow NIIED’s notice when it appears, and your university.',
           ask: [
             { label: 'Official updates', to: '/updates' },
             { label: 'University GKS offices', to: '/contacts#universities' },
@@ -270,7 +270,7 @@ export const AFTER_SELECTION: LifeGuidePage = {
           kind: 'not-verified',
           id: 'entry-guidelines',
           title: 'What the 2027 entry guidelines say',
-          text: 'NIIED sends the entry guidelines by e-mail within January 2027, and no copy had been published by 13 December 2026, so their content is not known: for example the arrival dates, the visa type and the visa documents. Until then, ask KEC India or the embassy (Embassy Track) or your university (University Track).',
+          text: 'NIIED sends the entry guidelines by e-mail within January 2027, and no copy had been published by 16 December 2026, so their content is not known: for example the arrival dates, the visa type and the visa documents. Until then, ask KEC India or the embassy (Embassy Track) or your university (University Track).',
           ask: ASK_ENTRY,
         },
       ],

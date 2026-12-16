@@ -154,7 +154,7 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     title: '2nd-round results (NIIED, University Track)',
     date: kstMonth('2026-12', 'Within December 2026'),
     track: 'university',
-    detail: 'Not yet published on 13 December 2026. There is no 3rd round on the University Track: this result decides selection.',
+    detail: 'Not yet published on 16 December 2026. There is no 3rd round on the University Track: this result decides selection.',
     languageDifference: 'university-track-results',
     sourceIds: ['S5', 'S1'],
   }),

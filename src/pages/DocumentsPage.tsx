@@ -3,12 +3,14 @@ import { Link, useSearchParams } from 'react-router'
 import { Icon } from '../components/Icon'
 import { NextStep } from '../components/NextStep'
 import { RequirementBadge, StatusPill } from '../components/progress'
-import { CheckedOn, CountryNoteCard, GksuBasisNotices, NotVerifiedNotice, RequirementItem, Sources, YearBadge } from '../components/trust'
-import { Badge, Card, PageHeader, SectionTitle } from '../components/ui'
+import { CheckedOn, CountryNoteCard, NotVerifiedNotice, RequirementItem, Sources, YearBadge } from '../components/trust'
+import { GksuBasisNotices } from '../components/notices'
+import { Fold } from '../components/fold'
+import { plural } from '../components/foldCounts'
+import { Badge, Card, PageHeader } from '../components/ui'
 import { LAST_VERIFIED } from '../content/config'
 import {
   DOCUMENT_GROUPS,
-  DOCUMENT_GUIDE_SECTIONS,
   GKSU_2027_DOCUMENTS,
   INDIA_APOSTILLE,
   INDIA_COPIES,
@@ -112,22 +114,6 @@ export function DocumentsPage() {
           </Link>{' '}
           has the steps around them.
         </p>
-        {!results && (
-          <nav aria-label="On this page" className="mt-3">
-            <ul className="flex flex-wrap gap-1.5">
-              {[...DOCUMENT_GROUPS, ...DOCUMENT_GUIDE_SECTIONS].map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to={{ hash: `#${s.id}` }}
-                    className="inline-flex min-h-9 items-center rounded-full bg-slate-100 px-3 text-xs font-medium text-slate-700 hover:bg-slate-200"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
       </Card>
 
       {results ? (
@@ -144,75 +130,74 @@ export function DocumentsPage() {
           )}
         </Card>
       ) : (
-        DOCUMENT_GROUPS.map((g) => (
-          <Card key={g.id}>
-            <SectionTitle id={g.id} className="mb-1">
-              {g.title}
-            </SectionTitle>
-            <p className="text-sm text-slate-600">{g.intro}</p>
-            <ul className="mt-2 divide-y divide-slate-100">
-              {GKSU_2027_DOCUMENTS.filter((d) => d.group === g.id).map((d) => (
-                <DocumentRow key={d.id} doc={d} status={statuses[d.id] ?? 'todo'} audience={audience} />
-              ))}
-            </ul>
-          </Card>
-        ))
+        <div className="space-y-3">
+          {DOCUMENT_GROUPS.map((g) => {
+            const docs = GKSU_2027_DOCUMENTS.filter((d) => d.group === g.id)
+            const marked = docs.filter((d) => statuses[d.id] === 'done').length
+            return (
+              <Fold key={g.id} id={g.id} icon="doc" title={g.title} hint={g.intro} counts={[{ label: plural(docs.length, 'document'), tone: 'official' }, { label: marked ? `${marked} done` : '', tone: 'advice' }]}>
+                <ul className="divide-y divide-slate-100">
+                  {docs.map((d) => (
+                    <DocumentRow key={d.id} doc={d} status={statuses[d.id] ?? 'todo'} audience={audience} />
+                  ))}
+                </ul>
+              </Fold>
+            )
+          })}
+        </div>
       )}
 
-      <Card>
-        <SectionTitle id="authentication">How authentication works</SectionTitle>
-        <p className="mb-3 text-sm leading-relaxed text-slate-700">
-          Certificates (No. 8–15) must be authenticated: with an apostille in countries that are part of the Apostille Convention, or with consular confirmation by a
-          Korean embassy otherwise. Who issues the apostille depends on the country that issued the document.
-        </p>
-        <ul className="space-y-4">
-          {AUTHENTICATION_RULES.map((r) => (
-            <li key={r.id}>
-              <RequirementItem requirement={r} yearLabel={YEAR} />
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <div className="space-y-3">
+        <Fold id="authentication" icon="shield" title="How authentication works" hint="Apostille or consular confirmation for certificates No. 8–15." counts={[{ label: plural(AUTHENTICATION_RULES.length, 'official point'), tone: 'official' }]}>
+          <p className="text-sm leading-relaxed text-slate-700">
+            Certificates (No. 8–15) must be authenticated: with an apostille in countries that are part of the Apostille Convention, or with consular confirmation by
+            a Korean embassy otherwise. Who issues the apostille depends on the country that issued the document.
+          </p>
+          <ul className="space-y-4">
+            {AUTHENTICATION_RULES.map((r) => (
+              <li key={r.id}>
+                <RequirementItem requirement={r} yearLabel={YEAR} />
+              </li>
+            ))}
+          </ul>
+        </Fold>
 
-      <Card>
-        <SectionTitle id="before-you-submit">Before you submit</SectionTitle>
-        <ul className="space-y-4">
-          {SUBMISSION_RULES.map((r) => (
-            <li key={r.id}>
-              <RequirementItem requirement={r} yearLabel={YEAR} />
-            </li>
-          ))}
-        </ul>
-      </Card>
+        <Fold id="before-you-submit" icon="checkCircle" title="Before you submit" counts={[{ label: plural(SUBMISSION_RULES.length, 'official point'), tone: 'official' }]}>
+          <ul className="space-y-4">
+            {SUBMISSION_RULES.map((r) => (
+              <li key={r.id}>
+                <RequirementItem requirement={r} yearLabel={YEAR} />
+              </li>
+            ))}
+          </ul>
+        </Fold>
 
-      <Card>
-        <SectionTitle id="india">India only</SectionTitle>
-        <p className="mb-3 text-sm leading-relaxed text-slate-700">
-          These notes hold only for documents issued in India and for applicants in India. Other countries have their own procedures and offices.
-        </p>
-        <div className="space-y-3">
+        <Fold id="india" icon="map" title="India only" hint="Apostilles, copies, school records and originals for documents from India." counts={[{ label: '4 notes', tone: 'official' }]}>
+          <p className="text-sm leading-relaxed text-slate-700">
+            These notes hold only for documents issued in India and for applicants in India. Other countries have their own procedures and offices.
+          </p>
           <CountryNoteCard note={INDIA_APOSTILLE} />
           <CountryNoteCard note={INDIA_COPIES} />
           <CountryNoteCard note={INDIA_SCHOOL_RECORDS} />
           <CountryNoteCard note={INDIA_ORIGINALS} />
-        </div>
-      </Card>
+        </Fold>
 
-      <Card>
-        <SectionTitle id="visa">Visa documents</SectionTitle>
-        <NotVerifiedNotice title="Not in the guideline">
-          The visa type, the full list of visa documents and the fees for GKS scholars are not in the 2027 guideline. Follow what NIIED and the Korean embassy tell
-          selected scholars.
-        </NotVerifiedNotice>
-        <p className="mt-3 text-sm leading-relaxed text-slate-700">
-          The guideline does say that scholars may need an authenticated graduation certificate for the visa, which is one reason it recommends bringing several (see{' '}
-          <Link to="/documents/extra-graduation-copies" className="font-medium text-brand-700 underline underline-offset-2">
-            Extra apostilled graduation certificates
-          </Link>
-          ), and that a provisional certificate alone may not be enough for a study visa.
-        </p>
-        <Sources ids={['S1', 'S5']} />
-      </Card>
+        <Fold id="visa" icon="plane" title="Visa documents" counts={[{ label: 'Not verified', tone: 'warn' }]}>
+          <NotVerifiedNotice title="Not in the guideline">
+            The visa type, the full list of visa documents and the fees for GKS scholars are not in the 2027 guideline. Follow what NIIED and the Korean embassy tell
+            selected scholars.
+          </NotVerifiedNotice>
+          <p className="text-sm leading-relaxed text-slate-700">
+            The guideline does say that scholars may need an authenticated graduation certificate for the visa, which is one reason it recommends bringing several
+            (see{' '}
+            <Link to="/documents/extra-graduation-copies" className="font-medium text-brand-700 underline underline-offset-2">
+              Extra apostilled graduation certificates
+            </Link>
+            ), and that a provisional certificate alone may not be enough for a study visa.
+          </p>
+          <Sources ids={['S1', 'S5']} />
+        </Fold>
+      </div>
 
       <NextStep to="/checklist" label="Open the Master Checklist" description="Mark each step as you go, with the documents linked." />
     </div>

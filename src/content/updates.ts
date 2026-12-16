@@ -12,7 +12,7 @@ import { noticeUrl } from './sources'
  */
 
 /** When the boards were last opened and compared with this list. */
-export const UPDATES_LAST_CHECKED = '2026-12-13'
+export const UPDATES_LAST_CHECKED = '2026-12-16'
 
 /** Where new notices appear first. */
 export const UPDATE_BOARDS: { label: string; sourceId: SourceId }[] = [

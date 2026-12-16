@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ProgrammeBadges } from '../components/explorer'
+import { HeadsUp } from '../components/fold'
 import { Icon } from '../components/Icon'
 import { NextStep } from '../components/NextStep'
 import { CheckedOn, Sources, TrustBadge, YearBadge } from '../components/trust'
@@ -19,22 +20,31 @@ import {
   type UniversityQuery,
 } from '../domain/explorer'
 
+/** Up to two capital letters from the English name, for the card's monogram ("Ajou University" → "AU"). */
+function initials(name: string): string {
+  const words = name.replace(/[()]/g, ' ').split(/\s+/).filter((w) => /^[A-Z]/.test(w) && !['University', 'College', 'Institute', 'National', 'of', 'and'].includes(w))
+  return (words.length ? words : name.split(/\s+/)).slice(0, 2).map((w) => w[0]).join('')
+}
+
 function UniversityCard({ u }: { u: UniversityRecord }) {
   return (
     <li>
       <Link
         to={`/universities/${u.id}`}
-        className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-300 hover:bg-slate-50"
+        className="flex h-full items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-300 hover:bg-slate-50"
       >
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-sm font-bold text-brand-800" aria-hidden="true">
+          {initials(u.nameEn)}
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-slate-900">{u.nameEn}</span>
           <span className="block text-sm text-slate-500" lang="ko">
             {u.nameKo}
           </span>
-          <span className="mt-2 block">
+          <span className="mt-1.5 block">
             <ProgrammeBadges u={u} />
           </span>
-          <span className="mt-2 flex items-start gap-1.5 text-sm text-slate-700">
+          <span className="mt-1.5 flex items-start gap-1.5 text-sm text-slate-700">
             <Icon name="map" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
             <span>{campusList(u).join(' · ')}</span>
           </span>
@@ -57,7 +67,7 @@ export function UniversitiesPage() {
     <>
       <PageHeader
         title="University Explorer"
-        intro={`The ${UNIVERSITIES.length} institutions in the official University Information files of the 2027 GKS-U. Each profile has the institution’s website, its GKS office contacts and every department it listed.`}
+        intro={`The ${UNIVERSITIES.length} institutions in the 2027 GKS-U University Information files, with websites, GKS office contacts and every department listed.`}
         meta={
           <>
             <TrustBadge trust="official" />
@@ -68,13 +78,25 @@ export function UniversitiesPage() {
       />
 
       <div className="space-y-5">
-        <Callout tone="brand" icon="info" title="Only what the official files list">
-          <p>
-            These are the files NIIED published with the 2027 guideline on 9 September 2026. Universities, departments and requirements can change each year:
-            check the files of the next guideline when it is published.
-          </p>
-          <Sources ids={['S6', 'S1']} />
-        </Callout>
+        <HeadsUp
+          items={[
+            {
+              key: 'official',
+              icon: 'info',
+              tone: 'brand',
+              title: 'Only what the official 2027 files list',
+              children: (
+                <>
+                  <p>
+                    These are the files NIIED published with the 2027 guideline on 9 September 2026. Universities, departments and requirements can change each
+                    year: check the files of the next guideline when it is published.
+                  </p>
+                  <Sources ids={['S6', 'S1']} />
+                </>
+              ),
+            },
+          ]}
+        />
 
         <Card>
           <div className="space-y-3">
@@ -114,7 +136,7 @@ export function UniversitiesPage() {
         </ButtonLink>
 
         {results.length > 0 ? (
-          <ul className="space-y-3">
+          <ul className="grid gap-2.5 sm:grid-cols-2">
             {results.map((u) => (
               <UniversityCard key={u.id} u={u} />
             ))}

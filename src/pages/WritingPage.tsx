@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ExportActions } from '../components/ExportActions'
 import { localYmd, todayLabel } from '../components/exportText'
-import { BlockLabel, CheckedOn, FactList, GksuBasisNotices, NotVerifiedNotice, Sources, TrustBadge, YearBadge } from '../components/trust'
+import { BlockLabel, CheckedOn, FactList, NotVerifiedNotice, Sources, TrustBadge, YearBadge } from '../components/trust'
+import { GksuBasisNotices } from '../components/notices'
+import { Fold } from '../components/fold'
+import { plural } from '../components/foldCounts'
+import { Icon } from '../components/Icon'
+import { PageIndex } from '../components/NextStep'
 import { Badge, Button, Callout, Card, PageHeader, SectionTitle } from '../components/ui'
 import { WRITING_ADVICE, WRITING_CHECKED, WRITING_FORMS, WRITING_RULES, type FormTopic, type WritingForm } from '../content/tools/writing'
 import { countText, describeCounts, formCounts, formHasText, writingText } from '../domain/writing'
@@ -204,8 +209,12 @@ function FormSection({
         {form.name} (Form {form.number})
       </SectionTitle>
       <BlockLabel trust="official" year="2027 GKS-U" />
-      <div className="rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-800 ring-1 ring-inset ring-slate-200">
-        <p className="text-xs font-medium text-slate-600">As printed on the form. The Embassy Track and University Track forms are the same.</p>
+      <details className="group/printed rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-800 ring-1 ring-inset ring-slate-200">
+        <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-2 font-medium text-slate-800 [&::-webkit-details-marker]:hidden">
+          The form’s own wording
+          <Icon name="chevronDown" className="h-4 w-4 shrink-0 transition group-open/printed:rotate-180" />
+        </summary>
+        <p className="mt-1 text-xs font-medium text-slate-600">As printed on the form. The Embassy Track and University Track forms are the same.</p>
         <p className="mt-1 font-semibold">{form.printedTitle}</p>
         <p>{form.instructions}</p>
         <p className="mt-1">{form.lead}</p>
@@ -233,7 +242,7 @@ function FormSection({
             Document Guide: {form.name} (Form {form.number})
           </Link>
         </p>
-      </div>
+      </details>
 
       <div className="mt-4 space-y-5">
         {form.topics.map((t) => (
@@ -282,7 +291,7 @@ export function WritingPage() {
     <div className="space-y-5">
       <PageHeader
         title="Writing workspace"
-        intro="Plan and draft your Personal Statement (Form 2) and Study Plan (Form 3) under the topics printed on the official forms. Drafts are saved only on this device."
+        intro="Draft your Personal Statement (Form 2) and Study Plan (Form 3) under the topics printed on the forms. Saved only on this device."
         meta={
           <>
             <YearBadge label="2027 GKS-U" />
@@ -291,8 +300,6 @@ export function WritingPage() {
         }
       />
 
-      <GksuBasisNotices program={profile.program} subject="workspace" />
-
       {!persistent && (
         <Callout tone="warn" icon="alert" title="Your drafts are not being saved">
           This browser is blocking storage (for example in a private window), so your text will be lost when you close the tab. Download or copy it before
@@ -300,55 +307,57 @@ export function WritingPage() {
         </Callout>
       )}
 
-      <Callout tone="warn" icon="alert" title="Write only what is true">
-        <p>
-          Describe only what you have really studied, done and achieved. Do not invent or exaggerate experiences, awards or results. You sign each form by
-          hand, and supporting documents are meant to prove the activities you describe.
-        </p>
-        <p className="mt-1">
-          This app has no AI. It does not write, rewrite or check your text, and nothing you type leaves this device unless you download or copy it.
-        </p>
-      </Callout>
+      <GksuBasisNotices
+        program={profile.program}
+        subject="workspace"
+        before={[
+          {
+            key: 'true',
+            title: 'Write only what is true',
+            children: (
+              <>
+                <p>
+                  Describe only what you have really studied, done and achieved. Do not invent or exaggerate experiences, awards or results. You sign each form by
+                  hand, and supporting documents are meant to prove the activities you describe.
+                </p>
+                <p className="mt-1">This app has no AI. It does not write, rewrite or check your text, and nothing you type leaves this device unless you download or copy it.</p>
+              </>
+            ),
+          },
+        ]}
+      />
 
-      <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <a href="#official-rules" className={linkClass}>
-          Official rules
-        </a>
-        <a href="#form-2" className={linkClass}>
-          Personal Statement
-        </a>
-        <a href="#form-3" className={linkClass}>
-          Study Plan
-        </a>
-        <a href="#export" className={linkClass}>
-          Export both
-        </a>
-      </nav>
+      <PageIndex
+        items={[
+          { id: 'official-rules', label: 'Official rules' },
+          { id: 'form-2', label: 'Personal Statement' },
+          { id: 'form-3', label: 'Study Plan' },
+          { id: 'export', label: 'Export both' },
+        ]}
+      />
 
-      <Card>
-        <SectionTitle id="official-rules">Official rules for Forms 2 and 3</SectionTitle>
-        <BlockLabel trust="official" year="2027 GKS-U" />
-        <FactList facts={WRITING_RULES} />
-        <div className="mt-4">
+      <div className="space-y-3">
+        <Fold id="official-rules" icon="scale" title="Official rules for Forms 2 and 3" hint="Language, length, handwriting and signatures." counts={[{ label: plural(WRITING_RULES.length, 'official point'), tone: 'official' }, { label: 'Not verified', tone: 'warn' }]}>
+          <BlockLabel trust="official" year="2027 GKS-U" />
+          <FactList facts={WRITING_RULES} />
           <NotVerifiedNotice title="Not stated: length in the online system and layout">
-            The guideline and the forms give the limit in pages only. They do not say how much text the Study in Korea online form takes, or whether a
-            university asks for a particular layout. Ask the embassy (Embassy Track) or your university (University Track).{' '}
+            The guideline and the forms give the limit in pages only. They do not say how much text the Study in Korea online form takes, or whether a university
+            asks for a particular layout. Ask the embassy (Embassy Track) or your university (University Track).{' '}
             <Link to="/contacts#india" className="font-medium underline underline-offset-2">
               Contacts
             </Link>
           </NotVerifiedNotice>
-        </div>
-      </Card>
+        </Fold>
 
-      <Card>
-        <SectionTitle>How to use this workspace</SectionTitle>
-        <BlockLabel trust="platform-guidance" />
-        <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700">
-          {WRITING_ADVICE.map((a) => (
-            <li key={a}>{a}</li>
-          ))}
-        </ul>
-      </Card>
+        <Fold id="how-to-use" icon="info" title="How to use this workspace" counts={[{ label: plural(WRITING_ADVICE.length, 'tip'), tone: 'advice' }]}>
+          <BlockLabel trust="platform-guidance" />
+          <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700">
+            {WRITING_ADVICE.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </Fold>
+      </div>
 
       {WRITING_FORMS.map((form) => (
         <FormSection

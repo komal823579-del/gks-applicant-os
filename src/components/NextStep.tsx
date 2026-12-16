@@ -20,16 +20,17 @@ export function NextStep({ to, label, description }: { to: string; label: string
   )
 }
 
-/** "On this page" list of in-page links. */
+/** "On this page": in-page links as a row of chips that scrolls sideways on a phone. */
 export function PageIndex({ items }: { items: { id: string; label: string }[] }) {
   return (
-    <nav aria-label="On this page" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <p className="text-sm font-semibold text-slate-900">On this page</p>
-      <ul className="mt-2 grid gap-x-4 sm:grid-cols-2">
+    <nav aria-label="On this page" className="-mx-4 sm:mx-0">
+      <ul className="flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:px-0">
         {items.map((i) => (
-          <li key={i.id}>
-            <Link to={{ hash: `#${i.id}` }} className="flex min-h-10 items-center gap-2 text-sm font-medium text-brand-700 hover:underline">
-              <Icon name="chevronRight" className="h-4 w-4 text-slate-400" />
+          <li key={i.id} className="shrink-0">
+            <Link
+              to={{ hash: `#${i.id}` }}
+              className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-white px-3.5 text-sm font-medium text-brand-800 shadow-sm ring-1 ring-inset ring-slate-200 hover:bg-brand-50"
+            >
               {i.label}
             </Link>
           </li>

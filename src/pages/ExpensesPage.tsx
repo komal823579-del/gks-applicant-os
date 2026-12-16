@@ -3,7 +3,12 @@ import { Link } from 'react-router'
 import { ExportActions } from '../components/ExportActions'
 import { localYmd, todayLabel } from '../components/exportText'
 import type { Tone } from '../components/tones'
-import { BlockLabel, CheckedOn, FactList, GksuBasisNotices, RequirementItem, Sources, TrustBadge, VerificationBadge, YearBadge } from '../components/trust'
+import { BlockLabel, CheckedOn, FactList, RequirementItem, Sources, TrustBadge, VerificationBadge, YearBadge } from '../components/trust'
+import { GksuBasisNotices } from '../components/notices'
+import { Fold } from '../components/fold'
+import { plural, type FoldCount } from '../components/foldCounts'
+import { Icon } from '../components/Icon'
+import { PageIndex } from '../components/NextStep'
 import { Badge, Button, Callout, Card, PageHeader, SectionTitle, Segmented } from '../components/ui'
 import { GKSU_2027_REQUIREMENTS } from '../content/gksu-2027/requirements'
 import { LIFE_REQUIREMENTS } from '../content/life-requirements'
@@ -145,55 +150,64 @@ function CategoryItem({
   return (
     <li id={`expense-${c.id}`} className="scroll-mt-20 border-t border-slate-100 pt-4 first:border-t-0 first:pt-0">
       <h3 className="font-semibold text-slate-900">{c.title}</h3>
-      <p className="mt-0.5 text-sm leading-relaxed text-slate-700">{c.description}</p>
       <div className="mt-1 flex flex-wrap gap-1">
         <Badge title={`${TYPE_HINTS[c.expenseType]} Our planning group, not an official rule.`}>{TYPE_LABELS[c.expenseType]}</Badge>
         <CoverageBadge coverage={c.coverage} />
+        {c.indiaFigures && c.indiaFigures.length > 0 && <Badge tone="warn">India figures</Badge>}
       </div>
-      <details className="mt-2 rounded-xl bg-slate-50 p-3 text-sm ring-1 ring-inset ring-slate-200">
-        <summary className="min-h-8 cursor-pointer font-medium text-slate-700">Coverage: what the guideline says</summary>
-        <div className="mt-2 flex flex-wrap gap-1">
-          <TrustBadge trust="official" />
-          <YearBadge label={YEAR_LABEL} tone="neutral" />
-          <VerificationBadge verification={c.coverageVerification} />
-        </div>
-        <p className="mt-1 leading-relaxed text-slate-800">{c.coverageNote}</p>
-        <p className="mt-1 text-xs text-slate-600">Based on the benefit records {c.coverageBasis.join(', ')} (shown under “What GKS pays”).</p>
-        <Sources ids={c.sourceIds} />
-      </details>
-      {c.officialFigures && c.officialFigures.length > 0 && (
-        <div className="mt-2 rounded-xl bg-slate-50 p-3 text-sm ring-1 ring-inset ring-slate-200">
-          <BlockLabel trust="official" />
-          <FactList facts={c.officialFigures} showYear />
-        </div>
-      )}
-      {c.indiaFigures && c.indiaFigures.length > 0 && (
-        <div className="mt-2 rounded-xl bg-slate-50 p-3 text-sm ring-1 ring-inset ring-slate-200">
-          <div className="mb-2 flex flex-wrap gap-1">
-            <TrustBadge trust="official" />
-            <Badge tone="warn">India only</Badge>
+      <details className="group/cost mt-1 text-sm">
+        <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 font-medium text-slate-700 hover:text-slate-900 [&::-webkit-details-marker]:hidden">
+          About this cost
+          <Icon name="chevronDown" className="h-4 w-4 transition group-open/cost:rotate-180" />
+        </summary>
+        <div className="mt-1 space-y-2">
+          <p className="leading-relaxed text-slate-700">{c.description}</p>
+          <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200">
+            <p className="font-medium text-slate-900">Coverage: what the guideline says</p>
+            <div className="mt-1 flex flex-wrap gap-1">
+              <TrustBadge trust="official" />
+              <YearBadge label={YEAR_LABEL} tone="neutral" />
+              <VerificationBadge verification={c.coverageVerification} />
+            </div>
+            <p className="mt-1 leading-relaxed text-slate-800">{c.coverageNote}</p>
+            <p className="mt-1 text-xs text-slate-600">Based on the benefit records {c.coverageBasis.join(', ')} (shown under “What GKS pays”).</p>
+            <Sources ids={c.sourceIds} />
           </div>
-          <FactList facts={c.indiaFigures} showYear />
+          {c.officialFigures && c.officialFigures.length > 0 && (
+            <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200">
+              <BlockLabel trust="official" />
+              <FactList facts={c.officialFigures} showYear />
+            </div>
+          )}
+          {c.indiaFigures && c.indiaFigures.length > 0 && (
+            <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200">
+              <div className="mb-2 flex flex-wrap gap-1">
+                <TrustBadge trust="official" />
+                <Badge tone="warn">India only</Badge>
+              </div>
+              <FactList facts={c.indiaFigures} showYear />
+            </div>
+          )}
+          {c.advice && (
+            <p className="flex flex-wrap items-center gap-1 text-slate-700">
+              <TrustBadge trust="platform-guidance" />
+              <span>{c.advice}</span>
+            </p>
+          )}
+          {c.links && (
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {c.links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-      )}
-      {c.advice && (
-        <p className="mt-2 flex flex-wrap items-center gap-1 text-sm text-slate-700">
-          <TrustBadge trust="platform-guidance" />
-          <span>{c.advice}</span>
-        </p>
-      )}
-      {c.links && (
-        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {c.links.map((l) => (
-            <li key={l.to}>
-              <Link to={l.to} className={linkClass}>
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
+      </details>
+      <div className="mt-1 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
         <AmountField id={`amount-${c.id}`} name={c.title} currency={currency} amount={line?.amount ?? null} disabled={skip} onAmount={onAmount} />
         <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-800">
           <input type="checkbox" checked={skip} onChange={(e) => onSkip(e.target.checked)} className="h-4 w-4 accent-brand-700" />
@@ -347,11 +361,17 @@ export function ExpensesPage() {
     for (const id of Object.keys(getStore().getSnapshot().expenses.lines)) setLine(id, null)
   }
 
+  const phaseCounts = (id: string): FoldCount[] => {
+    const lines = EXPENSE_CATEGORIES.filter((c) => c.phase === id).map((c) => plan.lines[c.id])
+    const entered = lines.filter((l) => l && !l.skip && l.amount !== null && l.amount !== undefined).length
+    return [{ label: `${entered} of ${lines.length} with an amount`, tone: entered ? 'advice' : 'neutral' }]
+  }
+
   return (
     <div className="space-y-5">
       <PageHeader
         title="Expense planner"
-        intro="Plan the costs of applying and of moving to Korea, and see which ones GKS covers. Every amount you enter is your own estimate, saved only on this device."
+        intro="Plan the costs of applying and moving to Korea, and see which ones GKS covers. Your amounts are saved only on this device."
         meta={
           <>
             <YearBadge label={YEAR_LABEL} />
@@ -360,8 +380,6 @@ export function ExpensesPage() {
         }
       />
 
-      <GksuBasisNotices program={profile.program} subject="planner" />
-
       {!persistent && (
         <Callout tone="warn" icon="alert" title="Your budget is not being saved">
           This browser is blocking storage (for example in a private window), so your amounts will be lost when you close the tab. Download or copy the
@@ -369,32 +387,41 @@ export function ExpensesPage() {
         </Callout>
       )}
 
-      <Callout title="Your estimates, not official figures">
-        <p>
-          The app does not suggest typical amounts and has no exchange rates. Official figures appear only where an official page states them, with the
-          source, in the currency the source uses.
-        </p>
-      </Callout>
+      <GksuBasisNotices
+        program={profile.program}
+        subject="planner"
+        before={[
+          {
+            key: 'estimates',
+            icon: 'info',
+            tone: 'brand',
+            title: 'Your estimates, not official figures',
+            children: (
+              <p>
+                The app does not suggest typical amounts and has no exchange rates. Official figures appear only where an official page states them, with the
+                source, in the currency the source uses.
+              </p>
+            ),
+          },
+        ]}
+      />
 
-      <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <a href="#what-gks-pays" className={linkClass}>
-          What GKS pays
-        </a>
-        {PHASES.map((p) => (
-          <a key={p.id} href={`#${p.id}`} className={linkClass}>
-            {p.title}
-          </a>
-        ))}
-        <a href="#own-lines" className={linkClass}>
-          Your own lines
-        </a>
-        <a href="#totals" className={linkClass}>
-          Totals
-        </a>
-      </nav>
+      <PageIndex
+        items={[
+          { id: 'what-gks-pays', label: 'What GKS pays' },
+          ...PHASES.map((p) => ({ id: p.id, label: p.title })),
+          { id: 'own-lines', label: 'Your own lines' },
+          { id: 'totals', label: 'Totals' },
+        ]}
+      />
 
-      <Card>
-        <SectionTitle id="what-gks-pays">What GKS pays</SectionTitle>
+      <Fold
+        id="what-gks-pays"
+        icon="gift"
+        title="What GKS pays"
+        hint="The official benefits, and how this planner tags each cost."
+        counts={[{ label: plural(benefitRecords.length, 'official point'), tone: 'official' }]}
+      >
         <BlockLabel trust="official" year={YEAR_LABEL} />
         <ul className="space-y-4">
           {benefitRecords.map((r) => (
@@ -403,7 +430,7 @@ export function ExpensesPage() {
             </li>
           ))}
         </ul>
-        <h3 className="mt-5 font-semibold text-slate-900">How this planner tags each cost</h3>
+        <h3 className="font-semibold text-slate-900">How this planner tags each cost</h3>
         <BlockLabel trust="platform-guidance" />
         <dl className="space-y-2 text-sm">
           {COVERAGE_ORDER.map((c) => (
@@ -415,11 +442,11 @@ export function ExpensesPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-sm text-slate-700">
+        <p className="text-sm text-slate-700">
           “Required” and “Optional” are our planning groups, not official rules. Required: {TYPE_HINTS.required.toLowerCase()} Optional:{' '}
           {TYPE_HINTS.optional.toLowerCase()}
         </p>
-      </Card>
+      </Fold>
 
       <Card>
         <SectionTitle id="currency">Currency of your budget</SectionTitle>
@@ -431,11 +458,9 @@ export function ExpensesPage() {
       </Card>
 
       {PHASES.map((phase) => (
-        <Card key={phase.id}>
-          <SectionTitle id={phase.id}>{phase.title}</SectionTitle>
-          <p className="-mt-1 mb-3 text-sm text-slate-600">{phase.intro}</p>
+        <Fold key={phase.id} id={phase.id} icon={phase.id === 'after-selection' ? 'plane' : 'doc'} open title={phase.title} hint={phase.intro} counts={phaseCounts(phase.id)}>
           {phase.id === 'after-selection' && (
-            <div className="mb-4 space-y-3">
+            <div className="space-y-3">
               <div className="rounded-xl bg-slate-50 p-3 text-sm ring-1 ring-inset ring-slate-200">
                 <h3 className="font-semibold text-slate-900">When the allowance starts</h3>
                 <div className="mt-1">
@@ -471,7 +496,7 @@ export function ExpensesPage() {
               />
             ))}
           </ul>
-        </Card>
+        </Fold>
       ))}
 
       <Card>

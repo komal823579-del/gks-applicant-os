@@ -75,8 +75,9 @@ test.describe('offline after the first visit', () => {
     await open(page, '/guide')
     await page.getByRole('link', { name: /^Timeline/ }).click()
     await expectPage(page, 'GKS Timeline')
-    await open(page, '/universities/ajou')
-    await expect(page.getByText('School of AI and Computer Engineering', { exact: true }).first()).toBeVisible()
+    // A #link to a folded section opens it.
+    await open(page, '/universities/ajou#departments')
+    await expect(page.locator('section#departments').getByText('School of AI and Computer Engineering', { exact: true }).first()).toBeVisible()
     await open(page, '/departments?q=nursing')
     await expect(page.getByText('Nursing', { exact: true }).first()).toBeVisible()
 

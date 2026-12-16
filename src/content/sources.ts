@@ -12,6 +12,8 @@ const notice = noticeUrl
 const file = (atchFileId: string, fileSn: number) => `${SIK}/cmm/fms/FileDown.do?atchFileId=${atchFileId}&fileSn=${fileSn}`
 const GKSU27_FILES = 'FILE_000000000673717'
 const CHECKED = '2026-12-13'
+/** Sources compared again on 16 December 2026: the notice board, KEC India and the 2027 GKS-U guideline files. */
+const RECHECKED = '2026-12-16'
 
 export interface SourceFile {
   label: string
@@ -37,7 +39,7 @@ const LIST: RegistrySource[] = [
     files: [{ label: 'English guideline (PDF, file "0914")', url: file(GKSU27_FILES, 1) }],
     publicationDate: '2026-09-09',
     applicableYear: '2027 GKS-U',
-    lastVerified: CHECKED,
+    lastVerified: RECHECKED,
     reachable: 'yes',
     usedFor: 'All 2027 GKS-U rules: eligibility, places, schedule, documents, evaluation, benefits, FAQ, embassy contacts',
     note: 'The file was revised after 9 September 2026 (version "0914"). Copies on other websites, including the one attached to the Korean Education Centre in India’s announcement, are the first edition (8 September 2026) and are not used. The first edition said the Korean text prevails; the revised file no longer prints that sentence, but it is still a translation of the Korean guideline.',
@@ -80,10 +82,10 @@ const LIST: RegistrySource[] = [
     category: 'study-in-korea',
     trust: 'official',
     url: `${SIK}/ko/notice/scholarshipsList.do?bbsId=BBSMSTR_000000000461&boardSort=3`,
-    lastVerified: CHECKED,
+    lastVerified: RECHECKED,
     reachable: 'yes',
     usedFor: 'Current status of each cycle; dates of past cycles (history only)',
-    note: '94 posts on 13 December 2026, as on 6 December; the newest is still the December 2026 GKS newsletter (4 Dec 2026).',
+    note: '95 posts on 16 December 2026. The newest, of 14 December 2026, is a result notice of the separate Korea–Japan programme, which this app does not cover; the newest notice for GKS-U is still that of 2 December 2026.',
   },
   {
     id: 'S5',
@@ -96,7 +98,7 @@ const LIST: RegistrySource[] = [
     files: [{ label: 'Korean guideline (PDF, file "0914")', url: file(GKSU27_FILES, 2) }],
     publicationDate: '2026-09-09',
     applicableYear: '2027 GKS-U',
-    lastVerified: CHECKED,
+    lastVerified: RECHECKED,
     reachable: 'yes',
     usedFor: 'Cross-check of every 2027 rule; followed where the English translation differs',
     note: 'The original text: the English guideline is a translation of it. The revised file (0914) changed India’s office in Appendix B to the Korean Education Centre in India; the English file still names the Embassy (C27).',
@@ -120,7 +122,7 @@ const LIST: RegistrySource[] = [
     ],
     publicationDate: '2026-09-09',
     applicableYear: '2027 GKS-U',
-    lastVerified: CHECKED,
+    lastVerified: RECHECKED,
     reachable: 'yes',
     usedFor: 'University and Department Explorer: 80 institutions and 3,089 department entries; each university’s contacts and postal address from the contact section of its overview PDF',
     note: 'Large files (up to 33 MB). The explorer shows the same information as published.',
@@ -136,7 +138,7 @@ const LIST: RegistrySource[] = [
     files: [{ label: 'Application forms (zip of Word files)', url: file(GKSU27_FILES, 3) }],
     publicationDate: '2026-09-09',
     applicableYear: '2027 GKS-U',
-    lastVerified: CHECKED,
+    lastVerified: RECHECKED,
     reachable: 'yes',
     usedFor: 'Forms 1–7; Personal Statement and Study Plan headings and page limits; recommender instructions',
   },
@@ -154,7 +156,7 @@ const LIST: RegistrySource[] = [
     lastVerified: CHECKED,
     reachable: 'yes',
     usedFor: 'Last year’s graduate rules, labelled as 2026',
-    note: 'Revised on 20 February 2026 (file "0220"). The Korean text prevails. The 2027 GKS-G guideline had not been published on 13 December 2026.',
+    note: 'Revised on 20 February 2026 (file "0220"). The Korean text prevails. The 2027 GKS-G guideline had not been published on 16 December 2026.',
   },
   {
     id: 'S9',
@@ -403,7 +405,7 @@ const LIST: RegistrySource[] = [
     trust: 'official',
     url: 'https://kecindia.org/en/newsroom/announcements',
     applicableYear: '2027 GKS-U',
-    lastVerified: '2026-12-13',
+    lastVerified: RECHECKED,
     reachable: 'yes',
     usedFor: 'India’s 2027 GKS-U announcement (11 September 2026) and first-round results (15 October 2026), the centre’s contact details, and TOPIK in India',
     note: 'The Korean guideline (S5, revised file) names this centre as India’s office: +91-11-4501-9360, ikecgks@kecindia.org. Its 2027 GKS-U poster prints kecgks@kecindia.org (C28). The guideline files attached to its announcement are the first edition (8 September 2026), so the app uses NIIED’s revised files instead.',

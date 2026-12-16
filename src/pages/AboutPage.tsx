@@ -67,8 +67,11 @@ export function AboutPage() {
             research environment.
           </li>
           <li>
-            The Korean guideline names the Korean Education Centre in India as India’s office; the English guideline still names the embassy. The centre’s GKS
-            e-mail is printed two ways (ikecgks@ and kecgks@kecindia.org). All of them are on the Contacts page.
+            India’s office is the Korean Education Centre in India, as the Korean guideline names it; the English guideline differs, and both versions are on the{' '}
+            <Link to="/differences#india-office" className="font-medium text-brand-700 underline underline-offset-2">
+              Korean vs English
+            </Link>{' '}
+            page. The centre’s GKS e-mail is printed two ways (ikecgks@ and kecgks@kecindia.org). All of them are on the Contacts page.
           </li>
           <li>The guideline does not say how Indian Class 10 and Class 12 board marks become the grade average it asks for. Ask the embassy.</li>
           <li>

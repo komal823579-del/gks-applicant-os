@@ -10,7 +10,15 @@ import { expect, expectPage, h1, NOT_VERIFIED_MESSAGE, open, savedData, test } f
  */
 
 /** The <section> that holds the heading with this id (SectionTitle). */
-const sectionById = (page: Page, id: string) => page.locator(`[id="${id}"]`).locator('xpath=ancestor::section[1]')
+const sectionById = (page: Page, id: string) => page.locator(`[id="${id}"]`).locator('xpath=ancestor-or-self::section[1]')
+
+/** Opens a folded section (a <section id> around a <details>) if it is closed, and returns it. */
+async function openSection(page: Page, id: string) {
+  const section = sectionById(page, id)
+  const fold = section.locator('details').first()
+  if (!(await fold.evaluate((d) => (d as HTMLDetailsElement).open))) await section.locator('summary').first().click()
+  return section
+}
 
 /** The innermost <section> around a heading. */
 const sectionOf = (page: Page, heading: string) => page.getByRole('heading', { name: heading, exact: true }).locator('xpath=ancestor::section[1]')
@@ -73,8 +81,10 @@ test.describe('Flow E: applicant preparing the application (PRD §7, §6.12–6.
     await page.getByRole('link', { name: /^Application guide/ }).first().click()
     await expectPage(page, 'Application guide')
 
-    // Official steps and our advice are visibly separate.
-    const personalStatement = page.locator('article').filter({ has: page.getByRole('heading', { level: 2, name: /Write your Personal Statement/ }) })
+    // Steps are folded to one line; tapping one opens it. Official steps and our advice are visibly separate.
+    const personalStatement = page.locator('details').filter({ has: page.getByRole('heading', { level: 2, name: /Write your Personal Statement/ }) })
+    await expect(personalStatement.getByRole('heading', { level: 3, name: 'Official requirement' })).toBeHidden()
+    await personalStatement.getByRole('heading', { level: 2 }).click()
     await expect(personalStatement.getByRole('heading', { level: 3, name: 'Official requirement' })).toBeVisible()
     await expect(personalStatement.getByRole('heading', { level: 3, name: 'Our advice' })).toBeVisible()
     await personalStatement.getByRole('link', { name: 'Writing workspace', exact: true }).click()
@@ -91,7 +101,8 @@ test.describe('Flow E: applicant preparing the application (PRD §7, §6.12–6.
     // Back to the guide, then the checklist item for the study plan.
     await page.goBack()
     await expectPage(page, 'Application guide')
-    const studyPlan = page.locator('article').filter({ has: page.getByRole('heading', { level: 2, name: /Write your Study Plan/ }) })
+    const studyPlan = page.locator('details').filter({ has: page.getByRole('heading', { level: 2, name: /Write your Study Plan/ }) })
+    await studyPlan.getByRole('heading', { level: 2 }).click()
     await studyPlan.getByRole('link', { name: 'Checklist: study plan', exact: true }).click()
     await expectPage(page, 'Master Checklist')
     await expect(page).toHaveURL(/\/checklist#study-plan$/)
@@ -101,12 +112,14 @@ test.describe('Flow E: applicant preparing the application (PRD §7, §6.12–6.
     await expectPage(page, 'Prepare')
     await page.getByRole('link', { name: /^Interview preparation/ }).first().click()
     await expectPage(page, 'Interview preparation')
+    await page.getByRole('heading', { level: 3, name: 'Motivation', exact: true }).click()
     const practised = page.getByRole('checkbox', { name: /^Practised ?: / }).first()
     const notes = page.getByRole('textbox', { name: /^Your notes ?: / }).first()
     await practised.check()
     await notes.fill('Points to remember')
     await notes.blur()
     await page.reload()
+    await page.getByRole('heading', { level: 3, name: 'Motivation', exact: true }).click()
     await expect(page.getByRole('checkbox', { name: /^Practised ?: / }).first()).toBeChecked()
     await expect(page.getByRole('textbox', { name: /^Your notes ?: / }).first()).toHaveValue('Points to remember')
   })
@@ -127,19 +140,22 @@ test.describe('Flow F: selected applicant (PRD §7, §6.17, §6.18)', () => {
     await expectPage(page, 'After selection')
 
     // Official dates, and "Not verified" where the guideline is silent (the visa for GKS scholars).
-    await expect(sectionById(page, 'final-choice').getByText('Final university choice by 29 December 2026, 18:00')).toBeVisible()
-    await expect(sectionById(page, 'visa').getByText('The visa for GKS scholars')).toBeVisible()
-    await expect(page.getByText(NOT_VERIFIED_MESSAGE).first()).toBeVisible()
+    // Sections are folded to one line and open with a tap.
+    await expect(sectionById(page, 'final-choice').getByText('Final university choice by 29 December 2026, 18:00')).toBeHidden()
+    await expect((await openSection(page, 'final-choice')).getByText('Final university choice by 29 December 2026, 18:00')).toBeVisible()
+    const visa = await openSection(page, 'visa')
+    await expect(visa.getByText('The visa for GKS scholars')).toBeVisible()
+    await expect(visa.getByText(NOT_VERIFIED_MESSAGE).first()).toBeVisible()
 
     // Pre-departure, then on to Korea arrival.
-    const preDeparture = sectionById(page, 'pre-departure')
+    const preDeparture = await openSection(page, 'pre-departure')
     await preDeparture.scrollIntoViewIfNeeded()
     await expect(preDeparture).toBeVisible()
-    await page.getByRole('link', { name: 'Korea arrival guide', exact: true }).first().click()
+    await (await openSection(page, 'travel')).getByRole('link', { name: 'Korea arrival guide', exact: true }).click()
     await expectPage(page, 'Korea arrival')
-    const registration = sectionById(page, 'registration')
+    const registration = await openSection(page, 'registration')
     await expect(registration.getByText('Foreigner registration within 90 days')).toBeVisible()
     await expect(registration.getByText('Report a new address within 15 days')).toBeVisible()
-    await expect(sectionById(page, 'first-week').getByText('Platform guidance').first()).toBeVisible()
+    await expect((await openSection(page, 'first-week')).getByText('Platform guidance').first()).toBeVisible()
   })
 })

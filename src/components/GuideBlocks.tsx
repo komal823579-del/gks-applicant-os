@@ -1,7 +1,9 @@
 import type { GuideBlock, GuideSection } from '../content/model'
-import { cx } from './cx'
+import { Fold } from './fold'
+import { emptyTally, tallyCounts, tallyGuideBlock } from './foldCounts'
+import type { IconName } from './Icon'
 import { BlockLabel, FactList, Sources, TrustBadge } from './trust'
-import { Callout, Card, ExternalLink, SectionTitle } from './ui'
+import { Callout, ExternalLink } from './ui'
 
 /** Renders the typed blocks of a guide page; each block shows its own classification (PRD §11.1). */
 export function GuideBlockView({ block, year }: { block: GuideBlock; year?: string }) {
@@ -71,15 +73,14 @@ export function GuideBlockView({ block, year }: { block: GuideBlock; year?: stri
   }
 }
 
-export function GuideSectionView({ section, year, className }: { section: GuideSection; year?: string; className?: string }) {
+export function GuideSectionView({ section, year, icon }: { section: GuideSection; year?: string; icon?: IconName }) {
+  const tally = emptyTally()
+  section.blocks.forEach((b) => tallyGuideBlock(b, tally))
   return (
-    <Card className={cx('scroll-mt-20', className)}>
-      <SectionTitle id={section.id}>{section.title}</SectionTitle>
-      <div className="space-y-5">
-        {section.blocks.map((b, i) => (
-          <GuideBlockView key={i} block={b} year={year} />
-        ))}
-      </div>
-    </Card>
+    <Fold id={section.id} title={section.title} icon={icon} counts={tallyCounts(tally)}>
+      {section.blocks.map((b, i) => (
+        <GuideBlockView key={i} block={b} year={year} />
+      ))}
+    </Fold>
   )
 }

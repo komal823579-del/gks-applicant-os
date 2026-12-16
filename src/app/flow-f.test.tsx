@@ -130,10 +130,12 @@ describe('Flow F: selected applicant (PRD §7)', () => {
 
     await user.click(screen.getByRole('link', { name: 'After selection' }))
     await findPage('After selection')
-    const index = screen.getByRole('navigation', { name: 'On this page' })
-    await user.click(within(index).getByRole('link', { name: 'Before departure' }))
-    expect(router.state.location.hash).toBe('#pre-departure')
+    // Sections are folded to one line; tapping the title opens one.
     const before = section('pre-departure')
+    const fold = before.querySelector('details')!
+    expect(fold.open).toBe(false)
+    await user.click(screen.getByRole('heading', { level: 2, name: 'Before departure' }))
+    expect(fold.open).toBe(true)
     expect(within(before).getByText('Airfare')).toBeInTheDocument()
     expect(within(before).getByText('How the entry ticket is arranged')).toBeInTheDocument()
 

@@ -15,11 +15,13 @@ import {
 import { eventStatus } from '../domain/dates'
 import { cx } from './cx'
 import { EventStatusBadge, EventTime } from './EventTime'
+import { Fold } from './fold'
+import { emptyTally, tallyCounts, tallyGuideBlock, type Tally } from './foldCounts'
 import { GuideBlockView } from './GuideBlocks'
-import { Icon } from './Icon'
+import { Icon, type IconName } from './Icon'
 import { REQUIREMENT_LABELS } from './labels'
 import { BlockLabel, NotVerifiedNotice, RequirementItem, Sources, TrustBadge, VerificationBadge } from './trust'
-import { Badge, Callout, Card, SectionTitle } from './ui'
+import { Badge, Callout } from './ui'
 import { LanguageFlag } from './LanguageFlag'
 
 function BlockTitle({ children }: { children: string }) {
@@ -225,16 +227,44 @@ export function LifeGuideBlockView({ block, now }: { block: LifeGuideBlock; now:
   }
 }
 
-export function LifeGuideSectionView({ section, now }: { section: LifeGuideSection; now: Date }) {
+function tallySection(section: LifeGuideSection): Tally {
+  const t = emptyTally()
+  for (const b of section.blocks) {
+    switch (b.kind) {
+      case 'requirements':
+        t.official += b.ids.length
+        break
+      case 'events':
+        t.dates += b.ids.length
+        break
+      case 'documents':
+        t.documents += b.ids.length
+        break
+      case 'advice':
+        t.tips += b.items.length
+        break
+      case 'phrases':
+        t.phrases += b.phrases.length
+        break
+      case 'not-verified':
+        t.notVerified = true
+        break
+      case 'app-links':
+        break
+      default:
+        tallyGuideBlock(b, t)
+    }
+  }
+  return t
+}
+
+export function LifeGuideSectionView({ section, now, icon }: { section: LifeGuideSection; now: Date; icon?: IconName }) {
   return (
-    <Card className="scroll-mt-20">
-      <SectionTitle id={section.id}>{section.title}</SectionTitle>
-      <div className="space-y-5">
-        {section.blocks.map((b, i) => (
-          <LifeGuideBlockView key={i} block={b} now={now} />
-        ))}
-      </div>
-    </Card>
+    <Fold id={section.id} title={section.title} icon={icon} counts={tallyCounts(tallySection(section))}>
+      {section.blocks.map((b, i) => (
+        <LifeGuideBlockView key={i} block={b} now={now} />
+      ))}
+    </Fold>
   )
 }
 

@@ -3,10 +3,12 @@ import { Link, useLocation, useParams } from 'react-router'
 import { UniversityContactBlock } from '../components/contacts'
 import { DepartmentItem, LinkifiedText, OverviewContactBlock, PhoneLinks, PlanDetails, ProgrammeBadges, UniversityLinks, WebLink } from '../components/explorer'
 import { Icon } from '../components/Icon'
-import { NextStep, PageIndex } from '../components/NextStep'
+import { Fold } from '../components/fold'
+import { plural } from '../components/foldCounts'
+import { NextStep } from '../components/NextStep'
 import { CheckedOn, RequirementItem, Sources, TrustBadge, YearBadge } from '../components/trust'
 import { useDepartments } from '../components/useDepartments'
-import { Button, ButtonLink, Callout, Card, ExternalLink, KeyValue, PageHeader, SearchField, SectionTitle } from '../components/ui'
+import { Button, ButtonLink, Callout, Card, ExternalLink, KeyValue, PageHeader, SearchField } from '../components/ui'
 import { APP_NAME } from '../content/config'
 import { overviewContactsFor } from '../content/gksu-2027/overview-contacts'
 import { contactsFor } from '../content/gksu-2027/university-contacts'
@@ -193,15 +195,6 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
   const overview = overviewContactsFor(u.id)
   const plans = UNIVERSITY_TRACK_PLANS_2027.filter((p) => p.universityId === u.id)
   const choosing = GKSU_2027_REQUIREMENTS.filter((r) => ['U-A03', 'U-A04', 'U-A07', 'U-A08'].includes(r.id) && (u.embassyType || !['U-A03', 'U-A08'].includes(r.id)))
-  const index = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'contacts', label: 'GKS office contacts' },
-    ...(plans.length ? [{ id: 'plan', label: 'University Track plan (2027)' }] : []),
-    ...(u.uicQuotas?.length ? [{ id: 'uic-places', label: 'UIC places' }] : []),
-    { id: 'departments', label: 'Departments' },
-    { id: 'choosing', label: 'Before you choose' },
-    { id: 'files', label: 'Official files' },
-  ]
 
   return (
     <>
@@ -226,10 +219,8 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
       />
 
       <div className="space-y-5">
-        <PageIndex items={index} />
-
-        <Card>
-          <SectionTitle id="overview">Overview</SectionTitle>
+        <div className="space-y-3">
+        <Fold id="overview" icon="school" open title="Overview" hint="Programmes, campus, region, departments and websites.">
           <KeyValue
             rows={[
               {
@@ -276,10 +267,9 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
             How the two tracks differ
             <Icon name="chevronRight" className="h-4 w-4" />
           </Link>
-        </Card>
+        </Fold>
 
-        <Card>
-          <SectionTitle id="contacts">GKS office contacts</SectionTitle>
+        <Fold id="contacts" icon="mail" title="GKS office contacts" hint="As printed in the guideline and the university’s own files." counts={[{ label: plural(contacts.length + plans.length + overview.length, 'contact entry', 'contact entries'), tone: 'official' }]}>
           <p className="text-sm leading-relaxed text-slate-700">
             As printed in the guideline: Appendix C for the Embassy Track, Appendix D for the University Track. Phone numbers include Korea’s country code.
             {plans.length > 0 && ' The University Track plan gives its own contact details, shown after them; where they differ from Appendix D, both are shown.'}
@@ -316,11 +306,10 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
             Contacts in India and at NIIED
             <Icon name="chevronRight" className="h-4 w-4" />
           </Link>
-        </Card>
+        </Fold>
 
         {plans.length > 0 && (
-          <Card>
-            <SectionTitle id="plan">University Track plan (2027)</SectionTitle>
+          <Fold id="plan" icon="calendar" title="University Track plan (2027)" hint="How the university ran its 2027 call. These dates have passed." counts={[{ label: 'History · not a deadline' }]}>
             <Callout tone="neutral" icon="clock" title="These dates have passed">
               <p>
                 This is how the university ran its 2027 University Track call, in 2026. Use it to see what to expect; the next call will have its own dates and
@@ -334,12 +323,11 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
               </div>
             ))}
             <Sources ids={['S3']} />
-          </Card>
+          </Fold>
         )}
 
         {u.uicQuotas && u.uicQuotas.length > 0 && (
-          <Card>
-            <SectionTitle id="uic-places">UIC places</SectionTitle>
+          <Fold id="uic-places" icon="layers" title="UIC places" counts={[{ label: plural(u.uicQuotas.reduce((n, q) => n + q.quota, 0), 'place'), tone: 'official' }]}>
             <p className="text-sm text-slate-700">Places for UIC scholars in 2027, by department, from the guideline’s table of UIC places (100 in all).</p>
             <table className="mt-3 w-full text-left text-sm">
               <caption className="sr-only">UIC places at {u.nameEn}, 2027 GKS-U</caption>
@@ -363,11 +351,16 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
               </tbody>
             </table>
             <Sources ids={['S1', 'S5']} />
-          </Card>
+          </Fold>
         )}
 
-        <Card>
-          <SectionTitle id="departments">Departments</SectionTitle>
+        <Fold
+          id="departments"
+          icon="book"
+          title="Departments"
+          hint="Language of teaching, TOPIK, remarks and web address for each."
+          counts={PROGRAMME_ORDER.filter((p) => u.departmentCounts[p]).map((p) => ({ label: `${PROGRAMME_HEADINGS[p]}: ${u.departmentCounts[p]}`, tone: 'official' as const }))}
+        >
           <p className="mb-3 text-sm leading-relaxed text-slate-700">
             Every department this institution listed for the 2027 GKS-U, in the order of its file. Open one for its language of teaching, TOPIK requirement,
             remarks and web address.
@@ -378,10 +371,9 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
             Filter these departments by field, language or TOPIK
             <Icon name="chevronRight" className="h-4 w-4" />
           </Link>
-        </Card>
+        </Fold>
 
-        <Card>
-          <SectionTitle id="choosing">Before you choose</SectionTitle>
+        <Fold id="choosing" icon="checkCircle" title="Before you choose" hint="The official rules on choosing universities and departments." counts={[{ label: plural(choosing.length, 'official point'), tone: 'official' }]}>
           <ul className="space-y-4">
             {choosing.map((r) => (
               <li key={r.id}>
@@ -389,10 +381,9 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
               </li>
             ))}
           </ul>
-        </Card>
+        </Fold>
 
-        <Card>
-          <SectionTitle id="files">Official files</SectionTitle>
+        <Fold id="files" icon="download" title="Official files" counts={[{ label: plural(u.sourceFiles.length, 'file') }]}>
           <p className="text-sm leading-relaxed text-slate-700">
             The information above comes from these files in the University Information downloads of the 2027 guideline notice. Each institution also wrote an
             overview (PDF) with more about itself, such as its history, its programmes, housing and contacts; the app links to it rather than copying it.
@@ -419,7 +410,8 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
             })}
           </ul>
           <Sources ids={['S6']} />
-        </Card>
+        </Fold>
+        </div>
 
         <NextStep to="/departments" label="Department Explorer" description="Compare departments across all universities." />
       </div>

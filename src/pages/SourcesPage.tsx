@@ -1,6 +1,9 @@
 import { TRUST_DESCRIPTIONS } from '../components/labels'
 import { CheckedOn, TrustBadge } from '../components/trust'
-import { Badge, Callout, Card, ExternalLink, PageHeader, SectionTitle } from '../components/ui'
+import { Fold } from '../components/fold'
+import { plural } from '../components/foldCounts'
+import { Icon } from '../components/Icon'
+import { Badge, Callout, ExternalLink, PageHeader } from '../components/ui'
 import { LAST_VERIFIED, RESEARCH_URL } from '../content/config'
 import type { SourceCategory, TrustClass } from '../content/model'
 import { SOURCE_LIST, type RegistrySource } from '../content/sources'
@@ -33,30 +36,36 @@ function SourceEntry({ s, anchor }: { s: RegistrySource; anchor: boolean }) {
       </div>
       <p className="mt-1 font-semibold text-slate-900">{s.title}</p>
       <p className="text-sm text-slate-600">{s.organization}</p>
-      <dl className="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[9rem_1fr]">
-        {s.applicableYear && (
-          <>
-            <dt className="text-slate-500">Applies to</dt>
-            <dd className="text-slate-800">{s.applicableYear}</dd>
-          </>
-        )}
-        {s.publicationDate && (
-          <>
-            <dt className="text-slate-500">Published</dt>
-            <dd className="text-slate-800">{formatDay(s.publicationDate, 'en-GB')}</dd>
-          </>
-        )}
-        <dt className="text-slate-500">Last checked</dt>
-        <dd className="text-slate-800">{formatDay(s.lastVerified, 'en-GB')}</dd>
-        <dt className="text-slate-500">Used for</dt>
-        <dd className="text-slate-800">{s.usedFor}</dd>
-        {s.note && (
-          <>
-            <dt className="text-slate-500">Note</dt>
-            <dd className="text-slate-800">{s.note}</dd>
-          </>
-        )}
-      </dl>
+      <details className="group/srcd mt-1 text-sm">
+        <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 font-medium text-slate-700 hover:text-slate-900 [&::-webkit-details-marker]:hidden">
+          Year, dates and what it is used for
+          <Icon name="chevronDown" className="h-4 w-4 transition group-open/srcd:rotate-180" />
+        </summary>
+        <dl className="mt-1 grid gap-x-4 gap-y-1 sm:grid-cols-[9rem_1fr]">
+          {s.applicableYear && (
+            <>
+              <dt className="text-slate-500">Applies to</dt>
+              <dd className="text-slate-800">{s.applicableYear}</dd>
+            </>
+          )}
+          {s.publicationDate && (
+            <>
+              <dt className="text-slate-500">Published</dt>
+              <dd className="text-slate-800">{formatDay(s.publicationDate, 'en-GB')}</dd>
+            </>
+          )}
+          <dt className="text-slate-500">Last checked</dt>
+          <dd className="text-slate-800">{formatDay(s.lastVerified, 'en-GB')}</dd>
+          <dt className="text-slate-500">Used for</dt>
+          <dd className="text-slate-800">{s.usedFor}</dd>
+          {s.note && (
+            <>
+              <dt className="text-slate-500">Note</dt>
+              <dd className="text-slate-800">{s.note}</dd>
+            </>
+          )}
+        </dl>
+      </details>
       {s.reachable === 'no' && (
         <p className="mt-2 text-sm text-amber-900">This source could not be opened when checked, so nothing from it is quoted in the app.</p>
       )}
@@ -87,8 +96,7 @@ export function SourcesPage() {
         meta={<CheckedOn date={LAST_VERIFIED} />}
       />
 
-      <Card>
-        <SectionTitle>How sources are classified</SectionTitle>
+      <Fold id="classification" icon="info" title="How sources are classified" hint="Official, applicant experience, our guidance, unverified.">
         <ul className="space-y-2 text-sm">
           {(['official', 'applicant-experience', 'platform-guidance', 'unverified'] as TrustClass[]).map((t) => (
             <li key={t} className="flex flex-wrap items-center gap-2">
@@ -104,25 +112,24 @@ export function SourcesPage() {
             <ExternalLink href={RESEARCH_URL}>research report</ExternalLink>.
           </Callout>
         </div>
-      </Card>
+      </Fold>
 
-      {CATEGORIES.map((c) => {
-        const sources = SOURCE_LIST.filter((s) => inCategory(s, c.id))
-        if (!sources.length) return null
-        return (
-          <Card key={c.id}>
-            <SectionTitle id={`category-${c.id}`}>{c.title}</SectionTitle>
-            {c.id === 'departments' && (
-              <p className="-mt-1 mb-3 text-sm text-slate-600">Department lists are published inside each university’s University Information files.</p>
-            )}
-            <ul className="divide-y divide-slate-100">
-              {sources.map((s) => (
-                <SourceEntry key={`${c.id}-${s.id}`} s={s} anchor={s.category === c.id} />
-              ))}
-            </ul>
-          </Card>
-        )
-      })}
+      <div className="space-y-3">
+        {CATEGORIES.map((c) => {
+          const sources = SOURCE_LIST.filter((s) => inCategory(s, c.id))
+          if (!sources.length) return null
+          return (
+            <Fold key={c.id} id={`category-${c.id}`} title={c.title} counts={[{ label: plural(sources.length, 'source') }]}>
+              {c.id === 'departments' && <p className="text-sm text-slate-600">Department lists are published inside each university’s University Information files.</p>}
+              <ul className="divide-y divide-slate-100">
+                {sources.map((s) => (
+                  <SourceEntry key={`${c.id}-${s.id}`} s={s} anchor={s.category === c.id} />
+                ))}
+              </ul>
+            </Fold>
+          )
+        })}
+      </div>
     </div>
   )
 }

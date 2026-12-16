@@ -74,6 +74,7 @@ export function Layout() {
         for (let node: HTMLElement | null = el; node; node = node.parentElement) {
           if (node instanceof HTMLDetailsElement) node.open = true
         }
+        el.querySelectorAll<HTMLDetailsElement>(':scope > details').forEach((d) => (d.open = true))
         el.scrollIntoView({ block: 'start' })
         return
       }

@@ -2,9 +2,12 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { isAvailable } from '../app/nav'
 import { OfficeCard, UniversityContactBlock } from '../components/contacts'
-import { NextStep, PageIndex } from '../components/NextStep'
+import { Fold, HeadsUp } from '../components/fold'
+import { plural } from '../components/foldCounts'
+import { LanguageFlag } from '../components/LanguageFlag'
+import { NextStep } from '../components/NextStep'
 import { CheckedOn, Sources, TrustBadge } from '../components/trust'
-import { Callout, Card, PageHeader, SearchField, SectionTitle } from '../components/ui'
+import { PageHeader, SearchField } from '../components/ui'
 import { CONTACTS_CHECKED, EMBASSY_INDIA, KEC_INDIA, NIIED_CONTACT } from '../content/contacts'
 import { CONTACT_LIST_LABELS, UNIVERSITY_CONTACTS_2027, type ContactList, type UniversityContact } from '../content/gksu-2027/university-contacts'
 import { getUniversity } from '../content/universities'
@@ -48,6 +51,8 @@ const GROUPS: Record<ContactList, UniversityGroup[]> = {
   associate: groupsFor('associate'),
 }
 
+const TOTAL_ENTRIES = LISTS.reduce((n, l) => n + GROUPS[l].length, 0)
+
 export function ContactsPage() {
   const [query, setQuery] = useState('')
   const tokens = useMemo(() => searchTokens(query), [query])
@@ -61,7 +66,7 @@ export function ContactsPage() {
     <>
       <PageHeader
         title="Contacts"
-        intro="Who to contact about GKS, with every phone number, e-mail address and postal address as the official sources print them. Phone numbers include the country code."
+        intro="Who to contact about GKS, with phone numbers, e-mail and postal addresses exactly as the official sources print them."
         meta={
           <>
             <TrustBadge trust="official" />
@@ -71,48 +76,54 @@ export function ContactsPage() {
       />
 
       <div className="space-y-5">
-        <Callout tone="brand" icon="info" title="Before you write">
-          <p>
-            Check the guideline and its FAQ first, and write from the e-mail address you applied with. Once you have a Candidate ID, put it in the subject line.
-            NIIED’s document address does not answer questions.
-          </p>
-          <div className="mt-1.5">
-            <TrustBadge trust="platform-guidance" />
-          </div>
-        </Callout>
-
-        <PageIndex
+        <HeadsUp
           items={[
-            { id: 'india', label: 'India: KEC India and the embassy' },
-            { id: 'niied', label: 'NIIED' },
-            { id: 'universities', label: 'University GKS offices' },
+            {
+              key: 'before',
+              icon: 'mail',
+              tone: 'brand',
+              title: 'Before you write',
+              children: (
+                <>
+                  <p>
+                    Check the guideline and its FAQ first, and write from the e-mail address you applied with. Once you have a Candidate ID, put it in the subject
+                    line. NIIED’s document address does not answer questions.
+                  </p>
+                  <div className="mt-1.5">
+                    <TrustBadge trust="platform-guidance" />
+                  </div>
+                </>
+              ),
+            },
           ]}
         />
 
-        <section aria-labelledby="india" className="space-y-4">
-          <h2 id="india" className="scroll-mt-20 text-xl font-bold text-slate-900">
-            India
-          </h2>
-          <Callout tone="warn" icon="alert" title="The two guidelines name different offices for India">
-            <p>
-              The revised Korean guideline, which the app follows, names the Korean Education Centre in India. The English guideline still names the embassy. The
-              centre announced the 2027 GKS-U in India and posted the first-round results, so it is listed first. Both offices are shown.
-            </p>
-            <Sources ids={['S5', 'S1', 'S27']} />
-          </Callout>
-          <OfficeCard office={KEC_INDIA} headingLevel={3} />
-          <OfficeCard office={EMBASSY_INDIA} headingLevel={3} />
-        </section>
+        <div className="space-y-3">
+          <Fold id="india" icon="map" open title="India" hint="KEC India and the Embassy of Korea in India." counts={[{ label: '2 offices', tone: 'official' }]}>
+            <div className="rounded-xl bg-brand-50/60 p-3 text-sm leading-relaxed text-slate-800 ring-1 ring-inset ring-brand-200">
+              <p>
+                For the 2027 GKS-U, India’s office is the Korean Education Centre in India, as the guideline’s list of offices (Appendix B) names it. The centre
+                announced the 2027 GKS-U in India and posted the first-round results. The embassy’s contacts are shown as well.
+              </p>
+              <div className="mt-1.5">
+                <LanguageFlag id="india-office" />
+              </div>
+              <Sources ids={['S5', 'S1', 'S27']} />
+            </div>
+            <OfficeCard office={KEC_INDIA} headingLevel={3} />
+            <OfficeCard office={EMBASSY_INDIA} headingLevel={3} />
+          </Fold>
 
-        <section aria-labelledby="niied-heading" className="space-y-4">
-          <h2 id="niied-heading" className="scroll-mt-20 text-xl font-bold text-slate-900">
-            NIIED (Korea)
-          </h2>
-          <OfficeCard office={NIIED_CONTACT} headingLevel={3} />
-        </section>
-
-        <Card>
-          <SectionTitle id="universities">University GKS offices</SectionTitle>
+          <Fold id="niied" icon="shield" title="NIIED (Korea)" hint="The institute that runs GKS." counts={[{ label: '1 office', tone: 'official' }]}>
+            <OfficeCard office={NIIED_CONTACT} headingLevel={3} />
+          </Fold>
+          <Fold
+            id="universities"
+            icon="school"
+            title="University GKS offices"
+            hint="Each university’s international or admissions office, from the guideline."
+            counts={[{ label: plural(TOTAL_ENTRIES, 'entry', 'entries'), tone: 'official' }]}
+          >
           <p className="text-sm leading-relaxed text-slate-700">
             The international or admissions office of each university, as listed in the guideline: Appendix C for the Embassy Track and Appendix D for the
             University Track. The guideline names offices, not staff. Department phone numbers and e-mails from the universities’ own files are on each
@@ -165,7 +176,8 @@ export function ContactsPage() {
               </div>
             ),
           )}
-        </Card>
+          </Fold>
+        </div>
 
         <NextStep to="/timeline#india" label="India’s timeline" description="Dates and places for applicants from India." />
       </div>

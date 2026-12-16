@@ -5,8 +5,12 @@ import { Icon } from '../components/Icon'
 import { REQUIREMENT_HINTS, REQUIREMENT_LABELS } from '../components/labels'
 import { NextStep } from '../components/NextStep'
 import { RequirementBadge, StatusControl } from '../components/progress'
-import { CheckedOn, GksuBasisNotices, Sources, TrustBadge, YearBadge } from '../components/trust'
+import { CheckedOn, Sources, TrustBadge, YearBadge } from '../components/trust'
+import { GksuBasisNotices } from '../components/notices'
 import { Badge, Card, PageHeader, Segmented } from '../components/ui'
+import { cx } from '../components/cx'
+import { Fold } from '../components/fold'
+import { plural } from '../components/foldCounts'
 import { LAST_VERIFIED, NOT_VERIFIED_MESSAGE } from '../content/config'
 import { CHECKLIST_CATEGORIES, GKSU_2027_CHECKLIST } from '../content/gksu-2027/checklist'
 import { getDocument } from '../content/gksu-2027/documents'
@@ -50,67 +54,86 @@ function ItemCard({ item, audience, status, onStatus, now }: { item: ChecklistIt
   const deps = (item.dependencies ?? []).map((id) => ITEMS.get(id)).filter((d): d is ChecklistItem => !!d)
   const showTrust = item.trust !== 'official' || item.requirement === 'recommended'
   return (
-    <li id={`item-${item.id}`} className="scroll-mt-20">
-      <Card as="article" className={status === 'done' ? 'border-emerald-200' : undefined}>
-        <div className="flex flex-wrap items-center gap-1">
-          <RequirementBadge requirement={requirement} />
-          {showTrust && <TrustBadge trust={item.trust} />}
-          {audienceLabels(item.appliesTo).map((l) => (
-            <Badge key={l}>{l}</Badge>
-          ))}
-        </div>
-        <h3 className="mt-2 font-semibold text-slate-900">{item.title}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-slate-700">{item.description}</p>
-        {item.condition && (
-          <p className="mt-1 text-sm leading-relaxed text-slate-700">
-            <span className="font-medium text-slate-900">When: </span>
-            {item.condition}
-          </p>
-        )}
-        {item.requirement === 'needs-verification' && <p className="mt-2 text-sm font-medium text-amber-900">{NOT_VERIFIED_MESSAGE}</p>}
-
-        {event && (
-          <div className="mt-3 rounded-xl bg-slate-50 p-3 text-sm">
-            <p className="font-medium text-slate-900">Official date (2027 GKS-U): {event.title}</p>
-            <EventTime date={event.date} />
-            <div className="mt-1">
-              <EventStatusBadge status={eventStatus(event.date, now)} date={event.date} now={now} />
-            </div>
-          </div>
-        )}
-
-        {(doc || deps.length > 0) && (
-          <ul className="mt-3 space-y-1 text-sm">
-            {doc && (
-              <li>
-                <Link to={`/documents/${doc.id}`} className="inline-flex min-h-9 items-center gap-1 font-medium text-brand-700 underline underline-offset-2">
-                  <Icon name="doc" className="h-4 w-4 shrink-0" />
-                  Document Guide: {doc.name}
-                </Link>
-              </li>
-            )}
-            {deps.map((d) => (
-              <li key={d.id} className="text-slate-700">
-                Do first:{' '}
-                <Link to={`/checklist#item-${d.id}`} className="font-medium text-brand-700 underline underline-offset-2">
-                  {d.title}
-                </Link>
-              </li>
+    <li id={`item-${item.id}`} className={cx('scroll-mt-20 rounded-xl border bg-white p-3', status === 'done' ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200')}>
+      <div className="flex items-start gap-2">
+        <span className={cx('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full', STATUS_DOT[status])} aria-hidden="true">
+          {status === 'done' && <Icon name="check" className="h-4 w-4" />}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-semibold leading-snug text-slate-900">{item.title}</h3>
+          <div className="mt-1 flex flex-wrap items-center gap-1">
+            <RequirementBadge requirement={requirement} />
+            {showTrust && <TrustBadge trust={item.trust} />}
+            {audienceLabels(item.appliesTo).map((l) => (
+              <Badge key={l}>{l}</Badge>
             ))}
-          </ul>
-        )}
+          </div>
+        </div>
+      </div>
 
-        {item.requirementIds && item.requirementIds.length > 0 && <p className="mt-2 text-xs text-slate-500">Ref. {item.requirementIds.join(', ')}</p>}
-        <Sources ids={item.sourceIds} />
+      {doc && (
+        <Link to={`/documents/${doc.id}`} className="mt-1 inline-flex min-h-9 items-center gap-1 text-sm font-medium text-brand-700 underline underline-offset-2">
+          <Icon name="doc" className="h-4 w-4 shrink-0" />
+          Document Guide: {doc.name}
+        </Link>
+      )}
 
-        {applicable ? (
-          <StatusControl label={`Your status for “${item.title}”`} value={status} onChange={onStatus} />
-        ) : (
-          <p className="mt-2 text-xs text-slate-600">{notApplicableReason(item, audience)} Change your choices above to include it.</p>
-        )}
-      </Card>
+      <details className="group/item mt-1 text-sm">
+        <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 font-medium text-slate-700 hover:text-slate-900 [&::-webkit-details-marker]:hidden">
+          Details
+          {event && <span className="font-normal text-slate-600">· official date</span>}
+          <Icon name="chevronDown" className="h-4 w-4 transition group-open/item:rotate-180" />
+        </summary>
+        <div className="mt-1 space-y-2">
+          <p className="leading-relaxed text-slate-700">{item.description}</p>
+          {item.condition && (
+            <p className="leading-relaxed text-slate-700">
+              <span className="font-medium text-slate-900">When: </span>
+              {item.condition}
+            </p>
+          )}
+          {event && (
+            <div className="rounded-xl bg-slate-50 p-3">
+              <p className="font-medium text-slate-900">Official date (2027 GKS-U): {event.title}</p>
+              <EventTime date={event.date} />
+              <div className="mt-1">
+                <EventStatusBadge status={eventStatus(event.date, now)} date={event.date} now={now} />
+              </div>
+            </div>
+          )}
+          {deps.length > 0 && (
+            <ul className="space-y-1">
+              {deps.map((d) => (
+                <li key={d.id} className="text-slate-700">
+                  Do first:{' '}
+                  <Link to={`/checklist#item-${d.id}`} className="font-medium text-brand-700 underline underline-offset-2">
+                    {d.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {item.requirementIds && item.requirementIds.length > 0 && <p className="text-xs text-slate-500">Ref. {item.requirementIds.join(', ')}</p>}
+          <Sources ids={item.sourceIds} />
+        </div>
+      </details>
+      {item.requirement === 'needs-verification' && <p className="mt-1 text-sm font-medium text-amber-900">{NOT_VERIFIED_MESSAGE}</p>}
+
+      {applicable ? (
+        <StatusControl label={`Your status for “${item.title}”`} value={status} onChange={onStatus} />
+      ) : (
+        <p className="mt-2 text-xs text-slate-600">{notApplicableReason(item, audience)} Change your choices above to include it.</p>
+      )}
     </li>
   )
+}
+
+/** The round mark before an item: empty for to do, filled as it moves on. */
+const STATUS_DOT: Record<ProgressStatus, string> = {
+  todo: 'ring-2 ring-inset ring-slate-300',
+  'in-progress': 'bg-amber-100 ring-2 ring-inset ring-amber-400',
+  done: 'bg-emerald-600 text-white',
+  na: 'bg-slate-200',
 }
 
 function Choices() {
@@ -119,10 +142,11 @@ function Choices() {
   return (
     <Card>
       <h2 className="text-lg font-semibold text-slate-900">Tailor the list</h2>
-      <p className="mt-1 text-sm text-slate-600">
-        Items for another track, degree or country are set aside as “Not applicable”. While a choice is not made, every item is shown with a label saying whom it is
-        for. Saved on this device only.
-      </p>
+      <p className="mt-1 text-sm text-slate-600">Items for another track, degree or country are set aside. Saved on this device only.</p>
+      <details className="mt-1 text-sm text-slate-600">
+        <summary className="min-h-10 cursor-pointer py-2 font-medium text-brand-700">While nothing is chosen</summary>
+        <p className="leading-relaxed">Every item is shown, with a label saying whom it is for. Items set aside are marked “Not applicable” and kept at the end of each category.</p>
+      </details>
       <div className="mt-3 space-y-3">
         <div>
           <p className="mb-1 text-sm font-medium text-slate-900">Track</p>
@@ -167,6 +191,16 @@ function Choices() {
         </div>
       </div>
     </Card>
+  )
+}
+
+/** A thin bar for "done of total". */
+function ProgressBar({ done, total, label, className }: { done: number; total: number; label: string; className?: string }) {
+  const pct = total ? Math.round((done / total) * 100) : 0
+  return (
+    <span role="img" aria-label={label} className={cx('mt-2 block h-1.5 w-full overflow-hidden rounded-full bg-slate-100', className)}>
+      <span className="block h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
+    </span>
   )
 }
 
@@ -231,12 +265,15 @@ export function ChecklistPage() {
       <Card>
         <h2 className="text-lg font-semibold text-slate-900">{stage ? `Progress in stage ${stageIndex + 1}` : 'Your progress'}</h2>
         {summary.required > 0 ? (
-          <p className="mt-1 text-slate-800">
-            <span className="text-2xl font-bold text-slate-900">
-              {summary.requiredDone} of {summary.required}
-            </span>{' '}
-            required items marked done
-          </p>
+          <>
+            <p className="mt-1 text-slate-800">
+              <span className="text-2xl font-bold text-slate-900">
+                {summary.requiredDone} of {summary.required}
+              </span>{' '}
+              required items marked done
+            </p>
+            <ProgressBar done={summary.requiredDone} total={summary.required} label={`${summary.requiredDone} of ${summary.required} required items marked done`} className="h-2.5" />
+          </>
         ) : (
           <p className="mt-1 text-slate-800">No item here is required of every applicant it applies to.</p>
         )}
@@ -267,22 +304,6 @@ export function ChecklistPage() {
             { value: 'done', label: 'Done' },
           ]}
         />
-        {sections.length > 0 && (
-          <nav aria-label="Categories" className="mt-3">
-            <ul className="flex flex-wrap gap-1.5">
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to={{ hash: `#${s.id}` }}
-                    className="inline-flex min-h-9 items-center rounded-full bg-slate-100 px-3 text-xs font-medium text-slate-700 hover:bg-slate-200"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
         <details className="mt-3 text-sm text-slate-600">
           <summary className="min-h-11 cursor-pointer py-2 font-medium text-brand-700">What the labels mean</summary>
           <dl className="space-y-2">
@@ -312,39 +333,40 @@ export function ChecklistPage() {
         </Card>
       )}
 
-      {sections.map((s) => (
-        <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-20">
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3">
-            <h2 id={`${s.id}-title`} className="text-lg font-semibold text-slate-900">
-              {s.title}
-            </h2>
-            <p className="text-xs text-slate-500">
-              {s.applicable.length} {s.applicable.length === 1 ? 'item' : 'items'} for you · {s.done} marked done
-            </p>
-          </div>
-          {s.shown.length > 0 ? (
-            <ul className="space-y-3">
-              {s.shown.map((i) => (
-                <ItemCard key={i.id} item={i} audience={audience} status={statuses[i.id] ?? 'todo'} onStatus={(st) => setStatus(i.id, st)} now={now} />
-              ))}
-            </ul>
-          ) : (
-            show === 'all' && <p className="text-sm text-slate-600">None of these items apply to your choices.</p>
-          )}
-          {show === 'all' && s.setAside.length > 0 && (
-            <details className="mt-3 rounded-2xl border border-dashed border-slate-300 p-3">
-              <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-slate-700">
-                {REQUIREMENT_LABELS['not-applicable']} to your choices ({s.setAside.length})
-              </summary>
-              <ul className="mt-2 space-y-3">
-                {s.setAside.map((i) => (
+      <div className="space-y-3">
+        {sections.map((s) => (
+          <Fold
+            key={s.id}
+            id={s.id}
+            title={s.title}
+            open={!!stage}
+            hint={`${plural(s.applicable.length, 'item')} for you · ${s.done} marked done`}
+            meta={<ProgressBar done={s.done} total={s.applicable.length} label={`${s.title}: ${s.done} of ${s.applicable.length} marked done`} />}
+          >
+            {s.shown.length > 0 ? (
+              <ul className="space-y-2.5">
+                {s.shown.map((i) => (
                   <ItemCard key={i.id} item={i} audience={audience} status={statuses[i.id] ?? 'todo'} onStatus={(st) => setStatus(i.id, st)} now={now} />
                 ))}
               </ul>
-            </details>
-          )}
-        </section>
-      ))}
+            ) : (
+              show === 'all' && <p className="text-sm text-slate-600">None of these items apply to your choices.</p>
+            )}
+            {show === 'all' && s.setAside.length > 0 && (
+              <details className="rounded-2xl border border-dashed border-slate-300 p-3">
+                <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-slate-700">
+                  {REQUIREMENT_LABELS['not-applicable']} to your choices ({s.setAside.length})
+                </summary>
+                <ul className="mt-2 space-y-2.5">
+                  {s.setAside.map((i) => (
+                    <ItemCard key={i.id} item={i} audience={audience} status={statuses[i.id] ?? 'todo'} onStatus={(st) => setStatus(i.id, st)} now={now} />
+                  ))}
+                </ul>
+              </details>
+            )}
+          </Fold>
+        ))}
+      </div>
 
       <NextStep to="/documents" label="Open the Document Guide" description="What each document is, who issues it, and how to authenticate it." />
     </div>

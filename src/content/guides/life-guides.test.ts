@@ -175,13 +175,13 @@ describe('After selection and Korea arrival guides (PRD §6.17, §6.18)', () => 
     expect(quoted.sourceIds).toEqual(['S1', 'S5'])
   })
 
-  it('date every “not yet published” notice with the day the page was checked', () => {
+  it('date every “not yet published” notice with the day the page was checked, or a later re-check', () => {
+    const dateRe = new RegExp(`(\\d{1,2}) (${MONTHS.join('|')}) (\\d{4})`, 'g')
     for (const [, page] of PAGES) {
-      const [y, m, d] = page.lastVerified.split('-').map(Number)
-      const checked = `${d} ${MONTHS[m - 1]} ${y}`
       for (const b of blocksOf(page)) {
         if (b.kind !== 'not-verified' || !/had (not )?been (posted|published)/.test(b.text)) continue
-        expect(b.text, b.id).toContain(checked)
+        const dates = [...b.text.matchAll(dateRe)].map(([, d, m, y]) => `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, '0')}-${d.padStart(2, '0')}`)
+        expect(dates.some((ymd) => ymd >= page.lastVerified), `${b.id}: ${dates.join(', ')}`).toBe(true)
       }
     }
   })

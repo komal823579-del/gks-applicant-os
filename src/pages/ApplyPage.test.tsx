@@ -28,7 +28,7 @@ async function renderAt(path: string) {
 describe('Application guide page (PRD §6.12)', () => {
   it('says the 2027 periods have closed, gives past guideline dates as history and sends dates to the Timeline', async () => {
     await renderAt('/apply')
-    const notice = screen.getByText('The 2027 application periods have closed').closest('[role="note"]') as HTMLElement
+    const notice = screen.getByText('The 2027 application periods have closed').closest('details') as HTMLElement
     expect(within(notice).getByRole('link', { name: 'Timeline' })).toHaveAttribute('href', '/timeline')
     expect(notice).toHaveTextContent('the 2026 GKS-U guideline was posted on 5 September 2025')
     expect(notice).toHaveTextContent('the 2027 GKS-U guideline was posted on 9 September 2026')
@@ -40,7 +40,7 @@ describe('Application guide page (PRD §6.12)', () => {
     await renderAt('/apply')
     for (const step of APPLY_STEPS) {
       const heading = screen.getByRole('heading', { level: 2, name: new RegExp(step.title.replace(/[()]/g, '.')) })
-      const article = heading.closest('article')!
+      const article = heading.closest('details')!
       const official = article.querySelector('[data-trust="official"]') as HTMLElement
       const advice = article.querySelector('[data-trust="platform-guidance"]') as HTMLElement
       expect(within(official).getByRole('heading', { level: 3, name: 'Official requirement' })).toBeInTheDocument()
@@ -56,7 +56,7 @@ describe('Application guide page (PRD §6.12)', () => {
     await renderAt('/apply')
     expect(screen.getAllByText('Embassy Track only').length).toBeGreaterThan(0)
     expect(screen.getAllByText('University Track only').length).toBeGreaterThan(0)
-    const overview = screen.getByRole('heading', { level: 2, name: 'How selection works' }).closest('section')!
+    const overview = screen.getByRole('heading', { level: 2, name: 'How selection works' }).closest('details')!
     for (const name of ['General', 'R-GKS (regional)', 'Overseas Koreans & Adoptees', 'UIC (University–Industry Cooperation)', 'Associate Degree']) {
       expect(within(overview).getByText(name)).toBeInTheDocument()
     }
@@ -71,13 +71,13 @@ describe('Application guide page (PRD §6.12)', () => {
 
   it('marks where the Korean original is followed and where only one source says something', async () => {
     await renderAt('/apply')
-    const forms = screen.getByRole('heading', { level: 2, name: /Complete the application forms/ }).closest('article')!
+    const forms = screen.getByRole('heading', { level: 2, name: /Complete the application forms/ }).closest('details')!
     expect(within(forms).getByText(/one original of each form, with a handwritten signature in every signature field/)).toBeInTheDocument()
     expect(within(forms).getAllByText('Our translation of the Korean').length).toBeGreaterThan(0)
     // The difference itself is on the Korean vs English page; the step only carries a flag.
     const flags = within(forms).getAllByRole('link', { name: 'Korean and English differ: see both versions' })
     expect(flags.map((l) => l.getAttribute('href'))).toContain('/differences#signatures')
-    const confirmation = screen.getByRole('heading', { level: 2, name: /first-round result/ }).closest('article')!
+    const confirmation = screen.getByRole('heading', { level: 2, name: /first-round result/ }).closest('details')!
     expect(within(confirmation).getByText('One official source')).toBeInTheDocument()
     const englishOnly = within(confirmation).getAllByRole('link', { name: 'Only in the English version: see both versions' })
     expect(englishOnly.map((l) => l.getAttribute('href'))).toContain('/differences#results-notification')
@@ -85,20 +85,20 @@ describe('Application guide page (PRD §6.12)', () => {
 
   it('says what is not verified in the steps, with the people to ask', async () => {
     await renderAt('/apply')
-    const followUp = screen.getByRole('heading', { level: 2, name: /Follow up through the selection rounds/ }).closest('article')!
+    const followUp = screen.getByRole('heading', { level: 2, name: /Follow up through the selection rounds/ }).closest('details')!
     expect(within(followUp).getAllByText(NOT_VERIFIED_MESSAGE).length).toBeGreaterThan(0)
     expect(within(followUp).getByText(/first-round interview format and dates, and how and when originals were handed in, were not published/)).toBeInTheDocument()
     expect(within(followUp).getByRole('link', { name: 'KEC India' })).toHaveAttribute('href', '/contacts#kec-india')
     expect(within(followUp).getByRole('link', { name: 'Embassy of Korea in India' })).toHaveAttribute('href', '/contacts#embassy-india')
     // Records that hold for one track carry its label.
-    const submission = screen.getByRole('heading', { level: 2, name: /Submit the application/ }).closest('article')!
+    const submission = screen.getByRole('heading', { level: 2, name: /Submit the application/ }).closest('details')!
     expect(within(submission).getByText(/ref\. U-A01$/).closest('li')).toHaveTextContent('Embassy Track only')
     expect(within(submission).getByText(/ref\. U-A02$/).closest('li')).toHaveTextContent('University Track only')
   })
 
   it('keeps India’s unpublished procedure marked Not verified, with the contacts', async () => {
     await renderAt('/apply')
-    const india = screen.getByRole('heading', { level: 2, name: 'Applying from India' }).closest('section')!
+    const india = screen.getByRole('heading', { level: 2, name: 'Applying from India' }).closest('details')!
     expect(within(india).getAllByText(NOT_VERIFIED_MESSAGE).length).toBeGreaterThan(0)
     expect(within(india).getByText(/interview format and dates, and how and when first-round passers handed in their originals, were not published/)).toBeInTheDocument()
     expect(within(india).getAllByRole('link', { name: 'KEC India' })[0]).toHaveAttribute('href', '/contacts#kec-india')

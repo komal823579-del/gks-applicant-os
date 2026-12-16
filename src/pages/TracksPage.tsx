@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Fold, MoreText } from '../components/fold'
+import { plural } from '../components/foldCounts'
 import { NextStep } from '../components/NextStep'
 import { CheckedOn, FactList, Sources, TrustBadge, VerificationBadge, YearBadge } from '../components/trust'
 import { Callout, Card, PageHeader, SectionTitle, Segmented } from '../components/ui'
@@ -14,7 +16,7 @@ function Cell({ track, cell }: { track: TrackId; cell: TrackCell }) {
   return (
     <div className="rounded-xl bg-slate-50 p-3">
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{TRACK_NAMES[track]}</p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-800">{cell.text}</p>
+      <MoreText text={cell.text} limit={160} className="mt-1 text-sm leading-relaxed text-slate-800" />
       {cell.verification && (
         <div className="mt-1">
           <VerificationBadge verification={cell.verification} />
@@ -34,7 +36,7 @@ export function TracksPage() {
     <div className="space-y-5">
       <PageHeader
         title="Embassy Track vs University Track"
-        intro="GKS-U has two ways to apply. Neither is better in general: they differ in procedure, choice of universities and fields, and places. This page sets the official facts side by side."
+        intro="GKS-U has two ways to apply. Neither is better in general: they differ in procedure, choice of universities and fields, and places."
         meta={
           <>
             <YearBadge label="2027 GKS-U" />
@@ -108,12 +110,10 @@ export function TracksPage() {
         </ul>
       </section>
 
-      <Card>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <SectionTitle className="mb-0">Things to weigh</SectionTitle>
-          <TrustBadge trust="platform-guidance" />
-        </div>
-        <p className="mb-3 text-sm text-slate-600">Our summary of the procedural differences above. It is not official advice, and the right track depends on your plans.</p>
+      <div className="space-y-3">
+      <Fold id="weigh" icon="scale" title="Things to weigh" hint="Our summary of the differences, not official advice." counts={[{ label: plural(tracks.reduce((n, t) => n + TRACK_CONSIDERATIONS[t].points.length, 0), 'tip'), tone: 'advice' }]}>
+        <TrustBadge trust="platform-guidance" />
+        <p className="text-sm text-slate-600">Our summary of the procedural differences above. It is not official advice, and the right track depends on your plans.</p>
         <div className={cx('grid gap-3', tracks.length === 2 && 'sm:grid-cols-2')}>
           {tracks.map((t) => (
             <div key={t} className="rounded-xl bg-slate-50 p-3">
@@ -126,13 +126,10 @@ export function TracksPage() {
             </div>
           ))}
         </div>
-      </Card>
+      </Fold>
 
-      <Card>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <SectionTitle className="mb-0">Questions to help you decide</SectionTitle>
-          <TrustBadge trust="platform-guidance" />
-        </div>
+      <Fold id="decide" icon="helpCircle" title="Questions to help you decide" counts={[{ label: plural(TRACK_DECISION_GUIDE.length, 'question'), tone: 'advice' }]}>
+        <TrustBadge trust="platform-guidance" />
         <ul className="space-y-2">
           {TRACK_DECISION_GUIDE.map((q) => (
             <li key={q.question}>
@@ -146,10 +143,9 @@ export function TracksPage() {
             </li>
           ))}
         </ul>
-      </Card>
+      </Fold>
 
-      <Card>
-        <SectionTitle>Graduate scholarships (GKS-G)</SectionTitle>
+      <Fold id="gks-g" icon="layers" title="Graduate scholarships (GKS-G)" counts={[{ label: '2026 GKS-G · history' }, { label: 'Not verified', tone: 'warn' }]}>
         <FactList
           showYear
           facts={[
@@ -162,12 +158,11 @@ export function TracksPage() {
             },
           ]}
         />
-        <div className="mt-3">
-          <Callout tone="warn" icon="alert" title="2027 GKS-G guideline not published">
-            {NOT_VERIFIED_MESSAGE}
-          </Callout>
-        </div>
-      </Card>
+        <Callout tone="warn" icon="alert" title="2027 GKS-G guideline not published">
+          {NOT_VERIFIED_MESSAGE}
+        </Callout>
+      </Fold>
+      </div>
 
       <NextStep to="/timeline" label="See the timeline" description="Official dates for each track, in Korea time and your own." />
     </div>

@@ -97,7 +97,8 @@ test.describe('Flow B: applicant preparing documents (PRD §7)', () => {
     // Both marks survive a reload.
     await page.reload()
     await expect(page.getByRole('radio', { name: 'Done', exact: true })).toBeChecked()
-    await open(page, '/checklist')
+    // A #link to an item opens its folded category.
+    await open(page, '/checklist#item-acad-hs-certificate')
     await expect(page.locator('#item-acad-hs-certificate').getByRole('radio', { name: 'Started', exact: true })).toBeChecked()
   })
 })
@@ -117,6 +118,7 @@ test.describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.
 
     // GKS office contacts: Appendix C (Embassy Track), the University Track plan and the two overviews.
     const contacts = sectionOf(page, 'GKS office contacts')
+    await contacts.getByRole('heading', { name: 'GKS office contacts', exact: true }).click()
     const ajouMail = contacts.getByRole('link', { name: 'admission@ajou.ac.kr', exact: true })
     await expect(ajouMail).toHaveCount(3)
     for (const link of await ajouMail.all()) await expect(link).toHaveAttribute('href', 'mailto:admission@ajou.ac.kr')
@@ -125,6 +127,7 @@ test.describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.
 
     // Departments load on demand; each opens to its details and official web address.
     const departments = sectionOf(page, 'Departments')
+    await departments.getByRole('heading', { name: 'Departments', exact: true }).click()
     const ai = departments.getByText('School of AI and Computer Engineering', { exact: true }).first()
     await ai.click()
     const item = page.locator('details#dept-ajou-u1-3')

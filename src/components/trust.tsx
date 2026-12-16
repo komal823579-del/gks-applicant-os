@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { NOT_VERIFIED_MESSAGE } from '../content/config'
-import type { CountryNote, Fact, ProgramId, Requirement, SourceId, TrustClass, Verification } from '../content/model'
+import type { CountryNote, Fact, Requirement, SourceId, TrustClass, Verification } from '../content/model'
 import { getSource } from '../content/sources'
 import { audienceLabels } from '../domain/checklist'
 import { formatDay } from '../domain/dates'
@@ -102,6 +102,19 @@ export function Sources({ ids, className, note, extra }: { ids: SourceId[]; clas
   )
 }
 
+/** The main documents behind a page, at its end; each statement also links to its own source. */
+export function PageSources({ ids, text = 'Each statement above links to its own source. These are the main documents behind the page.' }: { ids: SourceId[]; text?: string }) {
+  return (
+    <section aria-labelledby="page-sources" className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <h2 id="page-sources" className="text-base font-semibold text-slate-900">
+        Sources for this page
+      </h2>
+      <p className="text-sm text-slate-600">{text}</p>
+      <Sources ids={ids} />
+    </section>
+  )
+}
+
 /** One statement with its classification, year, verification and sources. */
 export function FactItem({ fact, showYear = false, showTrust = false }: { fact: Fact; showYear?: boolean; showTrust?: boolean }) {
   const badges: ReactNode[] = []
@@ -185,27 +198,6 @@ export function BlockLabel({ trust, year }: { trust: TrustClass; year?: string }
       <TrustBadge trust={trust} />
       {year && <YearBadge label={year} tone="neutral" />}
     </div>
-  )
-}
-
-/**
- * Notices for pages built on the 2027 GKS-U guideline: users who chose GKS-G,
- * and anyone preparing for 2028, whose guideline is not published yet.
- */
-export function GksuBasisNotices({ program, subject }: { program: ProgramId | null; subject: string }) {
-  return (
-    <>
-      {program === 'gks-g' && (
-        <NotVerifiedNotice title={`This ${subject} follows GKS-U`}>
-          You chose the graduate programme (GKS-G). Its documents and rules differ, and the 2027 GKS-G guideline is not published yet. This {subject} follows the 2027
-          GKS-U guideline.
-        </NotVerifiedNotice>
-      )}
-      <NotVerifiedNotice title="Applying for 2028?">
-        This {subject} follows the 2027 GKS-U guideline, the latest published. The 2028 guideline is not published yet, and its documents, dates and rules may
-        change: check again when it is posted.
-      </NotVerifiedNotice>
-    </>
   )
 }
 

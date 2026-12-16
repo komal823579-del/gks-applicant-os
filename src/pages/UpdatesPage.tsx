@@ -2,7 +2,10 @@ import { useId, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { Icon } from '../components/Icon'
 import { TrustBadge, YearBadge } from '../components/trust'
-import { Badge, Button, Callout, Card, ExternalLink, KeyValue, PageHeader, SectionTitle, SelectField } from '../components/ui'
+import { Badge, Button, Card, ExternalLink, KeyValue, PageHeader, SectionTitle, SelectField } from '../components/ui'
+import { cx } from '../components/cx'
+import { Fold, HeadsUp, MoreText } from '../components/fold'
+import { plural } from '../components/foldCounts'
 import { GKSU_2027_TIMELINE } from '../content/gksu-2027/timeline'
 import type { UpdateType } from '../content/model'
 import { getYear } from '../content/programs'
@@ -52,26 +55,37 @@ export function UpdatesPage() {
             <span>Updated by hand; last checked {checked}</span>
           </>
         }
-        intro="Dated notices that matter to applicants, from NIIED’s GKS notice board on Study in Korea and from the Korean Education Centre in India. Newest first. Each one links to the official notice."
+        intro="Dated notices from NIIED’s GKS notice board and the Korean Education Centre in India, newest first. Each links to the official notice."
       />
 
       <div className="space-y-6">
-        <Callout tone="warn" icon="bell" title="No automatic monitoring">
-          <p>
-            This list is entered by hand and was last compared with the official boards on {checked}. A notice published after that date
-            may not be here yet. Always check the boards themselves:
-          </p>
-          <ul className="mt-1 space-y-1">
-            {UPDATE_BOARDS.map((b) => {
-              const url = getSource(b.sourceId).url
-              return url ? (
-                <li key={b.sourceId}>
-                  <ExternalLink href={url}>{b.label}</ExternalLink>
-                </li>
-              ) : null
-            })}
-          </ul>
-        </Callout>
+        <HeadsUp
+          items={[
+            {
+              key: 'monitoring',
+              icon: 'bell',
+              title: 'No automatic monitoring',
+              children: (
+                <>
+                  <p>
+                    This list is entered by hand and was last compared with the official boards on {checked}. A notice published after that date may not be here
+                    yet. Always check the boards themselves:
+                  </p>
+                  <ul className="mt-1 space-y-1">
+                    {UPDATE_BOARDS.map((b) => {
+                      const url = getSource(b.sourceId).url
+                      return url ? (
+                        <li key={b.sourceId}>
+                          <ExternalLink href={url}>{b.label}</ExternalLink>
+                        </li>
+                      ) : null
+                    })}
+                  </ul>
+                </>
+              ),
+            },
+          ]}
+        />
 
         <ExpectedSection checked={checked} />
 
@@ -121,41 +135,45 @@ function ExpectedSection({ checked }: { checked: string }) {
   const steps = expectedSteps(GKSU_2027_TIMELINE, EXPECTED_EVENT_IDS, now)
   const gksg = getYear('gks-g', 2027)
   return (
-    <section aria-labelledby="expected-title">
-      <SectionTitle id="expected-title">Expected, not yet published</SectionTitle>
-      <Card>
-        <p className="text-sm text-slate-700">
-          NIIED has announced these steps of the 2027 GKS-U, but on {checked} no notice for them had been posted. They are listed here once
-          the official notice appears. Times are Korea Standard Time; the Timeline also shows them in your own time zone.
-        </p>
-        <ul className="mt-3 divide-y divide-slate-100">
-          {steps.map(({ event, status }) => (
-            <li key={event.id} className="py-2">
-              <p className="font-medium text-slate-900">{event.title}</p>
-              <p className="text-sm text-slate-700">
-                {event.date.display}
-                {event.tentative && ' — tentative'}
-              </p>
-              {status === 'past' && (
-                <p className="mt-1 text-sm font-medium text-amber-800">
-                  This date has passed. Check the GKS notice board: the notice may not be on this page yet.
-                </p>
-              )}
-            </li>
-          ))}
-          {gksg && (
-            <li className="py-2">
-              <p className="font-medium text-slate-900">2027 GKS-G guideline (graduate)</p>
-              <p className="text-sm text-slate-700">{gksg.summary}</p>
-            </li>
-          )}
-        </ul>
-        <Link to="/timeline" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand-700 hover:underline">
-          See every date on the Timeline
-          <Icon name="chevronRight" className="h-4 w-4" />
-        </Link>
-      </Card>
-    </section>
+    <Fold
+      id="expected"
+      icon="clock"
+      title="Expected, not yet published"
+      hint="Announced steps whose notice has not been posted yet."
+      counts={[
+        { label: plural(steps.length + (gksg ? 1 : 0), 'step'), tone: 'official' },
+        { label: steps.some((x) => x.status === 'past') ? 'A date has passed' : '', tone: 'warn' },
+      ]}
+    >
+      <p className="text-sm text-slate-700">
+        NIIED has announced these steps of the 2027 GKS-U, but on {checked} no notice for them had been posted. They are listed here once the official notice
+        appears. Times are Korea Standard Time; the Timeline also shows them in your own time zone.
+      </p>
+      <ul className="divide-y divide-slate-100">
+        {steps.map(({ event, status }) => (
+          <li key={event.id} className="py-2">
+            <p className="font-medium text-slate-900">{event.title}</p>
+            <p className="text-sm text-slate-700">
+              {event.date.display}
+              {event.tentative && ' — tentative'}
+            </p>
+            {status === 'past' && (
+              <p className="mt-1 text-sm font-medium text-amber-800">This date has passed. Check the GKS notice board: the notice may not be on this page yet.</p>
+            )}
+          </li>
+        ))}
+        {gksg && (
+          <li className="py-2">
+            <p className="font-medium text-slate-900">2027 GKS-G guideline (graduate)</p>
+            <p className="text-sm text-slate-700">{gksg.summary}</p>
+          </li>
+        )}
+      </ul>
+      <Link to="/timeline" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand-700 hover:underline">
+        See every date on the Timeline
+        <Icon name="chevronRight" className="h-4 w-4" />
+      </Link>
+    </Fold>
   )
 }
 
@@ -163,25 +181,43 @@ function UpdateCard({ update: u }: { update: OfficialUpdate }) {
   const source = getSource(u.sourceId)
   const history = u.verification === 'historical'
   const headingId = `update-${u.id}`
+  const [d, m, y] = day(u.publicationDate).split(' ')
   return (
-    <Card as="li" className={history ? 'bg-slate-50' : undefined}>
-      <article aria-labelledby={headingId}>
-        <div className="mb-2 flex flex-wrap gap-2">
+    <li className={cx('flex gap-3 rounded-2xl border p-3 shadow-sm', history ? 'border-slate-200 bg-slate-50' : 'border-slate-200 bg-white')}>
+      <time dateTime={u.publicationDate} className={cx('w-14 shrink-0 self-start rounded-xl py-1.5 text-center leading-tight', history ? 'bg-slate-200 text-slate-700' : 'bg-brand-50 text-brand-900')}>
+        <span className="sr-only">Published {day(u.publicationDate)}</span>
+        <span aria-hidden="true">
+          <span className="block text-lg font-bold">{d}</span>
+          <span className="block text-xs font-medium">{m?.slice(0, 3)}</span>
+          <span className="block text-xs">{y}</span>
+        </span>
+      </time>
+      <article aria-labelledby={headingId} className="min-w-0 flex-1">
+        <div className="mb-1 flex flex-wrap gap-1.5">
           <Badge tone="brand">{UPDATE_TYPE_LABELS[u.type]}</Badge>
           {u.importance === 'high' && <Badge tone="warn">Important</Badge>}
           {history && <Badge tone="neutral">History</Badge>}
           <TrustBadge trust="official" />
         </div>
-        <h3 id={headingId} className="text-base font-semibold text-slate-900">
+        <h3 id={headingId} className="text-base font-semibold leading-snug text-slate-900">
           {u.title}
         </h3>
         {u.titleTranslation && (
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-0.5 text-sm text-slate-600">
             {u.titleTranslation} <span className="text-xs">(our translation of the Korean title)</span>
           </p>
         )}
-        <p className="mt-2 text-sm leading-relaxed text-slate-700">{u.summary}</p>
-        <div className="mt-3">
+        <MoreText text={u.summary} className="mt-1.5 text-sm leading-relaxed text-slate-700" />
+        {u.languageDifference && (
+          <div className="mt-1.5">
+            <LanguageFlag id={u.languageDifference} />
+          </div>
+        )}
+        <details className="group/upd mt-1 text-sm">
+          <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 font-medium text-slate-700 hover:text-slate-900 [&::-webkit-details-marker]:hidden">
+            Details{u.note && ' and our note'}
+            <Icon name="chevronDown" className="h-4 w-4 transition group-open/upd:rotate-180" />
+          </summary>
           <KeyValue
             rows={[
               { label: 'Published', value: day(u.publicationDate) },
@@ -192,19 +228,14 @@ function UpdateCard({ update: u }: { update: OfficialUpdate }) {
               { label: 'Verification', value: UPDATE_VERIFICATION_LABELS[u.verification] },
             ]}
           />
-        </div>
-        {u.note && (
-          <p className="mt-2 text-sm text-slate-700">
-            <span className="font-medium">Our note: </span>
-            {u.note}
-          </p>
-        )}
-        {u.languageDifference && (
-          <div className="mt-2">
-            <LanguageFlag id={u.languageDifference} />
-          </div>
-        )}
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4">
+          {u.note && (
+            <p className="mt-1 text-slate-700">
+              <span className="font-medium">Our note: </span>
+              {u.note}
+            </p>
+          )}
+        </details>
+        <div className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
           <ExternalLink href={u.url} className="min-h-11">
             Open the official notice<span className="sr-only">: {u.title}</span>
           </ExternalLink>
@@ -216,6 +247,6 @@ function UpdateCard({ update: u }: { update: OfficialUpdate }) {
           )}
         </div>
       </article>
-    </Card>
+    </li>
   )
 }

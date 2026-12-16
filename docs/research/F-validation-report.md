@@ -9,7 +9,7 @@ Research date: 6 December 2026. Source IDs refer to [B](B-information-inventory.
 | Conflicts between sources found | 39, all resolved or labelled (§1; C27–C31 added on 7 Dec 2026, C32 on 11 Dec 2026, C33–C39 on 13 Dec 2026) |
 | Questions no official source answers | 13 (§2; Q11 and Q12 added in M4b, Q13 on 7 Dec 2026); Q10 answered on 7 Dec 2026, Q1 partly |
 | Sources that could not be read | 4: the Embassy of the ROK in India site (two notice pages read through a web reader on 7 Dec 2026; still unreachable on 8, 11 and 13 Dec), immigration.go.kr, nhis.or.kr, KDI School (§3) |
-| Re-check after each phase | Latest: 13 Dec 2026, after M4d, M4e and M5. One source changed since 11 Dec: MEA's apostille page, rewritten on 11 Dec and followed in the app on 13 Dec (§9) |
+| Re-check after each phase | Latest: 16 Dec 2026 (partial: notice board, KEC India, guideline files; nothing changed for GKS-U or GKS-G). Last full re-check: 13 Dec 2026, after M4d, M4e and M5. One source changed since 11 Dec: MEA's apostille page, rewritten on 11 Dec and followed in the app on 13 Dec (§9) |
 | University website links not confirmed | 10 of 98 links, flagged in the app (§4); 5 more opened through a web reader on 7 Dec 2026. 4 of the 33 addresses in the overview contact sections did not open either |
 | Problems in the official data files | 90 rows of 9 kinds logged; none changes a requirement (§5) |
 | Contact details | Shown as published: university contacts from guideline Appendix C and D, the contact sections of the 92 university overview PDFs (§5a), department phones and e-mails from the university files (the owner asked on 7 Dec 2026 for every contact to be shown) |
@@ -181,6 +181,20 @@ Building starts with these limits in place. Items in §2 and §3 are re-checked 
 ## 9. Re-checks after each phase
 
 The owner's rule (CLAUDE.md): after every phase, every official source is opened again and compared with the app.
+
+### 16 December 2026, after the layout change (partial re-check)
+
+This phase changed how pages are laid out (sections fold to one line, notices to their title) and moved Korean–English differences to their own page; no rule or figure changed. The sources that can change from day to day were opened again:
+
+| Check | Result |
+| --- | --- |
+| GKS notice board (S4) | 95 posts (94 on 13 Dec). The new one, 4549 of 14 Dec 2026, is the Embassy Track 2nd-round result of the separate Korea–Japan programme (한일교육교류협력사업), which the app does not cover, like notices 4523 and 4528. Nothing new for GKS-U or GKS-G: the University Track 2nd-round results (Q7) and the 2027 GKS-G guideline are still not published. The app's "not yet published" notes that rest on the board now say 16 December 2026 |
+| Guideline files (notice 4522: S1, S5, S6, S7) | All 9 files match the SHA-256 checksums in `scripts/research/fetch_gksu_2027.sh` |
+| KEC India (S27) | One new post, 16 Dec 2026 (Sungshin Women's University graduate admissions, not GKS). The newest GKS post is still the first-round results of 15 Oct 2026 |
+| Benefit amounts | Checked again in both guideline texts for the new key-number tiles (GKS 101, Home): KRW 5,000,000 tuition per semester, KRW 13,560,000 and KRW 14,400,000 allowance per year are the same in the Korean and English tables |
+| Not re-checked on 16 Dec | Study in Korea pages S12–S18 and S32, MEA (S16), the S2/S3/S8/S10 files, reachability of every link and the university links: last checked 13 Dec 2026, and their dates in the app stay 13 Dec |
+
+Check dates moved to 16 Dec 2026 only for S1, S4, S5, S6, S7, S27, the Official updates page and the programme status of 2027 GKS-U, 2028 GKS-U and 2027 GKS-G.
 
 ### 13 December 2026, after M4d, M4e and M5
 

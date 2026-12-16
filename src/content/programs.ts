@@ -33,7 +33,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     status: 'current',
     officialGuidelineSourceId: 'S1',
     publicationDate: '2026-09-09',
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-16',
     summary:
       'Selection in progress. Applications closed on 30 September 2026. Embassy Track 2nd-round results were published on 2 December 2026; final results are expected on 7 January 2027 (tentative).',
     sourceIds: ['S1', 'S2', 'S4'],
@@ -43,7 +43,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     year: 2028,
     label: '2028 GKS-U',
     status: 'not-published',
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-16',
     summary:
       'Not published. For reference only: the 2026 and 2027 guidelines were posted on 5 September 2025 and 9 September 2026.',
     sourceIds: ['S4', 'S23', 'S1'],
@@ -64,7 +64,7 @@ export const SCHOLARSHIP_YEARS: ScholarshipYear[] = [
     year: 2027,
     label: '2027 GKS-G',
     status: 'not-published',
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-16',
     summary:
       'Not published. For reference only: past graduate guidelines were posted on 10 February 2023, 8 February 2024, 24 January 2025 and 2 February 2026.',
     sourceIds: ['S4'],
