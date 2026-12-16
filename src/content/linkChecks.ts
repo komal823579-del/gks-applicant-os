@@ -5,6 +5,9 @@
  * docs/research/data/gksu-2027-link-checks.md. Loaded with the departments.
  */
 
+import linkChecksUrl from './data/gksu-2027-link-checks.json?url'
+import { fetchJson } from './fetchJson'
+
 export type LinkProblem =
   | 'not-found'
   | 'gone'
@@ -60,9 +63,9 @@ let pending: Promise<LinkCheckData> | null = null
 /** Loads the link-check results once; a failed load can be retried. */
 export function loadLinkChecks(): Promise<LinkCheckData> {
   if (loaded) return Promise.resolve(loaded)
-  pending ??= import('./data/gksu-2027-link-checks.json').then(
-    (m) => {
-      loaded = m.default as unknown as LinkCheckData
+  pending ??= fetchJson<LinkCheckData>(linkChecksUrl).then(
+    (data) => {
+      loaded = data
       return loaded
     },
     (error: unknown) => {

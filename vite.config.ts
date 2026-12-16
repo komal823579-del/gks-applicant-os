@@ -94,7 +94,7 @@ export default defineConfig({
       },
       workbox: {
         // Precache the whole app so it works fully offline after the first visit.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,json}'],
         // 404.html is only for GitHub Pages; offline, the service worker answers every page with index.html.
         globIgnores: ['**/node_modules/**/*', '404.html'],
         navigateFallback: `${BASE}index.html`,

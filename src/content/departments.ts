@@ -1,4 +1,6 @@
 import type { ProgrammeKey } from './universities'
+import departmentsUrl from './data/gksu-2027-departments.json?url'
+import { fetchJson } from './fetchJson'
 
 /**
  * Department entries of the 2027 University Information files (S6), as
@@ -70,9 +72,9 @@ export function loadedDepartments(): DepartmentDataset | null {
 /** Loads the department file once; a failed load can be retried. */
 export function loadDepartments(): Promise<DepartmentDataset> {
   if (loaded) return Promise.resolve(loaded)
-  pending ??= import('./data/gksu-2027-departments.json').then(
-    (m) => {
-      loaded = m.default as DepartmentDataset
+  pending ??= fetchJson<DepartmentDataset>(departmentsUrl).then(
+    (data) => {
+      loaded = data
       return loaded
     },
     (error: unknown) => {

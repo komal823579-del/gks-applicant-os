@@ -51,7 +51,7 @@ test.describe('error states', () => {
     test.use({ serviceWorkers: 'block', allowedErrors: /net::ERR_FAILED .*(gksu-2027-departments|TimelinePage)-/ })
 
     test('the department lists can be loaded again', async ({ page }) => {
-      await page.route(/gksu-2027-departments-[\w-]+\.js$/, (route) => route.abort('failed'))
+      await page.route(/gksu-2027-departments-[\w-]+\.json$/, (route) => route.abort('failed'))
       await open(page, '/departments')
       await expect(page.getByText('The department lists could not be loaded')).toBeVisible()
       await page.unrouteAll()
