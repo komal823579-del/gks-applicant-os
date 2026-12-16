@@ -10,6 +10,7 @@ import { GKSU_2027_REQUIREMENTS } from '../content/gksu-2027/requirements'
 import type { DocumentGuideEntry, TrackId } from '../content/model'
 import { audienceLabels, audienceOf, requirementFor, type Audience } from '../domain/checklist'
 import { useProfile, useStatuses } from '../storage/hooks'
+import { LanguageFlag } from '../components/LanguageFlag'
 
 const TRACK_TITLES: Record<TrackId, string> = { embassy: 'Embassy Track', university: 'University Track' }
 
@@ -182,6 +183,11 @@ export function DocumentPage() {
         <Callout tone="neutral" icon="info" title="Where the sources differ">
           {doc.note}
         </Callout>
+      )}
+      {doc.languageDifference && (
+        <div>
+          <LanguageFlag id={doc.languageDifference} />
+        </div>
       )}
 
       {notes.length > 0 && (

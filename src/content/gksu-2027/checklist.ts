@@ -826,7 +826,7 @@ export const GKSU_2027_CHECKLIST: ChecklistItem[] = [
     id: 'pd-flight',
     title: 'Flight to Korea',
     description:
-      'NIIED pays the ticket to Korea at actual cost (the English guideline says economy class), except for scholars already in Korea or entering from a country other than their own. How the ticket is arranged is not in the guideline: follow the entry guidelines.',
+      'NIIED pays the ticket to Korea at actual cost, except for scholars already in Korea or entering from a country other than their own. How the ticket is arranged is not in the guideline: follow the entry guidelines.',
     category: 'pre-departure',
     stage: 'pre-departure',
     requirement: 'needs-verification',

@@ -20,6 +20,7 @@ import {
 import { formatDay } from '../domain/dates'
 import { expectedSteps, filterUpdates, NO_FILTERS, type ProgramFilter, type TypeFilter } from '../domain/updates'
 import { useNow } from '../pwa/usePwa'
+import { LanguageFlag } from '../components/LanguageFlag'
 
 const day = (ymd: string) => formatDay(ymd, 'en-GB')
 
@@ -197,6 +198,11 @@ function UpdateCard({ update: u }: { update: OfficialUpdate }) {
             <span className="font-medium">Our note: </span>
             {u.note}
           </p>
+        )}
+        {u.languageDifference && (
+          <div className="mt-2">
+            <LanguageFlag id={u.languageDifference} />
+          </div>
         )}
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4">
           <ExternalLink href={u.url} className="min-h-11">

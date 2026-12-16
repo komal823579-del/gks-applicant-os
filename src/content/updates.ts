@@ -25,6 +25,8 @@ export interface OfficialUpdate extends Update {
   titleTranslation?: string
   /** Our note: misprints kept as published, missing attachments, how an entry was classified. */
   note?: string
+  /** Id of an entry in LANGUAGE_DIFFERENCES: the notice's Korean and English texts differ. */
+  languageDifference?: string
   /** App page with the dates or rules the notice sets. */
   related?: { to: string; label: string }
 }
@@ -112,7 +114,7 @@ export const UPDATES: OfficialUpdate[] = [
     type: 'guideline',
     importance: 'high',
     verification: 'confirmed',
-    note: 'The guideline files now attached are the revised version “0914”. Where the English and Korean texts differ, this app follows the Korean and says so.',
+    note: 'The guideline files now attached are the revised version “0914”. Where the English and Korean texts differ, this app follows the Korean; both versions are on the Korean vs English page.',
     related: { to: '/gks-101', label: 'What the guideline says, in GKS 101' },
   },
   {
@@ -229,7 +231,7 @@ export const UPDATES: OfficialUpdate[] = [
     id: 'niied-4396',
     title: 'Notice for the 2026 Global Korea Scholarship for Undergraduate Degrees/ 2026년 정부초청 외국인 학부 장학생 선발 관련 안내',
     summary:
-      'After the online application system was discontinued, NIIED announced changes to the 2026 GKS-U application process and schedule on 2 October 2025, on the NIIED website, with a revised guideline there. The Embassy Track application deadline was 17 October; the University Track stayed open until 31 October 2025, with documents sent directly to the universities, which also answered questions.',
+      'After the online application system was discontinued, NIIED announced changes to the 2026 GKS-U application process and schedule on 2 October 2025, on the NIIED website, with a revised guideline there. The Embassy Track had closed; the University Track stayed open until 31 October 2025, with documents sent directly to the universities, which also answered questions.',
     sourceId: 'S4',
     url: noticeUrl(4396),
     publicationDate: '2025-10-30',
@@ -239,7 +241,8 @@ export const UPDATES: OfficialUpdate[] = [
     type: 'schedule',
     importance: 'normal',
     verification: 'historical',
-    note: 'The 17 October deadline is in the English text only; the Korean text says the Embassy Track had closed. Last year’s dates on the Timeline are history, not a forecast.',
+    note: 'Last year’s dates on the Timeline are history, not a forecast.',
+    languageDifference: 'notice-2026-deadline',
     related: { to: '/timeline', label: 'Last year’s rounds next to this year’s, on the Timeline' },
   },
   {

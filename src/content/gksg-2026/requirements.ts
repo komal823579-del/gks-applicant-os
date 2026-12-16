@@ -28,7 +28,7 @@ export const GKSG_2026_REQUIREMENTS: Requirement[] = [
     description:
       'Under 40: born on or after 1 September 1986. Current academic professors from ODA-recipient countries: under 45, born on or after 1 September 1981.',
     reference: '2026 GKS-G guideline §4',
-    note: 'The English guideline says "born after"; the Korean guideline, which prevails, says 1986.9.1. 이후 (on or after).',
+    languageDifference: 'gksg-age',
   }),
   g({
     id: 'G-02',

@@ -18,6 +18,7 @@ import {
   SELF_REVIEW_PROMPTS,
 } from './interview'
 import { hasRequirement } from './refs'
+import { languageDifference } from '../language-differences'
 
 /** The storage layer keeps notes only under keys of this shape (src/storage/schema.ts). */
 const STORABLE_ID = /^[a-z0-9-]{1,64}$/
@@ -46,8 +47,9 @@ describe('Interview preparation content (PRD §6.14)', () => {
       expect(['confirmed', 'confirmed-ko', 'single-source'], p.text).toContain(p.verification)
       if (p.verification === 'confirmed-ko') {
         expect(p.sourceIds, p.text).toContain('S5')
-        expect(p.note, p.text).toMatch(/Korean/)
-        expect(p.note, p.text).toMatch(/Our translation/)
+        // The badge says "Our translation of the Korean"; a flag or a note says why.
+        if (p.languageDifference) expect(languageDifference(p.languageDifference), p.text).toBeDefined()
+        else expect(p.note, p.text).toMatch(/Korean/)
       }
       if (p.verification === 'single-source') expect(p.sourceIds, p.text).toHaveLength(1)
     }

@@ -20,6 +20,7 @@ import { Icon } from './Icon'
 import { REQUIREMENT_LABELS } from './labels'
 import { BlockLabel, NotVerifiedNotice, RequirementItem, Sources, TrustBadge, VerificationBadge } from './trust'
 import { Badge, Callout, Card, SectionTitle } from './ui'
+import { LanguageFlag } from './LanguageFlag'
 
 function BlockTitle({ children }: { children: string }) {
   return <h3 className="mb-2 font-semibold text-slate-900">{children}</h3>
@@ -93,6 +94,11 @@ function EventsBlock({ title, ids, now }: { title?: string; ids: string[]; now: 
                 <VerificationBadge verification={e.verification} />
               </div>
               {e.detail && <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{e.detail}</p>}
+              {e.languageDifference && (
+                <div className="mt-1">
+                  <LanguageFlag id={e.languageDifference} />
+                </div>
+              )}
               {e.updatedByNotice && (
                 <p className="mt-1.5 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-950">
                   <span className="font-semibold">Date changed:</span> {e.updatedByNotice}

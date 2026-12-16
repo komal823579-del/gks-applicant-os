@@ -117,7 +117,7 @@ export const APPLY_STEPS: ApplyStep[] = [
       points: [
         off('Each embassy and university announces its own first-round schedule and detailed application method.', G, {
           verification: 'confirmed-ko',
-          note: 'The English guideline mentions the schedule; the Korean original adds the detailed application method. Our translation.',
+          languageDifference: 'first-round-schedule',
         }),
         off(
           'University Track: check the university’s own announcement for the application period, how to submit and the documents it requires. Periods and methods differ from university to university.',
@@ -154,7 +154,7 @@ export const APPLY_STEPS: ApplyStep[] = [
           G,
           {
             verification: 'confirmed-ko',
-            note: 'The English guideline says such a transfer is “NOT PERMITTED”; the Korean original, which the app follows, says it is strictly restricted (엄격히 제한). Our translation.',
+            languageDifference: 'field-of-study',
           },
         ),
         off('Changing the final university, or transferring to another university, is not permitted during the Korean language programme or the degree.', ['S1'], {
@@ -196,7 +196,7 @@ export const APPLY_STEPS: ApplyStep[] = [
           G,
           {
             verification: 'confirmed-ko',
-            note: 'The English guideline’s text puts printing and signing the forms under “Embassy Track only”, while its University Track table also says to print and sign them; the Korean original asks every first-round passer for one original signed by hand in every signature field. Our translation.',
+            languageDifference: 'signatures',
           },
         ),
       ],
@@ -301,7 +301,7 @@ export const APPLY_STEPS: ApplyStep[] = [
           G,
           {
             verification: 'confirmed-ko',
-            note: 'The English guideline says eligibility and academic ability “cannot be evaluated” without a converted transcript; the Korean original, which the app follows, says they may be difficult to judge. Our translation.',
+            languageDifference: 'converted-transcript',
           },
         ),
       ],
@@ -386,7 +386,7 @@ export const APPLY_STEPS: ApplyStep[] = [
         off(
           'Check the spelling of your name, including any middle name: after selection it is used for the invitation letter, the standard admission letter and the visa application, and a mismatch delays the visa.',
           G,
-          { verification: 'confirmed-ko', note: 'The English guideline mentions only the delay in visa processing; the Korean original names the other uses. Our translation.' },
+          { verification: 'confirmed-ko', languageDifference: 'name-spelling' },
         ),
       ],
     },
@@ -441,18 +441,18 @@ export const APPLY_STEPS: ApplyStep[] = [
         off('Embassy Track: after you apply, you can follow every stage on My Page of the Study in Korea website.', G, {
           track: 'embassy',
           verification: 'confirmed-ko',
-          note: 'The Korean original says every status after the application can be checked on My Page; the English guideline names My Page for the result of each round. Our translation.',
+          languageDifference: 'my-page',
         }),
         off('Checking the notices on Study in Korea is each applicant’s own responsibility.', ['S1'], {
           verification: 'single-source',
-          note: 'This sentence is in the English guideline; the Korean original does not include it.',
+          languageDifference: 'results-notification',
         }),
         off(
           'The detailed first-round evaluation schedule, and how its results are communicated, follow the embassy’s or university’s own announcement.',
           G,
           {
             verification: 'confirmed-ko',
-            note: 'The Korean original says so in these words; the English guideline says the first-round schedule is announced by each embassy and university. Our translation.',
+            languageDifference: 'first-round-schedule',
           },
         ),
       ],

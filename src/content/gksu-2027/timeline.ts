@@ -73,7 +73,8 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     track: 'university',
     tentative: true,
     detail:
-      'The Korean guideline gives “by 13 November (Friday)”, tentative, with each university telling its own applicants; the English text says "in November". Each university told its applicants directly.',
+      'Each university told its own applicants directly.',
+    languageDifference: 'university-track-results',
     sourceIds: ['S5', 'S1', 'S3'],
     verification: 'confirmed-ko',
   }),
@@ -154,6 +155,7 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     date: kstMonth('2026-12', 'Within December 2026'),
     track: 'university',
     detail: 'Not yet published on 13 December 2026. There is no 3rd round on the University Track: this result decides selection.',
+    languageDifference: 'university-track-results',
     sourceIds: ['S5', 'S1'],
   }),
   e({
@@ -186,7 +188,8 @@ export const GKSU_2027_TIMELINE: TimelineEvent[] = [
     track: 'all',
     who: 'Selected scholars',
     detail:
-      'Follow the entry guidelines and the embassy. NIIED pays the airfare to Korea at actual cost (the English guideline says economy class), except for scholars already in Korea or entering from a country other than their own. The exact arrival dates and the visa documents are in the entry guidelines.',
+      'Follow the entry guidelines and the embassy. NIIED pays the airfare to Korea at actual cost, except for scholars already in Korea or entering from a country other than their own. The exact arrival dates and the visa documents are in the entry guidelines.',
+    languageDifference: 'airfare',
     sourceIds: ['S1', 'S5'],
   }),
   e({

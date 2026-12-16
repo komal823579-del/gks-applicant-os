@@ -195,7 +195,7 @@ export const AFTER_SELECTION: LifeGuidePage = {
               'After final selection: the signed, free-form statement goes to the institution that recommended you, the embassy or the university that ran the first round. It passes the withdrawal on to NIIED.',
               G,
               {
-                note: 'The English guideline adds that if withdrawals are repeated, the countries concerned will lose GKS places in future. The Korean original, which the app follows, does not say this.',
+                languageDifference: 'withdrawal',
               },
             ),
           ],
@@ -222,7 +222,7 @@ export const AFTER_SELECTION: LifeGuidePage = {
               ['S1'],
               {
                 verification: 'confirmed-ko',
-                note: 'The English text of the guideline’s FAQ says such scholars “may not enter” the degree programme; the Korean text of the same answer says they cannot. The app follows the Korean.',
+                languageDifference: 'topik-level-4',
               },
             ),
           ],
@@ -261,7 +261,7 @@ export const AFTER_SELECTION: LifeGuidePage = {
               G,
               {
                 verification: 'confirmed-ko',
-                note: 'The English guideline says a difference in the family, given or middle name “will cause a delay in visa processing”. The Korean original also names the invitation letter and the standard admission letter; that part is our translation of it.',
+                languageDifference: 'name-spelling',
               },
             ),
           ],

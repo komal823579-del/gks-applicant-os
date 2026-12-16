@@ -33,7 +33,7 @@ function expectOfficial(f: Fact) {
   }
   expect(f.verification, f.text).toBeDefined()
   expect(f.year, f.text).toBeTruthy()
-  if (f.verification === 'confirmed-ko') expect(f.note, f.text).toBeTruthy()
+  if (f.verification === 'confirmed-ko') expect(f.note ?? f.languageDifference, f.text).toBeTruthy()
 }
 
 describe('Writing workspace content (PRD §6.13, content plan R5)', () => {

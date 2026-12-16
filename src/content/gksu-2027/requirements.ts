@@ -206,7 +206,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §IV',
     verification: 'confirmed-ko',
-    note: 'The English guideline says such an application "may be disqualified"; the Korean original, which the app follows, says it can be disadvantaged.',
+    languageDifference: 'not-in-files',
   }),
   u({
     id: 'U-A05',
@@ -413,7 +413,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5'],
     reference: 'Korean guideline §IV.2',
     verification: 'confirmed-ko',
-    note: 'This box appears only in the Korean guideline, the original the app follows. The English guideline says Embassy Track applicants upload scanned copies and first-round passers then submit originals.',
+    languageDifference: 'simplified-first-round',
   }),
   u({
     id: 'U-D19',
@@ -425,7 +425,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §IV.2',
     verification: 'confirmed-ko',
-    note: 'The English guideline mentions only a notarised copy; the Korean original, which the app follows, says a copy or a notarised copy.',
+    languageDifference: 'cannot-reissue',
   }),
 
   // Evaluation
@@ -477,7 +477,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
       'First-round results come individually from the embassy or university. Second-round and final results are posted as lists on Study in Korea; Embassy Track applicants can also see each result on My Page, and universities tell third-round candidates individually. NIIED does not inform applicants individually of each round’s results.',
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §III, FAQ',
-    note: 'The last sentence (NIIED does not tell applicants their results individually) is in the English guideline only.',
+    languageDifference: 'results-notification',
   }),
 
   // After selection
@@ -522,7 +522,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S1', 'S5'],
     reference: 'Guideline §VI',
     verification: 'confirmed-ko',
-    note: 'The English guideline says candidates "are required to prepare multiple copies"; the Korean original, which the app follows, recommends it.',
+    languageDifference: 'extra-certificates',
   }),
   u({
     id: 'U-S05',
@@ -542,7 +542,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5', 'S2'],
     reference: 'Korean guideline; notice of 2 Dec 2026',
     verification: 'confirmed-ko',
-    note: 'The English guideline says "cannot reapply for the GKS program in the future". The Korean guideline and the notice of 2 December 2026 say three years.',
+    languageDifference: 'withdrawal',
   }),
   u({
     id: 'U-S07',
@@ -610,7 +610,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §VII',
     verification: 'confirmed-ko',
-    note: 'The Korean guideline names entry and exit airfare at actual cost (입ㆍ출국 항공료, 실비); the English text says “Economy class flight ticket” and is less specific about the direction (C7). The visa sentence follows the Korean (본국이 아닌 국가에서의 사증 발급과 입국 경비는 지원하지 않음) and the English (“Entry airfare or visa application support will NOT be provided…”); see translation check T24.',
+    languageDifference: 'airfare',
   }),
   u({
     id: 'U-B05',
@@ -621,7 +621,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §VII',
     verification: 'confirmed-ko',
-    note: 'The English guideline says "degree completion grants"; the Korean guideline says 귀국지원금, a return-home allowance.',
+    languageDifference: 'allowance-items',
   }),
   u({
     id: 'U-B06',
@@ -632,7 +632,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §VII',
     verification: 'confirmed-ko',
-    note: 'The English guideline says the supplement is received "automatically"; the Korean guideline says it is planned (예정).',
+    languageDifference: 'allowance-supplement',
   }),
   u({
     id: 'U-B07',
@@ -680,7 +680,7 @@ export const GKSU_2027_REQUIREMENTS: Requirement[] = [
     sourceIds: ['S5', 'S1'],
     reference: 'Guideline §I.4, §V, FAQ',
     verification: 'confirmed-ko',
-    note: 'On the field of study, the English guideline says a transfer is “NOT PERMITTED”; the Korean original says it is strictly restricted (엄격히 제한). The app follows the Korean (C33).',
+    languageDifference: 'field-of-study',
   }),
 
   // India

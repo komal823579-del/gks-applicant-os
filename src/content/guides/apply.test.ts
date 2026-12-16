@@ -6,6 +6,7 @@ import { SOURCES } from '../sources'
 import { APPLY_CHECKED, APPLY_INDIA, APPLY_OVERVIEW, APPLY_STEPS, PRD_APPLY_TOPICS, lastGksuGuidelines } from './apply'
 import type { AdvicePoint, OfficialPoint, PageLink } from './guide-types'
 import { hasRequirement } from './refs'
+import { languageDifference } from '../language-differences'
 
 const SLUG = /^[a-z0-9-]+$/
 /** Ids used on the page besides the steps. */
@@ -63,8 +64,9 @@ describe('Application guide content (PRD §6.12)', () => {
   it('explains every statement that follows the Korean text or rests on one source', () => {
     for (const p of officialPoints.filter((x) => x.verification === 'confirmed-ko')) {
       expect(p.sourceIds, p.text).toContain('S5')
-      expect(p.note, p.text).toMatch(/Korean/)
-      expect(p.note, p.text).toMatch(/Our translation/)
+      // The badge says "Our translation of the Korean"; a flag or a note says why.
+      if (p.languageDifference) expect(languageDifference(p.languageDifference), p.text).toBeDefined()
+      else expect(p.note, p.text).toMatch(/Korean/)
     }
     for (const p of officialPoints.filter((x) => x.verification === 'single-source')) expect(p.sourceIds, p.text).toHaveLength(1)
   })

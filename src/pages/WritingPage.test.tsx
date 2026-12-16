@@ -48,7 +48,8 @@ describe('Writing workspace (PRD §6.13)', () => {
     expect(screen.getByRole('link', { name: 'Document Guide: Personal Statement (Form 2)' })).toHaveAttribute('href', '/documents/form-2')
     expect(screen.getByRole('link', { name: 'Document Guide: Study Plan (Form 3)' })).toHaveAttribute('href', '/documents/form-3')
     expect(screen.getByRole('heading', { name: 'Official rules for Forms 2 and 3' })).toBeInTheDocument()
-    expect(screen.getByText(/Korean guideline asks every first-round passer/)).toBeInTheDocument()
+    const flags = screen.getAllByRole('link', { name: 'Korean and English differ: see both versions' }).map((l) => l.getAttribute('href'))
+    expect(flags).toEqual(expect.arrayContaining(['/differences#signatures', '/differences#missing-signatures']))
   })
 
   it('saves a draft when the box loses focus, counts it and restores it later', async () => {

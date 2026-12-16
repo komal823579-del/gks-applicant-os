@@ -7,6 +7,7 @@ import { audienceLabels } from '../domain/checklist'
 import { formatDay } from '../domain/dates'
 import { cx } from './cx'
 import { Icon } from './Icon'
+import { LanguageFlag } from './LanguageFlag'
 import { TRUST_DESCRIPTIONS, TRUST_LABELS, TRUST_TONES, VERIFICATION_HINTS, VERIFICATION_LABELS } from './labels'
 import type { Tone } from './tones'
 import { Badge, Callout, ExternalLink } from './ui'
@@ -47,21 +48,28 @@ export function CheckedOn({ date }: { date: string }) {
  * PRD §11.2 source display: name, official link, applicable year, the date
  * checked. Collapsed by default so lists stay readable on a phone.
  */
-export function Sources({ ids, className }: { ids: SourceId[]; className?: string }) {
+export function Sources({ ids, className, note, extra }: { ids: SourceId[]; className?: string; note?: ReactNode; extra?: ReactNode }) {
   const unique = [...new Set(ids)]
   if (!unique.length) return null
   const sources = unique.map(getSource)
   const first = sources[0]
   return (
-    <details className={cx('group mt-1 text-xs text-slate-600', className)}>
+    <details className={cx('group/src mt-1 text-xs text-slate-600', className)}>
       <summary className="inline-flex min-h-8 items-center gap-1 rounded-md py-1 text-slate-600 hover:text-slate-800">
         <Icon name="link" className="h-3.5 w-3.5" />
         <span>
           Source: {first.short}
           {sources.length > 1 && ` +${sources.length - 1}`}
+          {note && ' · note'}
         </span>
-        <Icon name="chevronDown" className="h-3.5 w-3.5 transition group-open:rotate-180" />
+        <Icon name="chevronDown" className="h-3.5 w-3.5 transition group-open/src:rotate-180" />
       </summary>
+      {note && (
+        <p className="mt-1 rounded-lg bg-slate-50 px-3 py-2 leading-relaxed text-slate-700">
+          <span className="font-medium">Note:</span> {note}
+        </p>
+      )}
+      {extra && <p className="mt-1 pl-3 text-slate-500">{extra}</p>}
       <ul className="mt-1 space-y-2 border-l-2 border-slate-200 pl-3">
         {sources.map((s) => (
           <li key={s.id}>
@@ -100,16 +108,12 @@ export function FactItem({ fact, showYear = false, showTrust = false }: { fact: 
   if (showTrust || fact.trust !== 'official') badges.push(<TrustBadge key="t" trust={fact.trust} />)
   if (showYear && fact.year) badges.push(<YearBadge key="y" label={fact.year} tone="neutral" />)
   if (fact.verification && VERIFICATION_LABELS[fact.verification]) badges.push(<VerificationBadge key="v" verification={fact.verification} />)
+  if (fact.languageDifference) badges.unshift(<LanguageFlag key="l" id={fact.languageDifference} />)
   return (
     <div>
       <p className="leading-relaxed text-slate-800">{fact.text}</p>
-      {badges.length > 0 && <div className="mt-1 flex flex-wrap gap-1">{badges}</div>}
-      {fact.note && (
-        <p className="mt-1 text-xs leading-relaxed text-slate-500">
-          <span className="font-medium">Note:</span> {fact.note}
-        </p>
-      )}
-      <Sources ids={fact.sourceIds} />
+      {badges.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1">{badges}</div>}
+      <Sources ids={fact.sourceIds} note={fact.note} />
     </div>
   )
 }
@@ -142,23 +146,24 @@ export function RequirementItem({ requirement: r, yearLabel }: { requirement: Re
     <div>
       <p className="font-medium text-slate-900">{r.title}</p>
       <p className="mt-0.5 text-sm leading-relaxed text-slate-700">{r.description}</p>
-      <div className="mt-1 flex flex-wrap gap-1">
+      <div className="mt-1 flex flex-wrap items-center gap-1">
+        <LanguageFlag id={r.languageDifference} />
         {yearLabel && <YearBadge label={yearLabel} tone="neutral" />}
         {r.edition && <Badge>{r.edition}</Badge>}
         {scope && <Badge>{scope}</Badge>}
         <VerificationBadge verification={r.verification} />
       </div>
       {r.verification === 'not-verified' && <p className="mt-1 text-xs text-amber-900">{NOT_VERIFIED_MESSAGE}</p>}
-      {r.note && (
-        <p className="mt-1 text-xs leading-relaxed text-slate-500">
-          <span className="font-medium">Note:</span> {r.note}
-        </p>
-      )}
-      <p className="mt-1 text-xs text-slate-500">
-        Set by {r.setBy}
-        {r.reference && ` · ${r.reference}`} · ref. {r.id}
-      </p>
-      <Sources ids={r.sourceIds} />
+      <Sources
+        ids={r.sourceIds}
+        note={r.note}
+        extra={
+          <>
+            Set by {r.setBy}
+            {r.reference && ` · ${r.reference}`} · ref. {r.id}
+          </>
+        }
+      />
     </div>
   )
 }

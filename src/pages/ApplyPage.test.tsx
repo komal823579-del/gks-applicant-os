@@ -73,11 +73,14 @@ describe('Application guide page (PRD §6.12)', () => {
     await renderAt('/apply')
     const forms = screen.getByRole('heading', { level: 2, name: /Complete the application forms/ }).closest('article')!
     expect(within(forms).getByText(/one original of each form, with a handwritten signature in every signature field/)).toBeInTheDocument()
-    expect(within(forms).getAllByText('Korean text followed (our translation)').length).toBeGreaterThan(0)
-    expect(within(forms).getAllByText(/Our translation\.$/).length).toBeGreaterThan(0)
+    expect(within(forms).getAllByText('Our translation of the Korean').length).toBeGreaterThan(0)
+    // The difference itself is on the Korean vs English page; the step only carries a flag.
+    const flags = within(forms).getAllByRole('link', { name: 'Korean and English differ: see both versions' })
+    expect(flags.map((l) => l.getAttribute('href'))).toContain('/differences#signatures')
     const confirmation = screen.getByRole('heading', { level: 2, name: /first-round result/ }).closest('article')!
     expect(within(confirmation).getByText('One official source')).toBeInTheDocument()
-    expect(within(confirmation).getByText(/the Korean original does not include it/)).toBeInTheDocument()
+    const englishOnly = within(confirmation).getAllByRole('link', { name: 'Only in the English version: see both versions' })
+    expect(englishOnly.map((l) => l.getAttribute('href'))).toContain('/differences#results-notification')
   })
 
   it('says what is not verified in the steps, with the people to ask', async () => {

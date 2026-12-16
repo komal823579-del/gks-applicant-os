@@ -8,6 +8,7 @@ import { requirementsFor } from '../content/guides/refs'
 import type { Requirement } from '../content/model'
 import { cx } from './cx'
 import { RequirementItem, Sources, TrustBadge, VerificationBadge, YearBadge } from './trust'
+import { LanguageFlag } from './LanguageFlag'
 import { Badge, Callout } from './ui'
 
 /**
@@ -37,19 +38,15 @@ export function OfficialPointItem({ point }: { point: OfficialPoint }) {
   return (
     <div>
       <p className="text-sm leading-relaxed text-slate-800">{point.text}</p>
-      {(point.track || (point.verification && point.verification !== 'confirmed')) && (
-        <div className="mt-1 flex flex-wrap gap-1">
+      {(point.track || point.languageDifference || (point.verification && point.verification !== 'confirmed')) && (
+        <div className="mt-1 flex flex-wrap items-center gap-1">
+          <LanguageFlag id={point.languageDifference} />
           {point.track && <Badge>{TRACK_NAMES[point.track]} only</Badge>}
           <VerificationBadge verification={point.verification} />
         </div>
       )}
       {point.verification === 'not-verified' && <p className="mt-1 text-xs text-amber-900">{NOT_VERIFIED_MESSAGE}</p>}
-      {point.note && (
-        <p className="mt-1 text-xs leading-relaxed text-slate-500">
-          <span className="font-medium">Note:</span> {point.note}
-        </p>
-      )}
-      <Sources ids={point.sourceIds} />
+      <Sources ids={point.sourceIds} note={point.note} />
     </div>
   )
 }

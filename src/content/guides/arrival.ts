@@ -314,14 +314,14 @@ export const ARRIVAL: LifeGuidePage = {
               'During the language programme’s vacation, travel abroad is allowed within the vacation set by the language institution, for up to four weeks, if it does not disrupt the course or the move to the degree.',
               {
                 verification: 'confirmed-ko',
-                note: 'One English passage of the book says the vacation designated by the university; its Korean text, and the English text of the GKS regulations (Article 15), say the language institution. The app follows the Korean.',
+                languageDifference: 'vacation-travel',
               },
             ),
             book(
               'Apply at least seven days before you leave: to the language institution during the language programme, to the university during the degree. In an emergency, such as a death in the family, you may apply up to the day of departure.',
               {
                 verification: 'confirmed-ko',
-                note: 'The English text of Article 15 names the Korean language institution as the approver for degree students too; the Korean text names the head of the university. The app follows the Korean.',
+                languageDifference: 'leave-approval',
               },
             ),
             book('Vacation dates are those announced on the university (or language institution) website. Return to Korea by the day before the semester starts.'),
@@ -358,13 +358,13 @@ export const ARRIVAL: LifeGuidePage = {
           facts: [
             cur('112: police. Through 112, the National Police Agency also offers interpretation for foreign crime victims.', ['S32']),
             bookInfo('119: fire, rescue and emergency medical help.', {
-              note: 'The book’s English says “Fire, Rescue, and Emergency Report”; its Korean says 화재, 구조, 구급 (fire, rescue, emergency medical help). The wording here is our translation of the Korean.',
+              languageDifference: 'emergency-numbers',
             }),
             bookInfo('110: counselling line for questions and complaints about public services. The book lists it apart from the emergency numbers 112 and 119.', {
-              note: 'The book’s English says “Counseling 110”; its Korean says 민원상담 (civil complaints counselling). The wording here is our translation.',
+              languageDifference: 'emergency-numbers',
             }),
             cur('182: Police Civil Service Call Center. Study in Korea also lists it as the Foreign Resident Hotline.', ['S32'], {
-              note: 'The 2024 GKS Orientation Book describes 182 as “General and unurgent” in English and as missing persons and crime counselling (실종, 범죄상담) in Korean.',
+              languageDifference: 'emergency-numbers',
             }),
             cur('1345: Immigration Contact Center, Monday to Friday 09:00–22:00, not on public holidays; calls are charged. From abroad: +82-2-1345.', ['S24'], {
               note: 'The 2024 GKS Orientation Book says the centre answers in 20 languages, 09:00–22:00.',

@@ -53,6 +53,7 @@ export const routes: RouteObject[] = [
       { path: 'departments', lazy: () => import('../pages/DepartmentsPage').then((m) => ({ Component: m.DepartmentsPage })) },
       { path: 'contacts', lazy: () => import('../pages/ContactsPage').then((m) => ({ Component: m.ContactsPage })) },
       { path: 'updates', lazy: () => import('../pages/UpdatesPage').then((m) => ({ Component: m.UpdatesPage })) },
+      { path: 'differences', lazy: () => import('../pages/DifferencesPage').then((m) => ({ Component: m.DifferencesPage })) },
       { path: 'sources', lazy: () => import('../pages/SourcesPage').then((m) => ({ Component: m.SourcesPage })) },
       { path: 'settings', lazy: () => import('../pages/SettingsPage').then((m) => ({ Component: m.SettingsPage })) },
       { path: 'about', lazy: () => import('../pages/AboutPage').then((m) => ({ Component: m.AboutPage })) },

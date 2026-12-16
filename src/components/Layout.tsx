@@ -58,16 +58,33 @@ export function Layout() {
   const active = sectionFor(location.pathname)
 
   // Scroll to top (or to a #hash target) and move focus on navigation, for screen-reader and keyboard users.
+  // A #hash target inside a collapsed section opens it. Pages load on demand, so the target is looked for a few times.
   useEffect(() => {
-    if (location.hash) {
-      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (!location.hash) {
+      window.scrollTo(0, 0)
+      mainRef.current?.focus({ preventScroll: true })
+      return
+    }
+    const id = decodeURIComponent(location.hash.slice(1))
+    let tries = 0
+    let timer: number | undefined
+    const reveal = () => {
+      const el = document.getElementById(id)
       if (el) {
+        for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+          if (node instanceof HTMLDetailsElement) node.open = true
+        }
         el.scrollIntoView({ block: 'start' })
         return
       }
+      if (tries++ < 20) timer = window.setTimeout(reveal, 50)
+      else {
+        window.scrollTo(0, 0)
+        mainRef.current?.focus({ preventScroll: true })
+      }
     }
-    window.scrollTo(0, 0)
-    mainRef.current?.focus({ preventScroll: true })
+    reveal()
+    return () => window.clearTimeout(timer)
   }, [location.pathname, location.hash])
 
   return (

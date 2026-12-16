@@ -78,8 +78,10 @@ export interface Fact {
   sourceIds: SourceId[]
   /** Label of the year or edition the fact applies to, e.g. "2027 GKS-U", "2024 edition". */
   year?: string
-  /** Extra context, e.g. a difference between the English and Korean guidelines. */
+  /** Extra context that is not a Korean/English difference (those go in languageDifference). */
   note?: string
+  /** Id of an entry in LANGUAGE_DIFFERENCES (src/content/language-differences.ts): the Korean and English texts differ here; the app states the Korean, and a flag links to both versions. */
+  languageDifference?: string
 }
 
 export interface ScholarshipProgram {
@@ -149,6 +151,8 @@ export interface Requirement {
   reference?: string
   verification: Verification
   note?: string
+  /** Id of an entry in LANGUAGE_DIFFERENCES (src/content/language-differences.ts): the Korean and English texts differ here; the app states the Korean, and a flag links to both versions. */
+  languageDifference?: string
 }
 
 /**
@@ -192,6 +196,8 @@ export interface TimelineEvent {
   /** Who the step concerns when it is not every applicant. */
   who?: string
   detail?: string
+  /** Id of an entry in LANGUAGE_DIFFERENCES (src/content/language-differences.ts): the Korean and English texts differ here; the app states the Korean, and a flag links to both versions. */
+  languageDifference?: string
   /** Set when a later notice changed the date the guideline gave. */
   updatedByNotice?: string
   tentative?: boolean
@@ -323,8 +329,10 @@ export interface DocumentGuideEntry {
   requirementIds: string[]
   sourceIds: SourceId[]
   verification: Verification
-  /** A difference between sources (docs/research/F). */
+  /** A difference between sources (docs/research/F) that is not a Korean/English difference. */
   note?: string
+  /** Id of an entry in LANGUAGE_DIFFERENCES: the Korean and English texts differ here. */
+  languageDifference?: string
 }
 
 export interface RoadmapTask {

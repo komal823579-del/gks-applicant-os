@@ -254,7 +254,7 @@ export const EXPENSE_CATEGORIES: PlannerCategory[] = [
     coverage: 'covered',
     // S5 1034–1040, 1050–1055; S1 1190–1200, 1212–1221.
     coverageNote:
-      'GKS pays the airfare to Korea, and home at the end of the scholarship: the actual cost of the ticket (the English guideline says an economy-class ticket). The ticket to Korea is not paid for scholars living in Korea on the day of the final announcement, or for those who get the visa in, or enter Korea from, a country other than their own. Travel within your home country, such as to the airport, and travel insurance for the trip are not covered. If you withdraw within three months of enrolling, you repay the full scholarship, including the entry airfare.',
+      'GKS pays the airfare to Korea, and home at the end of the scholarship: the actual cost of the ticket. The ticket to Korea is not paid for scholars living in Korea on the day of the final announcement, or for those who get the visa in, or enter Korea from, a country other than their own. Travel within your home country, such as to the airport, and travel insurance for the trip are not covered. If you withdraw within three months of enrolling, you repay the full scholarship, including the entry airfare.',
     coverageBasis: ['U-B04', 'U-B07'],
     coverageVerification: 'confirmed-ko',
     advice: 'The guideline does not say how the ticket is booked or paid for. Wait for NIIED’s entry guidelines (see the Timeline) before you buy a ticket.',

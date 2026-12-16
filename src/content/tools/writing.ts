@@ -242,7 +242,7 @@ export const WRITING_RULES: Fact[] = [
     ['S5', 'S1'],
     {
       verification: 'confirmed-ko',
-      note: 'The English guideline puts the handwritten-signature sentence under “(Embassy Track only)”. The Korean guideline asks every first-round passer for one original with a handwritten signature in every signature field (모든 서명란에 자필 서명한 원본 1부), and both editions’ University Track tables say to print the form and sign it. The Korean text is followed.',
+      languageDifference: 'signatures',
     },
   ),
   // S7 E337/E351, U322/U336.
@@ -250,7 +250,7 @@ export const WRITING_RULES: Fact[] = [
   // S5 823–824; S1 935–937.
   off('An application missing a required document or signature is, in principle, excluded from evaluation. Check every signature field before you submit.', ['S5', 'S1'], {
     verification: 'confirmed-ko',
-    note: 'The Korean guideline says “원칙적으로 심사 대상에서 제외” (in principle excluded from evaluation); the English says it “may result in exclusion from evaluation”.',
+    languageDifference: 'missing-signatures',
   }),
   // S1 762; S5 693.
   off('Forms 2 and 3 need no apostille or consular confirmation.', ['S1', 'S5']),

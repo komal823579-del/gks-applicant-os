@@ -145,7 +145,7 @@ export const GKSU_2027_DOCUMENTS: DocumentGuideEntry[] = [
     ],
     mistakes: [
       'A name that differs from the passport: it delays the visa.',
-      'A university or department that is not in the University Information files: it can count against the application (the English guideline says it may be disqualified).',
+      'A university or department that is not in the University Information files: it can count against the application.',
       ...SIGNED_FORM_MISTAKES,
     ],
     requirementIds: ['U-D01', 'U-D05', 'U-A03', 'U-A04', 'U-A05', 'U-A06'],
@@ -710,7 +710,7 @@ export const GKSU_2027_DOCUMENTS: DocumentGuideEntry[] = [
     requirementIds: ['U-S04'],
     sourceIds: ['S1', 'S5'],
     verification: 'confirmed-ko',
-    note: 'The English guideline says candidates "are required to prepare multiple copies"; the Korean original, which the app follows, recommends it.',
+    languageDifference: 'extra-certificates',
   },
 ]
 

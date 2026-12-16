@@ -1,6 +1,9 @@
 import { CHECKLIST_CATEGORIES, GKSU_2027_CHECKLIST } from '../content/gksu-2027/checklist'
 import { DOCUMENT_GROUPS, DOCUMENT_GUIDE_SECTIONS, GKSU_2027_DOCUMENTS } from '../content/gksu-2027/documents'
+import { AFTER_SELECTION } from '../content/guides/after-selection'
+import { ARRIVAL } from '../content/guides/arrival'
 import { GKS_101 } from '../content/guides/gks101'
+import { LANGUAGE_DIFFERENCES } from '../content/language-differences'
 import { ROADMAP } from '../content/roadmap'
 import { SOURCES } from '../content/sources'
 import { UNIVERSITIES } from '../content/universities'
@@ -30,6 +33,7 @@ export const PLANNED_ROUTES = new Set([
   '/more',
   '/updates',
   '/contacts',
+  '/differences',
   '/sources',
   '/settings',
   '/about',
@@ -43,6 +47,11 @@ const ANCHORS: Record<string, Set<string>> = {
   '/roadmap': new Set(ROADMAP.map((s) => s.id)),
   '/sources': new Set(Object.keys(SOURCES)),
   '/contacts': new Set(['india', 'kec-india', 'embassy-india', 'niied', 'universities']),
+  '/after-selection': new Set(AFTER_SELECTION.sections.map((s) => s.id)),
+  '/arrival': new Set(ARRIVAL.sections.map((s) => s.id)),
+  '/interview': new Set(['official', 'india']),
+  '/writing': new Set(['form-2', 'form-3', 'official-rules', 'export']),
+  '/differences': new Set(LANGUAGE_DIFFERENCES.map((d) => d.id)),
 }
 
 /** Query parameters a page understands, with the values it accepts. */

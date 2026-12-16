@@ -45,9 +45,6 @@ const ASK_INDIA: PageLink[] = [
   { label: 'Embassy of Korea in India', to: '/contacts#embassy-india' },
 ]
 
-const ROUND_ONE_NOTE =
-  'The Korean original says the detailed evaluation schedule and how results are communicated follow the embassy’s or university’s own announcement; the English guideline says the first-round schedule is announced by each embassy and university. Our translation.'
-
 /** University Track plans of the 2027 cycle (S3) whose interview date was "To be announced". */
 const UT_PLANS_TBA = UNIVERSITY_TRACK_PLANS_2027.filter((p) => /to be announced/i.test(p.interview)).length
 
@@ -62,7 +59,7 @@ export const INTERVIEW_OFFICIAL: OfficialInterviewSection[] = [
         G,
         {
           verification: 'confirmed-ko',
-          note: 'The Korean original says both reviews take place at each stage; the English guideline lists them as the main points of the evaluation. Our translation.',
+          languageDifference: 'evaluation',
         },
       ),
       off(
@@ -70,12 +67,12 @@ export const INTERVIEW_OFFICIAL: OfficialInterviewSection[] = [
         G,
         {
           verification: 'confirmed-ko',
-          note: 'The English guideline says “document screening and an oral interview”; the Korean original says documents, interview and the like (서류 및 면접 등). Our translation.',
+          languageDifference: 'evaluation',
         },
       ),
       off('Detailed evaluation methods may differ from one evaluating body to another.', ['S5'], {
         verification: 'confirmed-ko',
-        note: 'In the Korean guideline only. Our translation.',
+        languageDifference: 'evaluation',
       }),
     ],
     requirementIds: ['U-V01', 'U-V02', 'U-V03', 'U-V04'],
@@ -88,7 +85,7 @@ export const INTERVIEW_OFFICIAL: OfficialInterviewSection[] = [
       off(
         'Round 1, the Korean embassy: the detailed evaluation schedule, and how results are communicated, follow the embassy’s own announcement.',
         G,
-        { track: 'embassy', verification: 'confirmed-ko', note: ROUND_ONE_NOTE },
+        { track: 'embassy', verification: 'confirmed-ko', languageDifference: 'first-round-schedule' },
       ),
       off('Round 2, NIIED: NIIED evaluates all the candidates that the embassies recommend.', G, { track: 'embassy' }),
       off('Round 3, the universities you chose: they evaluate the candidates who passed the second round.', G, { track: 'embassy' }),
@@ -103,7 +100,7 @@ export const INTERVIEW_OFFICIAL: OfficialInterviewSection[] = [
       off(
         'Round 1, the university you apply to: its own announcement gives the application period, method and documents, and the detailed evaluation schedule and how results are communicated follow that announcement.',
         G,
-        { track: 'university', verification: 'confirmed-ko', note: ROUND_ONE_NOTE },
+        { track: 'university', verification: 'confirmed-ko', languageDifference: 'first-round-schedule' },
       ),
       off(
         `2027 cycle, as history: each of the ${UNIVERSITY_TRACK_PLANS_2027.length} University Track selection plans that NIIED published on 23 September 2026 has an “Interview” entry in its first-round schedule, with dates set by the university${

@@ -25,6 +25,7 @@ import { universityName } from '../content/universities'
 import { formatDay } from '../domain/dates'
 import { dayMonthRange, forTrack, PHASE_LABELS, withStatus, type TimelineEntry, type TrackFilter } from '../domain/timeline'
 import { useNow } from '../pwa/usePwa'
+import { LanguageFlag } from '../components/LanguageFlag'
 
 function EventItem({ entry, now }: { entry: TimelineEntry; now: Date }) {
   const { event: e, status } = entry
@@ -52,6 +53,11 @@ function EventItem({ entry, now }: { entry: TimelineEntry; now: Date }) {
         <VerificationBadge verification={e.verification} />
       </div>
       {e.detail && <p className="mt-2 text-sm leading-relaxed text-slate-700">{e.detail}</p>}
+      {e.languageDifference && (
+        <div className="mt-1">
+          <LanguageFlag id={e.languageDifference} />
+        </div>
+      )}
       {e.updatedByNotice && (
         <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-950">
           <span className="font-semibold">Date changed:</span> {e.updatedByNotice}

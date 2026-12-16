@@ -110,12 +110,12 @@ export const KEC_INDIA: OfficialOffice = {
   ],
   facts: [
     {
-      text: 'The Korean guideline’s list of offices (Appendix B, revised file) names the Korean Education Centre in India as India’s office for the 2027 GKS-U. The English guideline’s list still names the Embassy of the Republic of Korea in India.',
+      text: 'For the 2027 GKS-U, the guideline’s list of offices (Appendix B) names the Korean Education Centre in India as India’s office.',
       trust: 'official',
       verification: 'confirmed-ko',
       sourceIds: ['S5', 'S1'],
       year: '2027 GKS-U',
-      note: 'The first edition of both guidelines (8 September 2026) named the Embassy; NIIED changed the Korean file, not the English one.',
+      languageDifference: 'india-office',
     },
     {
       text: 'On 11 September 2026 the centre announced the 2027 GKS-U in India: apply online on Study in Korea by 30 September 2026; offline applications were not accepted; selected candidates would be contacted individually; later announcements would appear on both the embassy’s and the centre’s websites.',
