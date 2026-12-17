@@ -4,7 +4,7 @@ A mobile-first Progressive Web App that guides Global Korea Scholarship (GKS) ap
 
 It is a public website with no account. Where the browser supports it, it can be installed to the home screen and used offline.
 
-Live site (once GitHub Pages is switched on, see [Deployment](#deployment)): https://komal823579-del.github.io/gks-applicant-os/
+Live site: https://komal823579-del.github.io/gks-applicant-os/ (published from `main` by GitHub Actions, see [Deployment](#deployment)).
 
 > Independent guide. Not affiliated with NIIED, the Ministry of Education or the Government of the Republic of Korea.
 
@@ -80,7 +80,12 @@ The link checker (`scripts/check-links.mjs`; `npm run check-links -- --out link-
 - `.github/workflows/ci.yml` runs `npm run check` and the end-to-end tests on every pull request and every push to other branches.
 - `.github/workflows/deploy.yml` runs on every push to `main` (or by hand from the Actions tab): the same checks, then a build under `/gks-applicant-os/`, then deployment to https://komal823579-del.github.io/gks-applicant-os/. Nothing is published if a check fails.
 
-**One-time step for the owner:** repository Settings → Pages → Build and deployment → Source: **GitHub Actions**. Until then the deploy workflow stops at "Configure Pages".
+**Repository settings this needs** (set on 17 December 2026):
+
+- Settings → Pages → Build and deployment → Source: **GitHub Actions**. With "Deploy from a branch", Pages publishes the raw source files and the site is blank.
+- Settings → Environments → github-pages → Deployment branches: `main` must be allowed, or the Deploy job is rejected ("not allowed to deploy to github-pages due to environment protection rules").
+
+Pages labels each deployment with its commit. A commit that was already published (for example from a branch, before the Source was switched) is not published again: the deploy reports success but the old copy stays. Push a new commit to `main` to publish.
 
 Deep links work on Pages because the build also writes `404.html` (a copy of `index.html`); after the first visit the service worker serves every page, also offline. Pages cannot send HTTP headers, so the Content Security Policy is also in `index.html`.
 
