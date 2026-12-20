@@ -119,6 +119,7 @@ Public content stays as files in the repository. GitHub is the content-admin too
 | R15 | The PRD's data model (§17, §18) is written for PostgreSQL tables with row-level security | Adapted to Firestore: each user's records live under `users/{uid}`, and Security Rules allow access only when the signed-in user's ID matches. Duplicate saves are prevented by using the public ID as the record ID. Every PRD field is kept. The PRD allows this adaptation (§5.2, §17.1). |
 | R16 | Firebase server code (Cloud Functions) needs the paid Blaze plan (Firebase pricing page) | Phase 2 is designed to need no server code (R8, R12). Analytics totals use count queries, which return numbers, not records. |
 | R17 | The Firebase library is larger than the rest of the app | Loaded only on workspace pages, so public pages stay as fast as now. |
+| R18 | The owner turned on Gemini in Firebase (20 December 2026) | It is an assistant inside the Firebase console, not part of the app, so Phase 2 still has no AI features. Applicants' notes must not be sent to AI (PRD §13.3), so Gemini must not be asked to read applicant data. |
 
 ## 8. Owner decisions (18 to 20 December 2026)
 
@@ -135,7 +136,7 @@ Public content stays as files in the repository. GitHub is the content-admin too
 | D9 | Writing drafts and Interview notes | Both sync to the account: private, and included in export and deletion. |
 | D10 | Development branch | `phase-2`; `main` stays the live Phase 1 until release. |
 | D11 | Certificate and achievement organizer (§28) | Include a light version: title, date, issuer and a private note. No files. |
-| D12 | Backend (20 December 2026) | Firebase: Firebase Authentication (email and password) and Cloud Firestore in Mumbai (`asia-south1`), on the free Spark plan, under a new Google account owned by the owner. |
+| D12 | Backend (20 December 2026) | Firebase: Firebase Authentication (email and password) and Cloud Firestore in Mumbai (`asia-south1`), on the free Spark plan, under a new Google account owned by the owner. Development project: `gks-applicant-os-dev-30f67`. |
 
 ## 9. Before the official launch (reminders)
 
@@ -146,11 +147,12 @@ Public content stays as files in the repository. GitHub is the content-admin too
 
 ## 10. Setup steps for the owner
 
-1. Create the new Google account that will own Firebase (the business email). Turn on 2-step verification: this account will hold the applicants' data.
-2. Let Claude sign in to Firebase with it: Claude sends a Google sign-in link and a session ID. Check that the session ID shown in the browser matches, approve with the new account, and send Claude the one-time code Google shows. **Never send passwords or keys in chat.**
-3. Claude then creates the Firebase project with Google Analytics turned off, and the Firestore database in Mumbai (`asia-south1`). The location cannot be changed later.
-4. Tell Claude the public contact address (D7).
-5. At Stage 1, link the Vercel project to this repository for preview links. Vercel's GitHub app may need permission for the repository.
+1. ✔ Create the Google account that owns Firebase (20 December 2026). Turn on 2-step verification: this account will hold the applicants' data.
+2. ✔ Let Claude sign in to the Firebase tools with it (20 December 2026). **Never send passwords or keys in chat.**
+3. ✔ Create the Firebase project in the Firebase console with Google Analytics turned off. Its ID is `gks-applicant-os-dev-30f67` (Firebase added the suffix).
+4. ✔ Done by Claude on 20 December 2026: the Firestore database in Mumbai (`asia-south1`, Standard edition, free tier; the location cannot be changed), rules that refuse all access until the Phase 2 rules are written and tested, email and password sign-in (checked with a throwaway account, deleted at once), and the web app registered. The web configuration is public by design; access is controlled by the Security Rules.
+5. Confirm the public contact address (D7).
+6. At Stage 1, link the Vercel project to this repository for preview links. Vercel's GitHub app may need permission for the repository.
 
 ## 11. Open items and manual checks
 
