@@ -236,9 +236,9 @@ The installed app on iPhone and Android needs no special handling. Verification 
 
 ## 11. Steps for the owner during Stage 1
 
-1. **Password rule** (decision in the question popup): in the Firebase console, Authentication → Settings → Password policy, set the minimum length, choose "Require" and save. I'll try to set it from here first and tell you if you need to.
+1. **Password rule:** minimum **10 characters**, no forced symbols or capitals (owner's decision, 20 December 2026). In the Firebase console, Authentication → Settings → Password policy: minimum length 10, "Require", save. I'll try to set it from here first and tell you if you need to. The sign-up form shows the same rule and checks it before sending.
 2. **Allowed web address:** in Authentication → Settings → Authorized domains, add the Vercel preview address. I'll send it once the Vercel project exists, and I'll try to add it from here first.
-3. **Email look (optional):** in Authentication → Templates, set the sender name to "GKS Applicant OS" and the reply-to address (decision in the question popup).
+3. **Email look (optional):** in Authentication → Templates, set the sender name to "GKS Applicant OS" and the reply-to address to `merain.labs+gks@gmail.com`.
 4. **Vercel:** if Vercel asks for access to the GitHub repository, allow it for `gks-applicant-os` only.
 5. **Phone test on the preview link:** create an account → verify → sign in → reload → sign out → reset the password → sign in with the new password. Then do it once more inside the installed app.
 
@@ -292,9 +292,9 @@ The installed app on iPhone and Android needs no special handling. Verification 
 
 Conflict rules are in audit risk R4. The phone copy is kept until the account confirms the save.
 
-## 15. Questions for the owner
+## 15. Owner decisions for Stage 1 (20 December 2026)
 
-Asked in the popup, not here:
-
-- the minimum password length;
-- the public contact address and email reply-to address.
+| # | Question | Decision |
+| --- | --- | --- |
+| D13 | Minimum password length | 10 characters; no forced symbols or capitals |
+| D14 | Public contact address (privacy notice, email reply-to) | `merain.labs+gks@gmail.com` |
