@@ -1,6 +1,8 @@
 # Phase 2, Stage 0: audit of Phase 1 and decisions
 
-Audit done on 18 and 19 December 2026, against the Phase 2 PRD (Personal Applicant Workspace). It was read-only: no app code was changed. The owner's decisions from the same days are in §8.
+Audit done on 18 and 19 December 2026, against the Phase 2 PRD (Personal Applicant Workspace). It was read-only: no app code was changed. The owner's decisions are in §8.
+
+**Updated 20 December 2026:** the backend is Firebase, not Supabase (D12). Sections 7 to 11 have been brought in line with that.
 
 ## 1. Phase 1 as built
 
@@ -104,52 +106,55 @@ Public content stays as files in the repository. GitHub is the content-admin too
 | R2 | Roadmap tasks have no IDs | Add stable IDs to the 38 tasks. Nothing changes on screen. |
 | R3 | Templates exist only for 2027 GKS-U | For GKS-G and 2028 applicants, the roadmap holds general tasks marked "Needs review: based on the 2027 GKS-U guideline". No dates are invented. |
 | R4 | Device data has no time per item | Moving to a new, empty account copies everything. If the account already has data, each conflict shows both versions and the applicant chooses. The device copy is kept until the cloud confirms the save. |
-| R5 | Device amounts are JavaScript numbers | The database stores money as exact decimals (`numeric`), always with its currency. Totals use exact decimal arithmetic. |
-| R6 | The security policy blocks connections to other servers | Add the Supabase address to `connect-src` in all three copies, and update `e2e/csp.spec.ts`. |
+| R5 | Device amounts are JavaScript numbers, and Firestore has no exact decimal type | Amounts are stored as whole numbers of the currency's smallest unit (paise, cents, won), always with the currency code, so sums are exact. |
+| R6 | The security policy blocks connections to other servers | Add the Firebase and Google API addresses the SDK uses to `connect-src` in all three copies, and update `e2e/csp.spec.ts`. |
 | R7 | The app promises "no account, no tracking, no analytics" and "saved only on this device" in Home, Start, Prepare, Writing, Expenses, Settings, About, `index.html` and the README | Rewrite: "No account needed. If you sign in, your workspace is saved in your account." Add a privacy notice page with the contact address (D7). |
-| R8 | The browser key cannot delete an account | A small Supabase Edge Function deletes it. The admin key stays inside Supabase, never in the app or on GitHub. |
-| R9 | Free Supabase projects are paused after about 7 days of low use and have no automatic backups (Supabase documentation) | Acceptable while building. Reconsider before launch (§9). The deletion notice states the backup situation as it really is. |
-| R10 | Sign-in links can open in the wrong place on phones (on iPhone, the home-screen app and Safari keep separate storage) | Email sign-in uses 6-digit codes, not links. Google sign-in inside the iPhone home-screen app cannot be tested here and is on the manual-check list. |
-| R11 | Supabase's built-in email reaches only members of the project's team | Google sign-in until the owner has a domain and an email service (D3). |
+| R8 | Account deletion | The app deletes the person's own records, then their account, after a fresh sign-in. No server code is needed. An interrupted deletion can be resumed. |
+| R9 | Free Spark plan limits (Firebase documentation) | No backups. When a product goes over its free monthly quota, it stops until the next month. Free Firestore quota: 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes a day. Free sign-in limit: 3,000 daily active users. Enough while building; reconsider before launch (§9). The deletion notice states the backup situation as it really is. |
+| R10 | Sign-in on phones (on iPhone, the home-screen app and Safari keep separate storage) | Email and password. The verification and password-reset emails contain links that do not sign anyone in: they confirm the address or set a new password, after which the person signs in inside the app. This works wherever the link opens. |
+| R11 | Sending sign-in emails without a domain | Solved by D12: Firebase sends the verification and reset emails itself. Free limits: 1,000 verification and 150 password-reset emails a day. Email-link sign-in (5 a day on the free plan) is not used. |
 | R12 | Reminders | In-app reminders only, worked out when the app opens. Email and push are not shown as options until they work (PRD §12.3). |
-| R13 | Separate development and production (PRD §22.4) | Database and access-rule tests run against a local Supabase inside GitHub Actions. One cloud project serves development and previews. A separate production project comes at launch (§9). |
+| R13 | Separate development and production (PRD §22.4) | Security-rule and data tests run against the Firebase Emulator Suite, locally and in GitHub Actions. One Firebase project serves development and previews. A separate production project comes at launch (§9). |
 | R14 | Inconsistencies in the PRD | The feature numbers in §28 repeat (5–12 appear twice; 19 and 20 appear under Phase 3 and Phase 4), and §2.3 skips numbers. The Achievement organizer appears in §28 but not in §3.1; the owner decided to include it (D11). No other effect. |
+| R15 | The PRD's data model (§17, §18) is written for PostgreSQL tables with row-level security | Adapted to Firestore: each user's records live under `users/{uid}`, and Security Rules allow access only when the signed-in user's ID matches. Duplicate saves are prevented by using the public ID as the record ID. Every PRD field is kept. The PRD allows this adaptation (§5.2, §17.1). |
+| R16 | Firebase server code (Cloud Functions) needs the paid Blaze plan (Firebase pricing page) | Phase 2 is designed to need no server code (R8, R12). Analytics totals use count queries, which return numbers, not records. |
+| R17 | The Firebase library is larger than the rest of the app | Loaded only on workspace pages, so public pages stay as fast as now. |
 
-## 8. Owner decisions (18 and 19 December 2026)
+## 8. Owner decisions (18 to 20 December 2026)
 
 | # | Question | Decision |
 | --- | --- | --- |
-| D1 | Supabase project | A new Supabase account, separate from the owner's existing ones, holds the GKS project. Region: Mumbai (`ap-south-1`). Free plan for now. |
-| D2 | Sign-in method | Email and password with 6-digit codes; see D3 for the timing. |
-| D3 | Email sending without a domain | Google sign-in for now. Email and password are switched on when the owner buys a domain at the official launch (reminder in §9). |
+| D1 | Supabase project | *Replaced by D12.* |
+| D2 | Sign-in method | Email and password, available from launch with Firebase. |
+| D3 | Email sending without a domain | *Replaced by D12:* Firebase sends the sign-in emails, so Google sign-in is not needed. |
 | D4 | Accounts for under-18s | No age rule (owner's decision; see §9 for a date to review it). |
 | D5 | Testing before release | Private preview links on Vercel, built from the `phase-2` branch. The live GitHub Pages site stays unchanged until the owner approves. |
-| D6 | Analytics | Totals read from the database only. No tracking scripts, no per-person activity logs and no cookies. The privacy text says so. |
-| D7 | Public privacy contact | A new email address just for the app, created by the owner. |
+| D6 | Analytics | Totals read from the database only. No tracking scripts, no per-person activity logs and no cookies. Google Analytics stays off in the Firebase project. The privacy text says so. |
+| D7 | Public privacy contact | A new email address, created by the owner. |
 | D8 | Documents marked "In progress" on a device | Phase 2 adds an "In progress" status next to the PRD's statuses. |
 | D9 | Writing drafts and Interview notes | Both sync to the account: private, and included in export and deletion. |
 | D10 | Development branch | `phase-2`; `main` stays the live Phase 1 until release. |
 | D11 | Certificate and achievement organizer (§28) | Include a light version: title, date, issuer and a private note. No files. |
+| D12 | Backend (20 December 2026) | Firebase: Firebase Authentication (email and password) and Cloud Firestore in Mumbai (`asia-south1`), on the free Spark plan, under a new Google account owned by the owner. |
 
 ## 9. Before the official launch (reminders)
 
-1. **Domain and email sending:** buy a domain and set up an email service, then switch on email and password with codes. The owner asked to be reminded of this.
-2. **Supabase plan:** on Free, a project can be paused for low use and has no automatic backups. Pro costs USD 25 a month, has no pausing and keeps daily backups for 7 days. Decide before real users depend on it.
-3. **Production project:** create the separate production project and move the tested migrations to it.
-4. **Google:** verify the app's name and logo with Google, so the sign-in screen no longer shows the Supabase project address. Make sure the privacy notice and terms links are set.
-5. **Under-18s:** the DPDP Rules' verifiable parental consent requirement is reported to apply from about 13 May 2027 (secondary sources; the Gazette text was not read). Review D4 before that date. This is not legal advice.
+1. **Domain:** when the owner buys one, use it as the sender domain for sign-in emails (they come from a Firebase address until then) and for the contact address.
+2. **Firebase plan:** the free Spark plan has no backups, and a product that goes over its free quota stops until the next month. The Blaze plan is pay-as-you-go with a card and keeps the free allowance. Decide before real users depend on it.
+3. **Production project:** create the separate production project and move the tested Security Rules and indexes to it.
+4. **Under-18s:** the DPDP Rules' verifiable parental consent requirement is reported to apply from about 13 May 2027 (secondary sources; the Gazette text was not read). Review D4 before that date. This is not legal advice.
 
 ## 10. Setup steps for the owner
 
-1. Create the new Supabase account. Do not add the existing personal Supabase account as an Owner or Admin of the new organization: Supabase counts the free-project allowance of every Owner and Admin, so the new organization could be blocked from creating a free project.
-2. Give Claude access through the claude.ai Supabase connector: disconnect it and connect it again, signing in with the new account, then start a new session. **Never send passwords or keys in chat.**
-3. Create the app's email address (D7) and tell Claude the address.
-4. At Stage 1, create a Google Cloud OAuth client (steps will be given). The owner enters its secret in the Supabase dashboard; it never goes into chat or GitHub.
+1. Create the new Google account that will own Firebase (the business email). Turn on 2-step verification: this account will hold the applicants' data.
+2. Let Claude sign in to Firebase with it: Claude sends a Google sign-in link and a session ID. Check that the session ID shown in the browser matches, approve with the new account, and send Claude the one-time code Google shows. **Never send passwords or keys in chat.**
+3. Claude then creates the Firebase project with Google Analytics turned off, and the Firestore database in Mumbai (`asia-south1`). The location cannot be changed later.
+4. Tell Claude the public contact address (D7).
 5. At Stage 1, link the Vercel project to this repository for preview links. Vercel's GitHub app may need permission for the repository.
 
 ## 11. Open items and manual checks
 
-- Google sign-in inside the installed app on iPhone and Android (R10).
-- Whether Google asks to verify `komal823579-del.github.io` as an authorized domain for the sign-in screen. To be confirmed during Stage 1 setup.
+- Whether Firebase's sign-in emails reach the inbox or the spam folder at common providers (Gmail, Outlook, Yahoo, Rediffmail).
 - Whether the Vercel preview links are protected (visible only to the owner). To be confirmed when the project is linked.
+- Sign-in, sync and sign-out in the installed app on iPhone and Android.
 - The Phase 1 manual-check list (`docs/research/F-validation-report.md`) still applies.
