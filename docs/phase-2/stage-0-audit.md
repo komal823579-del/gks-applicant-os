@@ -156,7 +156,7 @@ Public content stays as files in the repository. GitHub is the content-admin too
 
 ## 11. Open items and manual checks
 
-- Whether Firebase's sign-in emails reach the inbox or the spam folder at common providers (Gmail, Outlook, Yahoo, Rediffmail).
+- ✔ Firebase's emails reach the inbox, not spam (owner's check, 20 December 2026). Other providers (Outlook, Yahoo, Rediffmail) not yet tried.
 - Whether the Vercel preview links are protected (visible only to the owner). To be confirmed when the project is linked.
 - Sign-in, sync and sign-out in the installed app on iPhone and Android.
 - The Phase 1 manual-check list (`docs/research/F-validation-report.md`) still applies.
