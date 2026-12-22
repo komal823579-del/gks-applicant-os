@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# The private preview build (scripts/deploy-preview.mjs) and the Firebase tools' deploy cache
+dist-preview/
+.firebase/
 *.local
 
 # Editor directories and files

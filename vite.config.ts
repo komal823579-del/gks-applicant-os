@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { emulatorCsp } from './scripts/vite/emulator-csp.ts'
 
 const THEME_COLOR = '#312e81'
 
@@ -56,6 +57,7 @@ export default defineConfig({
   base: BASE,
   plugins: [
     devWithoutCsp(),
+    emulatorCsp(),
     spaFallback404(),
     react(),
     tailwindcss(),

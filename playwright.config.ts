@@ -16,6 +16,8 @@ const DIST = `${OUTPUT_DIR}/dist`
  */
 export default defineConfig({
   testDir: 'e2e',
+  // The account flows need the local Firebase copies and have their own config (playwright.workspace.config.ts).
+  testIgnore: '**/e2e/workspace/**',
   outputDir: `${OUTPUT_DIR}/results`,
   fullyParallel: true,
   forbidOnly: CI,

@@ -4,10 +4,18 @@ import { cspViolations, expect, NAV_ROUTES, open, OTHER_ROUTES, test } from './f
 /**
  * Content Security Policy (implementation plan §8): no third-party origins, no
  * inline scripts or styles. On GitHub Pages it comes from the meta tag in
- * index.html; Netlify and Vercel also send it as a header (desktop-headers project).
+ * index.html; Netlify, Vercel and Firebase Hosting (the private preview, firebase.json) also send it as a header.
+ * The desktop-headers project tests vercel.json's headers, which the other two files must repeat.
+ *
+ * The one exception (Phase 2, docs/phase-2/stage-1-plan.md §9): the app may connect to Firebase's sign-in service,
+ * its token service and the Firestore database. Nothing else, and no new script, frame or style sources.
  */
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+
+/** Firebase Authentication (sign-up, sign-in, emails), its token refresh, and Firestore: the hosts the Web SDK uses. */
+const FIREBASE_ORIGINS = ['https://identitytoolkit.googleapis.com', 'https://securetoken.googleapis.com', 'https://firestore.googleapis.com']
+const CONNECT_SRC = `connect-src 'self' ${FIREBASE_ORIGINS.join(' ')}`
 
 function metaPolicy(html: string): string {
   const match = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i)
@@ -15,10 +23,18 @@ function metaPolicy(html: string): string {
   return match[1]
 }
 
+type HeaderRule = { source: string; headers: { key: string; value: string }[] }
+
 function vercelHeaders(): Record<string, string> {
-  const config = JSON.parse(read('vercel.json')) as { headers: { source: string; headers: { key: string; value: string }[] }[] }
+  const config = JSON.parse(read('vercel.json')) as { headers: HeaderRule[] }
   const all = config.headers.find((h) => h.source === '/(.*)')!
   return Object.fromEntries(all.headers.map((h) => [h.key, h.value]))
+}
+
+/** The headers of each rule in firebase.json's hosting section, by source pattern. */
+function firebaseHostingRules(): Record<string, Record<string, string>> {
+  const config = JSON.parse(read('firebase.json')) as { hosting: { headers: HeaderRule[] } }
+  return Object.fromEntries(config.hosting.headers.map((rule) => [rule.source, Object.fromEntries(rule.headers.map((h) => [h.key, h.value]))]))
 }
 
 function netlifyHeaders(): Record<string, string> {
@@ -31,6 +47,7 @@ test.describe('policy files', () => {
   test('index.html, netlify.toml and vercel.json set the same policy', () => {
     test.skip(test.info().project.name !== 'desktop', 'checks files, once')
     const meta = metaPolicy(read('index.html'))
+    const directives = meta.split('; ')
     for (const directive of [
       "default-src 'self'",
       "script-src 'self'",
@@ -39,13 +56,14 @@ test.describe('policy files', () => {
       "base-uri 'self'",
       "form-action 'self'",
       "img-src 'self' data:",
-      "connect-src 'self'",
+      CONNECT_SRC,
       "manifest-src 'self'",
       "worker-src 'self'",
     ]) {
-      expect(meta.split('; ')).toContain(directive)
+      expect(directives).toContain(directive)
     }
-    expect(meta, 'no inline code, no other origins').not.toMatch(/unsafe-|https?:|\*/)
+    const others = directives.filter((d) => d !== CONNECT_SRC)
+    expect(others.join('; '), 'no inline code, no other origins (Firebase only in connect-src)').not.toMatch(/unsafe-|https?:|\*/)
     expect(meta, 'a meta tag cannot set frame-ancestors').not.toContain('frame-ancestors')
 
     const netlify = netlifyHeaders()
@@ -53,6 +71,20 @@ test.describe('policy files', () => {
     expect(netlify['Content-Security-Policy']).toBe(`${meta}; frame-ancestors 'none'`)
     expect(netlify['X-Frame-Options']).toBe('DENY')
     expect(netlify['X-Content-Type-Options']).toBe('nosniff')
+  })
+
+  test('firebase.json (the private preview) sends the same headers as vercel.json, plus noindex', () => {
+    test.skip(test.info().project.name !== 'desktop', 'checks files, once')
+    const { '**': all, ...byPath } = firebaseHostingRules()
+    // The preview has no login, so search engines are asked not to list it.
+    expect(all).toEqual({ ...vercelHeaders(), 'X-Robots-Tag': 'noindex, nofollow' })
+    const vercel = JSON.parse(read('vercel.json')) as { headers: HeaderRule[] }
+    const vercelByPath = Object.fromEntries(
+      vercel.headers
+        .filter((rule) => rule.source !== '/(.*)')
+        .map((rule) => [rule.source.replace('/(.*)', '/**'), Object.fromEntries(rule.headers.map((h) => [h.key, h.value]))]),
+    )
+    expect(byPath, 'the Cache-Control rules for /sw.js, /manifest.webmanifest and /assets/').toEqual(vercelByPath)
   })
 })
 

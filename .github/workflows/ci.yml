@@ -1,5 +1,7 @@
-# Checks for every change: type checks, lint, unit and content tests, the production build,
-# and the end-to-end tests in Chromium at phone and desktop size (playwright.config.ts).
+# Checks for every change: type checks, lint, unit and content tests, the production build (which must have no
+# Firebase code), the end-to-end tests in Chromium at phone and desktop size (playwright.config.ts), and the access
+# rules and account flows against local copies of Firebase (emulators) under a demo- project that never reaches a
+# real one (docs/phase-2/stage-1-plan.md §10).
 #
 # Runs on pull requests and on pushes to any branch except main. On main, the deploy workflow
 # (deploy.yml) runs these same checks first and publishes only when they pass.
@@ -34,6 +36,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: The live-site build has no Firebase code
+        run: node scripts/check-live-build.mjs dist
 
   e2e:
     name: End-to-end tests (Chromium, phone and desktop)
@@ -61,6 +65,50 @@ jobs:
           path: |
             e2e/.output/report
             e2e/.output/results
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  workspace:
+    name: Access rules and sign-in (local Firebase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # The Firestore emulator needs Java 25 or newer (https://firebase.google.com/docs/emulator-suite/connect_firestore).
+      - name: Install Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      # The emulators the Firebase tools download; their version follows the firebase-tools version pinned in package.json.
+      - name: Cache the Firebase emulators
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ runner.os }}-${{ hashFiles('package.json') }}
+      - run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Access rules tests (local Firestore)
+        run: npm run test:rules
+      - name: Account flow tests (local Auth and Firestore)
+        run: npm run test:e2e:workspace
+      - name: Keep the test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-workspace
+          # The HTML report (open index.html), and screenshots and traces of failed tests.
+          path: |
+            e2e/.output/workspace/report
+            e2e/.output/workspace/results
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
