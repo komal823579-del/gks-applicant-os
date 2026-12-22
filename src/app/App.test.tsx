@@ -31,17 +31,17 @@ async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   const view = render(<RouterProvider router={router} />)
   // Pages load on demand; the first import of a page in a test run can take a moment.
-  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
-  await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })
+  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 15_000 })
+  await screen.findByRole('heading', { level: 1 }, { timeout: 15_000 })
   return { router, ...view }
 }
 
 /** Journeys through several pages, each loaded on demand: slower than one page, above all when the whole suite runs at once. */
-const JOURNEY_TIMEOUT = 30_000
+const JOURNEY_TIMEOUT = 60_000
 
 const h1 = () => screen.getByRole('heading', { level: 1 })
 /** Waits for navigation to a page with this main heading. */
-const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
+const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 15_000 })
 
 describe('Home (PRD §6.1)', () => {
   it('explains the product, the current year, trust and the journey', async () => {
@@ -208,7 +208,7 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
 
     // Departments load on demand; each opens to its details and official web address.
     const departments = screen.getByRole('heading', { name: 'Departments' }).closest('section')!
-    const ai = await within(departments).findByText('School of AI and Computer Engineering', undefined, { timeout: 5000 })
+    const ai = await within(departments).findByText('School of AI and Computer Engineering', undefined, { timeout: 15_000 })
     await user.click(ai)
     const item = ai.closest('details')!
     expect(item).toHaveAttribute('id', 'dept-ajou-u1-3')
@@ -219,7 +219,7 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
 
   it('opens a department named in the address', async () => {
     await renderAt('/universities/ajou#dept-ajou-u1-3')
-    await waitFor(() => expect(document.getElementById('dept-ajou-u1-3')).toHaveAttribute('open'), { timeout: 5000 })
+    await waitFor(() => expect(document.getElementById('dept-ajou-u1-3')).toHaveAttribute('open'), { timeout: 15_000 })
   })
 
   it('shows the overview contacts, and flags what could not be checked', async () => {
@@ -245,7 +245,7 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
   it('finds departments by name, says so when none is listed, and keeps filters in the address', async () => {
     const user = userEvent.setup()
     const { router } = await renderAt('/departments?topik=3')
-    await screen.findByText(/of 3,089 departments/, undefined, { timeout: 5000 })
+    await screen.findByText(/of 3,089 departments/, undefined, { timeout: 15_000 })
     expect(screen.getByLabelText('TOPIK requirement')).toHaveValue('3')
     await user.type(screen.getByLabelText('Department or major'), 'nursing')
     await waitFor(() => expect(router.state.location.search).toContain('q=nursing'))

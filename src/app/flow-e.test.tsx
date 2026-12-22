@@ -19,9 +19,9 @@ afterEach(() => {
 })
 
 /** Journeys through several pages, each loaded on demand. */
-const JOURNEY_TIMEOUT = 30_000
+const JOURNEY_TIMEOUT = 60_000
 
-const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
+const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 15_000 })
 const step = (name: RegExp) => screen.getByRole('heading', { level: 2, name }).closest('section')!
 
 describe('Flow E: applicant preparing an application (PRD §7)', () => {
@@ -29,7 +29,7 @@ describe('Flow E: applicant preparing an application (PRD §7)', () => {
     const user = userEvent.setup()
     const router = createMemoryRouter(routes, { initialEntries: ['/'] })
     render(<RouterProvider router={router} />)
-    await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
+    await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 15_000 })
     await findPage(/^Your Global Korea Scholarship journey/)
 
     await user.click(screen.getByRole('link', { name: /^Application guide/ }))
@@ -55,7 +55,7 @@ describe('Flow E: applicant preparing an application (PRD §7)', () => {
     })
     await findPage('Application guide')
     await user.click(within(step(/Write your Study Plan/)).getByRole('link', { name: 'Checklist: study plan' }))
-    await waitFor(() => expect(router.state.location.pathname + router.state.location.hash).toBe('/checklist#study-plan'), { timeout: 5000 })
+    await waitFor(() => expect(router.state.location.pathname + router.state.location.hash).toBe('/checklist#study-plan'), { timeout: 15_000 })
     await findPage('Master Checklist')
     expect(router.state.location.hash).toBe('#study-plan')
 

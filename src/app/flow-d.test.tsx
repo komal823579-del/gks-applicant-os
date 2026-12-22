@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 /** Journeys through several pages, each loaded on demand. */
-const JOURNEY_TIMEOUT = 30_000
+const JOURNEY_TIMEOUT = 60_000
 
 describe('Flow D: applicant calculating expenses (PRD §7)', () => {
   it(
@@ -27,13 +27,13 @@ describe('Flow D: applicant calculating expenses (PRD §7)', () => {
       const user = userEvent.setup()
       const router = createMemoryRouter(routes, { initialEntries: ['/'] })
       render(<RouterProvider router={router} />)
-      await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
-      await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })
+      await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 15_000 })
+      await screen.findByRole('heading', { level: 1 }, { timeout: 15_000 })
 
       // Home → Expense planner
       const prepare = screen.getByRole('heading', { level: 2, name: 'Prepare' }).closest('section')!
       await user.click(within(prepare).getByRole('link', { name: /Expense planner/ }))
-      await screen.findByRole('heading', { level: 1, name: 'Expense planner' }, { timeout: 5000 })
+      await screen.findByRole('heading', { level: 1, name: 'Expense planner' }, { timeout: 15_000 })
       expect(router.state.location.pathname).toBe('/expenses')
 
       // Enter costs

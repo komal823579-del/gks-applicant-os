@@ -139,5 +139,7 @@ export default defineConfig({
     alias: { 'virtual:pwa-register/react': new URL('./src/test/pwa-register-stub.ts', import.meta.url).pathname },
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    // GitHub's runners are slower than a developer machine, and pages load on demand: give each test room there.
+    testTimeout: 20_000,
   },
 })

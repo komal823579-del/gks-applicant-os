@@ -489,7 +489,8 @@ describe('My profile page', () => {
     expect(screen.getByLabelText('Field of study')).toHaveValue('Chemistry')
 
     await act(() => router.navigate('/workspace'))
-    await user.click(screen.getByRole('button', { name: 'Leave without saving' }))
+    // Leaving loads the next page: wait for that inside act.
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Leave without saving' })))
     expect(await screen.findByRole('heading', { level: 1, name: 'Dashboard' })).toBeInTheDocument()
     expect(db.alice.intendedMajor).toBe('Physics')
   })

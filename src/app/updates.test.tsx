@@ -22,8 +22,8 @@ afterEach(() => {
 async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   const view = render(<RouterProvider router={router} />)
-  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
-  await screen.findByRole('heading', { level: 1, name: 'Official updates' }, { timeout: 5000 })
+  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 15_000 })
+  await screen.findByRole('heading', { level: 1, name: 'Official updates' }, { timeout: 15_000 })
   return { router, ...view }
 }
 
@@ -91,7 +91,7 @@ describe('Official updates page (PRD §6.15)', () => {
     expect(within(expected).queryByText(/This date has passed/)).not.toBeInTheDocument()
     expect(entryTitles()).not.toContain('Final results')
     await user.click(within(expected).getByRole('link', { name: 'See every date on the Timeline' }))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/timeline'), { timeout: 5000 })
+    await waitFor(() => expect(router.state.location.pathname).toBe('/timeline'), { timeout: 15_000 })
   })
 
   it('warns when an expected date has passed without a notice entered here', async () => {

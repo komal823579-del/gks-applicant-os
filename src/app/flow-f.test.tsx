@@ -24,13 +24,13 @@ afterEach(() => {
 async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   const view = render(<RouterProvider router={router} />)
-  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
-  await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })
+  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 15_000 })
+  await screen.findByRole('heading', { level: 1 }, { timeout: 15_000 })
   return { router, ...view }
 }
 
-const JOURNEY_TIMEOUT = 30_000
-const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
+const JOURNEY_TIMEOUT = 60_000
+const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 15_000 })
 const section = (id: string) => document.getElementById(id)!.closest('section')!
 
 describe('After selection (PRD §6.17)', () => {
