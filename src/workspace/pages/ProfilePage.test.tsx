@@ -50,7 +50,7 @@ async function renderPage() {
       session.userChanged(user)
       session.setupSucceeded(user.uid)
     })
-  return { session, ready, ProfileValidationError }
+  return { session, ready, ProfileValidationError, router }
 }
 
 /** Opens the page for Alice with this profile, once its parts show. */
@@ -467,5 +467,41 @@ describe('My profile page', () => {
     await userEvent.click(saveIn('About you'))
     await within(part('About you')).findByText('Saved.')
     expect(db.alice.timezone).toBe('UTC')
+
+    // One tap for this device's zone, instead of a long list on a phone.
+    await userEvent.click(within(part('About you')).getByRole('button', { name: 'Use this device’s zone' }))
+    expect(zone).toHaveValue('Asia/Kolkata')
+    expect(within(part('About you')).queryByRole('button', { name: 'Use this device’s zone' })).not.toBeInTheDocument()
+    expect(within(part('About you')).getByText('Not saved yet')).toBeInTheDocument()
+  })
+
+  it('asks before leaving with changes not saved, and lets the person stay or leave', async () => {
+    const user = userEvent.setup()
+    const { router } = await openWith({ intendedMajor: 'Physics' })
+    await user.clear(screen.getByLabelText('Field of study'))
+    await user.type(screen.getByLabelText('Field of study'), 'Chemistry')
+    await act(() => router.navigate('/workspace'))
+    const ask = screen.getByRole('alertdialog', { name: 'Leave without saving?' })
+    expect(ask).toHaveAccessibleDescription('Some changes on this page aren’t saved yet.')
+    expect(within(ask).getByRole('button', { name: 'Stay on this page' })).toHaveFocus()
+    await user.click(within(ask).getByRole('button', { name: 'Stay on this page' }))
+    expect(router.state.location.pathname).toBe('/workspace/profile')
+    expect(screen.getByLabelText('Field of study')).toHaveValue('Chemistry')
+
+    await act(() => router.navigate('/workspace'))
+    await user.click(screen.getByRole('button', { name: 'Leave without saving' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Dashboard' })).toBeInTheDocument()
+    expect(db.alice.intendedMajor).toBe('Physics')
+  })
+
+  it('leaves without asking once everything is saved', async () => {
+    const user = userEvent.setup()
+    const { router } = await openWith()
+    await user.type(screen.getByLabelText('Field of study'), 'Chemistry')
+    await user.click(saveIn('Your GKS plan'))
+    await within(part('Your GKS plan')).findByText('Saved.')
+    await act(() => router.navigate('/workspace'))
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Dashboard' })).toBeInTheDocument()
   })
 })

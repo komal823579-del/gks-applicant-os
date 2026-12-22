@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { Link, useBlocker } from 'react-router'
 import { cx } from '../../components/cx'
 import { Icon } from '../../components/Icon'
 import { Button, ButtonLink, Callout, Card, PageHeader } from '../../components/ui'
@@ -132,6 +132,11 @@ function ProfileParts({ saved, save }: { saved: ProfileFields; save: (fields: Pr
   const [saving, setSaving] = useState<PartId | null>(null)
   const running = useRef(false)
   const filled = filledDetails(saved).filled.length
+  // Parts with changes not saved yet: leaving the page then asks first (PRD §23: never discard silently).
+  const [unsaved, setUnsaved] = useState<Partial<Record<PartId, boolean>>>({})
+  const onDirty = useCallback((part: PartId, dirty: boolean) => {
+    setUnsaved((current) => (Boolean(current[part]) === dirty ? current : { ...current, [part]: dirty }))
+  }, [])
 
   const begin = (part: PartId) => {
     if (running.current) return false
@@ -160,8 +165,67 @@ function ProfileParts({ saved, save }: { saved: ProfileFields; save: (fields: Pr
         </p>
       </Card>
       {PROFILE_PARTS.map((part) => (
-        <PartForm key={part.id} part={part} saved={saved} save={save} saving={saving} begin={begin} end={end} />
+        <PartForm key={part.id} part={part} saved={saved} save={save} saving={saving} begin={begin} end={end} onDirty={onDirty} />
       ))}
+      <LeaveGuard active={Object.values(unsaved).some(Boolean)} />
+    </div>
+  )
+}
+
+/**
+ * While a part has changes not saved yet: moving to another page in the app asks first, in a small panel at the
+ * bottom of the screen; closing or reloading the tab gets the browser's own question.
+ */
+function LeaveGuard({ active }: { active: boolean }) {
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => active && currentLocation.pathname !== nextLocation.pathname)
+  const stay = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!active) return
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault()
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [active])
+
+  // Nothing left to save (saved, or the edits undone): let a waiting move go ahead.
+  useEffect(() => {
+    if (!active && blocker.state === 'blocked') blocker.proceed()
+  }, [active, blocker])
+
+  const blocked = blocker.state === 'blocked'
+  useEffect(() => {
+    if (blocked) stay.current?.focus()
+  }, [blocked])
+
+  if (!blocked) return null
+  return (
+    <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 md:bottom-6">
+      <div
+        role="alertdialog"
+        aria-labelledby="profile-leave-title"
+        aria-describedby="profile-leave-text"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') blocker.reset()
+        }}
+        className="w-full max-w-md rounded-2xl bg-slate-900 px-4 py-3 text-white shadow-lg"
+      >
+        <p id="profile-leave-title" className="font-semibold">
+          Leave without saving?
+        </p>
+        <p id="profile-leave-text" className="mt-1 text-sm text-slate-200">
+          Some changes on this page aren’t saved yet.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button ref={stay} type="button" onClick={() => blocker.reset()} className="min-h-11 rounded-xl bg-white px-4 text-sm font-semibold text-slate-900">
+            Stay on this page
+          </button>
+          <button type="button" onClick={() => blocker.proceed()} className="min-h-11 rounded-xl px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/40 hover:bg-white/10">
+            Leave without saving
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
@@ -232,6 +296,7 @@ function PartForm({
   saving,
   begin,
   end,
+  onDirty,
 }: {
   part: ProfilePart
   saved: ProfileFields
@@ -239,6 +304,7 @@ function PartForm({
   saving: PartId | null
   begin: (part: PartId) => boolean
   end: () => void
+  onDirty: (part: PartId, dirty: boolean) => void
 }) {
   const [edits, setEdits] = useState<Partial<FormValues>>({})
   // After a save is tried, every problem in the part shows as the person fixes it; before that, only a degree level
@@ -261,6 +327,9 @@ function PartForm({
   const changed = partChanged(saved, part, values)
   const problems = partProblems(part, withPartValues(saved, part, values))
   const savingHere = saving === part.id
+  useEffect(() => {
+    onDirty(part.id, changed)
+  }, [onDirty, part.id, changed])
 
   const device = useMemo(() => (part.id === 'about' ? deviceTimeZone() : null), [part.id])
   const zones = useMemo(
@@ -373,7 +442,20 @@ function PartForm({
       case 'residenceCountry':
         return <SelectInput {...common} options={countryChoices()} hint="Can be different from your citizenship." />
       case 'timezone':
-        return <SelectInput {...common} options={zones} hint={device ? `This device uses ${timeZoneLabel(device)}.` : undefined} />
+        return (
+          <SelectInput
+            {...common}
+            options={zones}
+            hint={device ? `This device uses ${timeZoneLabel(device)}.` : undefined}
+            after={
+              device && values.timezone !== device ? (
+                <Button variant="ghost" onClick={() => change('timezone', device)} className="mt-1 px-2">
+                  Use this device’s zone
+                </Button>
+              ) : undefined
+            }
+          />
+        )
     }
   }
 
