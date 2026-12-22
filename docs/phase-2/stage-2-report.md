@@ -44,6 +44,7 @@ No change to `firestore.rules` (all fields were checked from Stage 1).
 | Account and workspace browser tests, local Firebase copies (`npm run test:e2e:workspace`), phone and desktop | 57 passed, 3 skipped (as before) |
 | Public build has no Firebase code (`scripts/check-live-build.mjs`) | passed, 56 files |
 | Real flow on the published preview with a throwaway account (deleted afterwards) | 33 of 33 checks passed; no console errors; no policy violations |
+| GitHub CI on `82c7381` (all three jobs) | passed: unit tests and build; 226 browser tests; 398 rules tests and 57 account and workspace tests |
 
 The real flow on the preview:
 
@@ -63,6 +64,7 @@ Afterwards the dev project holds only the owner's own account and profile.
 1. **One save at a time** on the profile page: other parts' Save buttons wait, so two saves never race.
 2. The dashboard uses the profile's time zone only when the browser knows it. A name can pass the profile's pattern check and still not be a real zone, which made date display fail in a test.
 3. Dates on the dashboard also show who they apply to and the countdown, as on Timeline. Without that, a third-round date could look like everyone's deadline.
+4. **Unit-test time limits** were raised for GitHub's slower runner: waits for pages loaded on demand are now 15 s, journeys 60 s, and any test 20 s. With the Stage 2 tests running beside them, the journey tests took twice as long there and one passed its 5-second wait. The tests check what appears, not how fast.
 
 ## Open items and limits
 
