@@ -31,11 +31,16 @@ function vercelHeaders(): Record<string, string> {
   return Object.fromEntries(all.headers.map((h) => [h.key, h.value]))
 }
 
-/** The headers of each rule in firebase.json's hosting section, by source pattern. */
-function firebaseHostingRules(): Record<string, Record<string, string>> {
-  const config = JSON.parse(read('firebase.json')) as { hosting: { headers: HeaderRule[] } }
-  return Object.fromEntries(config.hosting.headers.map((rule) => [rule.source, Object.fromEntries(rule.headers.map((h) => [h.key, h.value]))]))
+interface FirebaseHosting {
+  rewrites: { source?: string; regex?: string; destination: string }[]
+  headers: { source?: string; regex?: string; headers: HeaderRule['headers'] }[]
 }
+
+/** The hosting section of firebase.json (the private preview). */
+const firebaseHosting = () => (JSON.parse(read('firebase.json')) as { hosting: FirebaseHosting }).hosting
+
+/** The pattern of a hosting rule: its glob, or "regex:" and its regular expression. */
+const patternOf = (rule: { source?: string; regex?: string }) => rule.source ?? `regex:${rule.regex}`
 
 function netlifyHeaders(): Record<string, string> {
   const block = read('netlify.toml').split('[[headers]]').find((b) => /for = "\/\*"/.test(b))!
@@ -73,18 +78,36 @@ test.describe('policy files', () => {
     expect(netlify['X-Content-Type-Options']).toBe('nosniff')
   })
 
-  test('firebase.json (the private preview) sends the same headers as vercel.json, plus noindex', () => {
+  test('firebase.json (the private preview) sends the same headers as vercel.json, plus noindex and HTML revalidation', () => {
     test.skip(test.info().project.name !== 'desktop', 'checks files, once')
-    const { '**': all, ...byPath } = firebaseHostingRules()
-    // The preview has no login, so search engines are asked not to list it.
-    expect(all).toEqual({ ...vercelHeaders(), 'X-Robots-Tag': 'noindex, nofollow' })
+    const hosting = firebaseHosting()
+    const rules = hosting.headers.map((rule) => [patternOf(rule), Object.fromEntries(rule.headers.map((h) => [h.key, h.value]))] as const)
     const vercel = JSON.parse(read('vercel.json')) as { headers: HeaderRule[] }
-    const vercelByPath = Object.fromEntries(
-      vercel.headers
-        .filter((rule) => rule.source !== '/(.*)')
-        .map((rule) => [rule.source.replace('/(.*)', '/**'), Object.fromEntries(rule.headers.map((h) => [h.key, h.value]))]),
-    )
-    expect(byPath, 'the Cache-Control rules for /sw.js, /manifest.webmanifest and /assets/').toEqual(vercelByPath)
+    const vercelRules = vercel.headers.map((rule) => [rule.source.replace('/(.*)', '/**'), Object.fromEntries(rule.headers.map((h) => [h.key, h.value]))] as const)
+
+    // The pages: every path the rewrite sends to index.html, and the two HTML files themselves.
+    const spaRewrite = hosting.rewrites.find((r) => r.destination === '/index.html')
+    expect(spaRewrite?.regex, 'the page fallback (paths without a dot)').toBe('^/[^.]*$')
+    const htmlPatterns = [`regex:${spaRewrite!.regex}`, '/index.html', '/404.html']
+
+    // The one difference from vercel.json and netlify.toml: HTML must be checked with the server before each use.
+    // Vercel and Netlify already do that by default (Cache-Control: public, max-age=0, must-revalidate, for files
+    // with no rule of their own: https://vercel.com/docs/caching/cache-control-headers,
+    // https://docs.netlify.com/platform/caching/). Firebase Hosting does not (the preview sent max-age=3600), and an
+    // old index.html names /assets files that a new release no longer has, so the page would stay blank.
+    // Header patterns are matched against the requested path, before the rewrite, and matching rules are applied in
+    // the order they are defined (https://firebase.google.com/docs/hosting/full-config): the HTML rules come last,
+    // and no file in /assets matches them, because those names all contain a dot.
+    const html = rules.slice(-htmlPatterns.length)
+    expect(html).toEqual(htmlPatterns.map((pattern) => [pattern, { 'Cache-Control': 'no-cache' }]))
+
+    // Everything else exactly as vercel.json, plus noindex: the preview has no login, so search engines are asked not
+    // to list it.
+    const [[allPattern, all], ...others] = rules.slice(0, -htmlPatterns.length)
+    const [[vercelAllPattern, vercelAll], ...vercelOthers] = vercelRules
+    expect([allPattern, vercelAllPattern]).toEqual(['**', '/**'])
+    expect(all).toEqual({ ...vercelAll, 'X-Robots-Tag': 'noindex, nofollow' })
+    expect(others, 'the Cache-Control rules for /sw.js, /manifest.webmanifest and /assets/').toEqual(vercelOthers)
   })
 })
 

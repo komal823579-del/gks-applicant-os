@@ -165,6 +165,31 @@ export async function accountByEmail(email: string): Promise<Account | null> {
   return user ? { localId: user.localId, email: user.email, emailVerified: user.emailVerified === true } : null
 }
 
+/**
+ * Creates an account directly in the local Auth copy, as an administrator would, without the app and without an
+ * email (for tests that start from an existing account). Returns its ID.
+ */
+export async function createAccount(email: string, password: string, { verified }: { verified: boolean }): Promise<string> {
+  const response = await call(`${AUTH_EMULATOR}/identitytoolkit.googleapis.com/v1/projects/${PROJECT}/accounts`, {
+    method: 'POST',
+    headers: { ...OWNER, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password, emailVerified: verified }),
+  })
+  await expectOk(response, 'Creating the account')
+  return ((await response.json()) as { localId: string }).localId
+}
+
+/**
+ * A Firestore timestamp exactly as the server stored it (RFC 3339 with up to nanoseconds), so two of them compare
+ * exactly with toEqual and a timestamp is never mistaken for a string field.
+ */
+export class ServerTimestamp {
+  readonly value: string
+  constructor(value: string) {
+    this.value = value
+  }
+}
+
 /** A Firestore value in the REST format (https://firebase.google.com/docs/firestore/reference/rest/v1/Value). */
 type RestValue =
   | { nullValue: null }
@@ -179,13 +204,13 @@ type RestValue =
   | { arrayValue: { values?: RestValue[] } }
   | { mapValue: { fields?: Record<string, RestValue> } }
 
-/** A plain value: integers become numbers, timestamps Dates, maps objects. */
+/** A plain value: integers become numbers, timestamps ServerTimestamps, maps objects. */
 export function plainValue(value: RestValue): unknown {
   if ('nullValue' in value) return null
   if ('booleanValue' in value) return value.booleanValue
   if ('integerValue' in value) return Number(value.integerValue)
   if ('doubleValue' in value) return Number(value.doubleValue)
-  if ('timestampValue' in value) return new Date(value.timestampValue)
+  if ('timestampValue' in value) return new ServerTimestamp(value.timestampValue)
   if ('stringValue' in value) return value.stringValue
   if ('bytesValue' in value) return value.bytesValue
   if ('referenceValue' in value) return value.referenceValue
