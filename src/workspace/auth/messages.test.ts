@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CONTACT_EMAIL, MIN_PASSWORD_LENGTH } from '../domain/account'
-import { errorCode, errorMessage, MESSAGES, PASSWORD_RULE, SESSION_ENDED_CODE, type AuthAction } from './messages'
+import { errorCode, errorMessage, MESSAGES, PASSWORD_HINT, PASSWORD_RULE, SESSION_ENDED_CODE, type AuthAction } from './messages'
 import { emailProblem, signInProblem, signUpProblem } from './validation'
 
 const ACTIONS: AuthAction[] = ['sign-in', 'sign-up', 'send-email', 'verify', 'reset', 'sign-out', 'setup']
@@ -9,8 +9,8 @@ const fbError = (code: string) => Object.assign(new Error(code), { name: 'Fireba
 
 describe('the texts of the plan (docs/phase-2/stage-1-plan.md §6)', () => {
   it('are used word for word', () => {
-    expect(MESSAGES.wrongCredentials).toBe('The email or password is incorrect.')
-    expect(MESSAGES.resetSent).toBe('If an account exists for this address, we’ve sent a reset link.')
+    expect(MESSAGES.wrongCredentials).toBe('The email or password is incorrect. No account yet? Create one first.')
+    expect(MESSAGES.resetSent).toBe('If an account exists for this address, we’ve sent a reset link. No account yet? Create one first.')
     expect(MESSAGES.offline).toBe('You’re offline. Check your connection and try again.')
     expect(MESSAGES.tooManyAttempts).toBe('Too many attempts. Wait a few minutes and try again.')
     expect(MESSAGES.emailLimit).toBe('We can’t send more emails today. Please try again tomorrow.')
@@ -26,6 +26,8 @@ describe('the texts of the plan (docs/phase-2/stage-1-plan.md §6)', () => {
   it('show the password rule from the owner’s decision', () => {
     expect(PASSWORD_RULE).toBe(`At least ${MIN_PASSWORD_LENGTH} characters`)
     expect(PASSWORD_RULE).toBe('At least 10 characters')
+    expect(PASSWORD_HINT.signUp).toBe('Create a new password for this app. Don’t use your email password.')
+    expect(PASSWORD_HINT.signIn).toBe('The password you created for this app, not your email password.')
   })
 })
 

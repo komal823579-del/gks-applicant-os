@@ -117,7 +117,7 @@ describe('Account page', () => {
     expect(screen.getByRole('heading', { name: 'Create an account' })).toHaveFocus()
     expect(passwordField()).toHaveAttribute('autocomplete', 'new-password')
     expect(screen.getByText('At least 10 characters')).toBeInTheDocument()
-    expect(passwordField()).toHaveAccessibleDescription('At least 10 characters')
+    expect(passwordField()).toHaveAccessibleDescription('At least 10 characters Create a new password for this app. Don’t use your email password.')
     const create = () => screen.getByRole('button', { name: 'Create account' })
 
     await user.type(emailField(), 'not-an-email')
@@ -185,7 +185,7 @@ describe('Account page', () => {
 
     await user.click(screen.getByRole('button', { name: 'Send reset link' }))
     expect(actions.sendReset).toHaveBeenCalledWith('someone@example.com')
-    expect(await screen.findByText('If an account exists for this address, we’ve sent a reset link.')).toBeInTheDocument()
+    expect(await screen.findByText('If an account exists for this address, we’ve sent a reset link. No account yet? Create one first.')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
 
     // Plan §6: after a link (for example one that expired), the app offers a new one.

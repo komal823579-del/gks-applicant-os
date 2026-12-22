@@ -4,7 +4,7 @@ import { cx } from '../../components/cx'
 import { Icon, type IconName } from '../../components/Icon'
 import { Button, Callout, Card, PageHeader } from '../../components/ui'
 import { refreshVerification, resendVerification, retrySetup, sendReset, signIn, signOut, signUp, startSession } from '../auth/actions'
-import { errorMessage, MESSAGES, PASSWORD_RULE, type AuthAction } from '../auth/messages'
+import { errorMessage, MESSAGES, PASSWORD_HINT, PASSWORD_RULE, type AuthAction } from '../auth/messages'
 import type { SessionState } from '../auth/session'
 import { useResendCountdown, useSession } from '../auth/useSession'
 import { emailProblem, signInProblem, signUpProblem, type FormField, type FormProblem } from '../auth/validation'
@@ -210,7 +210,7 @@ function PasswordField({
   isNew: boolean
 }) {
   const [shown, setShown] = useState(false)
-  const describedBy = [isNew && 'account-password-rule', invalid && ERROR_ID].filter(Boolean).join(' ') || undefined
+  const describedBy = [isNew && 'account-password-rule', 'account-password-hint', invalid && ERROR_ID].filter(Boolean).join(' ')
   return (
     <div>
       <label htmlFor="account-password" className="block text-sm font-medium text-slate-800">
@@ -249,6 +249,9 @@ function PasswordField({
           {PASSWORD_RULE}
         </p>
       )}
+      <p id="account-password-hint" className="mt-1 text-sm text-slate-600">
+        {isNew ? PASSWORD_HINT.signUp : PASSWORD_HINT.signIn}
+      </p>
     </div>
   )
 }
@@ -338,7 +341,9 @@ function SignedOutPanel() {
 
   return (
     <Step title={title} sectionRef={panel}>
-      {mode === 'forgot' && <p className="text-sm text-slate-600">We’ll email you a link to choose a new password.</p>}
+      {mode === 'forgot' && (
+        <p className="text-sm text-slate-600">We’ll email you a link to choose a new password. This works only for an address that already has an account here.</p>
+      )}
       <form noValidate onSubmit={submit} className="space-y-4">
         <EmailField value={email} onChange={setEmail} invalid={invalid === 'email'} inputRef={emailRef} />
         {mode !== 'forgot' && (

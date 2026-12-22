@@ -12,10 +12,10 @@ export const TEXT = {
   previewNotice: 'Preview: accounts are for testing; your data may be deleted.',
   passwordRule: 'At least 10 characters',
   passwordTooShort: 'Use at least 10 characters.',
-  wrongCredentials: 'The email or password is incorrect.',
+  wrongCredentials: 'The email or password is incorrect. No account yet? Create one first.',
   emailInUse: 'An account can’t be created with this address. If it’s yours, sign in or reset your password.',
   offline: 'You’re offline. Check your connection and try again.',
-  resetSent: 'If an account exists for this address, we’ve sent a reset link.',
+  resetSent: 'If an account exists for this address, we’ve sent a reset link. No account yet? Create one first.',
   notVerifiedYet: 'Your email address isn’t verified yet. Open the link in the email, then try again.',
 } as const
 

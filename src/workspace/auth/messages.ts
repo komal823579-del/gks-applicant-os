@@ -5,14 +5,16 @@ import { CONTACT_EMAIL, MIN_PASSWORD_LENGTH } from '../domain/account'
  * the app's typographic apostrophe (’).
  */
 export const MESSAGES = {
-  wrongCredentials: 'The email or password is incorrect.',
+  // The second sentence was added after the owner's phone test (22 December 2026): someone without an account tried
+  // to sign in with their email account's password. It is shown for every wrong sign-in, so it reveals nothing.
+  wrongCredentials: 'The email or password is incorrect. No account yet? Create one first.',
   emailInUse: 'An account can’t be created with this address. If it’s yours, sign in or reset your password.',
   offline: 'You’re offline. Check your connection and try again.',
   tooManyAttempts: 'Too many attempts. Wait a few minutes and try again.',
   emailLimit: 'We can’t send more emails today. Please try again tomorrow.',
   disabled: `This account has been disabled. Contact us at ${CONTACT_EMAIL}`,
   setupFailed: 'We couldn’t finish setting up your account. Try again.',
-  resetSent: 'If an account exists for this address, we’ve sent a reset link.',
+  resetSent: 'If an account exists for this address, we’ve sent a reset link. No account yet? Create one first.',
   invalidEmail: 'Enter a valid email address.',
   missingEmail: 'Enter your email address.',
   missingPassword: 'Enter your password.',
@@ -27,6 +29,12 @@ export const MESSAGES = {
 
 /** The password rule as shown under the password field. */
 export const PASSWORD_RULE = `At least ${MIN_PASSWORD_LENGTH} characters`
+
+/** Under the password field: the app's password is its own, not the email account's (owner's phone test, 22 December 2026). */
+export const PASSWORD_HINT = {
+  signUp: 'Create a new password for this app. Don’t use your email password.',
+  signIn: 'The password you created for this app, not your email password.',
+} as const
 
 /**
  * What the person was doing when the error happened. The same error code can need different words: a quota error
