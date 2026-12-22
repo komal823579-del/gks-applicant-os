@@ -1,10 +1,142 @@
 rules_version = '2';
 
-// Deny everything until the Phase 2 rules are written and tested.
+// GKS Applicant OS: who can read and write what in Firestore (docs/phase-2/stage-1-plan.md §4 and §5).
+//
+// Deny by default: a request is refused unless a rule below allows it. Stage 1 opens one address only,
+// users/{uid}, the person's own profile. Every other address is refused, including sub-collections such as
+// users/{uid}/settings/..., until a later stage adds rules and tests for it. There is deliberately no
+// wildcard match.
+//
+// The profile's keys and allowed values are defined in src/workspace/domain/profile.ts (the names in the
+// comments below). Keep the two in step: the tests in tests/rules read that file and fail when they differ.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    // Signed in as the account `uid`, with a verified email address. The identity comes from the signed token.
+    function verifiedOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+
+    match /users/{uid} {
+      // Read one's own profile. There is no `list` rule, so every query on users is refused.
+      allow get: if verifiedOwner(uid);
+
+      // Create one's own profile. Both times are the server's time of this request.
+      allow create: if verifiedOwner(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      // Change one's own profile. The creation time never changes; updatedAt is the server's time.
+      allow update: if verifiedOwner(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if verifiedOwner(uid);
+    }
+
+    // ---- The profile record ----
+
+    // ALL_PROFILE_KEYS: a stored profile has every one of these keys (null when not given) and no other.
+    function profileKeys() {
+      return [
+        'schemaVersion', 'noticeVersion', 'createdAt', 'updatedAt',
+        'displayName', 'citizenshipCountry', 'residenceCountry', 'preferredLanguage', 'timezone',
+        'programme', 'intendedYear', 'intendedLevel', 'currentEducation', 'graduationStatus',
+        'intendedMajor', 'preferredStudyLanguage', 'stage', 'track', 'preparationStartDate'
+      ];
+    }
+
+    // Firestore evaluates at most 1,000 expressions per request. On the emulator, creating a profile with every
+    // field filled uses about 520 of them; tests/rules/budget.test.ts checks that at least 30% stays free.
+    function validProfile(d) {
+      let keys = d.keys();
+      let allowedKeys = profileKeys();
+      return keys.hasAll(allowedKeys)
+        && keys.hasOnly(allowedKeys)
+        // System fields (SYSTEM_FIELDS)
+        && d.schemaVersion is int && d.schemaVersion == 1                          // PROFILE_SCHEMA_VERSION
+        && d.noticeVersion is string && d.noticeVersion.matches(datePattern())      // NOTICE_VERSION_PATTERN
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        // Profile fields (PROFILE_FIELDS): each is null or an allowed value.
+        && optionalText(d.displayName, 60)                                           // TEXT_LIMITS
+        && optionalCountry(d.citizenshipCountry)
+        && optionalCountry(d.residenceCountry)
+        && optionalOneOf(d.preferredLanguage, ['en'])                                // LANGUAGES
+        && optionalTimezone(d.timezone)
+        && optionalOneOf(d.programme, ['gks-u', 'gks-g'])                            // PROGRAMMES
+        && optionalYear(d.intendedYear)
+        && optionalOneOf(d.intendedLevel, ['associate', 'bachelor', 'master', 'doctoral'])   // LEVELS
+        && levelFitsProgramme(d.programme, d.intendedLevel)
+        && optionalOneOf(d.currentEducation,
+             ['secondary', 'associate', 'bachelor', 'master', 'doctoral', 'other'])  // CURRENT_EDUCATION
+        && optionalOneOf(d.graduationStatus, ['studying', 'graduated'])              // GRADUATION_STATUSES
+        && optionalText(d.intendedMajor, 100)                                        // TEXT_LIMITS
+        && optionalOneOf(d.preferredStudyLanguage, ['korean', 'english', 'either'])  // STUDY_LANGUAGES
+        && optionalOneOf(d.stage, ['exploring', 'eligibility', 'preparing', 'documents',
+             'waiting', 'selected', 'pre-departure', 'in-korea'])                    // STAGES
+        && optionalOneOf(d.track, ['embassy', 'university'])                         // TRACKS
+        && optionalDate(d.preparationStartDate);
+    }
+
+    // Note: matches() uses RE2 syntax and must match the whole string, so the patterns need no ^ or $.
+
+    function optionalOneOf(v, allowed) {
+      return v == null || (v is string && v in allowed);
+    }
+
+    // Text of 1 to `max` characters with no space at the start or end. On the emulator, size() counts UTF-16 code
+    // units, like JavaScript's string.length (an emoji counts 2; tests/rules check this). Firebase's reference
+    // only says "characters"; if the service counted code points instead, it would count the same or fewer, so
+    // text that profile.ts accepts is still accepted.
+    function optionalText(v, max) {
+      return v == null || (v is string && v.size() >= 1 && v.size() <= max && noSpaceAtEnds(v));
+    }
+
+    // "Space" here is exactly what JavaScript's trim() removes (ECMAScript WhiteSpace and LineTerminator), so
+    // these rules refuse the same texts as profileProblems() in profile.ts. The rules language's own trim() is
+    // not used: on the emulator it removes every character up to U+0020, control characters included, and no
+    // other space (not even U+00A0). (?s) lets . match line breaks; the character class works on whole
+    // characters, so an emoji at either end counts as one.
+    function noSpaceAtEnds(v) {
+      let notSpace = '[^\\x{9}-\\x{D}\\x{20}\\x{A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}\\x{FEFF}]';
+      return v.matches('(?s)' + notSpace + '(.*' + notSpace + ')?');
+    }
+
+    // COUNTRY_CODE_PATTERN: two capital letters (ISO 3166-1 alpha-2), e.g. IN.
+    function optionalCountry(v) {
+      return v == null || (v is string && v.matches('[A-Z]{2}'));
+    }
+
+    // TIMEZONE_PATTERN and TEXT_LIMITS.timezone: a time-zone name such as Asia/Kolkata or UTC.
+    function optionalTimezone(v) {
+      return v == null || (v is string && v.size() <= 64 && v.matches('[A-Za-z]+(/[A-Za-z0-9_+-]+){0,2}'));
+    }
+
+    // YEAR_RANGE: the GKS year, a whole number from 2026 to 2040.
+    function optionalYear(v) {
+      return v == null || (v is int && v >= 2026 && v <= 2040);
+    }
+
+    // DATE_PATTERN: YYYY-MM-DD. Whether the day exists in that month (e.g. 2026-02-30) is checked by the app only.
+    function datePattern() {
+      return '[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])';
+    }
+
+    function optionalDate(v) {
+      return v == null || (v is string && v.matches(datePattern()));
+    }
+
+    // LEVELS_BY_PROGRAMME: GKS-U is for associate and bachelor's degrees, GKS-G for master's and doctoral.
+    // Checked only when both are given.
+    function levelFitsProgramme(programme, level) {
+      return programme == null || level == null
+        || (programme == 'gks-u' && level in ['associate', 'bachelor'])
+        || (programme == 'gks-g' && level in ['master', 'doctoral']);
     }
   }
 }

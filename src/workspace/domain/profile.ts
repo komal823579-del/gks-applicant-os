@@ -127,12 +127,27 @@ function isRealDate(value: string): boolean {
   return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d
 }
 
-function textOk(value: string, max: number): boolean {
-  return value.trim() === value && value.length >= 1 && value.length <= max
+/**
+ * Half of a UTF-16 surrogate pair without its other half. Firestore stores text as UTF-8, which cannot hold it,
+ * so such a write never reaches the rules (the Firestore emulator rejects it as invalid UTF-8).
+ */
+const LONE_SURROGATE = /\p{Cs}/u
+
+/**
+ * Free text: 1 to `max` UTF-16 code units (JavaScript's length), with nothing that trim() removes at either end
+ * (firestore.rules counts and checks the same way, so text accepted here is accepted there), and text that can be
+ * stored. Returns the problem, or null if there is none.
+ */
+function textProblem(value: string, max: number): string | null {
+  if (!(value.trim() === value && value.length >= 1 && value.length <= max))
+    return `Use 1 to ${max} characters, without spaces at the start or end.`
+  if (LONE_SURROGATE.test(value)) return 'This text has a character that can’t be saved. Please type it again.'
+  return null
 }
 
 /**
- * Checks fields the way firestore.rules does, plus what the rules cannot check (a real calendar date).
+ * Checks fields the way firestore.rules does, plus what the rules cannot check: a real calendar date, and text
+ * that cannot be stored at all (a lone UTF-16 surrogate).
  * Returns the problems found; an empty list means the fields can be saved.
  */
 export function profileProblems(p: ProfileFields): ProfileProblem[] {
@@ -140,8 +155,8 @@ export function profileProblems(p: ProfileFields): ProfileProblem[] {
   const bad = (field: keyof ProfileFields, message: string) => problems.push({ field, message })
   const oneOf = <T extends string>(value: T | null, allowed: readonly T[]) => value === null || allowed.includes(value)
 
-  if (p.displayName !== null && !textOk(p.displayName, TEXT_LIMITS.displayName))
-    bad('displayName', `Use 1 to ${TEXT_LIMITS.displayName} characters, without spaces at the start or end.`)
+  const nameProblem = p.displayName === null ? null : textProblem(p.displayName, TEXT_LIMITS.displayName)
+  if (nameProblem) bad('displayName', nameProblem)
   if (p.citizenshipCountry !== null && !COUNTRY_CODE_PATTERN.test(p.citizenshipCountry)) bad('citizenshipCountry', 'Choose a country.')
   if (p.residenceCountry !== null && !COUNTRY_CODE_PATTERN.test(p.residenceCountry)) bad('residenceCountry', 'Choose a country.')
   if (!oneOf(p.preferredLanguage, LANGUAGES)) bad('preferredLanguage', 'Choose a language from the list.')
@@ -155,8 +170,8 @@ export function profileProblems(p: ProfileFields): ProfileProblem[] {
     bad('intendedLevel', p.programme === 'gks-u' ? 'GKS-U is for associate and bachelor’s degrees.' : 'GKS-G is for master’s and doctoral degrees.')
   if (!oneOf(p.currentEducation, CURRENT_EDUCATION)) bad('currentEducation', 'Choose an option from the list.')
   if (!oneOf(p.graduationStatus, GRADUATION_STATUSES)) bad('graduationStatus', 'Choose an option from the list.')
-  if (p.intendedMajor !== null && !textOk(p.intendedMajor, TEXT_LIMITS.intendedMajor))
-    bad('intendedMajor', `Use 1 to ${TEXT_LIMITS.intendedMajor} characters, without spaces at the start or end.`)
+  const majorProblem = p.intendedMajor === null ? null : textProblem(p.intendedMajor, TEXT_LIMITS.intendedMajor)
+  if (majorProblem) bad('intendedMajor', majorProblem)
   if (!oneOf(p.preferredStudyLanguage, STUDY_LANGUAGES)) bad('preferredStudyLanguage', 'Choose an option from the list.')
   if (!oneOf(p.stage, STAGES)) bad('stage', 'Choose a stage from the list.')
   if (!oneOf(p.track, TRACKS)) bad('track', 'Choose a track from the list.')
