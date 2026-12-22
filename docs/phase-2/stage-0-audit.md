@@ -129,7 +129,7 @@ Public content stays as files in the repository. GitHub is the content-admin too
 | D2 | Sign-in method | Email and password, available from launch with Firebase. |
 | D3 | Email sending without a domain | *Replaced by D12:* Firebase sends the sign-in emails, so Google sign-in is not needed. |
 | D4 | Accounts for under-18s | No age rule (owner's decision; see §9 for a date to review it). |
-| D5 | Testing before release | Private preview links on Vercel, built from the `phase-2` branch. The live GitHub Pages site stays unchanged until the owner approves. |
+| D5 | Testing before release | Private preview links on Vercel, built from the `phase-2` branch. The live GitHub Pages site stays unchanged until the owner approves. **Replaced on 22 December 2026 by D15** (stage-1-plan.md §15): the preview is on the development project's Firebase Hosting site, not behind a login. |
 | D6 | Analytics | Totals read from the database only. No tracking scripts, no per-person activity logs and no cookies. Google Analytics stays off in the Firebase project. The privacy text says so. |
 | D7 | Public privacy contact | A new email address, created by the owner. |
 | D8 | Documents marked "In progress" on a device | Phase 2 adds an "In progress" status next to the PRD's statuses. |
@@ -152,11 +152,11 @@ Public content stays as files in the repository. GitHub is the content-admin too
 3. ✔ Create the Firebase project in the Firebase console with Google Analytics turned off. Its ID is `gks-applicant-os-dev-30f67` (Firebase added the suffix).
 4. ✔ Done by Claude on 20 December 2026: the Firestore database in Mumbai (`asia-south1`, Standard edition, free tier; the location cannot be changed), rules that refuse all access until the Phase 2 rules are written and tested, email and password sign-in (checked with a throwaway account, deleted at once), and the web app registered. The web configuration is public by design; access is controlled by the Security Rules.
 5. Confirm the public contact address (D7).
-6. At Stage 1, link the Vercel project to this repository for preview links. Vercel's GitHub app may need permission for the repository.
+6. ~~At Stage 1, link the Vercel project to this repository for preview links.~~ Not done: Vercel is linked to a different GitHub account. The preview moved to Firebase Hosting (D15).
 
 ## 11. Open items and manual checks
 
 - ✔ Firebase's emails reach the inbox, not spam (owner's check, 20 December 2026). Other providers (Outlook, Yahoo, Rediffmail) not yet tried.
-- Whether the Vercel preview links are protected (visible only to the owner). To be confirmed when the project is linked.
+- ~~Whether the Vercel preview links are protected.~~ No longer applies: the Firebase Hosting preview is not behind a login (D15).
 - Sign-in, sync and sign-out in the installed app on iPhone and Android.
 - The Phase 1 manual-check list (`docs/research/F-validation-report.md`) still applies.

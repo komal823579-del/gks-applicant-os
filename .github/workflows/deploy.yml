@@ -3,8 +3,10 @@
 # One-time step for the owner: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
 # Until then the "Build for GitHub Pages" job fails at "Configure Pages".
 #
-# Order: the CI checks (ci.yml: type checks, lint, unit tests, build, end-to-end tests) → a build under the
-# site's sub-path → deployment. Nothing is published unless every check passes.
+# Order: the CI checks (ci.yml: type checks, lint, unit tests, build, end-to-end tests, and the access-rule and
+# account tests against local Firebase copies) → a build under the site's sub-path, checked for Firebase code →
+# deployment. Nothing is published unless every check passes. This build gets no VITE_FIREBASE_* settings, so the
+# live site has no account features.
 name: Deploy to GitHub Pages
 
 on:
@@ -52,6 +54,8 @@ jobs:
           # vite.config.ts turns it into Vite's base ("/gks-applicant-os/"); the router, the manifest, the
           # service worker and 404.html (deep links) follow it.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+      - name: The published files have no Firebase code
+        run: node scripts/check-live-build.mjs dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

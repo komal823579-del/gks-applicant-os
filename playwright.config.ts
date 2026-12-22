@@ -49,7 +49,8 @@ export default defineConfig({
   webServer: [
     {
       command: `npx vite build --outDir ${DIST} --emptyOutDir --logLevel warn && node e2e/server.mjs --dir ${DIST} --base ${BASE_PATH} --port ${PORT}`,
-      env: { BASE_PATH },
+      // The live-site build: Firebase settings are forced empty, so a local .env file can't turn on the account features.
+      env: { BASE_PATH, VITE_FIREBASE_API_KEY: '', VITE_FIREBASE_AUTH_DOMAIN: '', VITE_FIREBASE_PROJECT_ID: '', VITE_FIREBASE_APP_ID: '', VITE_FIREBASE_EMULATORS: '' },
       url: `${ORIGIN}${BASE_PATH}`,
       reuseExistingServer: REUSE,
       timeout: 180_000,

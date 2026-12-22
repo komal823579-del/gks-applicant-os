@@ -1,6 +1,6 @@
 # Phase 2, Stage 1 plan: accounts and data security
 
-**Status:** draft for the owner's review, 20 December 2026. No app code will be written until the owner approves it.
+**Status:** approved by the owner on 21 December 2026; being built. Updated 22 December 2026: the preview moved from Vercel to Firebase Hosting (D15, §15).
 **Builds on:** `docs/phase-2/stage-0-audit.md` (audit, decisions D1–D12, risks R1–R18).
 **Backend:** Firebase project `gks-applicant-os-dev-30f67`: Authentication with email and password; Firestore in Mumbai (`asia-south1`), currently locked against all access.
 
@@ -11,9 +11,9 @@ Stage 1 builds the base that every later stage stands on:
 1. **Accounts:** create an account, verify the email address, sign in, stay signed in, sign out and reset a forgotten password.
 2. **A private profile record** for each verified account.
 3. **Access rules** that let a person reach only their own records, checked by automatic tests that use two separate test accounts.
-4. **Settings and testing set-up:** public settings in Vercel, local copies of Firebase for tests, and a new automatic check on GitHub.
+4. **Settings and testing set-up:** a preview on Firebase Hosting, local copies of Firebase for tests, and a new automatic check on GitHub.
 
-The live site does not change. Account features appear only in the Vercel preview built from `phase-2`. The public GitHub Pages build has no Firebase settings, so it shows no account features and loads no Firebase code.
+The live site does not change. Account features appear only in the preview built from `phase-2` and published to the development project's Firebase Hosting site. The public GitHub Pages build has no Firebase settings, so it shows no account features and loads no Firebase code.
 
 ## 1. Scope
 
@@ -26,7 +26,7 @@ The live site does not change. Account features appear only in the Vercel previe
 - A draft privacy notice page, linked from the sign-up form.
 - Access rules for the profile record, and "deny" for everything else.
 - Tests: access-rule tests, flow tests against local Firebase copies, all existing tests, and a test of the real development project.
-- A Vercel preview link for the owner, private to the owner's Vercel login.
+- A preview link for the owner: https://gks-applicant-os-dev-30f67.web.app (Firebase Hosting, development project). It is not behind a login; it is marked so search engines skip it, and it holds test accounts only (D15).
 
 **Not in Stage 1** (later stages):
 
@@ -141,7 +141,7 @@ All planning fields are optional, as PRD §6 requires; a new profile has them em
 | Field | Allowed values |
 | --- | --- |
 | `schemaVersion` | `1` |
-| `noticeVersion` | Version of the privacy notice accepted at sign-up (text, up to 20 characters) |
+| `noticeVersion` | Version of the privacy notice in force when the account was set up: a date, `YYYY-MM-DD` |
 | `displayName` | Text, 1–60 characters, or empty |
 | `citizenshipCountry`, `residenceCountry` | Two-letter country code (e.g. `IN`), or empty. Kept separate (PRD §6.3) |
 | `preferredLanguage` | `en` (the only language now), or empty |
@@ -196,17 +196,18 @@ The installed app on iPhone and Android needs no special handling. Verification 
 | Where | Firebase | Account features |
 | --- | --- | --- |
 | Live site (GitHub Pages, `main`) | None | Hidden; no Firebase code loaded |
-| Vercel preview (`phase-2` only) | Development project | Shown |
+| Preview on Firebase Hosting (`phase-2` only) | Development project | Shown |
 | Automatic tests (GitHub Actions, and here) | Local copies of Firebase with a `demo-` project ID, which never reaches a real project | Shown |
 | Launch (later) | Separate production project | Shown |
 
-- **Public settings:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`. These are meant to be in the browser; protection comes from the access rules. They are set as Vercel preview variables for the `phase-2` branch, and listed in `.env.example` and `docs/phase-2/environment.md`.
-- **Secrets:** none. No admin key exists in the repository, in GitHub, in Vercel or in chat.
+- **Public settings:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`. These are meant to be in the browser; protection comes from the access rules. The preview script reads them from the development project with the Firebase command-line tools when it builds, so they are not stored anywhere. The names are listed in `.env.example` and `docs/phase-2/environment.md`.
+- **Secrets:** none. No admin key exists in the repository, in GitHub, in a hosting service or in chat.
 - **Deploying rules:** Claude deploys the access rules to the development project with the Firebase tools signed in to the owner's business Google account, never from GitHub, so GitHub holds no Firebase credential.
-- **Vercel:**
-  - A project linked to this repository.
-  - `vercel.json` gets `"git": { "deploymentEnabled": { "main": false } }`, so Vercel never builds `main`; the live site stays on GitHub Pages.
-  - Previews stay behind Vercel's login protection (to be confirmed on the project).
+- **Preview hosting (D15, replaces Vercel):**
+  - Vercel could not be used: the owner's Vercel account is linked to a different GitHub account from the one that owns this repository, and signing the Vercel tools in from here failed repeatedly.
+  - The preview is published by Claude to the development project's Firebase Hosting site, https://gks-applicant-os-dev-30f67.web.app, with `scripts/deploy-preview.mjs` (hosting only, never the rules). This address is already allowed for the verification and reset links, so no Authentication setting changes.
+  - `firebase.json` gets a `hosting` section with the same security headers as the other hosts, plus `X-Robots-Tag: noindex, nofollow`.
+  - The preview is not behind a login. Anyone with the link can open it and create a test account; the access rules still keep each account's record private.
 - **Database "migrations":** Firestore has no tables to migrate. The equivalent is kept in Git:
   - `firestore.rules` and `firestore.indexes.json`;
   - a `schemaVersion` on every record;
@@ -215,7 +216,7 @@ The installed app on iPhone and Android needs no special handling. Verification 
 
 ## 9. Site security policy and offline use
 
-- **`connect-src`** gains `https://identitytoolkit.googleapis.com`, `https://securetoken.googleapis.com` and `https://firestore.googleapis.com`. These are the sign-in and database services in Firebase's API list. The change goes into all three copies (`index.html`, `netlify.toml`, `vercel.json`), and `e2e/csp.spec.ts` keeps checking that they match.
+- **`connect-src`** gains `https://identitytoolkit.googleapis.com`, `https://securetoken.googleapis.com` and `https://firestore.googleapis.com`. These are the sign-in and database services in Firebase's API list. The change goes into every copy (`index.html`, `netlify.toml`, `vercel.json`, and the Firebase Hosting headers in `firebase.json`), and `e2e/csp.spec.ts` keeps checking that they match.
 - **No new script, frame or style sources.**
 - **Test builds only:** they also allow the local Firebase copies on `127.0.0.1`, added at build time and never in a real build.
 - **The service worker is unchanged.** It doesn't cache Firebase requests, which go to other servers.
@@ -230,16 +231,16 @@ The installed app on iPhone and Android needs no special handling. Verification 
 | Unit (new) | Error messages, profile field checks, the switch (no settings means no account features, no Firebase code and no account link). | `npm test` |
 | Existing | The 357 unit tests and the browser test suite must keep passing unchanged. The live-site build is checked for "no Firebase code, no account link". | `npm run check`, `npm run test:e2e` |
 | Real project (once deployed) | Claude signs up a throwaway test account on the development project, checks that rules and verification work, then deletes it. | Manual, recorded in the report |
-| Owner on phone | Checklist in §11. | Vercel preview |
+| Owner on phone | Checklist in §11. | Preview on Firebase Hosting |
 
 **GitHub Actions:** a new job, "Access rules and sign-in (local Firebase)". It installs Java 25 (Firebase's current documentation requires Java 25 or newer for the Firestore emulator), uses the Firebase command-line tools at a pinned version from `package.json`, and runs both new suites. Nothing is published unless every job passes. In this workspace, Java 25 is installed in a separate folder for the same purpose.
 
 ## 11. Steps for the owner during Stage 1
 
-1. **Password rule:** minimum **10 characters**, no forced symbols or capitals (owner's decision, 20 December 2026). In the Firebase console, Authentication → Settings → Password policy: minimum length 10, "Require", save. I'll try to set it from here first and tell you if you need to. The sign-up form shows the same rule and checks it before sending.
-2. **Allowed web address:** in Authentication → Settings → Authorized domains, add the Vercel preview address. I'll send it once the Vercel project exists, and I'll try to add it from here first.
-3. **Email look (optional):** in Authentication → Templates, set the sender name to "GKS Applicant OS" and the reply-to address to `merain.labs+gks@gmail.com`.
-4. **Vercel:** if Vercel asks for access to the GitHub repository, allow it for `gks-applicant-os` only.
+1. **Password rule:** minimum **10 characters**, no forced symbols or capitals (owner's decision, 20 December 2026). **Done by Claude on 21 December 2026** through the Identity Toolkit API ("Require", minimum 10, maximum 4,096), and confirmed from the public password-policy endpoint. The sign-up form shows the same rule and checks it before sending.
+2. **Allowed web address:** not needed. The preview's address (`gks-applicant-os-dev-30f67.web.app`) is one of the project's own Hosting addresses, which Firebase allows by default.
+3. **Email look:** **done by Claude on 21 December 2026**: sender name "GKS Applicant OS" and reply-to `merain.labs+gks@gmail.com` on the verification and password-reset emails. Firebase refused changes to the subject and text from the API (`EMAIL_TEMPLATE_UPDATE_NOT_ALLOWED`), so the emails still name the app by the project ID, e.g. "Verify your email for gks-applicant-os-dev-30f67".
+4. **Vercel (optional):** delete the empty `gks-applicant-os` project created in the owner's Vercel team on 21 December 2026 (Vercel → project → Settings → General → Delete Project). It costs nothing if left.
 5. **Phone test on the preview link:** create an account → verify → sign in → reload → sign out → reset the password → sign in with the new password. Then do it once more inside the installed app.
 
 ## 12. Stage 1 is done when
@@ -249,7 +250,7 @@ The installed app on iPhone and Android needs no special handling. Verification 
 3. All existing tests pass, and the live-site build contains no Firebase code and no account link.
 4. The rules are deployed to the development project, and the real-project check passes.
 5. The owner has finished the phone test on the preview link.
-6. Nothing secret is stored anywhere: the repository, GitHub settings and Vercel settings are checked.
+6. Nothing secret is stored anywhere: the repository, GitHub settings and the hosting set-up are checked.
 7. Updated: `docs/phase-2/environment.md` (settings guide), the rules summary, and the validation and test report.
 
 ## 13. Risks and limits in Stage 1
@@ -263,7 +264,7 @@ The installed app on iPhone and Android needs no special handling. Verification 
 | S5 | Free-plan email limits: 1,000 verification and 150 password-reset emails a day | Enough for testing and early use. Over the limit, the app shows the "try again tomorrow" message. |
 | S6 | The "verified" flag reaches the rules only in a fresh token | "I've verified" refreshes the token; this is tested. |
 | S7 | Bundle size | Loaded on demand; measured and reported. |
-| S8 | Preview hosting is in the owner's existing Vercel team | Previews only; the live site stays on GitHub Pages. |
+| S8 | The preview on Firebase Hosting is not behind a login (D15) | Marked `noindex`; test accounts only; the access rules protect each record; the live site stays on GitHub Pages. Strangers could create test accounts: Firebase limits sign-ups to 100 an hour per IP address, and Claude can remove accounts. |
 
 ## 14. After Stage 1 (PRD §26 order)
 
@@ -298,3 +299,4 @@ Conflict rules are in audit risk R4. The phone copy is kept until the account co
 | --- | --- | --- |
 | D13 | Minimum password length | 10 characters; no forced symbols or capitals |
 | D14 | Public contact address (privacy notice, email reply-to) | `merain.labs+gks@gmail.com` |
+| D15 | Where the preview is published (22 December 2026) | Firebase Hosting on the development project, https://gks-applicant-os-dev-30f67.web.app, published by Claude; replaces the Vercel preview (D5). Not behind a login. |
