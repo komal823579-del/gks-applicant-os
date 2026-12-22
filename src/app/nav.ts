@@ -101,7 +101,10 @@ export const NAV_SECTIONS: NavSection[] = [
       { to: '/differences', title: 'Korean vs English', description: 'Where NIIED’s Korean and English texts differ: both versions side by side.', icon: 'flag' },
       { to: '/sources', title: 'Source library', description: 'Every official source used, with links and the date checked.', icon: 'link' },
       ...(ACCOUNT_FEATURES
-        ? [{ to: '/account', title: 'Account', description: 'Sign in or create an account. Preview for testing.', icon: 'settings' as const }]
+        ? [
+            { to: '/workspace', title: 'My workspace', description: 'Your dashboard and GKS plan, kept in your account. Preview for testing.', icon: 'grid' as const },
+            { to: '/account', title: 'Account', description: 'Sign in, create an account or sign out. Preview for testing.', icon: 'user' as const },
+          ]
         : []),
       { to: '/settings', title: 'Your data and privacy', description: 'What is stored on this device; export, import or delete it.', icon: 'shield' },
       { to: '/about', title: 'About this app', description: 'Who made it, how information is checked, and how to report a problem.', icon: 'info' },
@@ -117,20 +120,29 @@ const PAGE_PATHS = new Set(VISIBLE_SECTIONS.flatMap((s) => [s.to, ...s.pages.map
 /** Pages with one detail page per entry, e.g. /documents/form-1. */
 const DETAIL_PARENTS = ['/documents', '/universities']
 
-/** The privacy notice for accounts: linked from the account page, not listed in the navigation. */
-const PRIVACY_NOTICE = { to: '/privacy', title: 'Privacy notice', section: 'more' } as const
+/** Account pages reached by links, not listed in the navigation (only in builds with the account features). */
+const HIDDEN_PAGES: { to: string; title: string; section: SectionId }[] = ACCOUNT_FEATURES
+  ? [
+      { to: '/privacy', title: 'Privacy notice', section: 'more' },
+      { to: '/workspace/profile', title: 'My profile', section: 'more' },
+    ]
+  : []
+
+function hiddenPage(pathname: string) {
+  return HIDDEN_PAGES.find((p) => p.to === pathname)
+}
 
 /** True when the app has a page at this route (ignores ?queries and #fragments). */
 export function isAvailable(to: string): boolean {
   const path = to.split(/[?#]/)[0]
-  if (PAGE_PATHS.has(path)) return true
-  if (ACCOUNT_FEATURES && path === PRIVACY_NOTICE.to) return true
+  if (PAGE_PATHS.has(path) || hiddenPage(path)) return true
   return DETAIL_PARENTS.some((parent) => PAGE_PATHS.has(parent) && /^[a-z0-9-]+$/.test(path.slice(parent.length + 1)) && path.startsWith(`${parent}/`))
 }
 
 /** The section a path belongs to, for highlighting the navigation. */
 export function sectionFor(pathname: string): SectionId {
-  if (ACCOUNT_FEATURES && pathname === PRIVACY_NOTICE.to) return PRIVACY_NOTICE.section
+  const hidden = hiddenPage(pathname)
+  if (hidden) return hidden.section
   for (const s of NAV_SECTIONS) {
     if (s.id === 'home') continue
     if (pathname === s.to || pathname.startsWith(`${s.to}/`)) return s.id
@@ -142,7 +154,8 @@ export function sectionFor(pathname: string): SectionId {
 /** Page titles for document.title. */
 export function titleFor(pathname: string): string | undefined {
   if (pathname === '/') return undefined
-  if (ACCOUNT_FEATURES && pathname === PRIVACY_NOTICE.to) return PRIVACY_NOTICE.title
+  const hidden = hiddenPage(pathname)
+  if (hidden) return hidden.title
   const exact = NAV_SECTIONS.flatMap((s) => s.pages).find((p) => p.to === pathname)
   if (exact) return exact.title
   for (const s of NAV_SECTIONS) {

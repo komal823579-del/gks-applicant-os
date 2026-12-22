@@ -5,6 +5,7 @@ import { sectionFor, VISIBLE_SECTIONS } from '../app/nav'
 import { DISCLAIMER, LAST_VERIFIED, STALE_AFTER_DAYS } from '../content/config'
 import { formatDay, isStale } from '../domain/dates'
 import { useNow, useOnline } from '../pwa/usePwa'
+import { AccountButton } from '../workspace/AccountButton'
 import { cx } from './cx'
 import { Icon } from './Icon'
 
@@ -118,6 +119,12 @@ export function Layout() {
               ))}
             </ul>
           </nav>
+          {/* Account features (Phase 2) only: the same build-time test as the account routes in src/app/routes.tsx, written
+              out so a build without the Firebase settings drops the button and its file. */}
+          {import.meta.env.VITE_FIREBASE_API_KEY?.trim() &&
+            import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() &&
+            import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() &&
+            import.meta.env.VITE_FIREBASE_APP_ID?.trim() && <AccountButton />}
         </div>
         {navigation.state === 'loading' && (
           <div className="h-0.5 bg-brand-600" role="status">

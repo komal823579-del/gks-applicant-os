@@ -22,7 +22,7 @@ const fbError = (code: string) => Object.assign(new Error(code), { name: 'Fireba
 const alice = { uid: 'alice', email: 'alice@example.com', emailVerified: false }
 
 /** A fresh page module for each test (it keeps the typed email in memory between visits) and its session. */
-async function renderPage() {
+async function renderPage(initialEntry = '/account') {
   vi.resetModules()
   const { AccountPage } = await import('./AccountPage')
   const { session } = await import('../auth/session')
@@ -30,8 +30,9 @@ async function renderPage() {
     [
       { path: '/account', element: <AccountPage /> },
       { path: '/privacy', element: <h1>Privacy notice</h1> },
+      { path: '/workspace', element: <h1>My workspace</h1> },
     ],
-    { initialEntries: ['/account'] },
+    { initialEntries: [initialEntry] },
   )
   render(<RouterProvider router={router} />)
   return { session, router }
@@ -60,6 +61,13 @@ describe('Account page', () => {
     expect(screen.getByText('Preview: accounts are for testing; your data may be deleted.')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Checking your account' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Privacy notice' })).toHaveAttribute('href', '/privacy')
+  })
+
+  it('opens the create-account form when a link asks for it (?mode=create)', async () => {
+    const { session } = await renderPage('/account?mode=create')
+    act(() => session.userChanged(null))
+    expect(screen.getByRole('heading', { name: 'Create an account' })).toBeInTheDocument()
+    expect(passwordField()).toHaveAttribute('autocomplete', 'new-password')
   })
 
   it('signs in, and shows one message for a wrong email or password, keeping what was typed', async () => {
@@ -285,7 +293,7 @@ describe('Verify step', () => {
 
   it('goes from “I’ve verified” to setting up to ready, never claiming success early', async () => {
     const user = userEvent.setup()
-    const { session } = await renderPage()
+    const { session, router } = await renderPage()
     act(() => session.userChanged(alice))
     let finishSetup = () => {}
     actions.refreshVerification.mockImplementationOnce(async () => {
@@ -299,9 +307,20 @@ describe('Verify step', () => {
     expect(screen.queryByText('Your account is ready')).not.toBeInTheDocument()
 
     await act(async () => finishSetup())
-    expect(await screen.findByRole('heading', { name: 'Your account is ready' })).toHaveFocus()
+    // Ready because of something done on this page: on to the dashboard (PRD §5.3 step 10).
+    expect(await screen.findByRole('heading', { name: 'My workspace' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/workspace')
+  })
+
+  it('stays on the page for an account that was already ready, with a link to the workspace', async () => {
+    const user = userEvent.setup()
+    const { session, router } = await renderPage()
+    act(() => session.userChanged({ ...alice, emailVerified: true }))
+    act(() => session.setupSucceeded('alice'))
+    expect(await screen.findByRole('heading', { name: 'Your account is ready' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/account')
     expect(screen.getByText('alice@example.com')).toBeInTheDocument()
-    expect(screen.getByText('Profile details come in a later update.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open my workspace' })).toHaveAttribute('href', '/workspace')
 
     await user.click(screen.getByRole('button', { name: 'Sign out' }))
     expect(actions.signOut).toHaveBeenCalledTimes(1)
@@ -342,7 +361,7 @@ describe('Setting up and switching accounts', () => {
     actions.retrySetup.mockImplementationOnce(async () => session.setupSucceeded('alice'))
     await user.click(screen.getByRole('button', { name: 'Try again' }))
     expect(actions.retrySetup).toHaveBeenCalledTimes(1)
-    expect(await screen.findByRole('heading', { name: 'Your account is ready' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'My workspace' })).toBeInTheDocument()
   })
 
   it('shows nothing of the first account once another one is signed in', async () => {
@@ -360,14 +379,16 @@ describe('Setting up and switching accounts', () => {
 
   it('forgets the email typed to sign in once someone is signed in', async () => {
     const user = userEvent.setup()
-    const { session } = await renderPage()
+    const { session, router } = await renderPage()
     act(() => session.userChanged(null))
     await user.type(emailField(), 'alice@example.com')
     act(() => {
       session.userChanged({ ...alice, emailVerified: true })
       session.setupSucceeded('alice')
     })
+    expect(await screen.findByRole('heading', { name: 'My workspace' })).toBeInTheDocument()
     act(() => session.userChanged(null))
+    await act(() => router.navigate('/account'))
     expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
     expect(emailField()).toHaveValue('')
   })

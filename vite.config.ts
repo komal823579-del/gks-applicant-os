@@ -52,6 +52,27 @@ function spaFallback404(): Plugin {
   }
 }
 
+/**
+ * Tailwind builds one stylesheet from the classes in every source file. In a build without the Firebase settings
+ * (the live site), the account files are left out of that scan, so the public stylesheet has no styles that only the
+ * account pages use. The test is the one in src/app/routes.tsx: all four settings present and not blank.
+ */
+function liveStylesWithoutWorkspace(): Plugin {
+  let accounts = false
+  return {
+    name: 'gks:live-styles-without-workspace',
+    enforce: 'pre',
+    configResolved(config) {
+      const keys = ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID']
+      accounts = keys.every((key) => typeof config.env[key] === 'string' && config.env[key].trim() !== '')
+    },
+    transform(code, id) {
+      if (accounts || !/[\\/]src[\\/]index\.css$/.test(id.split('?')[0])) return null
+      return { code: `${code}\n@source not "./workspace";\n`, map: null }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base: BASE,
@@ -59,6 +80,7 @@ export default defineConfig({
     devWithoutCsp(),
     emulatorCsp(),
     spaFallback404(),
+    liveStylesWithoutWorkspace(),
     react(),
     tailwindcss(),
     VitePWA({

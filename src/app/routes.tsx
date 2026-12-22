@@ -70,6 +70,8 @@ export const routes: RouteObject[] = [
         ? [
             { path: 'account', lazy: () => import('../workspace/pages/AccountPage').then((m) => ({ Component: m.AccountPage })) },
             { path: 'privacy', lazy: () => import('../workspace/pages/PrivacyNoticePage').then((m) => ({ Component: m.PrivacyNoticePage })) },
+            { path: 'workspace', lazy: () => import('../workspace/pages/DashboardPage').then((m) => ({ Component: m.DashboardPage })) },
+            { path: 'workspace/profile', lazy: () => import('../workspace/pages/ProfilePage').then((m) => ({ Component: m.ProfilePage })) },
           ]
         : []),
       ...Object.entries(REDIRECTS).map(([path, to]) => ({ path, element: <Navigate to={to} replace /> })),

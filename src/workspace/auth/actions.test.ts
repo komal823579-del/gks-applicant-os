@@ -119,6 +119,22 @@ describe('startSession', () => {
     expect(alice.getIdToken).toHaveBeenCalledWith(true)
   })
 
+  it('keeps the top bar’s signed-in marker in step: on when ready, off when signed out or unverified', async () => {
+    localStorage.clear()
+    const { startSession } = await load()
+    const marker = () => localStorage.getItem('gks-applicant-os:signed-in')
+    startSession()
+    const alice = fakeUser('alice', true)
+    authListener()(alice)
+    // Not yet: the account is still being set up.
+    expect(marker()).toBeNull()
+    await vi.waitFor(() => expect(marker()).toBe('1'))
+    authListener()(null)
+    expect(marker()).toBeNull()
+    authListener()(fakeUser('bob', false))
+    expect(marker()).toBeNull()
+  })
+
   it('leaves an unverified account at the verify step, with no profile', async () => {
     const { startSession, session } = await load()
     startSession()

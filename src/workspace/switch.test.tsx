@@ -67,7 +67,7 @@ describe('without Firebase settings (the live site)', () => {
     for (const name of Object.keys(SETTINGS)) expect(import.meta.env[name as keyof ImportMetaEnv] ?? '', name).toBe('')
   })
 
-  it.each(['/account', '/privacy'])('%s is "Page not found"', async (path) => {
+  it.each(['/account', '/privacy', '/workspace', '/workspace/profile'])('%s is "Page not found"', async (path) => {
     stubSettings({})
     const { routes } = await loadApp()
     const { unmount } = await renderAt(routes, path)
@@ -86,10 +86,17 @@ describe('without Firebase settings (the live site)', () => {
     expect(nav.isAvailable('/privacy')).toBe(false)
     expect(nav.sectionFor('/privacy')).toBe('home')
     expect(nav.titleFor('/privacy')).toBeUndefined()
+    expect(more.pages.map((p) => p.to)).not.toContain('/workspace')
+    expect(nav.isAvailable('/workspace')).toBe(false)
+    expect(nav.isAvailable('/workspace/profile')).toBe(false)
+    expect(nav.titleFor('/workspace/profile')).toBeUndefined()
 
     await renderAt(routes, '/more')
     const main = screen.getByRole('main')
     expect(within(main).queryByRole('link', { name: /Account/ })).not.toBeInTheDocument()
+    expect(within(main).queryByRole('link', { name: /My workspace/ })).not.toBeInTheDocument()
+    // No account button in the top bar.
+    expect(screen.queryByRole('link', { name: /^(Sign in|My workspace)$/ })).not.toBeInTheDocument()
     expect(within(main).getByRole('link', { name: /About this app/ })).toBeInTheDocument()
     expect([...loaded]).toEqual([])
   })
@@ -103,7 +110,7 @@ describe('without Firebase settings (the live site)', () => {
     const { readFirebaseSettings } = await import('./config')
     expect(readFirebaseSettings(import.meta.env)).toBeNull()
     expect(nav.ACCOUNT_FEATURES).toBe(false)
-    expect(routes[0].children!.some((r) => r.path === 'account' || r.path === 'privacy')).toBe(false)
+    expect(routes[0].children!.some((r) => ['account', 'privacy', 'workspace', 'workspace/profile'].includes(r.path ?? ''))).toBe(false)
   })
 })
 
@@ -115,10 +122,10 @@ describe('with Firebase settings (the preview build)', () => {
     expect(WORKSPACE_ENABLED).toBe(true)
     expect(nav.ACCOUNT_FEATURES).toBe(true)
     const paths = routes[0].children!.map((r) => r.path)
-    expect(paths).toContain('account')
-    expect(paths).toContain('privacy')
+    const accountPaths = ['account', 'privacy', 'workspace', 'workspace/profile']
+    for (const path of accountPaths) expect(paths).toContain(path)
     // Loaded on demand, like the other pages.
-    for (const r of routes[0].children!.filter((c) => c.path === 'account' || c.path === 'privacy')) expect(r.lazy).toEqual(expect.any(Function))
+    for (const r of routes[0].children!.filter((c) => accountPaths.includes(c.path ?? ''))) expect(r.lazy).toEqual(expect.any(Function))
 
     const more = nav.NAV_SECTIONS.find((s) => s.id === 'more')!
     expect(more.pages.find((p) => p.to === '/account')?.title).toBe('Account')
@@ -128,8 +135,16 @@ describe('with Firebase settings (the preview build)', () => {
     expect(nav.sectionFor('/privacy')).toBe('more')
     expect(nav.titleFor('/account')).toBe('Account')
     expect(nav.titleFor('/privacy')).toBe('Privacy notice')
+    expect(more.pages.find((p) => p.to === '/workspace')?.title).toBe('My workspace')
+    expect(nav.isAvailable('/workspace/profile')).toBe(true)
+    expect(nav.sectionFor('/workspace')).toBe('more')
+    expect(nav.sectionFor('/workspace/profile')).toBe('more')
+    expect(nav.titleFor('/workspace')).toBe('My workspace')
+    expect(nav.titleFor('/workspace/profile')).toBe('My profile')
 
     const home = await renderAt(routes, '/')
+    // The top bar's account button, without Firebase: nobody has signed in on this device.
+    expect(within(screen.getAllByRole('banner')[0]).getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/account')
     home.unmount()
     const privacy = await renderAt(routes, '/privacy')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Privacy notice')
@@ -156,11 +171,24 @@ describe('where Firebase is imported', () => {
     const users = Object.entries(sources)
       .filter(([file]) => !file.startsWith('/src/workspace/'))
       .flatMap(([file, code]) => importsOf(code).filter((s) => s.includes('workspace/')).map((s) => `${file} → ${s}`))
-    expect(users).toEqual(['/src/app/routes.tsx → ../workspace/pages/AccountPage', '/src/app/routes.tsx → ../workspace/pages/PrivacyNoticePage'])
+    expect(users).toEqual([
+      '/src/app/routes.tsx → ../workspace/pages/AccountPage',
+      '/src/app/routes.tsx → ../workspace/pages/PrivacyNoticePage',
+      '/src/app/routes.tsx → ../workspace/pages/DashboardPage',
+      '/src/app/routes.tsx → ../workspace/pages/ProfilePage',
+      '/src/components/Layout.tsx → ../workspace/AccountButton',
+    ])
   })
 
-  it('the privacy notice and the session code have no Firebase in them', () => {
-    for (const file of ['/src/workspace/pages/PrivacyNoticePage.tsx', '/src/workspace/auth/session.ts', '/src/workspace/auth/messages.ts', '/src/workspace/config.ts']) {
+  it('the privacy notice, the session code and the top-bar button have no Firebase in them', () => {
+    for (const file of [
+      '/src/workspace/pages/PrivacyNoticePage.tsx',
+      '/src/workspace/auth/session.ts',
+      '/src/workspace/auth/messages.ts',
+      '/src/workspace/config.ts',
+      '/src/workspace/AccountButton.tsx',
+      '/src/workspace/signedInHint.ts',
+    ]) {
       expect(importsOf(sources[file]).filter((s) => s.includes('firebase')), file).toEqual([])
     }
   })

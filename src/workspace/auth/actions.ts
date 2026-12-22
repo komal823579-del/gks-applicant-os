@@ -10,8 +10,9 @@ import {
 } from 'firebase/auth'
 import { ensureProfile } from '../data/profileRepository'
 import { getFirebase } from '../firebase'
+import { writeSignedInHint } from '../signedInHint'
 import { errorCode, errorMessage, SESSION_ENDED_CODE } from './messages'
-import { resendWaitMs, session, type SessionUser } from './session'
+import { resendWaitMs, session, type SessionStatus, type SessionUser } from './session'
 
 /**
  * Sign-up, sign-in, verification, reset and sign-out with Firebase Authentication (docs/phase-2/stage-1-plan.md §6),
@@ -104,6 +105,15 @@ async function userChanged(user: User | null): Promise<void> {
 let started = false
 
 /**
+ * Keeps the top bar's marker (signedInHint.ts) in step with the session: on once an account is ready, off when nobody
+ * is signed in or the address is not verified yet. Other states (loading, setting up) leave it as it is.
+ */
+export function syncSignedInHint(status: SessionStatus): void {
+  if (status === 'ready') writeSignedInHint(true)
+  else if (status === 'signed-out' || status === 'unverified') writeSignedInHint(false)
+}
+
+/**
  * Starts following who is signed in on this device. Safe to call more than once. Firebase reports the account
  * restored from the browser's storage (or none) first, then every sign-in and sign-out, including the sign-out it
  * does itself when refreshing the session shows that the account was disabled or its sign-in is no longer valid.
@@ -111,6 +121,7 @@ let started = false
 export function startSession(): void {
   if (started) return
   started = true
+  session.subscribe(() => syncSignedInHint(session.getSnapshot().status))
   try {
     onAuthStateChanged(getFirebase().auth, (user) => void userChanged(user))
   } catch {

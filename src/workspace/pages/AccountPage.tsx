@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { cx } from '../../components/cx'
 import { Icon, type IconName } from '../../components/Icon'
-import { Button, Callout, Card, PageHeader } from '../../components/ui'
+import { Button, ButtonLink, Callout, Card, PageHeader } from '../../components/ui'
 import { refreshVerification, resendVerification, retrySetup, sendReset, signIn, signOut, signUp, startSession } from '../auth/actions'
 import { errorMessage, MESSAGES, PASSWORD_HINT, PASSWORD_RULE, type AuthAction } from '../auth/messages'
 import type { SessionState } from '../auth/session'
@@ -259,7 +259,12 @@ function PasswordField({
 // --- Signed out: sign in, create account, forgot password --------------------------------------------------------
 
 function SignedOutPanel() {
-  const [mode, setModeState] = useState<Mode>(draft.mode)
+  // "Create an account" links elsewhere in the app open this page with ?mode=create.
+  const [params] = useSearchParams()
+  const [mode, setModeState] = useState<Mode>(() => {
+    if (params.get('mode') === 'create') draft.mode = 'sign-up'
+    return draft.mode
+  })
   const [email, setEmailState] = useState(draft.email)
   const [password, setPassword] = useState('')
   const [noticeRead, setNoticeRead] = useState(false)
@@ -511,10 +516,10 @@ function ReadyPanel({ email }: { email: string | null }) {
       <p className="text-slate-700">
         Signed in as <strong className="break-all font-semibold text-slate-900">{email}</strong>
       </p>
-      <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-600">
-        <li>Profile details come in a later update.</li>
-        <li>What you’ve saved on this device stays here. It isn’t uploaded to your account.</li>
-      </ul>
+      <ButtonLink to="/workspace" className="w-full sm:w-auto">
+        Open my workspace
+      </ButtonLink>
+      <p className="text-sm leading-relaxed text-slate-600">What you’ve saved on this device stays here. It isn’t uploaded to your account.</p>
       <NoticeArea notice={request.notice} busy={busy} />
       <Button
         variant="secondary"
@@ -548,6 +553,7 @@ function MessagePanel({ title, text, busy }: { title: string; text: string; busy
 export function AccountPage() {
   const state = useSession()
   const root = useRef<HTMLDivElement>(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     startSession()
@@ -562,7 +568,8 @@ export function AccountPage() {
 
   // When the step changes because of something done here (signed in, verified, signed out…), move focus to the new
   // step's heading so keyboard and screen-reader users continue from there. Not while the page first finds out
-  // where things stand: focus then stays where the page put it.
+  // where things stand: focus then stays where the page put it. An account that becomes ready because of something
+  // done here goes on to the dashboard (PRD §5.3 step 10); one that was already ready stays on this page.
   const previous = useRef(state.status)
   const settled = useRef(false)
   useEffect(() => {
@@ -571,8 +578,10 @@ export function AccountPage() {
     if (before === state.status) return
     const wasSettled = settled.current
     if (state.status !== 'loading' && state.status !== 'setting-up') settled.current = true
-    if (wasSettled) root.current?.querySelector<HTMLElement>('[data-step-heading]')?.focus()
-  }, [state.status])
+    if (!wasSettled) return
+    if (state.status === 'ready') navigate('/workspace')
+    else root.current?.querySelector<HTMLElement>('[data-step-heading]')?.focus()
+  }, [state.status, navigate])
 
   // Everything shown is tied to the account: a different account starts from a fresh panel.
   const accountKey = state.user?.uid ?? 'none'
