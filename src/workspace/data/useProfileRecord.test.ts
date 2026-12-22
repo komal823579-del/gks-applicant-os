@@ -14,7 +14,7 @@ import { ProfileValidationError } from './profileRepository'
 import { PROFILE_MESSAGES, profileFields, SAVE_SLOW_MS, useProfileRecord } from './useProfileRecord'
 
 const fbError = (code: string) => Object.assign(new Error(code), { name: 'FirebaseError', code })
-const stored = (p: Partial<ProfileFields> & { updatedAt?: string } = {}) => ({ ...emptyProfileFields(), schemaVersion: 1, noticeVersion: '2026-12-21', createdAt: 't0', updatedAt: 't0', ...p })
+const stored = (p: Partial<ProfileFields> & { updatedAt?: string } = {}) => ({ ...emptyProfileFields(), schemaVersion: 1, noticeVersion: '2026-12-22', createdAt: 't0', updatedAt: 't0', ...p })
 
 function setOnline(online: boolean) {
   Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => online })

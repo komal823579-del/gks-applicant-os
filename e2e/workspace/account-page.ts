@@ -96,14 +96,14 @@ export async function signUp(page: Page, email: string, password: string): Promi
   await expect(step(page, STEP.verify)).toBeVisible()
 }
 
-/** Verifies the address with the emailed link, then taps "I’ve verified"; ends with the account ready. */
+/** Verifies the address with the emailed link, then taps "I’ve verified"; ends on the dashboard. */
 export async function verifyAndContinue(page: Page, email: string): Promise<void> {
   await verifyEmail(email)
   await button(page, 'I’ve verified').click()
-  await expectReady(page, email)
+  await expectDashboard(page)
 }
 
-/** Creates and verifies an account through the page; ends with the account ready. */
+/** Creates and verifies an account through the page; ends on the dashboard. */
 export async function signUpVerified(page: Page, email: string, password: string): Promise<void> {
   await signUp(page, email, password)
   await verifyAndContinue(page, email)
@@ -117,13 +117,28 @@ export async function submitSignIn(page: Page, email: string, password: string):
   await button(page, 'Sign in').click()
 }
 
+/** The account page's ready step, for an account that was already signed in when the page opened. */
 export async function expectReady(page: Page, email: string): Promise<void> {
   await expect(step(page, STEP.ready)).toBeVisible()
   await expect(page.getByText(`Signed in as ${email}`, { exact: true })).toBeVisible()
 }
 
-/** Signs out from the ready step; ends on the sign-in form. */
+/** The account button in the top bar (docs/phase-2/stage-2-plan.md §3). */
+export const topBarAccount = (page: Page) => page.getByRole('banner').first().getByRole('link', { name: /^(Sign in|My workspace)$/ })
+
+/** The dashboard, with the profile read: where signing in or verifying ends (PRD §5.3 step 10). */
+export async function expectDashboard(page: Page): Promise<void> {
+  await expect(page).toHaveURL(/\/workspace$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'My workspace', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'What to do next', exact: true })).toBeVisible()
+  await expect(topBarAccount(page)).toHaveText('My workspace')
+}
+
+/** Signs out on the account page (opened if need be); ends on the sign-in form, with "Sign in" in the top bar. */
 export async function signOut(page: Page): Promise<void> {
+  if (!new URL(page.url()).pathname.endsWith('/account')) await open(page, '/account')
+  await expect(step(page, STEP.ready)).toBeVisible()
   await button(page, 'Sign out').click()
   await expect(step(page, STEP.signIn)).toBeVisible()
+  await expect(topBarAccount(page)).toHaveText('Sign in')
 }

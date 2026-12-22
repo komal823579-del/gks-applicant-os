@@ -1,5 +1,6 @@
 import { createAccount, expect, resetPassword, test, testPassword, uniqueEmail } from './helpers.ts'
-import { alert, button, emailField, expectReady, openAccount, passwordField, signOut, STEP, step, submitSignIn, TEXT } from './account-page.ts'
+import { open } from '../fixtures.ts'
+import { alert, button, emailField, expectDashboard, expectReady, openAccount, passwordField, signOut, STEP, step, submitSignIn, TEXT } from './account-page.ts'
 
 /**
  * Signing in, staying signed in, signing out and resetting the password (docs/phase-2/stage-1-plan.md §6, §7, §10).
@@ -15,8 +16,13 @@ test('reload keeps the session', async ({ page }) => {
   await createAccount(email, password, { verified: true })
   await openAccount(page)
   await submitSignIn(page, email, password)
-  await expectReady(page, email)
+  await expectDashboard(page)
 
+  await page.reload()
+  await expectDashboard(page)
+  // The account page, opened by an account that is already signed in, stays there.
+  await open(page, '/account')
+  await expectReady(page, email)
   await page.reload()
   await expectReady(page, email)
 })
@@ -27,7 +33,7 @@ test('sign out shows the sign-in form; signing in again works', async ({ page })
   await createAccount(email, password, { verified: true })
   await openAccount(page)
   await submitSignIn(page, email, password)
-  await expectReady(page, email)
+  await expectDashboard(page)
 
   await signOut(page)
   await expect(emailField(page)).toHaveValue('')
@@ -36,7 +42,7 @@ test('sign out shows the sign-in form; signing in again works', async ({ page })
   await expect(step(page, STEP.signIn)).toBeVisible()
 
   await submitSignIn(page, email, password)
-  await expectReady(page, email)
+  await expectDashboard(page)
 })
 
 test.describe('refused sign-in and reset', () => {
@@ -79,7 +85,7 @@ test.describe('refused sign-in and reset', () => {
     await expect(alert(page)).toHaveText(TEXT.wrongCredentials)
     await passwordField(page).fill(newPassword)
     await button(page, 'Sign in').click()
-    await expectReady(page, email)
+    await expectDashboard(page)
   })
 })
 

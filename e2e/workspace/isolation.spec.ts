@@ -1,5 +1,6 @@
 import { accountByEmail, expect, listDocumentIds, readDocument, test, testPassword, uniqueEmail } from './helpers.ts'
-import { expectReady, openAccount, signOut, signUpVerified } from './account-page.ts'
+import { open } from '../fixtures.ts'
+import { expectDashboard, expectReady, openAccount, signOut, signUpVerified } from './account-page.ts'
 
 /**
  * Two accounts on one device, one after the other (docs/phase-2/stage-1-plan.md §7, PRD §19.9): nothing of the first
@@ -14,7 +15,7 @@ test('a second account sees nothing of the first, and each has its own record', 
   await signUpVerified(page, alice, testPassword())
   await signOut(page)
   await signUpVerified(page, bob, testPassword())
-  await expectReady(page, bob)
+  await expectDashboard(page)
 
   // Alice's address appears nowhere: not in the page's text, not in any field, not in the page title.
   const shown = await page.evaluate(() => ({
@@ -27,8 +28,11 @@ test('a second account sees nothing of the first, and each has its own record', 
   expect(shown.title).not.toContain(alice)
   await expect(page.getByText(alice)).toHaveCount(0)
 
-  // After a reload, too (the page starts again from what Firebase stored for Bob).
+  // After a reload, too (the page starts again from what Firebase stored for Bob), and on the account page.
   await page.reload()
+  await expectDashboard(page)
+  expect(await page.evaluate(() => document.body.innerText)).not.toContain(alice)
+  await open(page, '/account')
   await expectReady(page, bob)
   expect(await page.evaluate(() => document.body.innerText)).not.toContain(alice)
 

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import type { Page, TestInfo } from '@playwright/test'
 import { cspViolations, h1, open } from '../fixtures.ts'
 import { createAccount, expect, test, testPassword, uniqueEmail } from './helpers.ts'
-import { button, emailField, expectReady, openAccount, signUp, STEP, step, submitSignIn } from './account-page.ts'
+import { button, emailField, expectDashboard, expectReady, openAccount, signUp, STEP, step, submitSignIn } from './account-page.ts'
 
 /**
  * The account pages in a build with account features: how they are reached, the security policy, and accessibility.
@@ -41,8 +41,11 @@ test('no Content Security Policy violation on the account pages', async ({ page 
   // Signing in talks to both local Firebase copies (Auth, then Firestore to set up the profile).
   await expect(step(page, STEP.signIn)).toBeVisible()
   await submitSignIn(page, email, password)
-  await expectReady(page, email)
+  await expectDashboard(page)
   expect(await cspViolations(page), 'after signing in').toEqual([])
+  await open(page, '/workspace/profile')
+  await expect(page.getByRole('heading', { level: 2, name: 'Your GKS plan', exact: true })).toBeVisible()
+  expect(await cspViolations(page), 'the profile page').toEqual([])
 })
 
 /** As e2e/a11y.spec.ts: everything axe checks by default; moderate, serious and critical findings fail. */
@@ -89,13 +92,25 @@ test.describe('accessibility', () => {
     await expectAccessible(page, testInfo, 'verify')
   })
 
-  test('account: ready', async ({ page }, testInfo) => {
+  test('account: dashboard, profile and ready', async ({ page }, testInfo) => {
     const email = uniqueEmail()
     const password = testPassword()
     await createAccount(email, password, { verified: true })
     await openAccount(page)
     await submitSignIn(page, email, password)
+    await expectDashboard(page)
+    await expectAccessible(page, testInfo, 'dashboard')
+    await open(page, '/workspace/profile')
+    await expect(page.getByRole('heading', { level: 2, name: 'Your GKS plan', exact: true })).toBeVisible()
+    await expectAccessible(page, testInfo, 'profile')
+    await open(page, '/account')
     await expectReady(page, email)
     await expectAccessible(page, testInfo, 'ready')
+  })
+
+  test('workspace, signed out', async ({ page }, testInfo) => {
+    await open(page, '/workspace')
+    await expect(page.getByRole('heading', { level: 2, name: 'Sign in to open your workspace', exact: true })).toBeVisible()
+    await expectAccessible(page, testInfo, 'workspace-signed-out')
   })
 })

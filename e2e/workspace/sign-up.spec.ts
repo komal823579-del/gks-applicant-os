@@ -3,7 +3,7 @@ import {
   alert,
   button,
   emailField,
-  expectReady,
+  expectDashboard,
   openAccount,
   passwordField,
   PROFILE_FIELDS,
@@ -56,7 +56,7 @@ test('sign up, verify through the emailed link, and the profile is created with 
   expect(profile).not.toBeNull()
   expect(Object.keys(profile!).sort()).toEqual([...PROFILE_FIELDS, ...SYSTEM_FIELDS].sort())
   expect(profile!.schemaVersion).toBe(1)
-  expect(profile!.noticeVersion).toBe('2026-12-21')
+  expect(profile!.noticeVersion).toBe('2026-12-22')
   for (const field of PROFILE_FIELDS) expect(profile![field], field).toBeNull()
   expect(profile!.createdAt).toBeInstanceOf(ServerTimestamp)
   expect(profile!.updatedAt).toEqual(profile!.createdAt)
@@ -73,10 +73,10 @@ test('the profile is created once: reload, sign out and sign in again keep the s
   expect(created).not.toBeNull()
 
   await page.reload()
-  await expectReady(page, email)
+  await expectDashboard(page)
   await signOut(page)
   await submitSignIn(page, email, password)
-  await expectReady(page, email)
+  await expectDashboard(page)
 
   expect(await readDocument(`users/${localId}`), 'the same record, createdAt unchanged').toEqual(created)
   expect(await listDocumentIds('users')).toEqual([localId])

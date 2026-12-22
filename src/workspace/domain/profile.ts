@@ -12,7 +12,7 @@ import type { StageId } from '../../content/stages'
 export const PROFILE_SCHEMA_VERSION = 1
 
 /** Version of the privacy notice in force; recorded on the profile when it is created. */
-export const PRIVACY_NOTICE_VERSION = '2026-12-21'
+export const PRIVACY_NOTICE_VERSION = '2026-12-22'
 
 export const PROGRAMMES = ['gks-u', 'gks-g'] as const
 export const LEVELS = ['associate', 'bachelor', 'master', 'doctoral'] as const

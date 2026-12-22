@@ -39,7 +39,7 @@ export function PrivacyNoticePage() {
       />
       <FoldAll />
 
-      <Fold id="collect" icon="clipboard" title="What we collect" hint="Your email address, and a profile that starts empty">
+      <Fold id="collect" icon="clipboard" title="What we collect" hint="Your email address, and the profile details you choose to add">
         <Points>
           <li>Your email address, to sign you in and send you account emails.</li>
           <li>
@@ -47,9 +47,10 @@ export function PrivacyNoticePage() {
             it.
           </li>
           <li>
-            A profile record for your account. For now its planning details stay empty. When a later update lets you fill them in, each will be optional:
-            preferred name, citizenship, country of residence, language, time zone, programme (GKS-U or GKS-G), intended GKS year, degree level, current
-            education, graduation status, intended field of study, preferred study language, your stage, track, and when you started preparing.
+            A profile record for your account. Its planning details start empty, and each is optional. You fill them in on My profile and can change
+            them any time: name to show, citizenship, country you live in, time zone, programme (GKS-U or GKS-G), GKS year, degree level, current or
+            latest education, whether you’re still studying, field of study, language to study in, your stage, track, and when you started preparing.
+            The record also has an app language, which stays empty while English is the only one.
           </li>
           <li>When your profile was created and last changed (the server’s clock), and the version of this notice in force when your account was set up.</li>
           <li>Firebase Authentication also records when your account was created, when you last signed in, and whether your email address is verified.</li>
@@ -125,6 +126,14 @@ export function PrivacyNoticePage() {
           </li>
           <li>To keep you signed in, Firebase stores your sign-in session, with your email address, in this browser until you sign out.</li>
           <li>Your profile record isn’t saved on this device: what the app reads from your account is kept in memory only while the app is open.</li>
+          <li>
+            While you’re signed in, the app also keeps a marker in this browser that says so (just “1”, with no email address or other details), so the top
+            bar can show “My workspace”. It is removed when you sign out.
+          </li>
+          <li>
+            Answers you gave in Start here on this device go into your profile only if you tap “Use these answers”, and only into details that are
+            still empty. The answers on this device stay as they are.
+          </li>
         </Points>
       </Fold>
 
