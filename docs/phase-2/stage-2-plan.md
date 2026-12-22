@@ -1,6 +1,6 @@
 # Phase 2, Stage 2: profile and dashboard (plan)
 
-Status: in progress, 22 December 2026. PRD: §6 (profile), §7 (dashboard), §5.3 step 10, §19.1, §20, §23, §25 "Profile/dashboard", §26 Stage 2.
+Status: built and published to the preview, 22 December 2026 (report: `docs/phase-2/stage-2-report.md`); owner phone test pending. PRD: §6 (profile), §7 (dashboard), §5.3 step 10, §19.1, §20, §23, §25 "Profile/dashboard", §26 Stage 2.
 
 ## 1. Scope
 
