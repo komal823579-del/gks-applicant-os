@@ -25,6 +25,19 @@ export interface NavSection {
   pages: NavPage[]
 }
 
+/**
+ * Account features (Phase 2, docs/phase-2/stage-1-plan.md §2 "Switch"): only in builds with all four Firebase
+ * settings, the same test as readFirebaseSettings in src/workspace/config.ts (trimmed, not empty). It is written out
+ * on import.meta.env, not imported from that file: Vite puts the values in at build time, so a build without them
+ * folds this to false and leaves out everything it guards. The account routes in routes.tsx use the same test.
+ */
+export const ACCOUNT_FEATURES = Boolean(
+  import.meta.env.VITE_FIREBASE_API_KEY?.trim() &&
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() &&
+    import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() &&
+    import.meta.env.VITE_FIREBASE_APP_ID?.trim(),
+)
+
 export const NAV_SECTIONS: NavSection[] = [
   {
     id: 'home',
@@ -87,6 +100,9 @@ export const NAV_SECTIONS: NavSection[] = [
       { to: '/updates', title: 'Official updates', description: 'Dated official notices that matter to applicants, entered by hand.', icon: 'bell' },
       { to: '/differences', title: 'Korean vs English', description: 'Where NIIED’s Korean and English texts differ: both versions side by side.', icon: 'flag' },
       { to: '/sources', title: 'Source library', description: 'Every official source used, with links and the date checked.', icon: 'link' },
+      ...(ACCOUNT_FEATURES
+        ? [{ to: '/account', title: 'Account', description: 'Sign in or create an account. Preview for testing.', icon: 'settings' as const }]
+        : []),
       { to: '/settings', title: 'Your data and privacy', description: 'What is stored on this device; export, import or delete it.', icon: 'shield' },
       { to: '/about', title: 'About this app', description: 'Who made it, how information is checked, and how to report a problem.', icon: 'info' },
     ],
@@ -101,15 +117,20 @@ const PAGE_PATHS = new Set(VISIBLE_SECTIONS.flatMap((s) => [s.to, ...s.pages.map
 /** Pages with one detail page per entry, e.g. /documents/form-1. */
 const DETAIL_PARENTS = ['/documents', '/universities']
 
+/** The privacy notice for accounts: linked from the account page, not listed in the navigation. */
+const PRIVACY_NOTICE = { to: '/privacy', title: 'Privacy notice', section: 'more' } as const
+
 /** True when the app has a page at this route (ignores ?queries and #fragments). */
 export function isAvailable(to: string): boolean {
   const path = to.split(/[?#]/)[0]
   if (PAGE_PATHS.has(path)) return true
+  if (ACCOUNT_FEATURES && path === PRIVACY_NOTICE.to) return true
   return DETAIL_PARENTS.some((parent) => PAGE_PATHS.has(parent) && /^[a-z0-9-]+$/.test(path.slice(parent.length + 1)) && path.startsWith(`${parent}/`))
 }
 
 /** The section a path belongs to, for highlighting the navigation. */
 export function sectionFor(pathname: string): SectionId {
+  if (ACCOUNT_FEATURES && pathname === PRIVACY_NOTICE.to) return PRIVACY_NOTICE.section
   for (const s of NAV_SECTIONS) {
     if (s.id === 'home') continue
     if (pathname === s.to || pathname.startsWith(`${s.to}/`)) return s.id
@@ -121,6 +142,7 @@ export function sectionFor(pathname: string): SectionId {
 /** Page titles for document.title. */
 export function titleFor(pathname: string): string | undefined {
   if (pathname === '/') return undefined
+  if (ACCOUNT_FEATURES && pathname === PRIVACY_NOTICE.to) return PRIVACY_NOTICE.title
   const exact = NAV_SECTIONS.flatMap((s) => s.pages).find((p) => p.to === pathname)
   if (exact) return exact.title
   for (const s of NAV_SECTIONS) {

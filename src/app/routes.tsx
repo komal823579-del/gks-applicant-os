@@ -57,6 +57,21 @@ export const routes: RouteObject[] = [
       { path: 'sources', lazy: () => import('../pages/SourcesPage').then((m) => ({ Component: m.SourcesPage })) },
       { path: 'settings', lazy: () => import('../pages/SettingsPage').then((m) => ({ Component: m.SettingsPage })) },
       { path: 'about', lazy: () => import('../pages/AboutPage').then((m) => ({ Component: m.AboutPage })) },
+      // Account features (Phase 2): only in builds with all four Firebase settings; otherwise these addresses fall to
+      // "Page not found". The test is written out here on import.meta.env, the same as ACCOUNT_FEATURES in nav.ts,
+      // and must stay that way: Vite puts the values in at build time, and the bundler then drops the dead branch
+      // with its import() before splitting the bundle, so a build without the settings has no account files at all
+      // (nothing for the service worker to precache). A constant imported from another file is folded only later,
+      // after the account files have already been emitted.
+      ...(import.meta.env.VITE_FIREBASE_API_KEY?.trim() &&
+      import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() &&
+      import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() &&
+      import.meta.env.VITE_FIREBASE_APP_ID?.trim()
+        ? [
+            { path: 'account', lazy: () => import('../workspace/pages/AccountPage').then((m) => ({ Component: m.AccountPage })) },
+            { path: 'privacy', lazy: () => import('../workspace/pages/PrivacyNoticePage').then((m) => ({ Component: m.PrivacyNoticePage })) },
+          ]
+        : []),
       ...Object.entries(REDIRECTS).map(([path, to]) => ({ path, element: <Navigate to={to} replace /> })),
       { path: '*', element: <NotFoundPage /> },
     ],

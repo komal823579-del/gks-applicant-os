@@ -1,0 +1,156 @@
+import type { ReactNode } from 'react'
+import { Fold, FoldAll } from '../../components/fold'
+import { Badge, ExternalLink, PageHeader } from '../../components/ui'
+import { CONTACT_EMAIL } from '../domain/account'
+import { PRIVACY_NOTICE_VERSION } from '../domain/profile'
+
+/**
+ * Draft privacy notice for accounts (docs/phase-2/stage-1-plan.md §1, §5, §7). Every statement must stay true of
+ * what the code does; change it together with the code. The version is recorded on each profile when it is created.
+ */
+
+export const FIREBASE_PRIVACY_URL = 'https://firebase.google.com/support/privacy'
+
+function Points({ children }: { children: ReactNode }) {
+  return <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">{children}</ul>
+}
+
+function Mail() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} className="break-all font-medium text-brand-700 underline underline-offset-2">
+      {CONTACT_EMAIL}
+    </a>
+  )
+}
+
+export function PrivacyNoticePage() {
+  return (
+    <div className="space-y-3">
+      <PageHeader
+        title="Privacy notice"
+        back={{ to: '/account', label: 'Account' }}
+        meta={
+          <>
+            <Badge tone="warn">Draft</Badge>
+            <span>Version {PRIVACY_NOTICE_VERSION}</span>
+          </>
+        }
+        intro="How accounts in GKS Applicant OS handle your information. Accounts are in preview, and this notice may change."
+      />
+      <FoldAll />
+
+      <Fold id="collect" icon="clipboard" title="What we collect" hint="Your email address, and a profile that starts empty">
+        <Points>
+          <li>Your email address, to sign you in and send you account emails.</li>
+          <li>
+            Your password goes straight to Firebase Authentication, Google’s sign-in service, which checks it. The app doesn’t store it, and we can’t see
+            it.
+          </li>
+          <li>
+            A profile record for your account. For now its planning details stay empty. When a later update lets you fill them in, each will be optional:
+            preferred name, citizenship, country of residence, language, time zone, programme (GKS-U or GKS-G), intended GKS year, degree level, current
+            education, graduation status, intended field of study, preferred study language, your stage, track, and when you started preparing.
+          </li>
+          <li>When your profile was created and last changed (the server’s clock), and the version of this notice in force when your account was set up.</li>
+          <li>Firebase Authentication also records when your account was created, when you last signed in, and whether your email address is verified.</li>
+          <li>Google says Firebase Authentication also uses your IP address and browser details (the user agent), to protect sign-up and sign-in from abuse.</li>
+        </Points>
+      </Fold>
+
+      <Fold id="never" icon="shield" title="What we never ask for" hint="No ID numbers, address, grades or documents">
+        <p className="text-sm leading-relaxed text-slate-700">
+          Accounts never ask for your date of birth, passport or ID numbers, home address, grades or documents. Planning your application doesn’t need
+          them, and what the app never holds can’t leak from it. Please don’t type them into the app.
+        </p>
+      </Fold>
+
+      <Fold id="why" icon="helpCircle" title="Why" hint="To sign you in and keep your account yours">
+        <Points>
+          <li>To create your account, sign you in and keep you signed in.</li>
+          <li>To send the two kinds of account email below.</li>
+          <li>To keep your profile private to you.</li>
+        </Points>
+      </Fold>
+
+      <Fold id="where" icon="layers" title="Where it is stored" hint="With Google Firebase; profiles in Mumbai">
+        <Points>
+          <li>
+            Your sign-in details are handled by Firebase Authentication, a Google service. Google says Firebase Authentication “processes data
+            exclusively in the United States”.
+          </li>
+          <li>Your profile record is stored in Cloud Firestore, Google’s database, in the Mumbai region (asia-south1).</li>
+          <li>Google says both services encrypt data in transit and at rest.</li>
+        </Points>
+        <p className="text-sm">
+          <ExternalLink href={FIREBASE_PRIVACY_URL}>Google’s Firebase privacy page</ExternalLink>
+        </p>
+      </Fold>
+
+      <Fold id="access" icon="checkCircle" title="Who can see it" hint="Only you, through the app">
+        <Points>
+          <li>
+            Through the app, only you. Google’s servers check every request: a profile can be read or changed only by its own signed-in account, once its
+            email address is verified.
+          </li>
+          <li>The app has no admin screen, so no one else can open your record through it.</li>
+          <li>
+            The person who runs this app can technically reach records through Google’s Firebase console, for maintenance such as removing test accounts.
+            It is not used to browse records.
+          </li>
+        </Points>
+      </Fold>
+
+      <Fold id="emails" icon="mail" title="Emails we send" hint="Verification and password reset only">
+        <p className="text-sm leading-relaxed text-slate-700">
+          Only two kinds: a link to verify your email address, and a password reset link when you ask for one. Firebase sends them for us. No newsletters
+          or marketing.
+        </p>
+      </Fold>
+
+      <Fold id="tracking" icon="xCircle" title="No analytics or advertising" hint="No analytics, advertising or tracking tools">
+        <Points>
+          <li>The account features use no analytics, advertising or tracking tools. We don’t sell your information.</li>
+          <li>
+            Firebase’s own code notes in this browser which Firebase versions the app uses, and on which days, and sends that to Google. It holds no email
+            address or profile details.
+          </li>
+        </Points>
+      </Fold>
+
+      <Fold id="device" icon="phone" title="On this device" hint="Your saved progress stays here">
+        <Points>
+          <li>
+            What the app saves on this device without an account (your choices, progress marks, writing drafts, interview notes and expense plan) stays
+            there. Creating an account, signing in or signing out doesn’t upload, change or delete it.
+          </li>
+          <li>To keep you signed in, Firebase stores your sign-in session, with your email address, in this browser until you sign out.</li>
+          <li>Your profile record isn’t saved on this device: what the app reads from your account is kept in memory only while the app is open.</li>
+        </Points>
+      </Fold>
+
+      <Fold id="delete" icon="trash" title="Deleting your account" hint="Email us until you can do it in the app">
+        <Points>
+          <li>
+            Deleting your account in the app comes in a later update. Until then, email <Mail /> and we will delete your account and profile record.
+          </li>
+          <li>
+            Google says that after an account is deleted, Firebase Authentication removes its data from live and backup systems within 180 days, and that it
+            keeps logged IP addresses for a few weeks.
+          </li>
+          <li>Accounts made during the preview may be deleted.</li>
+        </Points>
+      </Fold>
+
+      <Fold id="changes" icon="info" title="Changes to this notice" hint="This is a draft">
+        <p className="text-sm leading-relaxed text-slate-700">
+          This notice may change before accounts leave the preview. The version at the top shows which one you’re reading, and your profile records the
+          version in force when your account was set up.
+        </p>
+      </Fold>
+
+      <p className="pt-2 text-sm text-slate-700">
+        Questions about this notice: <Mail />
+      </p>
+    </div>
+  )
+}
