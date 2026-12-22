@@ -8,14 +8,15 @@ import { errorMessage, MESSAGES, PASSWORD_HINT, PASSWORD_RULE, type AuthAction }
 import type { SessionState } from '../auth/session'
 import { useResendCountdown, useSession } from '../auth/useSession'
 import { emailProblem, signInProblem, signUpProblem, type FormField, type FormProblem } from '../auth/validation'
-import { CONTACT_EMAIL } from '../domain/account'
+import { CONTACT_EMAIL, PREVIEW_NOTICE } from '../domain/account'
 
 /**
  * The account page (docs/phase-2/stage-1-plan.md §6): sign in, create an account, reset a forgotten password,
  * verify the email address, and the signed-in state. Firebase is reached only through ../auth/actions.
  */
 
-export const PREVIEW_NOTICE = 'Preview: accounts are for testing; your data may be deleted.'
+// Kept as an export of this page too, for code that imported it from here before it moved to ../domain/account.
+export { PREVIEW_NOTICE }
 
 type Mode = 'sign-in' | 'sign-up' | 'forgot'
 

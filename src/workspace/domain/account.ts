@@ -8,6 +8,9 @@ export const MAX_PASSWORD_LENGTH = 4096
 /** Public contact address for privacy requests, also the reply-to of account emails (D14). */
 export const CONTACT_EMAIL = 'merain.labs+gks@gmail.com'
 
+/** Shown on the account and workspace pages while accounts are in preview (only test accounts exist). */
+export const PREVIEW_NOTICE = 'Preview: accounts are for testing; your data may be deleted.'
+
 /** Seconds a person waits before "Resend email" works again. */
 export const RESEND_COOLDOWN_SECONDS = 60
 
