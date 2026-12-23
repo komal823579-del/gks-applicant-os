@@ -176,7 +176,12 @@ describe('where Firebase is imported', () => {
       .filter(([, code]) => importsOf(code).some((s) => s === 'firebase' || s.startsWith('firebase/') || s.startsWith('@firebase/')))
       .map(([file]) => file)
       .sort()
-    expect(users).toEqual(['/src/workspace/auth/actions.ts', '/src/workspace/data/profileRepository.ts', '/src/workspace/firebase.ts'])
+    expect(users).toEqual([
+      '/src/workspace/auth/actions.ts',
+      '/src/workspace/data/profileRepository.ts',
+      '/src/workspace/data/savedRepository.ts',
+      '/src/workspace/firebase.ts',
+    ])
   })
 
   it('outside src/workspace, only the account routes reach into it', () => {
@@ -192,6 +197,8 @@ describe('where Firebase is imported', () => {
       '/src/app/routes.tsx → ../workspace/pages/TaskPage',
       '/src/app/routes.tsx → ../workspace/pages/MyUniversitiesPage',
       '/src/components/Layout.tsx → ../workspace/AccountButton',
+      '/src/pages/DepartmentsPage.tsx → ../workspace/save/SaveToggle',
+      '/src/pages/UniversityPage.tsx → ../workspace/save/SaveToggle',
     ])
   })
 
@@ -203,6 +210,9 @@ describe('where Firebase is imported', () => {
       '/src/workspace/config.ts',
       '/src/workspace/AccountButton.tsx',
       '/src/workspace/signedInHint.ts',
+      '/src/workspace/save/SaveToggle.tsx',
+      '/src/workspace/save/parts.tsx',
+      '/src/workspace/save/context.ts',
     ]) {
       expect(importsOf(sources[file]).filter((s) => s.includes('firebase')), file).toEqual([])
     }
