@@ -6,7 +6,7 @@ import { Icon, type IconName } from '../../components/Icon'
  * The workspace's own tabs (PRD §20.2, grouped compactly for phones): shown at the top of every workspace page.
  * Pages of a tab (e.g. a task under My roadmap) mark that tab as current.
  */
-export const WORKSPACE_TABS: { to: string; label: string; icon: IconName; also?: string[] }[] = [
+const WORKSPACE_TABS: { to: string; label: string; icon: IconName; also?: string[] }[] = [
   { to: '/workspace', label: 'Overview', icon: 'grid' },
   { to: '/workspace/roadmap', label: 'Roadmap', icon: 'route', also: ['/workspace/tasks'] },
   { to: '/workspace/universities', label: 'Universities', icon: 'school' },

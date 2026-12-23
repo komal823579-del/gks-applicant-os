@@ -15,6 +15,7 @@ export function safeNextPath(value: string | null | undefined): string | null {
   if (!value || value.length > MAX_NEXT) return null
   if (!value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return null
   // Control characters (including tabs and line breaks, which URL parsing removes) and backslashes.
+  // oxlint-disable-next-line no-control-regex -- refusing control characters is the point
   if (/[\u0000-\u001f\u007f\\]/.test(value)) return null
   let url: URL
   try {
