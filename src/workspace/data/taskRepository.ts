@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, getDocs, runTransaction, serverTimestamp, updateDoc, type DocumentData, type DocumentReference } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDoc, getDocs, runTransaction, serverTimestamp, updateDoc, type DocumentData, type DocumentReference } from 'firebase/firestore'
 import { getFirebase } from '../firebase'
 import {
   CUSTOM_TASK_ID_PATTERN,
@@ -168,11 +168,14 @@ export function toStoredRoadmap(data: DocumentData): StoredRoadmap {
   }
 }
 
-/** The person's roadmaps and every task, each read once (PRD §17.2). */
-export async function loadRoadmapRecords(uid: string): Promise<{ roadmaps: StoredRoadmap[]; tasks: StoredTask[] }> {
-  const [roadmaps, tasks] = await Promise.all([getDocs(collection(db(), 'users', uid, 'roadmaps')), getDocs(collection(db(), 'users', uid, 'tasks'))])
+/** The person's roadmap records for these templates (those that exist) and every task, each read once (PRD §17.2). */
+export async function loadRoadmapRecords(uid: string, templateIds: readonly string[]): Promise<{ roadmaps: StoredRoadmap[]; tasks: StoredTask[] }> {
+  const [roadmaps, tasks] = await Promise.all([
+    Promise.all(templateIds.map((id) => getDoc(roadmapRef(uid, id)))),
+    getDocs(collection(db(), 'users', uid, 'tasks')),
+  ])
   return {
-    roadmaps: roadmaps.docs.map((d) => toStoredRoadmap(d.data())),
+    roadmaps: roadmaps.flatMap((d) => (d.exists() ? [toStoredRoadmap(d.data())] : [])),
     tasks: tasks.docs.map((d) => toStoredTask(d.id, d.data())),
   }
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react'
 import { errorCode, MESSAGES } from '../auth/messages'
 import { session } from '../auth/session'
-import { getTemplate, type PlannedTask, type RoadmapPlan } from '../domain/roadmapTemplate'
+import { getTemplate, ROADMAP_TEMPLATES, type PlannedTask, type RoadmapPlan } from '../domain/roadmapTemplate'
 import { CUSTOM_TASK_MAX, type RoadmapFields, type TaskFields, type TaskProblem, type TaskStatus } from '../domain/tasks'
 import {
   addTemplateTasks,
@@ -70,6 +70,9 @@ const LOADING: RoadmapRecordsLoad = { state: 'loading' }
 export function taskFields(task: StoredTask): TaskFields {
   return Object.fromEntries(TASK_FIELD_KEYS.map((key) => [key, task[key]])) as unknown as TaskFields
 }
+
+/** The templates whose roadmap records are read. */
+const TEMPLATE_IDS = ROADMAP_TEMPLATES.map((t) => t.id)
 
 /** The roadmap the pages show: the one made from a template the app has. */
 function pickRoadmap(roadmaps: readonly StoredRoadmap[]): StoredRoadmap | null {
@@ -140,7 +143,7 @@ class RoadmapStore {
     const generation = ++this.generation
     this.reading = true
     if (this.load.state !== 'loading') this.set(LOADING)
-    loadRoadmapRecords(uid).then(
+    loadRoadmapRecords(uid, TEMPLATE_IDS).then(
       ({ roadmaps, tasks }) => {
         if (generation !== this.generation) return
         this.reading = false
@@ -163,7 +166,7 @@ class RoadmapStore {
     const generation = this.generation
     const revision = this.revision
     try {
-      const { roadmaps, tasks } = await loadRoadmapRecords(uid)
+      const { roadmaps, tasks } = await loadRoadmapRecords(uid, TEMPLATE_IDS)
       if (generation !== this.generation || revision !== this.revision || this.uid !== uid) return false
       this.set({ state: 'loaded', roadmap: pickRoadmap(roadmaps), tasks })
       return true

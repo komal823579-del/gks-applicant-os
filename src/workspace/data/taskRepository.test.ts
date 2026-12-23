@@ -51,6 +51,7 @@ vi.mock('firebase/firestore', () => {
     doc: vi.fn((_db: unknown, ...path: string[]) => ({ path: path.join('/') })),
     collection: vi.fn((_db: unknown, ...path: string[]) => ({ path: path.join('/') })),
     serverTimestamp: vi.fn(() => fake.SERVER_TIME),
+    getDoc: vi.fn(async (ref: { path: string }) => snap(ref.path)),
     getDocs: vi.fn(async (ref: { path: string }) => ({
       docs: [...fake.docs.keys()].filter((p) => p.startsWith(`${ref.path}/`) && !p.slice(ref.path.length + 1).includes('/')).map(snap),
     })),
@@ -188,11 +189,14 @@ describe('createRoadmap (PRD §19.3)', () => {
 })
 
 describe('loadRoadmapRecords', () => {
-  it('reads the roadmaps and all tasks once, with times in milliseconds', async () => {
+  it('reads the roadmap records and all tasks once, with times in milliseconds', async () => {
     await createRoadmap('alice', PLAN.roadmap, PLANNED.slice(0, 2))
     fake.docs.set('users/bob/tasks/custom-bbbbbbbbbbbb', { title: 'Not Alice’s' })
-    const records = await loadRoadmapRecords('alice')
-    expect(firestore.getDocs).toHaveBeenCalledTimes(2)
+    const records = await loadRoadmapRecords('alice', ['gksu-2027', 'other-2030'])
+    expect(firestore.getDoc).toHaveBeenCalledTimes(2)
+    expect(firestore.getDoc).toHaveBeenCalledWith({ path: ROADMAP_PATH })
+    expect(firestore.getDocs).toHaveBeenCalledTimes(1)
+    expect(firestore.getDocs).toHaveBeenCalledWith({ path: 'users/alice/tasks' })
     expect(records.roadmaps).toEqual([{ ...PLAN.roadmap, schemaVersion: 1, createdAt: 2000, updatedAt: 2000 }])
     expect(records.tasks.map((t) => t.id)).toEqual(PLANNED.slice(0, 2).map((t) => t.id))
     expect(records.tasks[0]).toEqual({

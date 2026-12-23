@@ -64,8 +64,11 @@ export function fakeRepository(state: FakeState, actual: typeof Repository): typ
   }
   return {
     ...actual,
-    loadRoadmapRecords: vi.fn(async () => ({
-      roadmaps: [...state.roadmaps.values()].map((r) => ({ ...r })),
+    loadRoadmapRecords: vi.fn(async (_uid: string, templateIds: readonly string[]) => ({
+      roadmaps: templateIds.flatMap((id) => {
+        const r = state.roadmaps.get(id)
+        return r ? [{ ...r }] : []
+      }),
       tasks: [...state.tasks.values()].map((t) => ({ ...t })),
     })),
     createRoadmap: vi.fn(async (_uid: string, roadmap: RoadmapFields, tasks: readonly Repository.PlannedRecord[]) => {

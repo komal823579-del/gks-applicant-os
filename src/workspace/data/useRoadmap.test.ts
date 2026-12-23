@@ -108,7 +108,7 @@ afterEach(() => {
 describe('reading (once per account)', () => {
   it('reads the roadmap and tasks once, and shares them between pages', async () => {
     const m = await opened({ roadmaps: [ROADMAP], tasks: [task(0)] })
-    expect(repo.loadRoadmapRecords).toHaveBeenCalledWith('alice')
+    expect(repo.loadRoadmapRecords).toHaveBeenCalledWith('alice', ['gksu-2027'])
     expect(loaded(m.view)).toMatchObject({ roadmap: ROADMAP, tasks: [task(0)] })
     const other = renderHook(() => m.useRoadmapSummary('alice'))
     expect(other.result.current.load.state).toBe('loaded')
@@ -151,7 +151,7 @@ describe('reading (once per account)', () => {
     act(() => m.session.userChanged({ uid: 'bob', email: 'bob@example.com', emailVerified: true }))
     const bob = renderHook(() => m.useRoadmapRecords('bob'))
     await waitFor(() => expect(bob.result.current.load).toEqual({ state: 'loaded', roadmap: null, tasks: [] }))
-    expect(repo.loadRoadmapRecords).toHaveBeenLastCalledWith('bob')
+    expect(repo.loadRoadmapRecords).toHaveBeenLastCalledWith('bob', ['gksu-2027'])
     expect(m.view.result.current.load).toEqual({ state: 'loading' })
   })
 
