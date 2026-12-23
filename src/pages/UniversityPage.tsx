@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { UniversityContactBlock } from '../components/contacts'
 import { DepartmentItem, LinkifiedText, OverviewContactBlock, PhoneLinks, PlanDetails, ProgrammeBadges, UniversityLinks, WebLink } from '../components/explorer'
@@ -18,6 +18,17 @@ import { getSource } from '../content/sources'
 import { getUniversity, UNIVERSITY_DATA, type ProgrammeKey, type UniversityRecord } from '../content/universities'
 import { formatDay } from '../domain/dates'
 import { campusList, departmentsOf, haystackOf, matchesAll, PROGRAMME_ORDER, regionsText, searchTokens, urlUseCounts } from '../domain/explorer'
+
+// Save to My universities (Phase 2, docs/phase-2/stage-3-plan.md D32): only in builds with accounts. The test is
+// written out here on import.meta.env, as in src/app/routes.tsx (see the comment there), so a build without the
+// settings drops the import() and has no account code.
+const SaveToggle =
+  import.meta.env.VITE_FIREBASE_API_KEY?.trim() &&
+  import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() &&
+  import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() &&
+  import.meta.env.VITE_FIREBASE_APP_ID?.trim()
+    ? lazy(() => import('../workspace/save/SaveToggle').then((m) => ({ default: m.SaveToggle })))
+    : null
 
 const PROGRAMME_HEADINGS: Record<ProgrammeKey, string> = {
   embassy: 'Embassy Track',
@@ -217,6 +228,11 @@ function UniversityProfile({ u }: { u: UniversityRecord }) {
           </>
         }
       />
+      {SaveToggle && (
+        <Suspense fallback={null}>
+          <SaveToggle target={{ kind: 'university', universityId: u.id, applicationYear: UNIVERSITY_DATA.programYear }} className="-mt-2 mb-5" />
+        </Suspense>
+      )}
 
       <div className="space-y-5">
         <div className="space-y-3">
