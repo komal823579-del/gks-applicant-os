@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from 'react'
+import { lazy, Suspense, useDeferredValue, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { DepartmentItem } from '../components/explorer'
 import { NextStep } from '../components/NextStep'
@@ -24,6 +24,17 @@ import {
 } from '../domain/explorer'
 
 const PAGE_SIZE = 25
+
+// Save to My universities (Phase 2, docs/phase-2/stage-3-plan.md D32): only in builds with accounts. The test is
+// written out here on import.meta.env, as in src/app/routes.tsx (see the comment there), so a build without the
+// settings drops the import() and has no account code.
+const SaveToggle =
+  import.meta.env.VITE_FIREBASE_API_KEY?.trim() &&
+  import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() &&
+  import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() &&
+  import.meta.env.VITE_FIREBASE_APP_ID?.trim()
+    ? lazy(() => import('../workspace/save/SaveToggle').then((m) => ({ default: m.SaveToggle })))
+    : null
 
 const UNIVERSITY_OPTIONS = [
   { value: '', label: 'All universities' },
@@ -182,6 +193,16 @@ export function DepartmentsPage() {
                 {shown.map((m) => (
                   <li key={m.department.id}>
                     <DepartmentItem d={m.department} checks={state.checks} urlUse={urlUse} showUniversity matchedOptions={m.viaOptions} />
+                    {SaveToggle && (
+                      <Suspense fallback={null}>
+                        <SaveToggle
+                          target={{ kind: 'department', departmentId: m.department.id, universityId: m.department.uni, applicationYear: state.data.programYear }}
+                          name={m.department.nameEn}
+                          align="end"
+                          className="mt-1.5"
+                        />
+                      </Suspense>
+                    )}
                   </li>
                 ))}
               </ul>
