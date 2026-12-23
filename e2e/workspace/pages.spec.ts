@@ -108,6 +108,54 @@ test.describe('accessibility', () => {
     await expectAccessible(page, testInfo, 'ready')
   })
 
+  test('Stage 3: roadmap preview and roadmap, a task, My universities, a Save button', async ({ page }, testInfo) => {
+    const email = uniqueEmail()
+    const password = testPassword()
+    await createAccount(email, password, { verified: true })
+    await openAccount(page)
+    await submitSignIn(page, email, password)
+    await expectDashboard(page)
+
+    await open(page, '/workspace/profile')
+    const plan = page.getByRole('form', { name: 'Your GKS plan', exact: true })
+    await plan.getByLabel('Programme', { exact: true }).selectOption({ label: 'Undergraduate (GKS-U)' })
+    await plan.getByLabel('GKS year', { exact: true }).selectOption('2027')
+    await plan.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(plan.getByRole('status')).toHaveText('Saved.')
+
+    await open(page, '/workspace/roadmap')
+    await expect(page.getByRole('button', { name: 'Create my roadmap', exact: true })).toBeVisible()
+    await expectAccessible(page, testInfo, 'roadmap-preview')
+    expect(await cspViolations(page), 'the roadmap preview').toEqual([])
+    await page.getByRole('button', { name: 'Create my roadmap', exact: true }).click()
+    await expect(page.getByRole('heading', { level: 2, name: '2027 GKS-U roadmap', exact: true })).toBeVisible()
+    await expectAccessible(page, testInfo, 'roadmap')
+    await page.getByRole('group', { name: 'Show tasks' }).getByRole('button', { name: 'All tasks', exact: true }).click()
+    await expectAccessible(page, testInfo, 'roadmap-all-tasks')
+
+    await open(page, '/workspace/tasks/gksu-2027--elig-citizenship')
+    await expect(page.getByRole('form', { name: 'Your plan for this task', exact: true })).toBeVisible()
+    await expectAccessible(page, testInfo, 'task')
+
+    await open(page, '/universities/ajou')
+    const save = page.getByRole('main').getByRole('button', { name: /^(Save|Saved)$/ })
+    await expect(save).not.toHaveAttribute('aria-busy', 'true')
+    await save.click()
+    await expect(save).toHaveAccessibleName('Saved')
+    await expectAccessible(page, testInfo, 'university-saved')
+
+    await open(page, '/workspace/universities')
+    await expect(page.getByRole('article', { name: 'Ajou University' })).toBeVisible()
+    await expectAccessible(page, testInfo, 'my-universities')
+    await page.getByRole('button', { name: 'Edit: Ajou University', exact: true }).click()
+    await expectAccessible(page, testInfo, 'my-universities-edit')
+
+    await open(page, '/workspace')
+    await expect(page.getByRole('heading', { level: 2, name: 'My roadmap', exact: true })).toBeVisible()
+    await expectAccessible(page, testInfo, 'dashboard-with-records')
+    expect(await cspViolations(page), 'the dashboard').toEqual([])
+  })
+
   test('workspace, signed out', async ({ page }, testInfo) => {
     await open(page, '/workspace')
     await expect(page.getByRole('heading', { level: 2, name: 'Sign in to open your workspace', exact: true })).toBeVisible()

@@ -1,6 +1,6 @@
 # Phase 2, Stage 3: saved universities, roadmap and tasks, and a richer workspace
 
-Status: building (23 December 2026). The owner chose to build straight from the PRD without a plan review; this
+Status: built and published to the preview (23 December 2026); report in `stage-3-report.md`. The owner chose to build straight from the PRD without a plan review; this
 file records what is built and why, for the report and for later stages.
 
 PRD: §8 (saved universities and departments), §9 (personal roadmap and tasks), §17.2 (`saved_universities`,

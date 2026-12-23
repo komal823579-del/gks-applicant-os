@@ -118,8 +118,13 @@ function TaskCard({
       {failure && (
         <div role="alert" className="mt-2 flex flex-wrap items-center gap-2 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-800 ring-1 ring-inset ring-rose-200">
           <span className="min-w-0 flex-1">{failure.message}</span>
-          <button type="button" onClick={() => onToggle(task, failure.status)} className="min-h-11 rounded-lg px-2 font-semibold underline underline-offset-2">
-            Try again<span className="sr-only">: “{task.title}”</span>
+          <button
+            type="button"
+            aria-label={`Try again: “${task.title}”`}
+            onClick={() => onToggle(task, failure.status)}
+            className="min-h-11 rounded-lg px-2 font-semibold underline underline-offset-2"
+          >
+            Try again
           </button>
         </div>
       )}

@@ -44,6 +44,7 @@ export function SaveButton({
       aria-expanded={expanded}
       aria-controls={controls}
       aria-busy={busy || undefined}
+      aria-label={context ? `${saving ? 'Saving…' : on ? 'Saved' : 'Save'}: ${context}` : undefined}
       onClick={onClick}
       className={cx(
         'inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold ring-1 ring-inset transition',
@@ -53,7 +54,6 @@ export function SaveButton({
     >
       <Icon name={on ? 'bookmarkCheck' : 'bookmark'} className="h-4 w-4 shrink-0" />
       {saving ? 'Saving…' : on ? 'Saved' : 'Save'}
-      {context && <span className="sr-only">: {context}</span>}
     </button>
   )
 }

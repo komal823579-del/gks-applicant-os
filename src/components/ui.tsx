@@ -132,6 +132,7 @@ export function Button({
   type = 'button',
   className,
   disabled,
+  label,
 }: {
   children: ReactNode
   onClick?: () => void
@@ -139,6 +140,8 @@ export function Button({
   type?: 'button' | 'submit'
   className?: string
   disabled?: boolean
+  /** The button's full accessible name when the visible text is short, e.g. "Save: Ajou University". */
+  label?: string
 }) {
   const styles = {
     primary: 'bg-brand-700 text-white hover:bg-brand-800',
@@ -151,6 +154,7 @@ export function Button({
       type={type}
       onClick={onClick}
       disabled={disabled}
+      aria-label={label}
       className={cx('inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition disabled:opacity-50', styles, className)}
     >
       {children}

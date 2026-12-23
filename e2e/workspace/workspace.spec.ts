@@ -65,7 +65,8 @@ test('signed out, the workspace explains why, and “Create an account” opens 
   await open(page, '/workspace/profile')
   await expect(page.getByRole('heading', { level: 2, name: 'Sign in to open your workspace', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Create an account', exact: true }).click()
-  await expect(page).toHaveURL(/\/account\?mode=create$/)
+  // The link carries the page to come back to after signing in (docs/phase-2/stage-3-plan.md D31).
+  await expect(page).toHaveURL(/\/account\?mode=create&next=%2Fworkspace%2Fprofile$/)
   await expect(step(page, STEP.signUp)).toBeVisible()
 })
 

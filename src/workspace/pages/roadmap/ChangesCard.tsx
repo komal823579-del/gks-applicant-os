@@ -156,8 +156,13 @@ export function ChangesCard({
           <ul className="space-y-2">
             {diff.noLongerApplies.map(({ task, reasons }) => (
               <Row key={task.id} title={task.title} meta={reasons.join(' · ')} to={`/workspace/tasks/${task.id}`}>
-                <Button variant="secondary" onClick={() => void act(task.id, () => actions.saveTask(task, notApplicable(task)), `“${task.title}” marked Not applicable.`)} disabled={busy !== null}>
-                  Mark Not applicable<span className="sr-only">: “{task.title}”</span>
+                <Button
+                  variant="secondary"
+                  label={`Mark Not applicable: “${task.title}”`}
+                  onClick={() => void act(task.id, () => actions.saveTask(task, notApplicable(task)), `“${task.title}” marked Not applicable.`)}
+                  disabled={busy !== null}
+                >
+                  Mark Not applicable
                 </Button>
               </Row>
             ))}

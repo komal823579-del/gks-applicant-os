@@ -180,6 +180,7 @@ export function SavedCard(props: SavedCardProps) {
           ) : (
             <div className="flex flex-wrap items-center gap-2">
               <button
+                aria-label={`Edit: ${title}`}
                 ref={editButton}
                 type="button"
                 onClick={() => {
@@ -189,23 +190,23 @@ export function SavedCard(props: SavedCardProps) {
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-slate-800 ring-1 ring-inset ring-slate-300 hover:bg-slate-50"
               >
                 <Icon name="pen" className="h-4 w-4" />
-                Edit<span className="sr-only">: {title}</span>
+                Edit
               </button>
               <button
                 ref={removeButton}
                 type="button"
                 onClick={askRemove}
                 aria-busy={removing || undefined}
+                aria-label={`${removing ? 'Removing…' : 'Remove'}: ${title}`}
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-rose-700 hover:bg-rose-50"
               >
                 <Icon name="trash" className="h-4 w-4" />
                 {removing ? 'Removing…' : 'Remove'}
-                <span className="sr-only">: {title}</span>
               </button>
               {compare && (
                 <label className="ml-auto inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2 text-sm font-medium text-slate-700 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60">
-                  <input type="checkbox" checked={compare.checked} disabled={!compare.checked && compare.full} onChange={compare.onToggle} className="h-4 w-4 accent-brand-700" />
-                  Compare<span className="sr-only">: {title}</span>
+                  <input type="checkbox" aria-label={`Compare: ${title}`} checked={compare.checked} disabled={!compare.checked && compare.full} onChange={compare.onToggle} className="h-4 w-4 accent-brand-700" />
+                  Compare
                 </label>
               )}
             </div>
@@ -340,9 +341,8 @@ function EditForm({
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit" className="min-w-24">
+        <Button type="submit" className="min-w-24" label={`${saving ? 'Saving…' : 'Save'}: ${title}`}>
           {saving ? 'Saving…' : 'Save'}
-          <span className="sr-only">: {title}</span>
         </Button>
         <Button
           variant="secondary"
