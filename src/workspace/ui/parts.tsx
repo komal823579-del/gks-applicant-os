@@ -52,17 +52,7 @@ export function IconBadge({ icon, tone = 'brand', className }: { icon: IconName;
   )
 }
 
-/** A workspace card: a section with an icon heading (h2), an optional line under it and an action on the right. */
-export function WorkspaceCard({
-  icon,
-  tone = 'brand',
-  title,
-  subtitle,
-  action,
-  headingProps,
-  children,
-  className,
-}: {
+interface HeadingParts {
   icon: IconName
   tone?: ChipTone
   title: string
@@ -70,21 +60,42 @@ export function WorkspaceCard({
   action?: ReactNode
   /** Extra attributes for the heading, e.g. to make it a focus target. */
   headingProps?: Record<string, string | number>
-  children?: ReactNode
-  className?: string
-}) {
+}
+
+/** The icon heading shared by WorkspaceCard and WorkspaceSection: badge, h2, an optional line and an action. */
+function SectionHeading({ icon, tone = 'brand', title, subtitle, action, headingProps }: HeadingParts) {
   return (
-    <section className={cx('space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5', className)}>
-      <div className="flex items-start gap-3">
-        <IconBadge icon={icon} tone={tone} />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-base font-semibold text-slate-900 outline-none sm:text-lg" {...headingProps}>
-            {title}
-          </h2>
-          {subtitle && <div className="mt-0.5 text-sm text-slate-600">{subtitle}</div>}
-        </div>
-        {action && <div className="shrink-0">{action}</div>}
+    <div className="flex items-start gap-3">
+      <IconBadge icon={icon} tone={tone} />
+      <div className="min-w-0 flex-1 self-center">
+        <h2 className="text-base font-semibold tracking-tight text-slate-900 outline-none sm:text-lg" {...headingProps}>
+          {title}
+        </h2>
+        {subtitle && <div className="mt-0.5 text-sm text-slate-600">{subtitle}</div>}
       </div>
+      {action && <div className="shrink-0 self-center">{action}</div>}
+    </div>
+  )
+}
+
+/** A workspace card: a section with an icon heading (h2), an optional line under it and an action on the right. */
+export function WorkspaceCard({ children, className, ...heading }: HeadingParts & { children?: ReactNode; className?: string }) {
+  return (
+    <section className={cx('space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 sm:p-5', className)}>
+      <SectionHeading {...heading} />
+      {children}
+    </section>
+  )
+}
+
+/**
+ * A section of tiles (e.g. a row of next steps): the same icon heading as WorkspaceCard, without a card around it, so
+ * the tiles themselves are the cards.
+ */
+export function WorkspaceSection({ children, className, ...heading }: HeadingParts & { children?: ReactNode; className?: string }) {
+  return (
+    <section className={cx('space-y-3', className)}>
+      <SectionHeading {...heading} />
       {children}
     </section>
   )
@@ -93,20 +104,46 @@ export function WorkspaceCard({
 /** A number with what it counts, e.g. "8 of 14" / "profile details". Counts only: never a score (PRD §20.3). */
 export function StatTile({ value, label, icon, tone = 'brand', className }: { value: ReactNode; label: ReactNode; icon?: IconName; tone?: ChipTone; className?: string }) {
   return (
-    <div className={cx('flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm', className)}>
+    <div className={cx('flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm shadow-slate-200/60', className)}>
       {icon && <IconBadge icon={icon} tone={tone} />}
       <div className="min-w-0">
-        <p className="text-lg font-bold leading-tight text-slate-900">{value}</p>
+        <p className="text-lg font-bold leading-tight tracking-tight text-slate-900 tabular-nums">{value}</p>
         <p className="text-xs font-medium text-slate-600">{label}</p>
       </div>
     </div>
   )
 }
 
-/** A row that scrolls sideways on phones and wraps into a grid on wider screens. Children should be <li>. */
+/**
+ * Counts side by side inside a card, e.g. "12 of 40" / "tasks completed". A definition list, so each number is read
+ * with what it counts (the label first for screen readers, the number first on screen). Counts only, never a score.
+ */
+export function CountGrid({ items, className }: { items: { value: ReactNode; label: string }[]; className?: string }) {
+  return (
+    <dl className={cx('grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2', className)}>
+      {items.map((item) => (
+        <div key={item.label} className="flex flex-col-reverse justify-end rounded-xl bg-slate-50 px-3 py-2.5 ring-1 ring-inset ring-slate-200/70">
+          <dt className="text-xs font-medium leading-snug text-slate-600">{item.label}</dt>
+          <dd className="text-lg font-bold leading-tight tracking-tight text-slate-900 tabular-nums">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/**
+ * A row that scrolls sideways on phones (snapping to each tile, the next one peeking in) and wraps into a grid on
+ * wider screens. Children should be <li>; give them a width on phones, e.g. "w-[80%] shrink-0 snap-start sm:w-auto".
+ */
 export function HScroll({ label, children, className }: { label?: string; children: ReactNode; className?: string }) {
   return (
-    <ul aria-label={label} className={cx('-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3', className)}>
+    <ul
+      aria-label={label}
+      className={cx(
+        '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3',
+        className,
+      )}
+    >
       {children}
     </ul>
   )

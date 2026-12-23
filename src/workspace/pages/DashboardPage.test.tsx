@@ -7,6 +7,8 @@ import type { Profile as DeviceProfile } from '../../storage/schema'
 import { AppStore, getStore, setStore } from '../../storage/store'
 import { session } from '../auth/session'
 import { PROFILE_MESSAGES } from '../data/useProfileRecord'
+import { EMPTY_ROADMAP_SUMMARY, type RoadmapSummary, type RoadmapSummaryLoad } from '../data/useRoadmapSummary'
+import { EMPTY_SAVED_SUMMARY, type SavedSummary, type SavedSummaryLoad } from '../data/useSavedSummary'
 import { PREVIEW_NOTICE } from '../domain/account'
 import { emptyProfileFields, type ProfileFields } from '../domain/profile'
 
@@ -18,6 +20,22 @@ vi.mock('../data/profileRepository', async () => {
 // The real repository module imports Firebase; the actual import above only needs its error class.
 vi.mock('../firebase', () => ({ getFirebase: () => ({}) }))
 vi.mock('../auth/actions', () => ({ startSession: vi.fn() }))
+
+// The roadmap and saved-universities summaries, set by each test (loaded and empty unless a test says otherwise).
+const records = vi.hoisted(() => ({
+  roadmap: null as unknown as RoadmapSummaryLoad,
+  saved: null as unknown as SavedSummaryLoad,
+  reloadRoadmap: vi.fn(),
+  reloadSaved: vi.fn(),
+}))
+vi.mock('../data/useRoadmapSummary', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../data/useRoadmapSummary')>()),
+  useRoadmapSummary: () => ({ load: records.roadmap, reload: records.reloadRoadmap }),
+}))
+vi.mock('../data/useSavedSummary', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../data/useSavedSummary')>()),
+  useSavedSummary: () => ({ load: records.saved, reload: records.reloadSaved }),
+}))
 
 import { DashboardPage } from './DashboardPage'
 
@@ -72,9 +90,39 @@ async function openDashboard(profile: Partial<ProfileFields> = {}, uid = 'alice'
 
 const section = (name: string | RegExp) => screen.getByRole('heading', { level: 2, name }).closest('section')!
 const item = (name: string | RegExp) => screen.getByRole('heading', { level: 3, name }).closest('li')!
+const nextTitles = () => within(section('What to do next')).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+/** The hero's tiles as [number, what it counts]. */
+const heroTiles = (hero: HTMLElement) => [...hero.querySelectorAll('dl > div')].map((d) => [d.querySelector('dd')!.textContent, d.querySelector('dt')!.textContent])
+/** A card's counts as [number, what it counts]. */
+const counts = (card: HTMLElement) => [...card.querySelectorAll('dl > div')].map((d) => [d.querySelector('dd')!.textContent, d.querySelector('dt')!.textContent])
+
+const ROADMAP: RoadmapSummary = {
+  roadmap: { templateId: 'gksu-2027', title: '2027 GKS-U Master Checklist' },
+  total: 40,
+  completed: 12,
+  requiredTotal: 30,
+  requiredCompleted: 9,
+  needsReview: 1,
+  dueSoon: [
+    { id: 'gksu-2027--passport', title: 'Get your passport', dueDate: '2026-12-20', status: 'in-progress' },
+    { id: 'custom-abcdefghijkl', title: 'Ask a teacher for a recommendation', dueDate: '2026-12-28', status: 'not-started' },
+  ],
+  currentStage: 'documents',
+}
+const SAVED: SavedSummary = {
+  universities: 3,
+  departments: 1,
+  shortlisted: 2,
+  recent: [
+    { kind: 'department', id: 'snu-physics', name: 'Physics', status: 'shortlisted' },
+    { kind: 'university', id: 'snu', name: 'Seoul National University', status: 'researching' },
+  ],
+}
 
 beforeEach(() => {
   vi.clearAllMocks()
+  records.roadmap = { state: 'loaded', summary: EMPTY_ROADMAP_SUMMARY }
+  records.saved = { state: 'loaded', summary: EMPTY_SAVED_SUMMARY }
   repo.getProfile.mockReset()
   repo.updateProfile.mockReset()
   session.reset()
@@ -92,6 +140,9 @@ describe('DashboardPage: the gate and loading', () => {
   it('shows the preview notice, and nothing of the workspace until an account is ready', async () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 1, name: 'My workspace' })).toBeInTheDocument()
+    const nav = screen.getByRole('navigation', { name: 'Workspace' })
+    expect(within(nav).getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav).getByRole('link', { name: 'Roadmap' })).not.toHaveAttribute('aria-current')
     expect(screen.getByText(PREVIEW_NOTICE)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Opening your workspace' })).toBeInTheDocument()
     act(() => session.userChanged(null))
@@ -142,12 +193,14 @@ describe('DashboardPage: the gate and loading', () => {
 })
 
 describe('DashboardPage: a new, empty profile', () => {
-  it('shows the five sections in order, each with a useful empty state', async () => {
+  it('shows the sections in order, each with a useful empty state', async () => {
     await openDashboard()
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       'Your GKS plan',
       'What to do next',
       'Upcoming official dates',
+      'My roadmap',
+      'My universities',
       'Your details',
       'Continue in the guides',
     ])
@@ -155,11 +208,17 @@ describe('DashboardPage: a new, empty profile', () => {
     const welcome = section('Your GKS plan')
     expect(within(welcome).getByText('Add your programme, GKS year and stage to see dates and guides for you.')).toBeInTheDocument()
     expect(within(welcome).getByRole('link', { name: 'Edit profile' })).toHaveAttribute('href', '/workspace/profile')
+    expect(heroTiles(welcome)).toEqual([
+      ['0 of 14', 'details filled in'],
+      ['Add programme and year', 'to see official dates'],
+    ])
 
-    const next = section('What to do next')
-    expect(within(next).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Add your GKS plan details', 'Compare the two tracks'])
+    expect(nextTitles()).toEqual(['Add your GKS plan details', 'Save universities you’re considering', 'Compare the two tracks'])
+    expect(within(section('What to do next')).getByRole('list', { name: 'Next steps' })).toBeInTheDocument()
     expect(within(item('Add your GKS plan details')).getByText('Your dashboard uses your programme, GKS year and stage to pick dates and guides.')).toBeInTheDocument()
     expect(within(item('Add your GKS plan details')).getByRole('link', { name: 'Open my profile' })).toHaveAttribute('href', '/workspace/profile')
+    expect(within(item('Save universities you’re considering')).getByText('You haven’t saved any universities or departments yet.')).toBeInTheDocument()
+    expect(within(item('Save universities you’re considering')).getByRole('link', { name: 'University Explorer' })).toHaveAttribute('href', '/universities')
     expect(within(item('Compare the two tracks')).getByText('You haven’t chosen a track yet.')).toBeInTheDocument()
     expect(within(item('Compare the two tracks')).getByRole('link', { name: 'Embassy vs University Track' })).toHaveAttribute('href', '/tracks')
 
@@ -168,8 +227,20 @@ describe('DashboardPage: a new, empty profile', () => {
     expect(within(dates).getByRole('link', { name: 'Open my profile' })).toHaveAttribute('href', '/workspace/profile')
     expect(within(dates).queryByText('Official')).not.toBeInTheDocument()
 
+    const roadmap = section('My roadmap')
+    expect(within(roadmap).getByText('Your own task list from the 2027 GKS-U Master Checklist, with statuses, due dates and notes.')).toBeInTheDocument()
+    expect(within(roadmap).getByText('It needs Undergraduate (GKS-U) and GKS year 2027 in your profile.')).toBeInTheDocument()
+    expect(within(roadmap).getByRole('link', { name: 'Open my profile' })).toHaveAttribute('href', '/workspace/profile')
+    expect(within(roadmap).queryByRole('link', { name: 'Create your roadmap' })).not.toBeInTheDocument()
+
+    const universities = section('My universities')
+    expect(within(universities).getByText('Nothing saved yet')).toBeInTheDocument()
+    expect(within(universities).getByRole('link', { name: 'University Explorer' })).toHaveAttribute('href', '/universities')
+
     const details = section('Your details')
     expect(within(details).getByText('0 of 14 details filled in')).toBeInTheDocument()
+    expect(within(details).getByText('Still empty')).toBeInTheDocument()
+    expect(within(details).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Programme', 'GKS year', 'Degree level', 'Track', 'and 10 more'])
     expect(within(details).getByRole('link', { name: 'Fill in more' })).toHaveAttribute('href', '/workspace/profile')
 
     const guides = section('Continue in the guides')
@@ -201,6 +272,11 @@ describe('DashboardPage: a filled-in profile', () => {
       'Your stage: Waiting for results',
     ])
     expect(within(welcome).queryByText(/Add your programme/)).not.toBeInTheDocument()
+    // The 3rd round is under way; the next date to come is the TOPIK certificate on 24 December. No roadmap: no task count.
+    expect(heroTiles(welcome)).toEqual([
+      ['14 of 14', 'details filled in'],
+      ['In 2 days', 'next official date'],
+    ])
   })
 
   it('shows only the plan details that are filled in, without a name', async () => {
@@ -211,8 +287,8 @@ describe('DashboardPage: a filled-in profile', () => {
 
   it('suggests the stage’s next steps from Start Here, marked as our guidance', async () => {
     await openDashboard(FULL)
-    const next = section('What to do next')
-    expect(within(next).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Next for “Waiting for results”'])
+    // A 2027 GKS-U plan without a roadmap yet, and nothing saved: those come first and last.
+    expect(nextTitles()).toEqual(['Create your roadmap', 'Next for “Waiting for results”', 'Save universities you’re considering'])
     const stage = item('Next for “Waiting for results”')
     expect(within(stage).getByText('Platform guidance')).toBeInTheDocument()
     expect(within(stage).getByText('Suggested because your stage is “Waiting for results”.')).toBeInTheDocument()
@@ -225,6 +301,7 @@ describe('DashboardPage: a filled-in profile', () => {
     await openDashboard(FULL)
     const details = section('Your details')
     expect(within(details).getByText('14 of 14 details filled in')).toBeInTheDocument()
+    expect(within(details).queryByText('Still empty')).not.toBeInTheDocument()
     expect(within(details).getByRole('link', { name: 'Edit profile' })).toHaveAttribute('href', '/workspace/profile')
     expect(within(details).queryByRole('link', { name: 'Fill in more' })).not.toBeInTheDocument()
     expect(document.body.textContent).not.toMatch(/%|score|readiness/i)
@@ -375,6 +452,118 @@ describe('DashboardPage: answers saved on this device', () => {
   })
 })
 
+describe('DashboardPage: the roadmap and saved universities', () => {
+  const PLAN_2027: Partial<ProfileFields> = { displayName: 'Alice', programme: 'gks-u', intendedYear: 2027, track: 'embassy', stage: 'documents', timezone: 'Asia/Kolkata' }
+
+  it('says each card is opening while its records are read, and suggests nothing from them yet', async () => {
+    records.roadmap = { state: 'loading' }
+    records.saved = { state: 'loading' }
+    await openDashboard(PLAN_2027)
+    expect(within(section('My roadmap')).getByRole('status')).toHaveTextContent('Opening your roadmap…')
+    expect(within(section('My universities')).getByRole('status')).toHaveTextContent('Opening your saved universities…')
+    expect(nextTitles()).toEqual(['Next for “Organizing documents”'])
+    expect(heroTiles(section('Hello, Alice')).map(([, label]) => label)).toEqual(['details filled in', 'next official date'])
+  })
+
+  it('explains a failed read in its own card, with “Try again”, and keeps the rest of the dashboard', async () => {
+    records.roadmap = { state: 'error', message: 'Your roadmap couldn’t be opened.' }
+    records.saved = { state: 'error', message: 'Your saved universities couldn’t be opened.' }
+    await openDashboard(PLAN_2027)
+    const roadmap = section('My roadmap')
+    expect(within(roadmap).getByRole('alert')).toHaveTextContent('Your roadmap couldn’t be opened.')
+    await userEvent.setup().click(within(roadmap).getByRole('button', { name: 'Try again' }))
+    expect(records.reloadRoadmap).toHaveBeenCalledTimes(1)
+    const universities = section('My universities')
+    expect(within(universities).getByRole('alert')).toHaveTextContent('Your saved universities couldn’t be opened.')
+    await userEvent.setup().click(within(universities).getByRole('button', { name: 'Try again' }))
+    expect(records.reloadSaved).toHaveBeenCalledTimes(1)
+    expect(section('Upcoming official dates')).toBeInTheDocument()
+    expect(nextTitles()).toEqual(['Next for “Organizing documents”'])
+  })
+
+  it('offers to create the roadmap for a 2027 GKS-U plan', async () => {
+    await openDashboard(PLAN_2027)
+    expect(within(section('My roadmap')).getByRole('link', { name: 'Create your roadmap' })).toHaveAttribute('href', '/workspace/roadmap')
+    const tile = item('Create your roadmap')
+    expect(within(tile).getByText('You plan to apply for 2027 GKS-U and haven’t made a roadmap yet.')).toBeInTheDocument()
+    expect(within(tile).getByRole('link', { name: 'Open my roadmap' })).toHaveAttribute('href', '/workspace/roadmap')
+  })
+
+  it('shows the roadmap’s counts and the tasks due soonest, marking one that is overdue', async () => {
+    records.roadmap = { state: 'loaded', summary: ROADMAP }
+    await openDashboard(PLAN_2027)
+    expect(heroTiles(section('Hello, Alice'))).toEqual([
+      ['6 of 14', 'details filled in'],
+      ['In 2 days', 'next official date'],
+      ['12 of 40', 'tasks completed'],
+    ])
+    const card = section('My roadmap')
+    expect(within(card).getByText('2027 GKS-U Master Checklist')).toBeInTheDocument()
+    expect(counts(card)).toEqual([
+      ['12 of 40', 'tasks completed'],
+      ['9 of 30', 'required tasks completed'],
+      ['1', 'task to review'],
+    ])
+    expect(within(card).getByRole('heading', { level: 3, name: 'Due soon' })).toBeInTheDocument()
+    const passport = within(card).getByRole('link', { name: /^Get your passport/ })
+    expect(passport).toHaveAttribute('href', '/workspace/tasks/gksu-2027--passport')
+    expect(within(passport).getByText('Due 20 December 2026')).toBeInTheDocument()
+    expect(within(passport).getByText('Overdue')).toBeInTheDocument()
+    expect(within(passport).getByText('In progress')).toBeInTheDocument()
+    const letter = within(card).getByRole('link', { name: /^Ask a teacher/ })
+    expect(letter).toHaveAttribute('href', '/workspace/tasks/custom-abcdefghijkl')
+    expect(within(letter).getByText('Due 28 December 2026')).toBeInTheDocument()
+    expect(within(letter).queryByText('Overdue')).not.toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: 'Open my roadmap' })).toHaveAttribute('href', '/workspace/roadmap')
+
+    // The task due soonest is the first thing to do.
+    expect(nextTitles()[0]).toBe('Get your passport')
+    const tile = item('Get your passport')
+    expect(within(tile).getByText('Your due date: 20 December 2026.')).toBeInTheDocument()
+    expect(within(tile).getByText('In progress')).toBeInTheDocument()
+    expect(within(tile).getByText('Overdue')).toBeInTheDocument()
+    expect(within(tile).getByRole('link', { name: 'Open task' })).toHaveAttribute('href', '/workspace/tasks/gksu-2027--passport')
+  })
+
+  it('marks a task due soonest as overdue only once its date has passed', async () => {
+    records.roadmap = { state: 'loaded', summary: { ...ROADMAP, dueSoon: [ROADMAP.dueSoon[1]] } }
+    await openDashboard(PLAN_2027)
+    expect(within(item('Ask a teacher for a recommendation')).getByText('Your due date: 28 December 2026.')).toBeInTheDocument()
+    expect(within(item('Ask a teacher for a recommendation')).queryByText('Overdue')).not.toBeInTheDocument()
+    expect(within(item('Ask a teacher for a recommendation')).getByText('Not started')).toBeInTheDocument()
+  })
+
+  it('without due dates, says where to carry on in the roadmap', async () => {
+    records.roadmap = { state: 'loaded', summary: { ...ROADMAP, dueSoon: [] } }
+    await openDashboard(PLAN_2027)
+    expect(within(section('My roadmap')).queryByRole('heading', { name: 'Due soon' })).not.toBeInTheDocument()
+    expect(within(item('Continue your roadmap')).getByText('Your first stage with open tasks: “Collect, translate and authenticate documents”.')).toBeInTheDocument()
+  })
+
+  it('shows what is saved, the latest with their status, and suggests comparing the shortlist', async () => {
+    records.saved = { state: 'loaded', summary: SAVED }
+    await openDashboard(PLAN_2027)
+    const card = section('My universities')
+    expect(counts(card)).toEqual([
+      ['3', 'universities'],
+      ['1', 'department'],
+      ['2', 'shortlisted'],
+    ])
+    expect(within(card).getByRole('heading', { level: 3, name: 'Recently changed' })).toBeInTheDocument()
+    expect(within(card).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['PhysicsDepartmentShortlisted', 'Seoul National UniversityUniversityResearching'])
+    expect(within(card).getByRole('link', { name: 'Open my universities' })).toHaveAttribute('href', '/workspace/universities')
+    expect(within(item('Compare your shortlist')).getByText('You’ve marked 2 as Shortlisted.')).toBeInTheDocument()
+    expect(nextTitles()).not.toContain('Save universities you’re considering')
+  })
+
+  it('shows counts, never a score or percentage, with everything filled in', async () => {
+    records.roadmap = { state: 'loaded', summary: ROADMAP }
+    records.saved = { state: 'loaded', summary: SAVED }
+    await openDashboard(FULL)
+    expect(document.body.textContent).not.toMatch(/%|score|readiness|streak/i)
+  })
+})
+
 describe('DashboardPage: switching accounts', () => {
   it('shows nothing of the first account to the next', async () => {
     await openDashboard({ displayName: 'Alice', programme: 'gks-u', intendedYear: 2027 })
@@ -386,9 +575,9 @@ describe('DashboardPage: switching accounts', () => {
     act(() => session.setupSucceeded('bob'))
     expect(repo.getProfile).toHaveBeenLastCalledWith('bob')
     expect(screen.getByText('Opening your workspace…')).toBeInTheDocument()
-    expect(screen.queryByText(/Alice|2027 GKS/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Alice|^2027 GKS$/)).not.toBeInTheDocument()
     await act(async () => answer(stored({ displayName: 'Bob' })))
     expect(await screen.findByRole('heading', { name: 'Hello, Bob' })).toBeInTheDocument()
-    expect(screen.queryByText(/Alice|2027 GKS/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Alice|^2027 GKS$/)).not.toBeInTheDocument()
   })
 })

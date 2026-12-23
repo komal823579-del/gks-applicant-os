@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { cx } from '../../components/cx'
-import { Icon } from '../../components/Icon'
+import { Icon, type IconName } from '../../components/Icon'
 import { Button, ButtonLink, Callout, Card, PageHeader } from '../../components/ui'
 import type { StoredProfile } from '../data/profileRepository'
 import { PROFILE_MESSAGES, profileFields, useProfileRecord, type SaveResult } from '../data/useProfileRecord'
@@ -47,8 +47,10 @@ import {
   TRACK_LABELS,
   type EditableField,
 } from '../domain/profileView'
+import { IconBadge } from '../ui/parts'
 import { DateInput, SelectInput, TextInput, type Option } from './profile/fields'
 import { WorkspaceGate } from './WorkspaceGate'
+import { WorkspaceNav } from './WorkspaceNav'
 
 /**
  * My profile (docs/phase-2/stage-2-plan.md §5): the planning details, all optional, in three short parts that are each
@@ -59,6 +61,7 @@ export function ProfilePage() {
   return (
     <div className="space-y-5">
       <PageHeader title="My profile" back={{ to: '/workspace', label: 'Dashboard' }} intro="All optional. Fill in what you know and change it any time." />
+      <WorkspaceNav />
       <Callout tone="warn" icon="alert">
         {PREVIEW_NOTICE}
       </Callout>
@@ -152,19 +155,20 @@ function ProfileParts({ saved, save }: { saved: ProfileFields; save: (fields: Pr
 
   return (
     <div className="space-y-5">
-      <Card as="div" className="space-y-1">
-        <p className="flex items-center gap-2 font-semibold text-slate-900">
-          <Icon name="user" className="h-5 w-5 shrink-0 text-brand-700" />
-          {`${filled} of ${EDITABLE_FIELDS.length} details filled in`}
-        </p>
-        <p className="text-sm leading-relaxed text-slate-600">
-          Your profile isn’t an eligibility check. For the official rules, see the{' '}
-          <Link to="/eligibility" className={LINK_CLASS}>
-            Eligibility Guide
-          </Link>
-          .
-        </p>
-      </Card>
+      {/* The count, in the overview's colours: a count of details, never a score (PRD §6.4). */}
+      <div className="flex items-start gap-3 rounded-2xl border border-brand-100 bg-linear-to-br from-brand-50 via-white to-white p-4 shadow-sm shadow-slate-200/60 sm:p-5">
+        <IconBadge icon="listChecks" />
+        <div className="min-w-0 space-y-1 self-center">
+          <p className="font-semibold text-slate-900 tabular-nums">{`${filled} of ${EDITABLE_FIELDS.length} details filled in`}</p>
+          <p className="text-sm leading-relaxed text-slate-600">
+            Your profile isn’t an eligibility check. For the official rules, see the{' '}
+            <Link to="/eligibility" className={LINK_CLASS}>
+              Eligibility Guide
+            </Link>
+            .
+          </p>
+        </div>
+      </div>
       {PROFILE_PARTS.map((part) => (
         <PartForm key={part.id} part={part} saved={saved} save={save} saving={saving} begin={begin} end={end} onDirty={onDirty} />
       ))}
@@ -206,6 +210,9 @@ function PartNotice({ notice, busy }: { notice: Notice | null; busy: boolean }) 
     </div>
   )
 }
+
+/** Each part's icon beside its heading. */
+const PART_ICONS: Record<PartId, IconName> = { plan: 'target', education: 'cap', about: 'user' }
 
 const options = <T extends string>(values: readonly T[], labels: Record<T, string>): Option[] => values.map((value) => ({ value, label: labels[value] }))
 
@@ -405,15 +412,23 @@ function PartForm({
   const headingId = `profile-part-${part.id}`
   return (
     <Card as="div">
-      <form ref={form} noValidate onSubmit={(e) => void submit(e)} aria-labelledby={headingId} aria-busy={savingHere || undefined} className="space-y-4">
-        <h2 id={headingId} className="text-lg font-semibold text-slate-900">
-          {part.title}
-        </h2>
-        {part.fields.map((name) => (
-          <div key={name}>{field(name)}</div>
-        ))}
+      <form ref={form} noValidate onSubmit={(e) => void submit(e)} aria-labelledby={headingId} aria-busy={savingHere || undefined} className="space-y-5">
+        <div className="flex items-center gap-3">
+          <IconBadge icon={PART_ICONS[part.id]} />
+          <h2 id={headingId} className="text-lg font-semibold tracking-tight text-slate-900">
+            {part.title}
+          </h2>
+        </div>
+        {/* Two columns from tablet width; one on phones. */}
+        <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+          {part.fields.map((name) => (
+            <div key={name} className="min-w-0">
+              {field(name)}
+            </div>
+          ))}
+        </div>
         <PartNotice notice={notice} busy={savingHere} />
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
           <Button type="submit" disabled={saving !== null} className="min-w-28">
             {savingHere ? 'Saving…' : 'Save'}
           </Button>
