@@ -180,6 +180,7 @@ describe('where Firebase is imported', () => {
       '/src/workspace/auth/actions.ts',
       '/src/workspace/data/profileRepository.ts',
       '/src/workspace/data/savedRepository.ts',
+      '/src/workspace/data/taskRepository.ts',
       '/src/workspace/firebase.ts',
     ])
   })
