@@ -83,14 +83,30 @@ is unchanged and still has no account code.
 
 | Check | Result |
 |---|---|
-| `npm run check` (types, lint, unit tests, build) | RESULT_CHECK |
-| Access rules on the local Firestore copy (`npm run test:rules`) | RESULT_RULES |
-| Browser tests on the public build (`npx playwright test`) | RESULT_E2E_MAIN |
-| Account and workspace browser tests, local Firebase copies (`npm run test:e2e:workspace`), phone and desktop | RESULT_E2E_WS |
+| `npm run check` (types, lint, unit tests, build) | 849 tests passed (65 files) |
+| Access rules on the local Firestore copy (`npm run test:rules`) | 1,502 passed, 1 skipped (an opt-in measurement); 398 before this stage |
+| Browser tests on the public build (`npx playwright test`) | 236 passed, 5 skipped (as before) |
+| Account and workspace browser tests, local Firebase copies (`npm run test:e2e:workspace`), phone and desktop | 79 passed, 3 skipped (as before) |
 | Public build has no Firebase code and no Save buttons (`scripts/check-live-build.mjs`) | passed, 56 files |
-| Real flow on the published preview with a throwaway account (deleted afterwards) | RESULT_SMOKE |
+| Real flow on the published preview with a throwaway account (deleted afterwards) | 27 of 27 checks passed; no console errors; no policy violations |
 
 New browser tests:
+The real flow on the preview, with a throwaway account:
+
+1. Signed out, Save explained that saving needs an account.
+2. "Create an account" from that panel; after verifying, the app returned to the university.
+3. The university and a department were saved, and their records checked on the real project.
+4. The roadmap was created in one write with 76 tasks, as the preview said, and a reload created nothing more.
+5. A task was completed, with the server's time recorded; another got a status, due date and note.
+6. My universities saved a status.
+7. The overview showed the roadmap and university counts and the due task, with no percentages.
+8. Every new page fitted a 390 px and a 320 px phone.
+
+Afterwards its 79 records, profile and account were deleted; the dev project holds only the owner's own account and
+profile.
+
+New browser tests:
+
 - `e2e/workspace/universities.spec.ts`: Save signed out, then back after sign-in; edit and reload; a department;
   compare and remove; a second account sees nothing.
 - `e2e/workspace/roadmap.spec.ts`: no plan; preview and create once; complete and reopen; task page and a conflict
@@ -112,7 +128,7 @@ The rules tests:
 
 - The 1,000-expression limit is counted per document on the emulator; Firebase's documentation doesn't say how the
   real service counts a transaction. The live check on the preview created a full roadmap in one write
-  (RESULT_ROADMAP_LIVE).
+  (76 tasks and the roadmap record, accepted by the real service).
 - The account roadmap starts fresh: progress marks saved on a device are moved into the account in Stage 6 (D23).
 - A link from the public Roadmap and Master Checklist to the account roadmap is not built yet.
 - Stage 4 (documents and deadlines) is next in the PRD.
