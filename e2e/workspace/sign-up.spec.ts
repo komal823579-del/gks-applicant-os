@@ -56,7 +56,7 @@ test('sign up, verify through the emailed link, and the profile is created with 
   expect(profile).not.toBeNull()
   expect(Object.keys(profile!).sort()).toEqual([...PROFILE_FIELDS, ...SYSTEM_FIELDS].sort())
   expect(profile!.schemaVersion).toBe(1)
-  expect(profile!.noticeVersion).toBe('2026-12-22')
+  expect(profile!.noticeVersion).toBe('2026-12-23')
   for (const field of PROFILE_FIELDS) expect(profile![field], field).toBeNull()
   expect(profile!.createdAt).toBeInstanceOf(ServerTimestamp)
   expect(profile!.updatedAt).toEqual(profile!.createdAt)

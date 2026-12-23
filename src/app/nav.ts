@@ -125,11 +125,23 @@ const HIDDEN_PAGES: { to: string; title: string; section: SectionId }[] = ACCOUN
   ? [
       { to: '/privacy', title: 'Privacy notice', section: 'more' },
       { to: '/workspace/profile', title: 'My profile', section: 'more' },
+      { to: '/workspace/roadmap', title: 'My roadmap', section: 'more' },
+      { to: '/workspace/universities', title: 'My universities', section: 'more' },
     ]
   : []
 
+/** Hidden pages with one detail page per entry, e.g. /workspace/tasks/gksu-2027--elig-citizenship. */
+const HIDDEN_DETAIL_PAGES: { parent: string; title: string; section: SectionId }[] = ACCOUNT_FEATURES
+  ? [{ parent: '/workspace/tasks', title: 'Task', section: 'more' }]
+  : []
+
 function hiddenPage(pathname: string) {
-  return HIDDEN_PAGES.find((p) => p.to === pathname)
+  return (
+    HIDDEN_PAGES.find((p) => p.to === pathname) ??
+    HIDDEN_DETAIL_PAGES.map((d) => ({ to: pathname, title: d.title, section: d.section, parent: d.parent })).find(
+      (d) => pathname.startsWith(`${d.parent}/`) && /^[a-z0-9-]{1,80}$/.test(pathname.slice(d.parent.length + 1)),
+    )
+  )
 }
 
 /** True when the app has a page at this route (ignores ?queries and #fragments). */

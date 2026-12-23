@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -31,6 +31,7 @@ async function renderPage(initialEntry = '/account') {
       { path: '/account', element: <AccountPage /> },
       { path: '/privacy', element: <h1>Privacy notice</h1> },
       { path: '/workspace', element: <h1>My workspace</h1> },
+      { path: '/universities/:uniId', element: <h1>A university</h1> },
     ],
     { initialEntries: [initialEntry] },
   )
@@ -361,6 +362,26 @@ describe('Setting up and switching accounts', () => {
     actions.retrySetup.mockImplementationOnce(async () => session.setupSucceeded('alice'))
     await user.click(screen.getByRole('button', { name: 'Try again' }))
     expect(actions.retrySetup).toHaveBeenCalledTimes(1)
+    expect(await screen.findByRole('heading', { name: 'My workspace' })).toBeInTheDocument()
+  })
+
+  it('after signing in, goes back to the page in ?next= (PRD §19.2), and ignores one outside the app', async () => {
+    const first = await renderPage('/account?next=%2Funiversities%2Fajou')
+    act(() => first.session.userChanged(null))
+    act(() => {
+      first.session.userChanged({ ...alice, emailVerified: true })
+      first.session.setupSucceeded('alice')
+    })
+    expect(await screen.findByRole('heading', { name: 'A university' })).toBeInTheDocument()
+    expect(first.router.state.location.pathname).toBe('/universities/ajou')
+    cleanup()
+
+    const second = await renderPage('/account?next=%2F%2Fevil.example')
+    act(() => second.session.userChanged(null))
+    act(() => {
+      second.session.userChanged({ ...alice, emailVerified: true })
+      second.session.setupSucceeded('alice')
+    })
     expect(await screen.findByRole('heading', { name: 'My workspace' })).toBeInTheDocument()
   })
 

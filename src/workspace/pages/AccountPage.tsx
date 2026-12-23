@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
+import { NEXT_PARAM, safeNextPath } from '../nextPath'
 import { cx } from '../../components/cx'
 import { Icon, type IconName } from '../../components/Icon'
 import { Button, ButtonLink, Callout, Card, PageHeader } from '../../components/ui'
@@ -555,6 +556,9 @@ export function AccountPage() {
   const state = useSession()
   const root = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
+  // A page to come back to after signing in, e.g. the university someone was saving (PRD §19.2); else the dashboard.
+  const [params] = useSearchParams()
+  const next = safeNextPath(params.get(NEXT_PARAM)) ?? '/workspace'
 
   useEffect(() => {
     startSession()
@@ -570,7 +574,8 @@ export function AccountPage() {
   // When the step changes because of something done here (signed in, verified, signed out…), move focus to the new
   // step's heading so keyboard and screen-reader users continue from there. Not while the page first finds out
   // where things stand: focus then stays where the page put it. An account that becomes ready because of something
-  // done here goes on to the dashboard (PRD §5.3 step 10); one that was already ready stays on this page.
+  // done here goes on to the dashboard (PRD §5.3 step 10), or back to the page in ?next=; one that was already ready
+  // stays on this page.
   const previous = useRef(state.status)
   const settled = useRef(false)
   useEffect(() => {
@@ -580,9 +585,9 @@ export function AccountPage() {
     const wasSettled = settled.current
     if (state.status !== 'loading' && state.status !== 'setting-up') settled.current = true
     if (!wasSettled) return
-    if (state.status === 'ready') navigate('/workspace')
+    if (state.status === 'ready') navigate(next)
     else root.current?.querySelector<HTMLElement>('[data-step-heading]')?.focus()
-  }, [state.status, navigate])
+  }, [state.status, navigate, next])
 
   // Everything shown is tied to the account: a different account starts from a fresh panel.
   const accountKey = state.user?.uid ?? 'none'

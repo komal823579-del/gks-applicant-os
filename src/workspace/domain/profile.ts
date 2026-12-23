@@ -12,7 +12,7 @@ import type { StageId } from '../../content/stages'
 export const PROFILE_SCHEMA_VERSION = 1
 
 /** Version of the privacy notice in force; recorded on the profile when it is created. */
-export const PRIVACY_NOTICE_VERSION = '2026-12-22'
+export const PRIVACY_NOTICE_VERSION = '2026-12-23'
 
 export const PROGRAMMES = ['gks-u', 'gks-g'] as const
 export const LEVELS = ['associate', 'bachelor', 'master', 'doctoral'] as const
@@ -138,7 +138,7 @@ const LONE_SURROGATE = /\p{Cs}/u
  * (firestore.rules counts and checks the same way, so text accepted here is accepted there), and text that can be
  * stored. Returns the problem, or null if there is none.
  */
-function textProblem(value: string, max: number): string | null {
+export function textProblem(value: string, max: number): string | null {
   if (!(value.trim() === value && value.length >= 1 && value.length <= max))
     return `Use 1 to ${max} characters, without spaces at the start or end.`
   if (LONE_SURROGATE.test(value)) return 'This text has a character that can’t be saved. Please type it again.'

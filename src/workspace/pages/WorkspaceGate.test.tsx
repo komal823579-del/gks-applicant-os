@@ -7,12 +7,14 @@ vi.mock('../auth/actions', () => ({ startSession: vi.fn() }))
 
 const alice = { uid: 'alice', email: 'alice@example.com', emailVerified: true }
 
-async function renderGate() {
+async function renderGate(path = '/workspace') {
   vi.resetModules()
   const { WorkspaceGate } = await import('./WorkspaceGate')
   const { session } = await import('../auth/session')
   const actions = await import('../auth/actions')
-  const router = createMemoryRouter([{ path: '*', element: <WorkspaceGate>{(user) => <p>Workspace of {user.uid}</p>}</WorkspaceGate> }])
+  const router = createMemoryRouter([{ path: '*', element: <WorkspaceGate>{(user) => <p>Workspace of {user.uid}</p>}</WorkspaceGate> }], {
+    initialEntries: [path],
+  })
   render(<RouterProvider router={router} />)
   return { session, actions }
 }
@@ -36,6 +38,21 @@ describe('WorkspaceGate', () => {
     expect(screen.getByText(/The guides stay open to everyone, without an account/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/account')
     expect(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/account?mode=create')
+  })
+
+  it('on another workspace page, the sign-in links come back to it', async () => {
+    vi.stubEnv('VITE_FIREBASE_API_KEY', 'demo-key')
+    vi.stubEnv('VITE_FIREBASE_AUTH_DOMAIN', 'demo-gks-applicant-os.firebaseapp.com')
+    vi.stubEnv('VITE_FIREBASE_PROJECT_ID', 'demo-gks-applicant-os')
+    vi.stubEnv('VITE_FIREBASE_APP_ID', '1:1:web:1')
+    try {
+      const { session } = await renderGate('/workspace/roadmap')
+      act(() => session.userChanged(null))
+      expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/account?next=%2Fworkspace%2Froadmap')
+      expect(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/account?mode=create&next=%2Fworkspace%2Froadmap')
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 
   it('sends an unverified account to the account page, showing nothing of the workspace', async () => {

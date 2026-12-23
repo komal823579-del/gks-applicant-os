@@ -1,10 +1,12 @@
 import { Fragment, useEffect, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { Icon } from '../../components/Icon'
 import { ButtonLink, Card } from '../../components/ui'
 import { startSession } from '../auth/actions'
 import { MESSAGES } from '../auth/messages'
 import type { SessionUser } from '../auth/session'
 import { useSession } from '../auth/useSession'
+import { accountPath } from '../nextPath'
 
 /**
  * Shows a workspace page only to a signed-in, verified account whose record is set up (docs/phase-2/stage-2-plan.md
@@ -13,6 +15,9 @@ import { useSession } from '../auth/useSession'
  */
 export function WorkspaceGate({ children }: { children: (user: SessionUser) => ReactNode }) {
   const state = useSession()
+  // After signing in, come back to this page (the account page opens the dashboard when there is nothing to return to).
+  const location = useLocation()
+  const back = location.pathname === '/workspace' ? null : `${location.pathname}${location.search}`
 
   useEffect(() => {
     startSession()
@@ -27,8 +32,8 @@ export function WorkspaceGate({ children }: { children: (user: SessionUser) => R
       return (
         <GateMessage title="Sign in to open your workspace" text="Your workspace keeps your GKS plan in your account, so you see it on any device where you sign in. The guides stay open to everyone, without an account.">
           <div className="flex flex-col gap-2 sm:flex-row">
-            <ButtonLink to="/account">Sign in</ButtonLink>
-            <ButtonLink to="/account?mode=create" variant="secondary">
+            <ButtonLink to={accountPath(back)}>Sign in</ButtonLink>
+            <ButtonLink to={accountPath(back, 'create')} variant="secondary">
               Create an account
             </ButtonLink>
           </div>

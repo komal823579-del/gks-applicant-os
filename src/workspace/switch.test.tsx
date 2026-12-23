@@ -67,14 +67,17 @@ describe('without Firebase settings (the live site)', () => {
     for (const name of Object.keys(SETTINGS)) expect(import.meta.env[name as keyof ImportMetaEnv] ?? '', name).toBe('')
   })
 
-  it.each(['/account', '/privacy', '/workspace', '/workspace/profile'])('%s is "Page not found"', async (path) => {
+  it.each(['/account', '/privacy', '/workspace', '/workspace/profile', '/workspace/roadmap', '/workspace/universities', '/workspace/tasks/custom-abcdefghijkl'])(
+    '%s is "Page not found"',
+    async (path) => {
     stubSettings({})
     const { routes } = await loadApp()
     const { unmount } = await renderAt(routes, path)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Page not found')
     unmount()
     expect([...loaded]).toEqual([])
-  })
+    },
+  )
 
   it('lists no Account page in More, and the navigation knows no account pages', async () => {
     stubSettings({})
@@ -90,6 +93,9 @@ describe('without Firebase settings (the live site)', () => {
     expect(nav.isAvailable('/workspace')).toBe(false)
     expect(nav.isAvailable('/workspace/profile')).toBe(false)
     expect(nav.titleFor('/workspace/profile')).toBeUndefined()
+    expect(nav.isAvailable('/workspace/roadmap')).toBe(false)
+    expect(nav.isAvailable('/workspace/universities')).toBe(false)
+    expect(nav.isAvailable('/workspace/tasks/custom-abcdefghijkl')).toBe(false)
 
     await renderAt(routes, '/more')
     const main = screen.getByRole('main')
@@ -122,7 +128,7 @@ describe('with Firebase settings (the preview build)', () => {
     expect(WORKSPACE_ENABLED).toBe(true)
     expect(nav.ACCOUNT_FEATURES).toBe(true)
     const paths = routes[0].children!.map((r) => r.path)
-    const accountPaths = ['account', 'privacy', 'workspace', 'workspace/profile']
+    const accountPaths = ['account', 'privacy', 'workspace', 'workspace/profile', 'workspace/roadmap', 'workspace/tasks/:taskId', 'workspace/universities']
     for (const path of accountPaths) expect(paths).toContain(path)
     // Loaded on demand, like the other pages.
     for (const r of routes[0].children!.filter((c) => accountPaths.includes(c.path ?? ''))) expect(r.lazy).toEqual(expect.any(Function))
@@ -141,6 +147,12 @@ describe('with Firebase settings (the preview build)', () => {
     expect(nav.sectionFor('/workspace/profile')).toBe('more')
     expect(nav.titleFor('/workspace')).toBe('My workspace')
     expect(nav.titleFor('/workspace/profile')).toBe('My profile')
+    expect(nav.titleFor('/workspace/roadmap')).toBe('My roadmap')
+    expect(nav.titleFor('/workspace/universities')).toBe('My universities')
+    expect(nav.titleFor('/workspace/tasks/gksu-2027--elig-citizenship')).toBe('Task')
+    expect(nav.isAvailable('/workspace/tasks/gksu-2027--elig-citizenship')).toBe(true)
+    expect(nav.isAvailable('/workspace/tasks/Not_An_Id')).toBe(false)
+    expect(nav.sectionFor('/workspace/tasks/custom-abcdefghijkl')).toBe('more')
 
     const home = await renderAt(routes, '/')
     // The top bar's account button, without Firebase: nobody has signed in on this device.
@@ -176,6 +188,9 @@ describe('where Firebase is imported', () => {
       '/src/app/routes.tsx → ../workspace/pages/PrivacyNoticePage',
       '/src/app/routes.tsx → ../workspace/pages/DashboardPage',
       '/src/app/routes.tsx → ../workspace/pages/ProfilePage',
+      '/src/app/routes.tsx → ../workspace/pages/MyRoadmapPage',
+      '/src/app/routes.tsx → ../workspace/pages/TaskPage',
+      '/src/app/routes.tsx → ../workspace/pages/MyUniversitiesPage',
       '/src/components/Layout.tsx → ../workspace/AccountButton',
     ])
   })

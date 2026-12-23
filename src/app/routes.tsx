@@ -72,6 +72,12 @@ export const routes: RouteObject[] = [
             { path: 'privacy', lazy: () => import('../workspace/pages/PrivacyNoticePage').then((m) => ({ Component: m.PrivacyNoticePage })) },
             { path: 'workspace', lazy: () => import('../workspace/pages/DashboardPage').then((m) => ({ Component: m.DashboardPage })) },
             { path: 'workspace/profile', lazy: () => import('../workspace/pages/ProfilePage').then((m) => ({ Component: m.ProfilePage })) },
+            { path: 'workspace/roadmap', lazy: () => import('../workspace/pages/MyRoadmapPage').then((m) => ({ Component: m.MyRoadmapPage })) },
+            { path: 'workspace/tasks/:taskId', lazy: () => import('../workspace/pages/TaskPage').then((m) => ({ Component: m.TaskPage })) },
+            {
+              path: 'workspace/universities',
+              lazy: () => import('../workspace/pages/MyUniversitiesPage').then((m) => ({ Component: m.MyUniversitiesPage })),
+            },
           ]
         : []),
       ...Object.entries(REDIRECTS).map(([path, to]) => ({ path, element: <Navigate to={to} replace /> })),

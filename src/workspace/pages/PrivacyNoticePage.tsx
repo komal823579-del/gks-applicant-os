@@ -39,7 +39,7 @@ export function PrivacyNoticePage() {
       />
       <FoldAll />
 
-      <Fold id="collect" icon="clipboard" title="What we collect" hint="Your email address, and the profile details you choose to add">
+      <Fold id="collect" icon="clipboard" title="What we collect" hint="Your email address, and the plans you choose to add">
         <Points>
           <li>Your email address, to sign you in and send you account emails.</li>
           <li>
@@ -53,6 +53,15 @@ export function PrivacyNoticePage() {
             The record also has an app language, which stays empty while English is the only one.
           </li>
           <li>When your profile was created and last changed (the server’s clock), and the version of this notice in force when your account was set up.</li>
+          <li>
+            Universities and departments you save on My universities, each with the status, priority and private note you give it, the GKS year of the
+            university information it was saved from, and when you saved and last changed it.
+          </li>
+          <li>
+            Your roadmap, if you create one: the planning details it was made for (programme, GKS year, degree level, track and citizenship), and its
+            tasks. Each task holds the checklist item it came from or the title and description you wrote, and the status, priority, dates, reason and
+            private note you give it, with when it was created, changed, completed or archived.
+          </li>
           <li>Firebase Authentication also records when your account was created, when you last signed in, and whether your email address is verified.</li>
           <li>Google says Firebase Authentication also uses your IP address and browser details (the user agent), to protect sign-up and sign-in from abuse.</li>
         </Points>
@@ -61,7 +70,7 @@ export function PrivacyNoticePage() {
       <Fold id="never" icon="shield" title="What we never ask for" hint="No ID numbers, address, grades or documents">
         <p className="text-sm leading-relaxed text-slate-700">
           Accounts never ask for your date of birth, passport or ID numbers, home address, grades or documents. Planning your application doesn’t need
-          them, and what the app never holds can’t leak from it. Please don’t type them into the app.
+          them, and what the app never holds can’t leak from it. Please don’t type them into the app, notes included.
         </p>
       </Fold>
 
@@ -69,7 +78,7 @@ export function PrivacyNoticePage() {
         <Points>
           <li>To create your account, sign you in and keep you signed in.</li>
           <li>To send the two kinds of account email below.</li>
-          <li>To keep your profile private to you.</li>
+          <li>To show your profile, saved universities and roadmap on any device where you sign in, and to keep them private to you.</li>
         </Points>
       </Fold>
 
@@ -79,7 +88,7 @@ export function PrivacyNoticePage() {
             Your sign-in details are handled by Firebase Authentication, a Google service. Google says Firebase Authentication “processes data
             exclusively in the United States”.
           </li>
-          <li>Your profile record is stored in Cloud Firestore, Google’s database, in the Mumbai region (asia-south1).</li>
+          <li>Your profile, saved universities and roadmap are stored in Cloud Firestore, Google’s database, in the Mumbai region (asia-south1).</li>
           <li>Google says both services encrypt data in transit and at rest.</li>
         </Points>
         <p className="text-sm">
@@ -90,10 +99,10 @@ export function PrivacyNoticePage() {
       <Fold id="access" icon="checkCircle" title="Who can see it" hint="Only you, through the app">
         <Points>
           <li>
-            Through the app, only you. Google’s servers check every request: a profile can be read or changed only by its own signed-in account, once its
-            email address is verified.
+            Through the app, only you. Google’s servers check every request: your records can be read or changed only by your own signed-in account,
+            once its email address is verified.
           </li>
-          <li>The app has no admin screen, so no one else can open your record through it.</li>
+          <li>The app has no admin screen, so no one else can open your records through it.</li>
           <li>
             The person who runs this app can technically reach records through Google’s Firebase console, for maintenance such as removing test accounts.
             It is not used to browse records.
@@ -125,7 +134,12 @@ export function PrivacyNoticePage() {
             there. Creating an account, signing in or signing out doesn’t upload, change or delete it.
           </li>
           <li>To keep you signed in, Firebase stores your sign-in session, with your email address, in this browser until you sign out.</li>
-          <li>Your profile record isn’t saved on this device: what the app reads from your account is kept in memory only while the app is open.</li>
+          <li>
+            Your account records aren’t saved on this device: what the app reads from your account is kept in memory only while the app is open.
+          </li>
+          <li>
+            Progress marks you made on this device in the Roadmap and Master Checklist aren’t copied into your account roadmap, which starts fresh.
+          </li>
           <li>
             While you’re signed in, the app also keeps a marker in this browser that says so (just “1”, with no email address or other details), so the top
             bar can show “My workspace”. It is removed when you sign out.
@@ -140,7 +154,8 @@ export function PrivacyNoticePage() {
       <Fold id="delete" icon="trash" title="Deleting your account" hint="Email us until you can do it in the app">
         <Points>
           <li>
-            Deleting your account in the app comes in a later update. Until then, email <Mail /> and we will delete your account and profile record.
+            Deleting your account in the app comes in a later update. Until then, email <Mail /> and we will delete your account and everything kept in
+            it.
           </li>
           <li>
             Google says that after an account is deleted, Firebase Authentication removes its data from live and backup systems within 180 days, and that it
