@@ -1,6 +1,7 @@
 /**
  * Who can do what (docs/phase-2/stage-1-plan.md §4): only the verified owner reaches users/{uid}; nobody can
  * list profiles; every other address is refused. Server times are checked on create and update.
+ * The Stage 3 sub-collections of users/{uid} are tested in collections.test.ts.
  */
 import { assertFails, assertSucceeds, type RulesTestEnvironment } from '@firebase/rules-unit-testing'
 import {
@@ -405,10 +406,25 @@ describe('every other address is refused', () => {
     await assertFails(getDocs(collection(alice, 'users', 'alice', 'settings')))
   })
 
-  it('a later stage’s sub-collection (users/alice/tasks) for Alice herself', async () => {
-    await assertSucceeds(getDoc(aliceProfile()))
-    await assertFails(setDoc(doc(alice, 'users', 'alice', 'tasks', 'tpl__x'), { title: 'x' }))
-    await assertFails(getDocs(collection(alice, 'users', 'alice', 'tasks')))
+  it.each(['tasks2', 'task', 'Tasks', 'savedUniversity', 'documents', 'roadmap'])(
+    'a sub-collection without rules (users/alice/%s) for Alice herself (users/alice/tasks is open to her)',
+    async (name) => {
+      await assertSucceeds(getDocs(collection(alice, 'users', 'alice', 'tasks')))
+      const ref = doc(alice, 'users', 'alice', name, 'x')
+      await assertFails(setDoc(ref, { title: 'x' }))
+      await seed(`users/alice/${name}/x`, { title: 'x' })
+      await assertFails(getDoc(ref))
+      await assertFails(updateDoc(ref, { title: 'y' }))
+      await assertFails(deleteDoc(ref))
+      await assertFails(getDocs(collection(alice, 'users', 'alice', name)))
+    },
+  )
+
+  it('a Stage 3 collection outside users/{uid} (tasks/x, savedUniversities/ajou) for Alice', async () => {
+    await assertFails(setDoc(doc(alice, 'tasks', 'x'), { title: 'x' }))
+    await assertFails(getDocs(collection(alice, 'tasks')))
+    await assertFails(setDoc(doc(alice, 'savedUniversities', 'ajou'), { status: 'interested' }))
+    await assertFails(getDocs(collection(alice, 'savedUniversities')))
   })
 
   it.each([

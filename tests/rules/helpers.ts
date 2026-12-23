@@ -148,7 +148,7 @@ export type RestValue =
   | { timestampValue: string }
 
 /** An unsigned ID token, as the emulator accepts it: the same claims rules-unit-testing puts in its tokens. */
-function emulatorIdToken(uid: string, claims: Record<string, unknown>): string {
+export function emulatorIdToken(uid: string, claims: Record<string, unknown>): string {
   const part = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
   const payload = {
     iss: `https://securetoken.google.com/${PROJECT_ID}`,
