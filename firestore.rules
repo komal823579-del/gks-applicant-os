@@ -1,14 +1,15 @@
 rules_version = '2';
 
-// GKS Applicant OS: who can read and write what in Firestore (docs/phase-2/stage-1-plan.md §4 and §5).
+// GKS Applicant OS: who can read and write what in Firestore (docs/phase-2/stage-1-plan.md §4 and §5,
+// docs/phase-2/stage-3-plan.md §4 to §6).
 //
-// Deny by default: a request is refused unless a rule below allows it. Stage 1 opens one address only,
-// users/{uid}, the person's own profile. Every other address is refused, including sub-collections such as
-// users/{uid}/settings/..., until a later stage adds rules and tests for it. There is deliberately no
-// wildcard match.
+// Deny by default: a request is refused unless a rule below allows it. Open addresses: users/{uid}, the person's
+// own profile (Stage 1), and four of its sub-collections (Stage 3): savedUniversities, savedDepartments, roadmaps
+// and tasks. Every other address is refused, including other sub-collections such as users/{uid}/settings/...,
+// until a later stage adds rules and tests for it. There is deliberately no wildcard match.
 //
-// The profile's keys and allowed values are defined in src/workspace/domain/profile.ts (the names in the
-// comments below). Keep the two in step: the tests in tests/rules read that file and fail when they differ.
+// The keys and allowed values are defined in src/workspace/domain/profile.ts, saved.ts and tasks.ts (the names in
+// the comments below). Keep them in step: the tests in tests/rules read those files and fail when they differ.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -36,6 +37,86 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
 
       allow delete: if verifiedOwner(uid);
+
+      // ---- Stage 3: the person's own saved entries, roadmap and tasks ----
+      // Only the verified owner reaches them. `list` is allowed: a query names the collection's path, which holds
+      // the owner's account ID, so it can only ever return the person's own records. Every create and update
+      // checks the whole record (request.resource.data is the record as it would be stored).
+
+      // A saved university (saved.ts). Its document ID is the public ID, so each one is saved once at most.
+      match /savedUniversities/{universityId} {
+        allow get, list, delete: if verifiedOwner(uid);
+
+        allow create: if verifiedOwner(uid)
+          && validSavedUniversity(universityId, request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+
+        // The entry and the GKS year it was saved from never change (universityId cannot change anyway: it must
+        // stay the document ID; it is named here so the rule says it).
+        allow update: if verifiedOwner(uid)
+          && validSavedUniversity(universityId, request.resource.data)
+          && unchanged(['universityId', 'applicationYear', 'createdAt'])
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      // A saved department (saved.ts), with the university it belongs to.
+      match /savedDepartments/{departmentId} {
+        allow get, list, delete: if verifiedOwner(uid);
+
+        allow create: if verifiedOwner(uid)
+          && validSavedDepartment(departmentId, request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+
+        // The entry, its university and the GKS year never change (departmentId must stay the document ID).
+        allow update: if verifiedOwner(uid)
+          && validSavedDepartment(departmentId, request.resource.data)
+          && unchanged(['departmentId', 'universityId', 'applicationYear', 'createdAt'])
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      // The personal roadmap made from one template set (tasks.ts), e.g. roadmaps/gksu-2027.
+      match /roadmaps/{roadmapId} {
+        allow get, list, delete: if verifiedOwner(uid);
+
+        allow create: if verifiedOwner(uid)
+          && validRoadmap(roadmapId, request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+
+        // The template set, programme and GKS year never change. The planning details (degreeLevel, track,
+        // countryCode), templateVersion and status may: the roadmap is brought up to date when they change.
+        allow update: if verifiedOwner(uid)
+          && validRoadmap(roadmapId, request.resource.data)
+          && unchanged(['templateId', 'programme', 'applicationYear', 'createdAt'])
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      // A task (tasks.ts): made from a template item, or the person's own.
+      match /tasks/{taskId} {
+        allow get, list, delete: if verifiedOwner(uid);
+
+        // A new task is version 1 and not archived.
+        allow create: if verifiedOwner(uid)
+          && validTask(taskId, request.resource.data)
+          && request.resource.data.version == 1
+          && request.resource.data.archivedAt == null
+          && completedAtOnCreate(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+
+        // Each change raises the version by exactly one, so a change made from an older copy (on another
+        // device) is refused (D29). What the task is and where it came from never change (the task's ID, tied to
+        // origin, roadmapId and templateItemId, already keeps them; they are named here so the rule says it).
+        allow update: if verifiedOwner(uid)
+          && validTask(taskId, request.resource.data)
+          && unchanged(['origin', 'roadmapId', 'templateItemId', 'createdAt'])
+          && request.resource.data.version == resource.data.version + 1
+          && completedAtOnUpdate(request.resource.data)
+          && archivedAtOnUpdate(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+      }
     }
 
     // ---- The profile record ----
@@ -137,6 +218,205 @@ service cloud.firestore {
       return programme == null || level == null
         || (programme == 'gks-u' && level in ['associate', 'bachelor'])
         || (programme == 'gks-g' && level in ['master', 'doctoral']);
+    }
+
+    // ---- Shared by the Stage 3 records ----
+
+    // A value from the list (never null).
+    function oneOf(v, allowed) {
+      return v is string && v in allowed;
+    }
+
+    // On update: none of `keys` is added, removed or given another value.
+    function unchanged(keys) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(keys);
+    }
+
+    // PUBLIC_ID_PATTERN: a public university or department ID, e.g. ajou or ajou-e1-3.
+    function publicIdPattern() {
+      return '[a-z0-9-]{1,64}';
+    }
+
+    // ---- Saved universities and departments (saved.ts) ----
+
+    // SAVED_UNIVERSITY_KEYS: a saved university has every one of these keys and no other.
+    function savedUniversityKeys() {
+      return ['schemaVersion', 'universityId', 'applicationYear', 'status', 'priority', 'privateNote', 'createdAt', 'updatedAt'];
+    }
+
+    // SAVED_DEPARTMENT_KEYS: a saved department has every one of these keys and no other.
+    function savedDepartmentKeys() {
+      return [
+        'schemaVersion', 'departmentId', 'universityId', 'applicationYear', 'status', 'priority', 'privateNote',
+        'createdAt', 'updatedAt'
+      ];
+    }
+
+    // The university ID is the document ID (savedContextProblems).
+    function validSavedUniversity(universityId, s) {
+      let keys = s.keys();
+      let allowedKeys = savedUniversityKeys();
+      return keys.hasAll(allowedKeys)
+        && keys.hasOnly(allowedKeys)
+        && s.universityId == universityId && universityId.matches(publicIdPattern())
+        && validSavedChoices(s);
+    }
+
+    // The department ID is the document ID (savedContextProblems); universityId is its university's public ID.
+    function validSavedDepartment(departmentId, s) {
+      let keys = s.keys();
+      let allowedKeys = savedDepartmentKeys();
+      return keys.hasAll(allowedKeys)
+        && keys.hasOnly(allowedKeys)
+        && s.departmentId == departmentId && departmentId.matches(publicIdPattern())
+        && s.universityId is string && s.universityId.matches(publicIdPattern())
+        && validSavedChoices(s);
+    }
+
+    // What both kinds of saved entry share: savedChoicesProblems() and the year of savedContextProblems().
+    function validSavedChoices(s) {
+      return s.schemaVersion is int && s.schemaVersion == 1                            // SAVED_SCHEMA_VERSION
+        && s.applicationYear != null && optionalYear(s.applicationYear)                 // YEAR_RANGE
+        && oneOf(s.status, ['interested', 'researching', 'shortlisted', 'not-pursuing'])   // SAVED_STATUSES
+        && optionalOneOf(s.priority, ['high', 'medium', 'low'])                         // PRIORITIES
+        && optionalText(s.privateNote, 1000)                                            // SAVED_NOTE_MAX
+        && s.createdAt is timestamp
+        && s.updatedAt is timestamp;
+    }
+
+    // ---- The roadmap and its tasks (tasks.ts) ----
+
+    // ROADMAP_KEYS: a roadmap has every one of these keys and no other.
+    function roadmapKeys() {
+      return [
+        'schemaVersion', 'templateId', 'templateVersion', 'programme', 'applicationYear', 'degreeLevel', 'track',
+        'countryCode', 'status', 'createdAt', 'updatedAt'
+      ];
+    }
+
+    // TASK_KEYS: a task has every one of these keys (null when not given) and no other.
+    function taskKeys() {
+      return [
+        'schemaVersion', 'roadmapId', 'templateItemId', 'templateHash', 'origin', 'title', 'description', 'stage',
+        'requirement', 'needsReview', 'status', 'priority', 'startDate', 'dueDate', 'completedAt',
+        'notApplicableReason', 'privateNote', 'archivedAt', 'version', 'createdAt', 'updatedAt'
+      ];
+    }
+
+    // TEMPLATE_ID_PATTERN: a template set's ID, e.g. gksu-2027: groups of lower-case letters and digits joined by
+    // single hyphens, so it never holds "--", which joins it to the item ID in a template task's ID.
+    function templateIdPattern() {
+      return '[a-z0-9]+(-[a-z0-9]+)*';
+    }
+
+    // CUSTOM_TASK_ID_PATTERN: an own task's ID, "custom-" and 12 lower-case letters or digits.
+    function customTaskIdPattern() {
+      return 'custom-[a-z0-9]{12}';
+    }
+
+    // TEMPLATE_HASH_PATTERN: the fingerprint of the template item a task was made from, 8 hexadecimal digits.
+    function templateHashPattern() {
+      return '[0-9a-f]{8}';
+    }
+
+    // roadmapProblems(): the template set's ID is the document ID, of at most 40 characters.
+    function validRoadmap(roadmapId, r) {
+      let keys = r.keys();
+      let allowedKeys = roadmapKeys();
+      return keys.hasAll(allowedKeys)
+        && keys.hasOnly(allowedKeys)
+        && r.schemaVersion is int && r.schemaVersion == 1                               // ROADMAP_SCHEMA_VERSION
+        && r.templateId == roadmapId && roadmapId.size() <= 40 && roadmapId.matches(templateIdPattern())
+        && r.templateVersion is string && r.templateVersion.matches(datePattern())        // TEMPLATE_VERSION_PATTERN
+        && oneOf(r.programme, ['gks-u', 'gks-g'])                                         // PROGRAMMES
+        && r.applicationYear != null && optionalYear(r.applicationYear)                   // YEAR_RANGE
+        && optionalOneOf(r.degreeLevel, ['associate', 'bachelor', 'master', 'doctoral'])  // LEVELS
+        && optionalOneOf(r.track, ['embassy', 'university'])                              // TRACKS
+        && optionalCountry(r.countryCode)                                                 // COUNTRY_CODE_PATTERN
+        && oneOf(r.status, ['active', 'archived'])                                        // ROADMAP_STATUSES
+        && r.createdAt is timestamp
+        && r.updatedAt is timestamp;
+    }
+
+    // taskProblems(): everything the app checks, how the ID fits the origin, and the system fields. version and
+    // the times are compared with the request and the stored task in the create and update rules.
+    // Firestore evaluates at most 1,000 expressions per request. On the emulator, the costliest task write (every
+    // field filled) uses about 595 of them; tests/rules/budget.test.ts checks that at least 30% stays free.
+    function validTask(taskId, t) {
+      let keys = t.keys();
+      let allowedKeys = taskKeys();
+      return keys.hasAll(allowedKeys)
+        && keys.hasOnly(allowedKeys)
+        && t.schemaVersion is int && t.schemaVersion == 1                              // TASK_SCHEMA_VERSION
+        && (templateTaskFits(taskId, t) || customTaskFits(taskId, t))                  // TASK_ORIGINS
+        && t.title != null && optionalText(t.title, 200)                               // TASK_LIMITS.title
+        && oneOf(t.stage, ['understand', 'eligibility', 'choose', 'documents', 'writing', 'apply', 'selection',
+             'after-selection', 'pre-departure', 'arrival'])                           // TASK_STAGES
+        && oneOf(t.requirement, ['required', 'conditional', 'optional', 'recommended', 'needs-verification',
+             'personal'])                                                              // TASK_REQUIREMENTS
+        && t.needsReview is bool
+        && oneOf(t.status, ['not-started', 'in-progress', 'waiting', 'completed', 'not-applicable'])   // TASK_STATUSES
+        && optionalOneOf(t.priority, ['high', 'medium', 'low'])                       // PRIORITIES
+        // DATE_PATTERN only: whether the day exists in its month (2026-02-30) is checked by the app only, as for
+        // the profile. YYYY-MM-DD text sorts in date order, so comparing the texts compares the dates.
+        && optionalDate(t.startDate)
+        && optionalDate(t.dueDate)
+        && (t.startDate == null || t.dueDate == null || t.dueDate >= t.startDate)
+        // A reason is kept only for "Not applicable".
+        && (t.notApplicableReason == null
+             || (t.status == 'not-applicable' && optionalText(t.notApplicableReason, 300)))   // TASK_LIMITS.notApplicableReason
+        && optionalText(t.privateNote, 2000)                                           // TASK_LIMITS.privateNote
+        && t.version is int
+        && t.createdAt is timestamp
+        && t.updatedAt is timestamp;
+    }
+
+    // A task made from a template item: its ID is "<roadmapId>--<templateItemId>" (templateTaskId), so one item
+    // can never become two tasks. It carries the checklist's own label, and no description: the app shows the
+    // item's current one.
+    function templateTaskFits(taskId, t) {
+      return t.origin == 'template'
+        && t.roadmapId is string && t.roadmapId.matches(templateIdPattern())
+        && t.templateItemId is string && t.templateItemId.matches(publicIdPattern())
+        && t.templateHash is string && t.templateHash.matches(templateHashPattern())
+        && taskId == t.roadmapId + '--' + t.templateItemId
+        && t.requirement != 'personal'
+        && t.description == null;
+    }
+
+    // The person's own task: no template fields, always Personal, never Needs review; a description is optional.
+    function customTaskFits(taskId, t) {
+      return t.origin == 'custom'
+        && taskId.matches(customTaskIdPattern())
+        && t.roadmapId == null
+        && t.templateItemId == null
+        && t.templateHash == null
+        && t.requirement == 'personal'
+        && t.needsReview == false
+        && optionalText(t.description, 2000);                                          // TASK_LIMITS.description
+    }
+
+    // completedAt is the server's time when a task is created as Completed, and null otherwise.
+    function completedAtOnCreate(t) {
+      return (t.status == 'completed' && t.completedAt == request.time)
+        || (t.status != 'completed' && t.completedAt == null);
+    }
+
+    // completedAt is null unless the task is Completed. It is the server's time when the task becomes Completed,
+    // and keeps that time while it stays Completed.
+    function completedAtOnUpdate(t) {
+      return (t.status != 'completed' && t.completedAt == null)
+        || (t.status == 'completed' && resource.data.status == 'completed'
+             && t.completedAt is timestamp && t.completedAt == resource.data.completedAt)
+        || (t.status == 'completed' && resource.data.status != 'completed' && t.completedAt == request.time);
+    }
+
+    // archivedAt is null (not archived, or restored), the stored time (still archived), or the server's time when
+    // a task that was not archived is archived. It never moves to another time.
+    function archivedAtOnUpdate(t) {
+      return t.archivedAt == null
+        || (t.archivedAt is timestamp && t.archivedAt == resource.data.archivedAt)
+        || (resource.data.archivedAt == null && t.archivedAt == request.time);
     }
   }
 }
