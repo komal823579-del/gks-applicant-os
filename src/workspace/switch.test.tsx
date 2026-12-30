@@ -216,6 +216,7 @@ describe('where Firebase is imported', () => {
       '/src/workspace/data/deadlineRepository.ts',
       '/src/workspace/data/documentRepository.ts',
       '/src/workspace/data/profileRepository.ts',
+      '/src/workspace/data/reminderRepository.ts',
       '/src/workspace/data/savedRepository.ts',
       '/src/workspace/data/taskRepository.ts',
       '/src/workspace/firebase.ts',
