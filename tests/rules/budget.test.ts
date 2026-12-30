@@ -14,24 +14,46 @@
  *   1000 / CALIBRATION expressions (pad() itself adds only a few more).
  * - The real rules followed by pad() with HEADROOM copies still allow the write. So the real rules use less than
  *   1000 - HEADROOM * 1000 / CALIBRATION expressions: with 40 and 130, less than about 700 of the 1,000.
- * On the emulator, in December 2026, the profile rules used about 520 (one copy costs about 8). The Stage 3 records'
- * costliest writes are listed above STAGE_3_WRITES. To measure them again, run this file with MEASURE_RULES_BUDGET=1
- * (see the last describe block).
+ * On the emulator, in December 2026, the profile rules used about 490 (one copy costs about 8). The Stage 3 records'
+ * costliest writes are listed above STAGE_3_WRITES, the Stage 4 records' above STAGE_4_WRITES. To measure them
+ * again, run this file with MEASURE_RULES_BUDGET=1 (see the last describe block).
  */
 import { assertFails, assertSucceeds, type RulesTestEnvironment } from '@firebase/rules-unit-testing'
 import { doc, serverTimestamp, setDoc, updateDoc, type Firestore } from 'firebase/firestore'
 import { afterEach, describe, expect, it } from 'vitest'
+import { CUSTOM_DEADLINE_ID_PATTERN, type DeadlineFields } from '../../src/workspace/domain/deadlines'
+import { DOCUMENT_LIMITS, type DocumentFields } from '../../src/workspace/domain/documents'
+import { REMINDER_SETTINGS_ID, reminderId, type NotificationFields } from '../../src/workspace/domain/reminders'
 import { TASK_LIMITS, type TaskFields } from '../../src/workspace/domain/tasks'
 import { FULL_FIELDS, firestoreOf, newProfile, rulesAllow, rulesText, seedProfile, startTestEnvironment, STORED_CREATED_AT } from './helpers'
 import {
+  CHANGED_REMINDER_SETTINGS,
+  CUSTOM_DEADLINE_FIELDS,
+  CUSTOM_DOCUMENT_FIELDS,
   CUSTOM_TASK_FIELDS,
   CUSTOM_TASK_ID,
+  deadlineIdOf,
+  documentIdOf,
   FULL_SAVED_CHOICES,
+  fullDeadlineFields,
+  fullDocumentFields,
+  GUIDE_DOCUMENT_FIELDS,
   KINDS,
+  LONGEST_RECORD_ID,
+  newDeadline,
+  newDocument,
+  newNotification,
+  newReminderSettings,
   newTask,
+  notificationIdOf,
+  OFFICIAL_DEADLINE_FIELDS,
   recordRef,
   seedRecord,
   STORED_ARCHIVED_AT,
+  storedDeadline,
+  storedDocument,
+  storedNotification,
+  storedReminderSettings,
   storedTask,
   TEMPLATE_TASK_FIELDS,
   TEMPLATE_TASK_ID,
@@ -62,10 +84,10 @@ function padFunctions(units: number): string {
 function rulesWithPadding(units: number): string {
   const lastCondition = '&& request.resource.data.updatedAt == request.time;'
   const rules = rulesText()
-  // Every create and update rule ends with this condition (the profile's and the four Stage 3 collections'); if
-  // that changes, this test must be updated.
+  // Every create and update rule ends with this condition (the profile's and the four Stage 3 and four Stage 4
+  // collections'); if that changes, this test must be updated.
   const writeRules = rules.match(/allow (create|update): if /g) ?? []
-  expect(writeRules, 'a create and an update rule for the profile and each Stage 3 collection').toHaveLength(10)
+  expect(writeRules, 'a create and an update rule for the profile and each Stage 3 and Stage 4 collection').toHaveLength(18)
   expect(rules.split(lastCondition).length - 1, 'every create and update rule ends with the updatedAt check').toBe(writeRules.length)
   const padded = rules.replaceAll(lastCondition, '&& request.resource.data.updatedAt == request.time && pad();')
   const end = /\n {2}\}\n\}\s*$/
@@ -227,9 +249,10 @@ function recordWrites(collection: Collection, change: Record<string, unknown>): 
 /**
  * The costliest writes of the Stage 3 records. On the emulator, in December 2026, they used about this many of the
  * 1,000 expressions (MEASURE_RULES_BUDGET=1; one copy of pad() is about 8, so each figure is within about 8):
- * saved university 220-230, saved department 235-245, roadmap 250-260, template task 470-560, own task 505-595.
- * The costliest is archiving an own task that is Not applicable with every field filled: about 595, so about 40%
- * of the budget is free.
+ * saved university 205-210, saved department 220-230, roadmap 250-260, template task 430-505, own task 445-520.
+ * The costliest are completing and archiving an own task, and archiving one that is Not applicable, with every
+ * field filled: about 520, so about 48% of the budget is free. (Stage 4 wrote the text check's pattern out in
+ * full, which saved about 15 expressions per text: the profile and tasks had used about 520 and 595.)
  */
 const STAGE_3_WRITES: BudgetWrite[] = [
   ...recordWrites('savedUniversities', { status: 'researching', priority: 'low' }),
@@ -247,6 +270,119 @@ describe(`the Stage 3 rules leave room for ${HEADROOM} more copies (at least 30%
   })
 
   it.each(STAGE_3_WRITES.map((w) => [w.name, w] as const))('the padding is evaluated: with too many copies, %s is refused', async (_name, w) => {
+    const alice = await load(rulesWithPadding(CALIBRATION))
+    await w.seed?.(env!)
+    await assertFails(w.write(alice))
+  })
+})
+
+// ---- Stage 4 records ----
+
+/** Document writes, for a guide document and an own one with every field filled (Not applicable, longest reason). */
+function documentWrites(origin: string, base: DocumentFields): BudgetWrite[] {
+  const full = fullDocumentFields(base)
+  const id = documentIdOf(full)
+  const ref = (alice: Firestore) => recordRef(alice, 'alice', 'documents', id)
+  const seed = (data: Record<string, unknown>) => (env: RulesTestEnvironment) => seedRecord(env, 'alice', 'documents', id, data)
+  const next = { version: 2, updatedAt: serverTimestamp() }
+  return [
+    { name: `creating ${origin} with every field filled`, collection: 'documents', write: (a) => setDoc(ref(a), newDocument(full)) },
+    {
+      name: `archiving ${origin} with every field filled`,
+      collection: 'documents',
+      seed: seed(storedDocument(full)),
+      write: (a) => updateDoc(ref(a), { archivedAt: serverTimestamp(), ...next }),
+    },
+    {
+      name: `changing ${origin} that is archived, keeping the time`,
+      collection: 'documents',
+      seed: seed(storedDocument(full, { archivedAt: STORED_ARCHIVED_AT })),
+      write: (a) => updateDoc(ref(a), { privateNote: 'q'.repeat(DOCUMENT_LIMITS.privateNote), ...next }),
+    },
+    {
+      name: `replacing ${origin} with every field filled`,
+      collection: 'documents',
+      seed: seed(storedDocument(full)),
+      write: (a) => setDoc(ref(a), storedDocument({ ...full, issuingAuthority: 'j'.repeat(DOCUMENT_LIMITS.issuingAuthority) }, next)),
+    },
+  ]
+}
+
+/** Deadline writes, for an official deadline and an own one with every field filled. */
+function deadlineWrites(kind: string, base: DeadlineFields): BudgetWrite[] {
+  const full = fullDeadlineFields(base)
+  const id = deadlineIdOf(full)
+  const ref = (alice: Firestore) => recordRef(alice, 'alice', 'deadlines', id)
+  const seed = (env: RulesTestEnvironment) => seedRecord(env, 'alice', 'deadlines', id, storedDeadline(full))
+  const next = { version: 2, updatedAt: serverTimestamp() }
+  return [
+    { name: `creating ${kind} with every field filled`, collection: 'deadlines', write: (a) => setDoc(ref(a), newDeadline(full)) },
+    { name: `changing ${kind} with every field filled`, collection: 'deadlines', seed, write: (a) => updateDoc(ref(a), { status: 'active', dueDate: '2027-02-01', ...next }) },
+    { name: `replacing ${kind} with every field filled`, collection: 'deadlines', seed, write: (a) => setDoc(ref(a), storedDeadline({ ...full, reminderEnabled: true }, next)) },
+  ]
+}
+
+/** A reminder about a record with the longest ID. */
+const LONGEST_REMINDER: NotificationFields = { type: 'official-date-changed', entityType: 'deadline', entityId: LONGEST_RECORD_ID, date: '2027-01-15', channel: 'in-app' }
+const LONGEST_REMINDER_ID = notificationIdOf(LONGEST_REMINDER)
+
+/** Reminder writes; the costliest update reads and dismisses at once (both take the longest branch of their check). */
+function notificationWrites(): BudgetWrite[] {
+  const ref = (alice: Firestore) => recordRef(alice, 'alice', 'notifications', LONGEST_REMINDER_ID)
+  const seed = (env: RulesTestEnvironment) => seedRecord(env, 'alice', 'notifications', LONGEST_REMINDER_ID, storedNotification(LONGEST_REMINDER))
+  const now = { readAt: serverTimestamp(), dismissedAt: serverTimestamp(), updatedAt: serverTimestamp() }
+  return [
+    { name: 'creating a reminder about the longest record ID, read', collection: 'notifications', write: (a) => setDoc(ref(a), newNotification(LONGEST_REMINDER, { readAt: serverTimestamp() })) },
+    { name: 'reading and dismissing that reminder at once', collection: 'notifications', seed, write: (a) => updateDoc(ref(a), now) },
+    { name: 'replacing that reminder, read and dismissed', collection: 'notifications', seed, write: (a) => setDoc(ref(a), storedNotification(LONGEST_REMINDER, now)) },
+  ]
+}
+
+/** Reminder settings writes, every choice changed. */
+function settingsWrites(): BudgetWrite[] {
+  const ref = (alice: Firestore) => recordRef(alice, 'alice', 'settings', REMINDER_SETTINGS_ID)
+  const seed = (env: RulesTestEnvironment) => seedRecord(env, 'alice', 'settings', REMINDER_SETTINGS_ID, storedReminderSettings())
+  return [
+    { name: 'creating the reminder settings, every choice changed', collection: 'settings', write: (a) => setDoc(ref(a), newReminderSettings(CHANGED_REMINDER_SETTINGS)) },
+    { name: 'changing the reminder settings', collection: 'settings', seed, write: (a) => updateDoc(ref(a), { ...CHANGED_REMINDER_SETTINGS, updatedAt: serverTimestamp() }) },
+    {
+      name: 'replacing the reminder settings',
+      collection: 'settings',
+      seed,
+      write: (a) => setDoc(ref(a), storedReminderSettings(CHANGED_REMINDER_SETTINGS, { updatedAt: serverTimestamp() })),
+    },
+  ]
+}
+
+/**
+ * The costliest writes of the Stage 4 records. On the emulator, in December 2026, they used about this many of the
+ * 1,000 expressions (MEASURE_RULES_BUDGET=1; each figure is within about 8): guide document 560-600, own document
+ * 545-585, official deadline 470-480, own deadline 470-480, reminder record 250-285, reminder settings 185-195.
+ * The costliest is archiving a guide document with every field filled (five texts at their longest, both dates,
+ * three steps, Not applicable with the longest reason): about 600, so about 40% of the budget is free.
+ */
+const STAGE_4_WRITES: BudgetWrite[] = [
+  ...documentWrites('a guide document', GUIDE_DOCUMENT_FIELDS),
+  ...documentWrites('an own document', CUSTOM_DOCUMENT_FIELDS),
+  ...deadlineWrites('an official deadline', OFFICIAL_DEADLINE_FIELDS),
+  ...deadlineWrites('an own deadline', CUSTOM_DEADLINE_FIELDS),
+  ...notificationWrites(),
+  ...settingsWrites(),
+]
+
+describe(`the Stage 4 rules leave room for ${HEADROOM} more copies (at least 30% of the budget is free)`, () => {
+  it('the samples are what they say: the longest reminder ID, own deadlines at custom-<12>', () => {
+    expect(LONGEST_REMINDER_ID).toBe(reminderId('official-date-changed', '2027-01-15', LONGEST_RECORD_ID))
+    expect(deadlineIdOf(fullDeadlineFields(CUSTOM_DEADLINE_FIELDS))).toMatch(CUSTOM_DEADLINE_ID_PATTERN)
+  })
+
+  it.each(STAGE_4_WRITES.map((w) => [w.name, w] as const))('%s', async (_name, w) => {
+    const alice = await load(rulesWithPadding(HEADROOM))
+    await w.seed?.(env!)
+    await assertSucceeds(w.write(alice))
+  })
+
+  it.each(STAGE_4_WRITES.map((w) => [w.name, w] as const))('the padding is evaluated: with too many copies, %s is refused', async (_name, w) => {
     const alice = await load(rulesWithPadding(CALIBRATION))
     await w.seed?.(env!)
     await assertFails(w.write(alice))
@@ -296,11 +432,11 @@ describe.runIf(process.env.MEASURE_RULES_BUDGET)('measure the expressions each w
       write: (a: Firestore) => setDoc(doc(a, 'users', 'alice'), newProfile({ ...FULL_FIELDS })),
     }
     const rows: string[] = [`pad() alone: ${alone} copies; one copy is about ${perCopy.toFixed(1)} expressions`]
-    for (const w of [profile, ...STAGE_3_WRITES]) {
+    for (const w of [profile, ...STAGE_3_WRITES, ...STAGE_4_WRITES]) {
       const copies = await mostCopies((units) => passesWith(w, units))
       rows.push(`${w.name}: ${copies} copies fit, so about ${Math.round((alone - copies) * perCopy)} expressions`)
     }
     console.log(rows.join('\n'))
-    expect(rows.length).toBe(STAGE_3_WRITES.length + 2)
+    expect(rows.length).toBe(STAGE_3_WRITES.length + STAGE_4_WRITES.length + 2)
   }, 600_000)
 })

@@ -1,9 +1,10 @@
 /**
- * Who can reach the Stage 3 records (docs/phase-2/stage-3-plan.md §6), and what every one of them shares: only
- * the verified owner can get, list, create, update and delete them; each has exactly its keys; schemaVersion is 1;
- * createdAt and updatedAt are the server's times and createdAt never changes. Each test runs for the four
- * collections (tasks twice: made from the template, and the person's own). Each refusal is paired with an allowed
- * request that differs only in what is being tested.
+ * Who can reach the Stage 3 and Stage 4 records (docs/phase-2/stage-3-plan.md §6, stage-4-plan.md §7), and what
+ * every one of them shares: only the verified owner can get, list, create, update and delete them; each has exactly
+ * its keys; schemaVersion is 1; createdAt and updatedAt are the server's times and createdAt never changes. Each
+ * test runs for every collection (tasks, documents and deadlines twice: from the app's content, and the person's
+ * own). settings holds one document, settings/reminders, and cannot be listed, even by the owner. Each refusal is
+ * paired with an allowed request that differs only in what is being tested.
  */
 import { assertFails, assertSucceeds, type RulesTestEnvironment } from '@firebase/rules-unit-testing'
 import {
@@ -72,7 +73,9 @@ afterAll(async () => {
 })
 
 describe.each(KINDS)('$label', (kind: RecordKind) => {
-  const [id, otherId] = kind.ids
+  const [id, otherId = id] = kind.ids
+  /** A query on the collection, filtered as the tests filter it (listBy), for a kind that can be listed. */
+  const filtered = (db: Firestore, uid = 'alice') => query(list(db, uid), where(kind.listBy!, '==', kind.stored()[kind.listBy!]))
   const ref = (db: Firestore, uid = 'alice', recordId = id) => recordRef(db, uid, kind.collection, recordId)
   const list = (db: Firestore, uid = 'alice') => collection(db, 'users', uid, kind.collection)
   const seed = (uid = 'alice', recordId = id, data = kind.stored(recordId)) => seedRecord(env, uid, kind.collection, recordId, data)
@@ -86,15 +89,21 @@ describe.each(KINDS)('$label', (kind: RecordKind) => {
       expect(snapshot.exists()).toBe(true)
     })
 
-    it('lists the whole collection, and queries it', async () => {
+    it.runIf(kind.listBy !== null)('lists the whole collection, and queries it', async () => {
       await seed()
       await seed('alice', otherId, kind.stored(otherId))
       await seed('bob')
       const all = await assertSucceeds(getDocs(list(alice)))
       expect(all.docs.map((d) => d.id).sort()).toEqual([id, otherId].sort())
-      const status = kind.stored().status as string
-      const filtered = await assertSucceeds(getDocs(query(list(alice), where('status', '==', status), orderBy('updatedAt'), limit(5))))
-      expect(filtered.size).toBe(2)
+      const some = await assertSucceeds(getDocs(query(filtered(alice), orderBy('updatedAt'), limit(5))))
+      expect(some.size).toBe(2)
+    })
+
+    it.runIf(kind.listBy === null)('cannot list or query the collection (she gets the one document by its address)', async () => {
+      await seed()
+      await assertFails(getDocs(list(alice)))
+      await assertFails(getDocs(query(list(alice), where('schemaVersion', '==', 1))))
+      await assertSucceeds(getDoc(ref(alice)))
     })
 
     it('creates a record as the app does, with exactly the keys of its list', async () => {
@@ -144,11 +153,11 @@ describe.each(KINDS)('$label', (kind: RecordKind) => {
       await assertSucceeds(getDoc(ref(bob, 'bob')))
     })
 
-    it('list and query', async () => {
+    it.runIf(kind.listBy !== null)('list and query', async () => {
       await seed()
       await seed('bob')
       await assertFails(getDocs(list(bob)))
-      await assertFails(getDocs(query(list(bob), where('status', '==', kind.stored().status))))
+      await assertFails(getDocs(filtered(bob)))
       await assertSucceeds(getDocs(list(bob, 'bob')))
     })
 
@@ -182,7 +191,7 @@ describe.each(KINDS)('$label', (kind: RecordKind) => {
       await assertSucceeds(setDoc(ref(alice), kind.fresh()))
     })
 
-    it('Alice cannot list Bob’s records', async () => {
+    it.runIf(kind.listBy !== null)('Alice cannot list Bob’s records', async () => {
       await seed('bob')
       await assertFails(getDocs(list(alice, 'bob')))
       await assertSucceeds(getDocs(list(alice)))
@@ -201,7 +210,7 @@ describe.each(KINDS)('$label', (kind: RecordKind) => {
       await assertSucceeds(getDoc(ref(verifiedAs(uid), uid)))
     })
 
-    it('list', async () => {
+    it.runIf(kind.listBy !== null)('list', async () => {
       await seed(uid)
       await assertFails(getDocs(list(client(), uid)))
       await assertSucceeds(getDocs(list(verifiedAs(uid), uid)))
@@ -226,11 +235,12 @@ describe.each(KINDS)('$label', (kind: RecordKind) => {
     })
   })
 
-  it('a collection-group query is refused, even for the owner (her own collection can be listed)', async () => {
+  it('a collection-group query is refused, even for the owner (her own record can be read, and listed if a list is allowed)', async () => {
     await seed()
-    await assertSucceeds(getDocs(list(alice)))
+    await assertSucceeds(getDoc(ref(alice)))
+    if (kind.listBy !== null) await assertSucceeds(getDocs(list(alice)))
     await assertFails(getDocs(collectionGroup(alice, kind.collection)))
-    await assertFails(getDocs(query(collectionGroup(alice, kind.collection), where('status', '==', kind.stored().status))))
+    await assertFails(getDocs(query(collectionGroup(alice, kind.collection), where('schemaVersion', '==', 1))))
   })
 
   it('a sub-collection of a record is refused, even for the owner', async () => {
@@ -315,7 +325,8 @@ describe.each(KINDS)('$label', (kind: RecordKind) => {
     it('writing a whole new record over the stored one (a second create) is refused', async () => {
       await seed()
       await assertFails(setDoc(ref(alice), kind.fresh(id, kind.change())))
-      await assertSucceeds(setDoc(ref(alice), kind.fresh(id, { ...kind.change(), createdAt: STORED_CREATED_AT })))
+      // The same change written over the stored record, keeping its createdAt (and a reminder's deliveredAt).
+      await assertSucceeds(setDoc(ref(alice), kind.stored(id, kind.change())))
     })
 
     it('updatedAt set by the device on update is refused', async () => {
