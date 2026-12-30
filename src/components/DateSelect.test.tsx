@@ -57,7 +57,7 @@ describe('DateSelect', () => {
 
     await user.selectOptions(year, '2003')
     expect(onValue).toHaveBeenLastCalledWith('', 'partial')
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Month' }), 'August')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Month' }), 'Aug')
     await user.selectOptions(screen.getByRole('combobox', { name: 'Day' }), '14')
     expect(onValue).toHaveBeenLastCalledWith('2003-08-14', 'complete')
     expect(screen.getByTestId('value')).toHaveTextContent('2003-08-14')
@@ -68,7 +68,7 @@ describe('DateSelect', () => {
     render(<Harness initial="2003-08-14" />)
     expect(screen.getByRole('combobox', { name: 'Month' })).toHaveValue('8')
     await user.selectOptions(screen.getByRole('combobox', { name: 'Day' }), '31')
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Month' }), 'June')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Month' }), 'Jun')
     expect(screen.getByTestId('value')).toHaveTextContent('')
     expect(screen.getByRole('combobox', { name: 'Day' })).toHaveValue('31')
     expect(screen.getByRole('combobox', { name: 'Year' })).toHaveValue('2003')

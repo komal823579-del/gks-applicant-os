@@ -190,7 +190,6 @@ function Questionnaire({ program }: { program: ProgramId }) {
         <Question legend="Your date of birth" hint={published ? rules.age.text : `For reference, ${rules.label}: ${rules.age.text}`}>
           <DateSelect
             id={`${ids}-birth`}
-            groupLabel="Date of birth"
             value={a.birthDate ?? ''}
             years={{ from: BIRTH_YEAR_FROM, to: Number(today.slice(0, 4)) }}
             onChange={(value) => set({ birthDate: value || undefined })}

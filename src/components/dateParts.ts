@@ -17,6 +17,9 @@ export const MONTH_NAMES = [
   'December',
 ] as const
 
+/** Short month names for the Month list, so it fits beside Day and Year on the narrowest phones (320 px). */
+export const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const
+
 export interface DateParts {
   day: string
   month: string

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { cx } from './cx'
-import { joinDate, MONTH_NAMES, splitDate, yearList, type DateParts, type DatePartsState } from './dateParts'
+import { joinDate, MONTH_NAMES, MONTH_SHORT, splitDate, yearList, type DateParts, type DatePartsState } from './dateParts'
 import { Icon } from './Icon'
 
 /**
@@ -15,7 +15,7 @@ import { Icon } from './Icon'
  */
 
 const SELECT_CLASS =
-  'min-h-11 w-full min-w-0 appearance-auto rounded-xl border border-slate-300 bg-white px-2.5 text-base text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200'
+  'min-h-11 w-full min-w-0 appearance-auto rounded-xl border border-slate-300 bg-white pr-1 pl-2 text-base text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200'
 const INVALID_CLASS = 'border-rose-400 ring-2 ring-rose-300'
 
 export interface DateSelectProps {
@@ -63,7 +63,7 @@ export function DateSelect({ id, value, onChange, years, yearOrder = 'newest-fir
 
   return (
     <div className={cx('min-w-0', className)}>
-      <div role={groupLabel ? 'group' : undefined} aria-label={groupLabel} className="grid max-w-sm grid-cols-[minmax(4.25rem,1fr)_minmax(0,2fr)_minmax(5.25rem,1.35fr)] gap-2">
+      <div role={groupLabel ? 'group' : undefined} aria-label={groupLabel} className="grid max-w-sm grid-cols-[minmax(3.25rem,1fr)_minmax(0,1.6fr)_minmax(4.75rem,1.4fr)] gap-1.5">
         <label className="min-w-0">
           <span className="mb-1 block text-xs font-medium text-slate-600">Day</span>
           <select
@@ -94,7 +94,7 @@ export function DateSelect({ id, value, onChange, years, yearOrder = 'newest-fir
             className={cx(SELECT_CLASS, bad && INVALID_CLASS)}
           >
             <option value="">Month</option>
-            {MONTH_NAMES.map((month, i) => (
+            {MONTH_SHORT.map((month, i) => (
               <option key={month} value={String(i + 1)}>
                 {month}
               </option>

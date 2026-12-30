@@ -30,7 +30,7 @@ afterEach(() => {
 /** Picks a date of birth (YYYY-MM-DD) in the Eligibility Guide's Day, Month and Year lists. */
 async function pickBirthDate(user: ReturnType<typeof userEvent.setup>, ymd: string) {
   const [y, m, d] = ymd.split('-').map(Number)
-  const date = screen.getByRole('group', { name: 'Date of birth' })
+  const date = screen.getByRole('group', { name: 'Your date of birth' })
   await user.selectOptions(within(date).getByRole('combobox', { name: 'Year' }), String(y))
   await user.selectOptions(within(date).getByRole('combobox', { name: 'Month' }), String(m))
   await user.selectOptions(within(date).getByRole('combobox', { name: 'Day' }), String(d))
