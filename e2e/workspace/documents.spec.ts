@@ -12,6 +12,14 @@ const PASSPORT = { id: 'gksu-2027--passport-copy', name: 'Passport copy (No. 18)
 
 const part = (page: Page, name: string) => page.getByRole('form', { name, exact: true })
 
+/** Track ignores taps while it reads the person's documents (shown busy, as the Save buttons do, D38). */
+async function trackWhenReady(page: Page): Promise<void> {
+  const track = page.getByRole('button', { name: 'Track', exact: true })
+  await expect(track).toBeVisible()
+  await expect(track).not.toHaveAttribute('aria-busy', 'true')
+  await track.click()
+}
+
 async function signedIn(page: Page): Promise<{ uid: string }> {
   const email = uniqueEmail()
   const password = testPassword()
@@ -138,13 +146,13 @@ test('Track on the Document Guide: signed out it explains, signed in it adds the
 
   const { uid } = await signedIn(page)
   await open(page, '/documents/passport-copy')
-  await page.getByRole('button', { name: 'Track', exact: true }).click()
+  await trackWhenReady(page)
   await expect(page.getByRole('alert')).toContainText('Tracking needs your programme and GKS year.')
   await expect(page.getByRole('alert').getByRole('link', { name: 'Add them in My profile', exact: true })).toBeVisible()
 
   await plan2027(page)
   await open(page, '/documents/passport-copy')
-  await page.getByRole('button', { name: 'Track', exact: true }).click()
+  await trackWhenReady(page)
   await expect(page.getByRole('status').filter({ hasText: 'Added to My documents.' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tracked', exact: true })).toHaveAttribute('aria-pressed', 'true')
   expect(await listDocumentIds(`users/${uid}/documents`)).toEqual([PASSPORT.id])

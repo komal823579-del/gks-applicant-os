@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { Button, ButtonLink, Callout, Card, PageHeader } from '../../components/ui'
 import { useNow } from '../../pwa/usePwa'
+import { deadlineStore } from '../data/useDeadlines'
 import { useDeadlinesSummary } from '../data/useDeadlinesSummary'
+import { documentStore } from '../data/useDocuments'
 import { useDocumentsSummary } from '../data/useDocumentsSummary'
 import { profileFields, PROFILE_MESSAGES, useProfileRecord } from '../data/useProfileRecord'
-import { reminderZone, useReminders } from '../data/useReminders'
+import { reminderRecordStore, reminderSettingsStore, reminderZone, useReminders } from '../data/useReminders'
 import { useRoadmapSummary } from '../data/useRoadmapSummary'
 import { useSavedSummary } from '../data/useSavedSummary'
 import { PREVIEW_NOTICE } from '../domain/account'
@@ -54,6 +56,14 @@ function Dashboard({ uid }: { uid: string }) {
   // Read alongside the profile; each card shows its own loading and error state, so one failure hides nothing else.
   const roadmap = useRoadmapSummary(uid)
   const saved = useSavedSummary(uid)
+  // The documents, deadlines and reminder reads start now too, not once the profile is read: their cards need the
+  // profile's time zone only to work out what is due. Each read happens once (the shared stores keep what is read).
+  useEffect(() => {
+    documentStore.ensure(uid)
+    deadlineStore.ensure(uid)
+    reminderSettingsStore.ensure(uid)
+    reminderRecordStore.ensure(uid)
+  }, [uid])
   const now = useNow()
   const root = useRef<HTMLDivElement>(null)
   // "Try again" goes away while the profile is read again. When the answer comes, focus moves to its first heading or

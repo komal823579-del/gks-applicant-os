@@ -6,7 +6,10 @@ import { createMemoryStore } from '../../storage/kv'
 import type { Profile as DeviceProfile } from '../../storage/schema'
 import { AppStore, getStore, setStore } from '../../storage/store'
 import { session } from '../auth/session'
+import { deadlineStore } from '../data/useDeadlines'
+import { documentStore } from '../data/useDocuments'
 import { PROFILE_MESSAGES } from '../data/useProfileRecord'
+import { reminderRecordStore, reminderSettingsStore } from '../data/useReminders'
 import { EMPTY_DEADLINES_SUMMARY, type DeadlinesSummary, type DeadlinesSummaryLoad } from '../data/useDeadlinesSummary'
 import { EMPTY_DOCUMENTS_SUMMARY, type DocumentsSummary, type DocumentsSummaryLoad } from '../data/useDocumentsSummary'
 import type { RemindersLoad } from '../data/useReminders'
@@ -264,6 +267,17 @@ describe('DashboardPage: the gate and loading', () => {
     ready('alice')
     expect(await screen.findByText('Opening your workspace…')).toHaveAttribute('role', 'status')
     expect(repo.getProfile).toHaveBeenCalledWith('alice')
+  })
+
+  it('starts reading documents, deadlines and reminders alongside the profile, not after it', async () => {
+    const stores = [documentStore, deadlineStore, reminderSettingsStore, reminderRecordStore]
+    const spies = stores.map((store) => vi.spyOn(store, 'ensure').mockImplementation(() => {}))
+    repo.getProfile.mockReturnValue(new Promise(() => {}))
+    renderPage()
+    ready('alice')
+    expect(await screen.findByText('Opening your workspace…')).toBeInTheDocument()
+    for (const spy of spies) expect(spy).toHaveBeenCalledWith('alice')
+    for (const spy of spies) spy.mockRestore()
   })
 
   it('explains a failed read and reads again on “Try again”, then moves focus to the dashboard', async () => {
