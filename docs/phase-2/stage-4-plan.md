@@ -1,7 +1,8 @@
 # Phase 2, Stage 4: documents, deadlines and reminders
 
-Status: being built (30 December 2026). The owner chose to build straight from the PRD and the answers below, without a
-plan review (D44); this file records what is built and why, for the report and for later stages.
+Status: built (30 December 2026); see `docs/phase-2/stage-4-report.md` (decisions made while building: D62–D72). The
+owner chose to build straight from the PRD and the answers below, without a plan review (D44); this file records what
+is built and why, for the report and for later stages.
 
 PRD: §10 (document preparation tracker), §11 (deadlines and milestones), §12 (notifications and reminders), §17.2
 (`personal_documents`, `personal_deadlines`, `notification_preferences`, `notifications`), §19.5–19.6 (workflows), §20
