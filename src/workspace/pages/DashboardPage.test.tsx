@@ -7,10 +7,15 @@ import type { Profile as DeviceProfile } from '../../storage/schema'
 import { AppStore, getStore, setStore } from '../../storage/store'
 import { session } from '../auth/session'
 import { PROFILE_MESSAGES } from '../data/useProfileRecord'
+import { EMPTY_DEADLINES_SUMMARY, type DeadlinesSummary, type DeadlinesSummaryLoad } from '../data/useDeadlinesSummary'
+import { EMPTY_DOCUMENTS_SUMMARY, type DocumentsSummary, type DocumentsSummaryLoad } from '../data/useDocumentsSummary'
+import type { RemindersLoad } from '../data/useReminders'
 import { EMPTY_ROADMAP_SUMMARY, type RoadmapSummary, type RoadmapSummaryLoad } from '../data/useRoadmapSummary'
 import { EMPTY_SAVED_SUMMARY, type SavedSummary, type SavedSummaryLoad } from '../data/useSavedSummary'
 import { PREVIEW_NOTICE } from '../domain/account'
 import { emptyProfileFields, type ProfileFields } from '../domain/profile'
+import type { Reminder } from '../domain/reminderPlan'
+import { DEFAULT_REMINDER_SETTINGS, type ReminderSettings } from '../domain/reminders'
 
 const repo = vi.hoisted(() => ({ getProfile: vi.fn(), updateProfile: vi.fn() }))
 vi.mock('../data/profileRepository', async () => {
@@ -21,12 +26,20 @@ vi.mock('../data/profileRepository', async () => {
 vi.mock('../firebase', () => ({ getFirebase: () => ({}) }))
 vi.mock('../auth/actions', () => ({ startSession: vi.fn() }))
 
-// The roadmap and saved-universities summaries, set by each test (loaded and empty unless a test says otherwise).
+// The roadmap, saved-universities, reminders, documents and deadlines summaries, set by each test (loaded and empty
+// unless a test says otherwise).
 const records = vi.hoisted(() => ({
   roadmap: null as unknown as RoadmapSummaryLoad,
   saved: null as unknown as SavedSummaryLoad,
+  reminders: null as unknown as RemindersLoad,
+  documents: null as unknown as DocumentsSummaryLoad,
+  deadlines: null as unknown as DeadlinesSummaryLoad,
   reloadRoadmap: vi.fn(),
   reloadSaved: vi.fn(),
+  reloadReminders: vi.fn(),
+  reloadDocuments: vi.fn(),
+  reloadDeadlines: vi.fn(),
+  zones: [] as string[],
 }))
 vi.mock('../data/useRoadmapSummary', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../data/useRoadmapSummary')>()),
@@ -35,6 +48,21 @@ vi.mock('../data/useRoadmapSummary', async (importOriginal) => ({
 vi.mock('../data/useSavedSummary', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../data/useSavedSummary')>()),
   useSavedSummary: () => ({ load: records.saved, reload: records.reloadSaved }),
+}))
+vi.mock('../data/useReminders', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../data/useReminders')>()),
+  useReminders: (_uid: string, zone: string) => {
+    records.zones.push(zone)
+    return { load: records.reminders, reload: records.reloadReminders, actions: {} }
+  },
+}))
+vi.mock('../data/useDocumentsSummary', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../data/useDocumentsSummary')>()),
+  useDocumentsSummary: () => ({ load: records.documents, reload: records.reloadDocuments }),
+}))
+vi.mock('../data/useDeadlinesSummary', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../data/useDeadlinesSummary')>()),
+  useDeadlinesSummary: () => ({ load: records.deadlines, reload: records.reloadDeadlines }),
 }))
 
 import { DashboardPage } from './DashboardPage'
@@ -83,9 +111,10 @@ function renderPage() {
 /** Renders the dashboard for a ready account whose record is `profile`, and waits for it. */
 async function openDashboard(profile: Partial<ProfileFields> = {}, uid = 'alice') {
   repo.getProfile.mockResolvedValue(stored(profile))
-  renderPage()
+  const view = renderPage()
   ready(uid)
   await screen.findByRole('heading', { level: 2, name: 'What to do next' })
+  return view
 }
 
 const section = (name: string | RegExp) => screen.getByRole('heading', { level: 2, name }).closest('section')!
@@ -119,10 +148,88 @@ const SAVED: SavedSummary = {
   ],
 }
 
+/** Reminders as the Reminders page works them out, loaded with these due now. */
+const remindersLoaded = (current: Reminder[], settings: Partial<ReminderSettings> = {}): RemindersLoad => ({
+  state: 'loaded',
+  current,
+  dismissed: [],
+  history: [],
+  settings: { ...DEFAULT_REMINDER_SETTINGS, ...settings },
+  stored: null,
+  zone: 'Asia/Kolkata',
+  today: '2026-12-22',
+})
+const reminder = (id: string, p: Partial<Reminder>): Reminder => ({
+  id,
+  type: 'task-due',
+  entityType: 'task',
+  entityId: id.split('--').slice(2).join('--'),
+  date: '2026-12-22',
+  title: id,
+  href: '/workspace/tasks/x',
+  dueText: 'Due today',
+  severity: 'soon',
+  ...p,
+})
+const REMINDERS: Reminder[] = [
+  reminder('document-expired--2026-12-01--custom-bbbbbbbbbbbb', {
+    type: 'document-expired',
+    entityType: 'document',
+    title: 'Bank statement',
+    href: '/workspace/documents/custom-bbbbbbbbbbbb',
+    dueText: 'Expired on 1 December',
+    severity: 'overdue',
+  }),
+  reminder('task-due--2026-12-22--gksu-2027--passport', { title: 'Get your passport', href: '/workspace/tasks/gksu-2027--passport' }),
+  reminder('official-date-changed--2026-12-24--official--u27-topik-certificate', {
+    type: 'official-date-changed',
+    entityType: 'deadline',
+    title: 'Send a new TOPIK 5 or 6 certificate',
+    href: '/workspace/deadlines/official--u27-topik-certificate',
+    dueText: 'Official date changed to 24 December 2026',
+    severity: 'changed',
+  }),
+  reminder('deadline-due--2026-12-25--custom-aaaaaaaaaaaa', {
+    type: 'deadline-due',
+    entityType: 'deadline',
+    title: 'Ask for the letter',
+    href: '/workspace/deadlines/custom-aaaaaaaaaaaa',
+    dueText: 'Due in 3 days',
+  }),
+]
+const DOCUMENTS: DocumentsSummary = {
+  tracked: 12,
+  ready: 4,
+  inProgress: 3,
+  notStarted: 4,
+  needsRenewal: 1,
+  required: 8,
+  requiredReady: 3,
+  expiring: [
+    { id: 'custom-bbbbbbbbbbbb', name: 'Bank statement', expiryDate: '2026-12-01', expired: true, text: 'Expired on 1 December' },
+    { id: 'gksu-2027--passport', name: 'Passport', expiryDate: '2027-02-10', expired: false, text: 'Expires in 50 days' },
+  ],
+}
+const DEADLINES: DeadlinesSummary = {
+  total: 5,
+  active: 4,
+  officialActive: 2,
+  overdue: 1,
+  upcoming: [
+    { id: 'official--u27-topik-certificate', title: 'Send a new TOPIK 5 or 6 certificate', kind: 'official', dueText: 'Due in 2 days', when: '24 December 2026', changed: false },
+    { id: 'custom-aaaaaaaaaaaa', title: 'Ask for the letter', kind: 'personal', dueText: 'Due in 3 days', when: '25 December 2026, 18:00 GMT+5:30', changed: false },
+    { id: 'custom-bbbbbbbbbbbb', title: 'First draft done', kind: 'milestone', dueText: 'Due in 9 days', when: '31 December 2026', changed: false },
+  ],
+}
+
 beforeEach(() => {
   vi.clearAllMocks()
   records.roadmap = { state: 'loaded', summary: EMPTY_ROADMAP_SUMMARY }
   records.saved = { state: 'loaded', summary: EMPTY_SAVED_SUMMARY }
+  records.reminders = remindersLoaded([])
+  records.documents = { state: 'loaded', summary: EMPTY_DOCUMENTS_SUMMARY }
+  records.deadlines = { state: 'loaded', summary: EMPTY_DEADLINES_SUMMARY }
+  records.zones = []
   repo.getProfile.mockReset()
   repo.updateProfile.mockReset()
   session.reset()
@@ -198,9 +305,12 @@ describe('DashboardPage: a new, empty profile', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       'Your GKS plan',
       'What to do next',
+      'Reminders',
       'Upcoming official dates',
       'My roadmap',
       'My universities',
+      'My documents',
+      'My deadlines',
       'Your details',
       'Continue in the guides',
     ])
@@ -236,6 +346,19 @@ describe('DashboardPage: a new, empty profile', () => {
     const universities = section('My universities')
     expect(within(universities).getByText('Nothing saved yet')).toBeInTheDocument()
     expect(within(universities).getByRole('link', { name: 'University Explorer' })).toHaveAttribute('href', '/universities')
+
+    expect(within(welcome).getByRole('link', { name: 'Reminders' })).toHaveAttribute('href', '/workspace/reminders')
+    const reminders = section('Reminders')
+    expect(within(reminders).getByText('Nothing due right now')).toBeInTheDocument()
+    expect(within(reminders).getByRole('link', { name: 'Open reminders' })).toHaveAttribute('href', '/workspace/reminders')
+
+    const documents = section('My documents')
+    expect(within(documents).getByText('No documents tracked yet')).toBeInTheDocument()
+    expect(within(documents).getByRole('link', { name: 'Start your document list' })).toHaveAttribute('href', '/workspace/documents')
+
+    const deadlines = section('My deadlines')
+    expect(within(deadlines).getByText('No deadlines yet')).toBeInTheDocument()
+    expect(within(deadlines).getByRole('link', { name: 'Add an official date' })).toHaveAttribute('href', '/workspace/deadlines')
 
     const details = section('Your details')
     expect(within(details).getByText('0 of 14 details filled in')).toBeInTheDocument()
@@ -559,6 +682,137 @@ describe('DashboardPage: the roadmap and saved universities', () => {
   it('shows counts, never a score or percentage, with everything filled in', async () => {
     records.roadmap = { state: 'loaded', summary: ROADMAP }
     records.saved = { state: 'loaded', summary: SAVED }
+    await openDashboard(FULL)
+    expect(document.body.textContent).not.toMatch(/%|score|readiness|streak/i)
+  })
+})
+
+describe('DashboardPage: reminders, documents and deadlines', () => {
+  const PLAN_2027: Partial<ProfileFields> = { displayName: 'Alice', programme: 'gks-u', intendedYear: 2027, track: 'embassy', stage: 'documents', timezone: 'Asia/Kolkata' }
+
+  it('counts the reminders due by the bell, which opens the Reminders page', async () => {
+    records.reminders = remindersLoaded(REMINDERS)
+    await openDashboard(PLAN_2027)
+    expect(within(section('Hello, Alice')).getByRole('link', { name: 'Reminders: 4 due' })).toHaveAttribute('href', '/workspace/reminders')
+    // Days are counted in the profile's zone.
+    expect(records.zones.at(-1)).toBe('Asia/Kolkata')
+  })
+
+  it('counts days in the device’s zone when the profile’s is unknown', async () => {
+    await openDashboard({ ...PLAN_2027, timezone: 'Mars/Olympus_Mons' })
+    expect(records.zones.at(-1)).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone)
+  })
+
+  it('shows the first three reminders, each linked to its record, and the way to the rest', async () => {
+    records.reminders = remindersLoaded(REMINDERS)
+    await openDashboard(PLAN_2027)
+    const card = section('Reminders')
+    const links = within(card).getAllByRole('link')
+    expect(links.map((l) => l.getAttribute('href'))).toEqual([
+      '/workspace/documents/custom-bbbbbbbbbbbb',
+      '/workspace/tasks/gksu-2027--passport',
+      '/workspace/deadlines/official--u27-topik-certificate',
+      '/workspace/reminders',
+    ])
+    expect(within(links[0]).getByText('Bank statement')).toBeInTheDocument()
+    expect(within(links[0]).getByText('Expired on 1 December')).toBeInTheDocument()
+    expect(within(links[0]).getByText('Document')).toBeInTheDocument()
+    expect(within(links[1]).getByText('Task')).toBeInTheDocument()
+    expect(within(links[2]).getByText('Official date changed to 24 December 2026')).toBeInTheDocument()
+    expect(within(links[2]).getByText('Official')).toBeInTheDocument()
+    expect(within(card).getByText('And 1 more.')).toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: 'Open reminders' })).toBeInTheDocument()
+  })
+
+  it('says when reminders are off or paused', async () => {
+    records.reminders = remindersLoaded([], { inAppEnabled: false })
+    const view = await openDashboard(PLAN_2027)
+    expect(within(section('Reminders')).getByText('Reminders are off.')).toBeInTheDocument()
+    expect(within(section('Reminders')).getByRole('link', { name: 'Reminder settings' })).toHaveAttribute('href', '/workspace/reminders')
+    view.unmount()
+    records.reminders = remindersLoaded([], { pausedUntil: '2027-01-10' })
+    await openDashboard(PLAN_2027)
+    expect(within(section('Reminders')).getByText('Reminders are paused until the end of 10 January 2027.')).toBeInTheDocument()
+  })
+
+  it('shows the counts of documents, the expiry dates coming up or passed, and the way in', async () => {
+    records.documents = { state: 'loaded', summary: DOCUMENTS }
+    await openDashboard(PLAN_2027)
+    const card = section('My documents')
+    expect(within(card).getByText('12 tracked')).toBeInTheDocument()
+    expect(counts(card)).toEqual([
+      ['3 of 8', 'required ready'],
+      ['4', 'ready'],
+      ['3', 'in progress'],
+      ['4', 'not started'],
+      ['1', 'need renewal'],
+    ])
+    expect(within(card).getByText('Ready means ready by your own check. It is not a check by NIIED, an embassy or a university.')).toBeInTheDocument()
+    expect(within(card).getByRole('heading', { level: 3, name: 'Expiry dates' })).toBeInTheDocument()
+    const statement = within(card).getByRole('link', { name: /^Bank statement/ })
+    expect(statement).toHaveAttribute('href', '/workspace/documents/custom-bbbbbbbbbbbb')
+    expect(within(statement).getByText('Expired on 1 December')).toBeInTheDocument()
+    expect(within(within(card).getByRole('link', { name: /^Passport/ })).getByText('Expires in 50 days')).toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: 'Open my documents' })).toHaveAttribute('href', '/workspace/documents')
+  })
+
+  it('shows the next deadlines, labelled Official, Personal or Milestone, the counts and the way in', async () => {
+    records.deadlines = { state: 'loaded', summary: DEADLINES }
+    await openDashboard(PLAN_2027)
+    const card = section('My deadlines')
+    expect(counts(card)).toEqual([
+      ['4', 'active'],
+      ['2', 'official'],
+      ['1', 'overdue'],
+    ])
+    expect(within(card).getByRole('heading', { level: 3, name: 'Coming up' })).toBeInTheDocument()
+    const topik = within(card).getByRole('link', { name: /^Send a new TOPIK/ })
+    expect(topik).toHaveAttribute('href', '/workspace/deadlines/official--u27-topik-certificate')
+    expect(within(topik).getByText('Official')).toBeInTheDocument()
+    expect(within(topik).getByText('Due in 2 days')).toBeInTheDocument()
+    expect(within(topik).getByText('24 December 2026')).toBeInTheDocument()
+    expect(within(within(card).getByRole('link', { name: /^Ask for the letter/ })).getByText('Personal')).toBeInTheDocument()
+    expect(within(within(card).getByRole('link', { name: /^First draft done/ })).getByText('Milestone')).toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: 'Open my deadlines' })).toHaveAttribute('href', '/workspace/deadlines')
+  })
+
+  it('says each card is opening while its records are read', async () => {
+    records.reminders = { state: 'loading' }
+    records.documents = { state: 'loading' }
+    records.deadlines = { state: 'loading' }
+    await openDashboard(PLAN_2027)
+    expect(within(section('Reminders')).getByRole('status')).toHaveTextContent('Opening your reminders…')
+    expect(within(section('My documents')).getByRole('status')).toHaveTextContent('Opening your documents…')
+    expect(within(section('My deadlines')).getByRole('status')).toHaveTextContent('Opening your deadlines…')
+    expect(within(section('Hello, Alice')).getByRole('link', { name: 'Reminders' })).toBeInTheDocument()
+  })
+
+  it('explains a failed read in its own card, with “Try again”, and keeps the rest of the dashboard', async () => {
+    records.reminders = { state: 'error', message: 'Your reminders couldn’t be opened.' }
+    records.documents = { state: 'error', message: 'Your documents couldn’t be opened.' }
+    records.deadlines = { state: 'error', message: 'Your deadlines couldn’t be opened.' }
+    await openDashboard(PLAN_2027)
+    const user = userEvent.setup()
+    for (const [name, message, reload] of [
+      ['Reminders', 'Your reminders couldn’t be opened.', records.reloadReminders],
+      ['My documents', 'Your documents couldn’t be opened.', records.reloadDocuments],
+      ['My deadlines', 'Your deadlines couldn’t be opened.', records.reloadDeadlines],
+    ] as const) {
+      const card = section(name)
+      expect(within(card).getByRole('alert')).toHaveTextContent(message)
+      await user.click(within(card).getByRole('button', { name: 'Try again' }))
+      expect(reload).toHaveBeenCalledTimes(1)
+    }
+    expect(section('My roadmap')).toBeInTheDocument()
+    expect(section('Upcoming official dates')).toBeInTheDocument()
+  })
+
+  it('shows counts, never a score or percentage, with everything filled in', async () => {
+    records.roadmap = { state: 'loaded', summary: ROADMAP }
+    records.saved = { state: 'loaded', summary: SAVED }
+    records.reminders = remindersLoaded(REMINDERS)
+    records.documents = { state: 'loaded', summary: DOCUMENTS }
+    records.deadlines = { state: 'loaded', summary: DEADLINES }
     await openDashboard(FULL)
     expect(document.body.textContent).not.toMatch(/%|score|readiness|streak/i)
   })

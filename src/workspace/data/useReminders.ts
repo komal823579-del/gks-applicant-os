@@ -235,13 +235,17 @@ export function useReminders(uid: string, zone: string | null): { load: Reminder
   const heldIds = useMemo(() => new Set(records.load.state === 'loaded' ? records.load.records.map((r) => r.id) : []), [records.load])
   const unrecorded = load.state === 'loaded' ? [...load.current, ...load.dismissed].filter((r) => !heldIds.has(r.id)) : []
   const unrecordedKey = unrecorded.map((r) => r.id).join(' ')
+  const latest = useRef(unrecorded)
+  useEffect(() => {
+    latest.current = unrecorded
+  })
   // Failed this time the page is open: tried again the next time it opens, not every minute.
   const failedHere = useRef(new Set<string>())
 
-  // Runs when the reminders without a record change (not every minute), with the list of that render.
+  // Runs when the reminders without a record change (not every minute).
   useEffect(() => {
     if (unrecordedKey === '' || offline()) return
-    const todo = unrecorded.filter(
+    const todo = latest.current.filter(
       (r) => !recorded.has(`${uid}/${r.id}`) && !failedHere.current.has(r.id) && notificationProblems(r.id, { ...r, channel: 'in-app' }).length === 0,
     )
     if (todo.length === 0) return
