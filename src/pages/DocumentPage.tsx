@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
 import { Icon } from '../components/Icon'
 import { RequirementBadge, StatusControl } from '../components/progress'
@@ -11,6 +12,17 @@ import type { DocumentGuideEntry, TrackId } from '../content/model'
 import { audienceLabels, audienceOf, requirementFor, type Audience } from '../domain/checklist'
 import { useProfile, useStatuses } from '../storage/hooks'
 import { LanguageFlag } from '../components/LanguageFlag'
+
+// Track in My documents (Phase 2, docs/phase-2/stage-4-plan.md D61): only in builds with accounts. The test is written
+// out here on import.meta.env, as in src/app/routes.tsx (see the comment there), so a build without the settings drops
+// the import() and has no account code.
+const TrackToggle =
+  import.meta.env.VITE_FIREBASE_API_KEY?.trim() &&
+  import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() &&
+  import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() &&
+  import.meta.env.VITE_FIREBASE_APP_ID?.trim()
+    ? lazy(() => import('../workspace/track/TrackToggle').then((m) => ({ default: m.TrackToggle })))
+    : null
 
 const TRACK_TITLES: Record<TrackId, string> = { embassy: 'Embassy Track', university: 'University Track' }
 
@@ -86,6 +98,11 @@ export function DocumentPage() {
           </>
         }
       />
+      {TrackToggle && (
+        <Suspense fallback={null}>
+          <TrackToggle guideId={doc.id} className="-mt-2" />
+        </Suspense>
+      )}
 
       <Card>
         <div className="flex flex-wrap items-center gap-1">
