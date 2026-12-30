@@ -89,6 +89,7 @@ is unchanged and still has no account code.
 | Account and workspace browser tests, local Firebase copies (`npm run test:e2e:workspace`), phone and desktop | 79 passed, 3 skipped (as before) |
 | Public build has no Firebase code and no Save buttons (`scripts/check-live-build.mjs`) | passed, 56 files |
 | Real flow on the published preview with a throwaway account (deleted afterwards) | 27 of 27 checks passed; no console errors; no policy violations |
+| GitHub CI on `6967f35` (all three jobs) | passed: 849 unit tests and the build; 236 browser tests; 1,502 rules tests and 79 account and workspace tests |
 
 New browser tests:
 The real flow on the preview, with a throwaway account:
