@@ -25,6 +25,8 @@ export interface UpcomingDeadline {
 }
 
 export interface DeadlinesSummary {
+  /** Every deadline and milestone kept, whatever its status. */
+  total: number
   /** Deadlines and milestones that are Active. */
   active: number
   /** Of those, official ones. */
@@ -37,7 +39,7 @@ export interface DeadlinesSummary {
 
 export type DeadlinesSummaryLoad = { state: 'loading' } | { state: 'error'; message: string } | { state: 'loaded'; summary: DeadlinesSummary }
 
-export const EMPTY_DEADLINES_SUMMARY: DeadlinesSummary = { active: 0, officialActive: 0, overdue: 0, upcoming: [] }
+export const EMPTY_DEADLINES_SUMMARY: DeadlinesSummary = { total: 0, active: 0, officialActive: 0, overdue: 0, upcoming: [] }
 
 function dueAt(dueDate: string, dueTime: string | null, timeZone: string): number | null {
   try {
@@ -69,6 +71,7 @@ export function buildDeadlinesSummary(deadlines: readonly StoredDeadline[], now:
       changed: due.changed,
     }))
   return {
+    total: deadlines.length,
     active: active.length,
     officialActive: active.filter((d) => d.kind === 'official').length,
     overdue: timed.filter((t) => t.at <= now).length,

@@ -42,6 +42,7 @@ describe('buildDeadlinesSummary', () => {
       [],
     )
     expect(summary).toEqual({
+      total: 7,
       active: 5,
       officialActive: 1,
       overdue: 1,
