@@ -97,10 +97,29 @@ export function dayText(date: string, today: string): string {
   return date.slice(0, 4) === today.slice(0, 4) ? long.replace(/ \d{4}$/, '') : long
 }
 
-function inDays(days: number, verb: 'Due' | 'Expires'): string {
+/** "Due today", "Due tomorrow", "Due in 3 days" (or "Expires …"), for a date that hasn't passed. */
+export function inDays(days: number, verb: 'Due' | 'Expires'): string {
   if (days === 0) return `${verb} today`
   if (days === 1) return `${verb} tomorrow`
   return `${verb} in ${days} days`
+}
+
+/** "Expires in 45 days", or "Expired on 1 December" once the expiry date has passed. */
+export function expiryText(expiryDate: string, today: string): string {
+  const days = daysBetween(today, expiryDate)
+  return days < 0 ? `Expired on ${dayText(expiryDate, today)}` : inDays(days, 'Expires')
+}
+
+/**
+ * The date and time a deadline is due by: its own, or for an official deadline whose date the app's timeline has
+ * changed, the timeline's (the one its page shows, D45).
+ */
+export function deadlineDue(
+  d: Pick<DeadlineInput, 'kind' | 'eventId' | 'dueDate' | 'dueTime'>,
+  timelines: readonly TimelineEvent[] = OFFICIAL_TIMELINES,
+): { dueDate: string; dueTime: string | null; changed: boolean } {
+  const check = checkOfficial(d, timelines)
+  return check.kind === 'changed' ? { dueDate: check.dueDate, dueTime: check.dueTime, changed: true } : { dueDate: d.dueDate, dueTime: d.dueTime, changed: false }
 }
 
 /** "Official date changed to 8 January 2027", with the time when the timeline gives one (Korea time). */
@@ -140,9 +159,8 @@ function deadlineReminders(deadlines: readonly DeadlineInput[], settings: Remind
   const out: Reminder[] = []
   for (const d of deadlines) {
     if (d.status !== 'active') continue
-    const check = checkOfficial(d, input.timelines ?? OFFICIAL_TIMELINES)
-    const due = check.kind === 'changed' ? { dueDate: check.dueDate, dueTime: check.dueTime } : { dueDate: d.dueDate, dueTime: d.dueTime }
-    if (check.kind === 'changed') out.push(make('official-date-changed', d.id, due.dueDate, d.title, changedText(due.dueDate, due.dueTime)))
+    const due = deadlineDue(d, input.timelines)
+    if (due.changed) out.push(make('official-date-changed', d.id, due.dueDate, d.title, changedText(due.dueDate, due.dueTime)))
     if (!settings.deadlineReminders || !d.reminderEnabled) continue
     let at: number
     try {
@@ -167,8 +185,8 @@ function documentReminders(documents: readonly DocumentInput[], settings: Remind
   for (const doc of documents) {
     if (doc.archivedAt !== null || doc.status === 'not-applicable' || doc.expiryDate === null) continue
     const days = daysBetween(today, doc.expiryDate)
-    if (days < 0) out.push(make('document-expired', doc.id, doc.expiryDate, doc.name, `Expired on ${dayText(doc.expiryDate, today)}`))
-    else if (days <= settings.expiryDaysBefore) out.push(make('document-expiring', doc.id, doc.expiryDate, doc.name, inDays(days, 'Expires')))
+    if (days < 0) out.push(make('document-expired', doc.id, doc.expiryDate, doc.name, expiryText(doc.expiryDate, today)))
+    else if (days <= settings.expiryDaysBefore) out.push(make('document-expiring', doc.id, doc.expiryDate, doc.name, expiryText(doc.expiryDate, today)))
   }
   return out
 }
