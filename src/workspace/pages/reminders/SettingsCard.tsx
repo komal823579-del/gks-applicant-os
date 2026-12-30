@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link } from 'react-router'
 import { Icon } from '../../../components/Icon'
 import { Button } from '../../../components/ui'
-import type { ReminderActions } from '../../data/useReminders'
+import { REMINDER_MESSAGES, type ReminderActions } from '../../data/useReminders'
 import type { ReminderSettings } from '../../domain/reminders'
 import { LeaveGuard } from '../../ui/LeaveGuard'
 import { Chip, WorkspaceCard } from '../../ui/parts'
@@ -69,7 +69,7 @@ export function SettingsCard({
     if (running.current) return
     if (problems.length > 0) {
       setShowProblems(true)
-      setNotice({ tone: 'error', text: 'Some settings need a change before they can be saved.' })
+      setNotice({ tone: 'error', text: REMINDER_MESSAGES.fixFields })
       focusField(problems[0].field)
       return
     }

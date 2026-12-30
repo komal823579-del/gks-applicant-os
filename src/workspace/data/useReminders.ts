@@ -5,7 +5,7 @@ import { deviceTimeZone } from '../domain/profileForm'
 import { currentReminders, reminderHistory, type HistoryEntry, type Reminder, type TitleOf } from '../domain/reminderPlan'
 import { DEFAULT_REMINDER_SETTINGS, notificationProblems, REMINDER_SETTINGS_ID, type ReminderSettings } from '../domain/reminders'
 import { isKnownTimeZone, todayIn } from '../domain/zonedTime'
-import { RecordStore, useStoreRecords, type RecordsLoad } from './recordStore'
+import { RecordStore, useStoreRecords } from './recordStore'
 import {
   loadReminderRecords,
   loadReminderSettings,
@@ -179,8 +179,6 @@ export function reminderActions(uid: string, now: () => number = Date.now): Remi
   }
 }
 
-type Source = { load: RecordsLoad<unknown> | { state: 'loading' } | { state: 'error'; message: string } | { state: 'loaded' }; reload: () => void }
-
 /**
  * The reminders for this account, worked out in `zone` (see reminderZone; null while the zone is not known yet:
  * nothing is worked out or recorded until it is).
@@ -194,9 +192,8 @@ export function useReminders(uid: string, zone: string | null): { load: Reminder
   const now = useNow()
 
   // "Try again" reads again only what failed; the rest is kept.
-  const sources: Source[] = [settings, records, roadmap, documents, deadlines]
   const reload = () => {
-    for (const source of sources) if (source.load.state === 'error') source.reload()
+    for (const source of [settings, records, roadmap, documents, deadlines]) if (source.load.state === 'error') source.reload()
   }
 
   const load = useMemo((): RemindersLoad => {

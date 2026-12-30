@@ -157,7 +157,9 @@ describe('reminder settings', () => {
 
 describe('reminder records', () => {
   it('are created the first time a reminder is shown, with every key the rules require', async () => {
-    const created = await recordShown('alice', [PASSPORT, EXPIRY], () => 5)
+    // A reminder as the app holds it carries the record's title: that is never written (PRD §12.4).
+    const shown = { ...PASSPORT, title: 'Get your passport', href: '/workspace/tasks/gksu-2027--passport' }
+    const created = await recordShown('alice', [shown, EXPIRY], () => 5)
     expect(created).toEqual([
       { ...PASSPORT, channel: 'in-app', schemaVersion: 1, deliveredAt: 5, readAt: null, dismissedAt: null, createdAt: 5, updatedAt: 5 },
       { ...EXPIRY, channel: 'in-app', schemaVersion: 1, deliveredAt: 5, readAt: null, dismissedAt: null, createdAt: 5, updatedAt: 5 },
