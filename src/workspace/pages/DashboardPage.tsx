@@ -1,28 +1,34 @@
 import { useEffect, useRef } from 'react'
 import { Button, ButtonLink, Callout, Card, PageHeader } from '../../components/ui'
 import { useNow } from '../../pwa/usePwa'
+import { useDeadlinesSummary } from '../data/useDeadlinesSummary'
+import { useDocumentsSummary } from '../data/useDocumentsSummary'
 import { profileFields, PROFILE_MESSAGES, useProfileRecord } from '../data/useProfileRecord'
+import { reminderZone, useReminders } from '../data/useReminders'
 import { useRoadmapSummary } from '../data/useRoadmapSummary'
 import { useSavedSummary } from '../data/useSavedSummary'
 import { PREVIEW_NOTICE } from '../domain/account'
 import type { ProfileFields } from '../domain/profile'
 import { todayIn, usableTimeZone } from './dashboard/dates'
+import { DeadlinesCard } from './dashboard/DeadlinesCard'
 import { DetailsCard } from './dashboard/DetailsCard'
+import { DocumentsCard } from './dashboard/DocumentsCard'
 import { GuidesCard } from './dashboard/GuidesCard'
 import { Hero } from './dashboard/Hero'
 import { NextStepsCard } from './dashboard/NextStepsCard'
 import { OfficialDatesCard } from './dashboard/OfficialDatesCard'
 import { LoadingLine } from './dashboard/parts'
+import { RemindersCard } from './dashboard/RemindersCard'
 import { RoadmapCard } from './dashboard/RoadmapCard'
 import { UniversitiesCard } from './dashboard/UniversitiesCard'
 import { WorkspaceGate } from './WorkspaceGate'
 import { WorkspaceNav } from './WorkspaceNav'
 
 /**
- * The dashboard, "My workspace" (docs/phase-2/stage-2-plan.md §6, stage-3-plan.md §7, PRD §7): built only from the
- * profile, the person's roadmap and saved universities, the app's verified timeline and the Phase 1 guides. It answers
- * where someone is, what to do next, which official dates are coming and where to continue. There are no made-up
- * tasks, no scores and no percentages.
+ * The dashboard, "My workspace" (docs/phase-2/stage-2-plan.md §6, stage-3-plan.md §7, stage-4-plan.md §3, PRD §7):
+ * built only from the profile, the person's roadmap, documents, deadlines, reminders and saved universities, the app's
+ * verified timeline and the Phase 1 guides. It answers where someone is, what to do next, what is due, which official
+ * dates are coming and where to continue. There are no made-up tasks, no scores and no percentages.
  */
 export function DashboardPage() {
   return (
@@ -93,17 +99,19 @@ function Dashboard({ uid }: { uid: string }) {
         </Card>
       )}
       {load.state === 'loaded' && (
-        <Sections fields={profileFields(load.profile)} save={save} now={now} roadmap={roadmap} saved={saved} headingProps={FOCUS_PROPS} />
+        <Sections uid={uid} fields={profileFields(load.profile)} save={save} now={now} roadmap={roadmap} saved={saved} headingProps={FOCUS_PROPS} />
       )}
     </div>
   )
 }
 
 /**
- * The dashboard's sections. On phones one column; on wider screens the roadmap and universities cards, and the
- * details and guides, sit side by side.
+ * The dashboard's sections. On phones one column; on wider screens the roadmap and universities cards, the documents
+ * and deadlines cards, and the details and guides, sit side by side. Reminders, documents and deadlines are read here,
+ * once the profile gives the time zone their days are counted in; each card shows its own loading and error state.
  */
 function Sections({
+  uid,
   fields,
   save,
   now,
@@ -111,6 +119,7 @@ function Sections({
   saved,
   headingProps,
 }: {
+  uid: string
   fields: ProfileFields
   save: ReturnType<typeof useProfileRecord>['save']
   now: Date
@@ -123,14 +132,23 @@ function Sections({
     saved: saved.load.state === 'loaded' ? saved.load.summary : null,
   }
   const today = todayIn(now, usableTimeZone(fields.timezone))
+  const zone = reminderZone(fields.timezone)
+  const reminders = useReminders(uid, zone)
+  const documents = useDocumentsSummary(uid, zone)
+  const deadlines = useDeadlinesSummary(uid, zone)
   return (
     <>
-      <Hero fields={fields} now={now} roadmap={roadmap.load} headingProps={headingProps} />
+      <Hero fields={fields} now={now} roadmap={roadmap.load} reminders={reminders.load} headingProps={headingProps} />
       <NextStepsCard fields={fields} save={save} records={records} today={today} />
+      <RemindersCard load={reminders.load} reload={reminders.reload} />
       <OfficialDatesCard fields={fields} now={now} />
       <div className="grid gap-5 md:grid-cols-2">
         <RoadmapCard fields={fields} load={roadmap.load} reload={roadmap.reload} today={today} />
         <UniversitiesCard load={saved.load} reload={saved.reload} />
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
+        <DocumentsCard load={documents.load} reload={documents.reload} />
+        <DeadlinesCard load={deadlines.load} reload={deadlines.reload} />
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         <DetailsCard fields={fields} />
