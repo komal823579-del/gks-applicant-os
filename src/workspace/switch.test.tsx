@@ -241,6 +241,7 @@ describe('where Firebase is imported', () => {
       '/src/app/routes.tsx → ../workspace/pages/MyUniversitiesPage',
       '/src/components/Layout.tsx → ../workspace/AccountButton',
       '/src/pages/DepartmentsPage.tsx → ../workspace/save/SaveToggle',
+      '/src/pages/DocumentPage.tsx → ../workspace/track/TrackToggle',
       '/src/pages/UniversityPage.tsx → ../workspace/save/SaveToggle',
     ])
   })
@@ -256,6 +257,9 @@ describe('where Firebase is imported', () => {
       '/src/workspace/save/SaveToggle.tsx',
       '/src/workspace/save/parts.tsx',
       '/src/workspace/save/context.ts',
+      '/src/workspace/track/TrackToggle.tsx',
+      '/src/workspace/track/parts.tsx',
+      '/src/workspace/track/context.ts',
     ]) {
       expect(importsOf(sources[file]).filter((s) => s.includes('firebase')), file).toEqual([])
     }

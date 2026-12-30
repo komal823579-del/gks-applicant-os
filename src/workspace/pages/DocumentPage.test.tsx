@@ -246,7 +246,7 @@ describe('Document page', () => {
     const user = userEvent.setup()
     const expiry = dateLists('Expiry date')
     await user.selectOptions(expiry.day, '1')
-    await user.selectOptions(expiry.month, 'March')
+    await user.selectOptions(expiry.month, 'Mar')
     await user.selectOptions(expiry.year, String(YEAR))
     await user.click(within(form()).getByRole('button', { name: 'Save' }))
     expect(within(form()).getByRole('alert')).toHaveTextContent('Some details need a change before they can be saved.')
