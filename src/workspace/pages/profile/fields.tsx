@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cx } from '../../../components/cx'
+import { DateSelect } from '../../../components/DateSelect'
 import { Icon } from '../../../components/Icon'
 
 /**
@@ -120,5 +121,41 @@ export function DateInput(props: FieldProps) {
         className={cx(FIELD_CLASS, 'block', problem && INVALID_CLASS)}
       />
     </Field>
+  )
+}
+
+/**
+ * A date picked from Day, Month and Year lists (src/components/DateSelect.tsx), for dates that may be years from
+ * today. A fieldset names the three lists together; the Day list carries the field's name for focus.
+ */
+export function DateSelectInput({ years, yearOrder, ...props }: FieldProps & { years: { from: number; to: number }; yearOrder?: 'newest-first' | 'oldest-first' }) {
+  const { id, name, label, value, onChange, hint, problem, after } = props
+  return (
+    <fieldset className="min-w-0">
+      <legend className="block text-sm font-medium text-slate-800">{label}</legend>
+      <DateSelect
+        id={id}
+        name={name}
+        value={value}
+        onChange={(v) => onChange(v)}
+        years={years}
+        yearOrder={yearOrder}
+        invalid={Boolean(problem)}
+        describedBy={describedBy(id, hint, problem)}
+        className="mt-1"
+      />
+      {hint && (
+        <p id={`${id}-hint`} className="mt-1 text-sm text-slate-600">
+          {hint}
+        </p>
+      )}
+      {problem && (
+        <p id={`${id}-problem`} className="mt-1 flex items-start gap-1.5 text-sm font-medium text-rose-700">
+          <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{problem}</span>
+        </p>
+      )}
+      {after}
+    </fieldset>
   )
 }

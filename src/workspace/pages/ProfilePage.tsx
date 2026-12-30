@@ -48,7 +48,7 @@ import {
   type EditableField,
 } from '../domain/profileView'
 import { IconBadge } from '../ui/parts'
-import { DateInput, SelectInput, TextInput, type Option } from './profile/fields'
+import { DateSelectInput, SelectInput, TextInput, type Option } from './profile/fields'
 import { WorkspaceGate } from './WorkspaceGate'
 import { WorkspaceNav } from './WorkspaceNav'
 
@@ -222,6 +222,11 @@ const STAGE_OPTIONS = options(STAGES, STAGE_LABELS)
 const STUDY_LANGUAGE_OPTIONS = options(STUDY_LANGUAGES, STUDY_LANGUAGE_LABELS)
 const CURRENT_EDUCATION_OPTIONS = options(CURRENT_EDUCATION, CURRENT_EDUCATION_LABELS)
 const GRADUATION_OPTIONS = options(GRADUATION_STATUSES, GRADUATION_LABELS)
+/** Years offered for the preparation start date: ten years back to three ahead (it may be planned). */
+const PREPARATION_YEARS = (() => {
+  const year = new Date().getFullYear()
+  return { from: year - 10, to: year + 3 }
+})()
 const YEAR_OPTIONS: Option[] = Array.from({ length: YEAR_RANGE.max - YEAR_RANGE.min + 1 }, (_, i) => {
   const year = String(YEAR_RANGE.min + i)
   return { value: year, label: year }
@@ -380,7 +385,7 @@ function PartForm({
       case 'preferredStudyLanguage':
         return <SelectInput {...common} options={STUDY_LANGUAGE_OPTIONS} hint="The language of your degree courses, if you have a preference." />
       case 'preparationStartDate':
-        return <DateInput {...common} hint="When you started, or plan to start, preparing." />
+        return <DateSelectInput {...common} years={PREPARATION_YEARS} hint="When you started, or plan to start, preparing." />
       case 'currentEducation':
         return <SelectInput {...common} options={CURRENT_EDUCATION_OPTIONS} />
       case 'graduationStatus':

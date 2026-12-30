@@ -67,7 +67,20 @@ describe('without Firebase settings (the live site)', () => {
     for (const name of Object.keys(SETTINGS)) expect(import.meta.env[name as keyof ImportMetaEnv] ?? '', name).toBe('')
   })
 
-  it.each(['/account', '/privacy', '/workspace', '/workspace/profile', '/workspace/roadmap', '/workspace/universities', '/workspace/tasks/custom-abcdefghijkl'])(
+  it.each([
+    '/account',
+    '/privacy',
+    '/workspace',
+    '/workspace/profile',
+    '/workspace/roadmap',
+    '/workspace/universities',
+    '/workspace/tasks/custom-abcdefghijkl',
+    '/workspace/documents',
+    '/workspace/documents/gksu-2027--form-1',
+    '/workspace/deadlines',
+    '/workspace/deadlines/official--u27-final-results',
+    '/workspace/reminders',
+  ])(
     '%s is "Page not found"',
     async (path) => {
     stubSettings({})
@@ -96,6 +109,8 @@ describe('without Firebase settings (the live site)', () => {
     expect(nav.isAvailable('/workspace/roadmap')).toBe(false)
     expect(nav.isAvailable('/workspace/universities')).toBe(false)
     expect(nav.isAvailable('/workspace/tasks/custom-abcdefghijkl')).toBe(false)
+    for (const path of ['/workspace/documents', '/workspace/documents/gksu-2027--form-1', '/workspace/deadlines', '/workspace/deadlines/custom-abcdefghijkl', '/workspace/reminders'])
+      expect(nav.isAvailable(path), path).toBe(false)
 
     await renderAt(routes, '/more')
     const main = screen.getByRole('main')
@@ -128,7 +143,20 @@ describe('with Firebase settings (the preview build)', () => {
     expect(WORKSPACE_ENABLED).toBe(true)
     expect(nav.ACCOUNT_FEATURES).toBe(true)
     const paths = routes[0].children!.map((r) => r.path)
-    const accountPaths = ['account', 'privacy', 'workspace', 'workspace/profile', 'workspace/roadmap', 'workspace/tasks/:taskId', 'workspace/universities']
+    const accountPaths = [
+      'account',
+      'privacy',
+      'workspace',
+      'workspace/profile',
+      'workspace/roadmap',
+      'workspace/tasks/:taskId',
+      'workspace/universities',
+      'workspace/documents',
+      'workspace/documents/:documentId',
+      'workspace/deadlines',
+      'workspace/deadlines/:deadlineId',
+      'workspace/reminders',
+    ]
     for (const path of accountPaths) expect(paths).toContain(path)
     // Loaded on demand, like the other pages.
     for (const r of routes[0].children!.filter((c) => accountPaths.includes(c.path ?? ''))) expect(r.lazy).toEqual(expect.any(Function))
@@ -153,6 +181,13 @@ describe('with Firebase settings (the preview build)', () => {
     expect(nav.isAvailable('/workspace/tasks/gksu-2027--elig-citizenship')).toBe(true)
     expect(nav.isAvailable('/workspace/tasks/Not_An_Id')).toBe(false)
     expect(nav.sectionFor('/workspace/tasks/custom-abcdefghijkl')).toBe('more')
+    expect(nav.titleFor('/workspace/documents')).toBe('My documents')
+    expect(nav.titleFor('/workspace/documents/gksu-2027--form-1')).toBe('Document')
+    expect(nav.titleFor('/workspace/deadlines')).toBe('My deadlines')
+    expect(nav.titleFor('/workspace/deadlines/official--u27-final-results')).toBe('Deadline')
+    expect(nav.titleFor('/workspace/reminders')).toBe('Reminders')
+    expect(nav.isAvailable('/workspace/deadlines/custom-abcdefghijkl')).toBe(true)
+    expect(nav.isAvailable('/workspace/documents/Not_An_Id')).toBe(false)
 
     const home = await renderAt(routes, '/')
     // The top bar's account button, without Firebase: nobody has signed in on this device.
@@ -178,6 +213,8 @@ describe('where Firebase is imported', () => {
       .sort()
     expect(users).toEqual([
       '/src/workspace/auth/actions.ts',
+      '/src/workspace/data/deadlineRepository.ts',
+      '/src/workspace/data/documentRepository.ts',
       '/src/workspace/data/profileRepository.ts',
       '/src/workspace/data/savedRepository.ts',
       '/src/workspace/data/taskRepository.ts',
@@ -196,6 +233,11 @@ describe('where Firebase is imported', () => {
       '/src/app/routes.tsx → ../workspace/pages/ProfilePage',
       '/src/app/routes.tsx → ../workspace/pages/MyRoadmapPage',
       '/src/app/routes.tsx → ../workspace/pages/TaskPage',
+      '/src/app/routes.tsx → ../workspace/pages/MyDocumentsPage',
+      '/src/app/routes.tsx → ../workspace/pages/DocumentPage',
+      '/src/app/routes.tsx → ../workspace/pages/MyDeadlinesPage',
+      '/src/app/routes.tsx → ../workspace/pages/DeadlinePage',
+      '/src/app/routes.tsx → ../workspace/pages/RemindersPage',
       '/src/app/routes.tsx → ../workspace/pages/MyUniversitiesPage',
       '/src/components/Layout.tsx → ../workspace/AccountButton',
       '/src/pages/DepartmentsPage.tsx → ../workspace/save/SaveToggle',

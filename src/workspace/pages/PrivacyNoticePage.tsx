@@ -62,15 +62,29 @@ export function PrivacyNoticePage() {
             tasks. Each task holds the checklist item it came from or the title and description you wrote, and the status, priority, dates, reason and
             private note you give it, with when it was created, changed, completed or archived.
           </li>
+          <li>
+            Documents you track on My documents: each one’s name (from the Document Guide, or one you write), and the label, status, issuing authority,
+            issue and expiry dates, translation, authentication and originals-and-copies progress, reason and private note you give it, with when it was
+            added, changed or archived. Never a file, scan or document number.
+          </li>
+          <li>
+            Deadlines and milestones on My deadlines: official dates you add from the app’s timeline, with their source and whom they apply to, and your
+            own, each with its title, description, date, time and time zone, what it is linked to, its status and whether it reminds you.
+          </li>
+          <li>
+            Your reminder settings, and a record of each reminder the app has shown you: its kind, the date and the task, deadline or document it is
+            about, and when you read or dismissed it. The record holds no titles or notes.
+          </li>
           <li>Firebase Authentication also records when your account was created, when you last signed in, and whether your email address is verified.</li>
           <li>Google says Firebase Authentication also uses your IP address and browser details (the user agent), to protect sign-up and sign-in from abuse.</li>
         </Points>
       </Fold>
 
-      <Fold id="never" icon="shield" title="What we never ask for" hint="No ID numbers, address, grades or documents">
+      <Fold id="never" icon="shield" title="What we never ask for" hint="No ID numbers, address, grades or files">
         <p className="text-sm leading-relaxed text-slate-700">
-          Accounts never ask for your date of birth, passport or ID numbers, home address, grades or documents. Planning your application doesn’t need
-          them, and what the app never holds can’t leak from it. Please don’t type them into the app, notes included.
+          Accounts never ask for your date of birth, passport or ID numbers, home address or grades, and you can’t upload documents: My documents keeps
+          names, statuses and dates only, never files, scans or document numbers. Planning your application doesn’t need them, and what the app never
+          holds can’t leak from it. Please don’t type them into the app, notes included.
         </p>
       </Fold>
 
@@ -78,7 +92,10 @@ export function PrivacyNoticePage() {
         <Points>
           <li>To create your account, sign you in and keep you signed in.</li>
           <li>To send the two kinds of account email below.</li>
-          <li>To show your profile, saved universities and roadmap on any device where you sign in, and to keep them private to you.</li>
+          <li>
+            To show your profile, saved universities, roadmap, documents and deadlines on any device where you sign in, and to keep them private to you.
+          </li>
+          <li>To show reminders inside the app, as your reminder settings say.</li>
         </Points>
       </Fold>
 
@@ -88,7 +105,10 @@ export function PrivacyNoticePage() {
             Your sign-in details are handled by Firebase Authentication, a Google service. Google says Firebase Authentication “processes data
             exclusively in the United States”.
           </li>
-          <li>Your profile, saved universities and roadmap are stored in Cloud Firestore, Google’s database, in the Mumbai region (asia-south1).</li>
+          <li>
+            Your profile, saved universities, roadmap, documents, deadlines and reminder records are stored in Cloud Firestore, Google’s database, in the
+            Mumbai region (asia-south1).
+          </li>
           <li>Google says both services encrypt data in transit and at rest.</li>
         </Points>
         <p className="text-sm">
@@ -113,7 +133,7 @@ export function PrivacyNoticePage() {
       <Fold id="emails" icon="mail" title="Emails we send" hint="Verification and password reset only">
         <p className="text-sm leading-relaxed text-slate-700">
           Only two kinds: a link to verify your email address, and a password reset link when you ask for one. Firebase sends them for us. No newsletters
-          or marketing.
+          or marketing. Reminders appear only inside the app: there are no reminder emails or phone notifications.
         </p>
       </Fold>
 

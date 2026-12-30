@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -27,6 +27,15 @@ afterEach(() => {
 })
 
 /** Renders the app at `path` and waits until the page (loaded on demand) is shown. */
+/** Picks a date of birth (YYYY-MM-DD) in the Eligibility Guide's Day, Month and Year lists. */
+async function pickBirthDate(user: ReturnType<typeof userEvent.setup>, ymd: string) {
+  const [y, m, d] = ymd.split('-').map(Number)
+  const date = screen.getByRole('group', { name: 'Date of birth' })
+  await user.selectOptions(within(date).getByRole('combobox', { name: 'Year' }), String(y))
+  await user.selectOptions(within(date).getByRole('combobox', { name: 'Month' }), String(m))
+  await user.selectOptions(within(date).getByRole('combobox', { name: 'Day' }), String(d))
+}
+
 async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   const view = render(<RouterProvider router={router} />)
@@ -269,7 +278,7 @@ describe('Eligibility Guide (PRD §6.3)', () => {
     await user.click(within(group('Which degree do you want to apply for?')).getByLabelText('Bachelor’s degree'))
     await user.click(within(group('Which country are you a citizen of?')).getByLabelText('India'))
     await user.click(within(group(/hold Korean citizenship now/)).getByLabelText('No'))
-    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2005-06-15' } })
+    await pickBirthDate(user, '2005-06-15')
     await user.click(within(group('Which qualification are you applying with?')).getByLabelText('High-school diploma'))
     await user.click(within(group('Have you finished it?')).getByLabelText('Yes, I have graduated'))
     await user.selectOptions(screen.getByLabelText('Grading scale'), '100')
@@ -309,7 +318,7 @@ describe('Eligibility Guide (PRD §6.3)', () => {
     const user = userEvent.setup()
     await renderAt('/eligibility')
     await answerAll(user)
-    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2002-02-28' } })
+    await pickBirthDate(user, '2002-02-28')
     expect(screen.getByText('Appears not to meet a published criterion')).toBeInTheDocument()
   })
 

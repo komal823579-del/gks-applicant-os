@@ -130,7 +130,10 @@ describe('My profile page', () => {
     expect(screen.getByLabelText('Your stage')).toHaveValue('preparing')
     expect(screen.getByLabelText('Field of study')).toHaveValue('Physics')
     expect(screen.getByLabelText('Language to study in')).toHaveValue('korean')
-    expect(screen.getByLabelText('Preparation start date')).toHaveValue('2026-09-01')
+    const start = within(screen.getByRole('group', { name: 'Preparation start date' }))
+    expect(start.getByRole('combobox', { name: 'Day' })).toHaveValue('1')
+    expect(start.getByRole('combobox', { name: 'Month' })).toHaveValue('9')
+    expect(start.getByRole('combobox', { name: 'Year' })).toHaveValue('2026')
     expect(screen.getByLabelText('Current or latest education')).toHaveValue('secondary')
     expect(screen.getByLabelText('Studying or graduated')).toHaveValue('studying')
     expect(screen.getByLabelText('Name to show')).toHaveValue('Alice')
@@ -151,8 +154,11 @@ describe('My profile page', () => {
       expect(within(part(name)).getByRole('heading', { level: 2, name })).toBeInTheDocument()
       expect(saveIn(name)).toHaveAttribute('type', 'submit')
     }
+    // The date's Day, Month and Year lists start with their own names instead.
+    const date = within(screen.getByRole('group', { name: 'Preparation start date' }))
+    const dateLists = new Map(['Day', 'Month', 'Year'].map((name) => [date.getByRole('combobox', { name }), name]))
     for (const select of screen.getAllByRole('combobox')) {
-      expect(within(select).getAllByRole('option')[0]).toHaveTextContent('Not chosen')
+      expect(within(select).getAllByRole('option')[0]).toHaveTextContent(dateLists.get(select) ?? 'Not chosen')
       expect(select).toHaveValue('')
     }
     expect(within(screen.getByLabelText('Programme')).getAllByRole('option').map((o) => o.textContent)).toEqual([
@@ -169,7 +175,12 @@ describe('My profile page', () => {
     expect(screen.getByLabelText('Name to show')).toHaveAttribute('autocomplete', 'nickname')
     expect(screen.getByLabelText('Name to show')).toHaveAttribute('maxlength', '60')
     expect(screen.getByLabelText('Field of study')).toHaveAttribute('maxlength', '100')
-    expect(screen.getByLabelText('Preparation start date')).toHaveAttribute('type', 'date')
+    // Picked from Day, Month and Year lists, newest year first (D41).
+    const startYears = within(within(screen.getByRole('group', { name: 'Preparation start date' })).getByRole('combobox', { name: 'Year' }))
+      .getAllByRole('option')
+      .map((o) => o.textContent)
+    expect(startYears[0]).toBe('Year')
+    expect(Number(startYears[1])).toBe(new Date().getFullYear() + 3)
     expect(screen.getByText('0 of 14 details filled in')).toBeInTheDocument()
   })
 

@@ -75,6 +75,26 @@ export const routes: RouteObject[] = [
             { path: 'workspace/roadmap', lazy: () => import('../workspace/pages/MyRoadmapPage').then((m) => ({ Component: m.MyRoadmapPage })) },
             { path: 'workspace/tasks/:taskId', lazy: () => import('../workspace/pages/TaskPage').then((m) => ({ Component: m.TaskPage })) },
             {
+              path: 'workspace/documents',
+              lazy: () => import('../workspace/pages/MyDocumentsPage').then((m) => ({ Component: m.MyDocumentsPage })),
+            },
+            {
+              path: 'workspace/documents/:documentId',
+              lazy: () => import('../workspace/pages/DocumentPage').then((m) => ({ Component: m.DocumentPage })),
+            },
+            {
+              path: 'workspace/deadlines',
+              lazy: () => import('../workspace/pages/MyDeadlinesPage').then((m) => ({ Component: m.MyDeadlinesPage })),
+            },
+            {
+              path: 'workspace/deadlines/:deadlineId',
+              lazy: () => import('../workspace/pages/DeadlinePage').then((m) => ({ Component: m.DeadlinePage })),
+            },
+            {
+              path: 'workspace/reminders',
+              lazy: () => import('../workspace/pages/RemindersPage').then((m) => ({ Component: m.RemindersPage })),
+            },
+            {
               path: 'workspace/universities',
               lazy: () => import('../workspace/pages/MyUniversitiesPage').then((m) => ({ Component: m.MyUniversitiesPage })),
             },

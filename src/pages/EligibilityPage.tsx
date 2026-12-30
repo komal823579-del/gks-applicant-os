@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react'
 import { cx } from '../components/cx'
+import { DateSelect } from '../components/DateSelect'
 import { Icon, type IconName } from '../components/Icon'
 import { NextStep } from '../components/NextStep'
 import { CheckedOn, FactList, Sources, TrustBadge, YearBadge } from '../components/trust'
@@ -101,6 +102,9 @@ function Options<T extends string>({ value, options, onChange }: { value: T | un
   )
 }
 
+/** The oldest year of birth offered: well beyond every GKS age limit, so nobody is left without a choice. */
+const BIRTH_YEAR_FROM = 1930
+
 function todayKst(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date())
 }
@@ -184,17 +188,13 @@ function Questionnaire({ program }: { program: ProgramId }) {
         </Question>
 
         <Question legend="Your date of birth" hint={published ? rules.age.text : `For reference, ${rules.label}: ${rules.age.text}`}>
-          <label className="block max-w-xs text-sm text-slate-600">
-            <span className="sr-only">Date of birth</span>
-            <input
-              type="date"
-              value={a.birthDate ?? ''}
-              min="1900-01-01"
-              max={today}
-              onChange={(e) => set({ birthDate: e.target.value || undefined })}
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900"
-            />
-          </label>
+          <DateSelect
+            id={`${ids}-birth`}
+            groupLabel="Date of birth"
+            value={a.birthDate ?? ''}
+            years={{ from: BIRTH_YEAR_FROM, to: Number(today.slice(0, 4)) }}
+            onChange={(value) => set({ birthDate: value || undefined })}
+          />
         </Question>
 
         {ex && (

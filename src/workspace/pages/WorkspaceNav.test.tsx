@@ -16,11 +16,13 @@ const current = (nav: ReturnType<typeof renderAt>) =>
     .map((l) => l.textContent)
 
 describe('WorkspaceNav', () => {
-  it('has the four workspace tabs, in order', () => {
+  it('has the six workspace tabs, in order', () => {
     const nav = renderAt('/workspace')
     expect(nav.getAllByRole('link').map((l) => [l.textContent, l.getAttribute('href')])).toEqual([
       ['Overview', '/workspace'],
       ['Roadmap', '/workspace/roadmap'],
+      ['Documents', '/workspace/documents'],
+      ['Deadlines', '/workspace/deadlines'],
       ['Universities', '/workspace/universities'],
       ['Profile', '/workspace/profile'],
     ])
@@ -31,6 +33,11 @@ describe('WorkspaceNav', () => {
     ['/workspace/', 'Overview'],
     ['/workspace/roadmap', 'Roadmap'],
     ['/workspace/tasks/custom-abcdefghijkl', 'Roadmap'],
+    ['/workspace/reminders', 'Overview'],
+    ['/workspace/documents', 'Documents'],
+    ['/workspace/documents/gksu-2027--form-1', 'Documents'],
+    ['/workspace/deadlines', 'Deadlines'],
+    ['/workspace/deadlines/official--u27-final-results', 'Deadlines'],
     ['/workspace/universities', 'Universities'],
     ['/workspace/universities?status=shortlisted', 'Universities'],
     ['/workspace/profile', 'Profile'],

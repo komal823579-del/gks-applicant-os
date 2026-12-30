@@ -127,12 +127,19 @@ const HIDDEN_PAGES: { to: string; title: string; section: SectionId }[] = ACCOUN
       { to: '/workspace/profile', title: 'My profile', section: 'more' },
       { to: '/workspace/roadmap', title: 'My roadmap', section: 'more' },
       { to: '/workspace/universities', title: 'My universities', section: 'more' },
+      { to: '/workspace/documents', title: 'My documents', section: 'more' },
+      { to: '/workspace/deadlines', title: 'My deadlines', section: 'more' },
+      { to: '/workspace/reminders', title: 'Reminders', section: 'more' },
     ]
   : []
 
-/** Hidden pages with one detail page per entry, e.g. /workspace/tasks/gksu-2027--elig-citizenship. */
+/** Hidden pages with one detail page per entry, e.g. /workspace/tasks/gksu-2027--elig-citizenship or /workspace/documents/gksu-2027--form-1. */
 const HIDDEN_DETAIL_PAGES: { parent: string; title: string; section: SectionId }[] = ACCOUNT_FEATURES
-  ? [{ parent: '/workspace/tasks', title: 'Task', section: 'more' }]
+  ? [
+      { parent: '/workspace/tasks', title: 'Task', section: 'more' },
+      { parent: '/workspace/documents', title: 'Document', section: 'more' },
+      { parent: '/workspace/deadlines', title: 'Deadline', section: 'more' },
+    ]
   : []
 
 function hiddenPage(pathname: string) {
