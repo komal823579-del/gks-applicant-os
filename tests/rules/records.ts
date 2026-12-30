@@ -1,7 +1,8 @@
 /**
- * Sample Stage 3 records as the app writes them (docs/phase-2/stage-3-plan.md §4 and §5), and helpers to store
- * them with the rules switched off. Every key list, value list, limit and pattern comes from
- * src/workspace/domain/saved.ts and tasks.ts; only the sample values are written here.
+ * Sample Stage 3 and Stage 4 records as the app writes them (docs/phase-2/stage-3-plan.md §4 and §5,
+ * docs/phase-2/stage-4-plan.md §4 to §6), and helpers to store them with the rules switched off. Every key list,
+ * value list, limit and pattern comes from src/workspace/domain/saved.ts, tasks.ts, documents.ts, deadlines.ts and
+ * reminders.ts; only the sample values are written here.
  */
 import { type RulesTestEnvironment } from '@firebase/rules-unit-testing'
 import { doc, FieldValue, serverTimestamp, setDoc, Timestamp, type DocumentData, type Firestore } from 'firebase/firestore'
@@ -13,6 +14,33 @@ import {
   SAVED_UNIVERSITY_KEYS,
   type SavedChoices,
 } from '../../src/workspace/domain/saved'
+import {
+  DEADLINE_KEYS,
+  DEADLINE_LIMITS,
+  DEADLINE_SCHEMA_VERSION,
+  officialDeadlineId,
+  type DeadlineFields,
+} from '../../src/workspace/domain/deadlines'
+import {
+  DOCUMENT_KEYS,
+  DOCUMENT_LIMITS,
+  DOCUMENT_SCHEMA_VERSION,
+  guideDocumentId,
+  type DocumentFields,
+} from '../../src/workspace/domain/documents'
+import {
+  DEFAULT_REMINDER_SETTINGS,
+  NOTIFICATION_KEYS,
+  NOTIFICATION_SCHEMA_VERSION,
+  REMINDER_ENTITY,
+  REMINDER_SETTINGS_ID,
+  REMINDER_SETTINGS_KEYS,
+  REMINDER_SETTINGS_SCHEMA_VERSION,
+  reminderId,
+  type NotificationFields,
+  type ReminderSettings,
+  type ReminderType,
+} from '../../src/workspace/domain/reminders'
 import {
   ROADMAP_KEYS,
   ROADMAP_SCHEMA_VERSION,
@@ -40,8 +68,8 @@ export const CUSTOM_TASK_ID = 'custom-a1b2c3d4e5f6'
 export const STORED_COMPLETED_AT = Timestamp.fromDate(new Date('2026-12-03T09:00:00Z'))
 export const STORED_ARCHIVED_AT = Timestamp.fromDate(new Date('2026-12-04T09:00:00Z'))
 
-/** The four Stage 3 collections under users/{uid}. */
-export type Collection = 'savedUniversities' | 'savedDepartments' | 'roadmaps' | 'tasks'
+/** The four Stage 3 and four Stage 4 collections under users/{uid}. */
+export type Collection = 'savedUniversities' | 'savedDepartments' | 'roadmaps' | 'tasks' | 'documents' | 'deadlines' | 'notifications' | 'settings'
 
 /** users/{uid}/{collection}/{id} for a client. */
 export function recordRef(db: Firestore, uid: string, collection: Collection, id: string) {
@@ -177,14 +205,256 @@ export function taskIdOf(fields: TaskFields): string {
     : CUSTOM_TASK_ID
 }
 
-// ---- The four kinds of record, for tests that apply to all of them ----
+// ---- Documents (Stage 4) ----
+
+/** The Document Guide of 2027 GKS-U (the set has the template set's ID) and one of its entries. */
+export const DOCUMENT_SET_ID = TEMPLATE_ID
+export const GUIDE_ID = 'hs-transcript'
+export const GUIDE_DOCUMENT_ID = guideDocumentId(DOCUMENT_SET_ID, GUIDE_ID)
+/** An own document's ID of the form newCustomDocumentId() makes. */
+export const CUSTOM_DOCUMENT_ID = 'custom-b2c3d4e5f6a7'
+
+/** A document added from the Document Guide, as the app adds it: Not started, nothing personal filled in yet. */
+export const GUIDE_DOCUMENT_FIELDS: DocumentFields = {
+  setId: DOCUMENT_SET_ID,
+  guideId: GUIDE_ID,
+  guideHash: '1a2b3c4d',
+  origin: 'guide',
+  applicationYear: APPLICATION_YEAR,
+  name: 'High school transcript',
+  customLabel: null,
+  requirement: 'required',
+  needsReview: false,
+  status: 'not-started',
+  issuingAuthority: null,
+  issueDate: null,
+  expiryDate: null,
+  translationStatus: null,
+  authenticationStatus: null,
+  copyStatus: null,
+  notApplicableReason: null,
+  privateNote: null,
+}
+
+/** The person's own document. */
+export const CUSTOM_DOCUMENT_FIELDS: DocumentFields = {
+  ...GUIDE_DOCUMENT_FIELDS,
+  setId: null,
+  guideId: null,
+  guideHash: null,
+  origin: 'custom',
+  applicationYear: null,
+  name: 'Passport photos',
+  requirement: 'personal',
+}
+
+/** `base` with every field filled, the texts at their longest, Not applicable with the longest reason. */
+export function fullDocumentFields(base: DocumentFields): DocumentFields {
+  return {
+    ...base,
+    applicationYear: APPLICATION_YEAR,
+    name: 'n'.repeat(DOCUMENT_LIMITS.name),
+    customLabel: 'l'.repeat(DOCUMENT_LIMITS.customLabel),
+    needsReview: base.origin === 'guide',
+    status: 'not-applicable',
+    issuingAuthority: 'i'.repeat(DOCUMENT_LIMITS.issuingAuthority),
+    issueDate: '2026-11-02',
+    expiryDate: '2027-05-01',
+    translationStatus: 'done',
+    authenticationStatus: 'in-progress',
+    copyStatus: 'to-do',
+    notApplicableReason: 'r'.repeat(DOCUMENT_LIMITS.notApplicableReason),
+    privateNote: 'p'.repeat(DOCUMENT_LIMITS.privateNote),
+  }
+}
+
+/** A guide document's fields for another entry of the set (its ID is guideDocumentId(DOCUMENT_SET_ID, guideId)). */
+export function guideDocumentFor(guideId: string, fields: Partial<DocumentFields> = {}): DocumentFields {
+  return { ...GUIDE_DOCUMENT_FIELDS, guideId, ...fields }
+}
+
+/** A document as the app writes it when adding one: version 1, not archived, the server's times. */
+export function newDocument(fields: DocumentFields = GUIDE_DOCUMENT_FIELDS, overrides: Record<string, unknown> = {}): DocumentData {
+  return { schemaVersion: DOCUMENT_SCHEMA_VERSION, ...fields, archivedAt: null, version: 1, ...serverTimes(), ...overrides }
+}
+
+/** A document as stored earlier: fixed past times, version 1 unless overridden. */
+export function storedDocument(fields: DocumentFields = GUIDE_DOCUMENT_FIELDS, overrides: Record<string, unknown> = {}): DocumentData {
+  return newDocument(fields, { ...storedTimes(), ...overrides })
+}
+
+/** The ID a document with these fields must have: guideDocumentId() for a guide document, CUSTOM_DOCUMENT_ID otherwise. */
+export function documentIdOf(fields: DocumentFields): string {
+  return fields.origin === 'guide' && fields.setId !== null && fields.guideId !== null ? guideDocumentId(fields.setId, fields.guideId) : CUSTOM_DOCUMENT_ID
+}
+
+// ---- Deadlines (Stage 4) ----
+
+/** A real event of the app's 2027 GKS-U timeline (src/content/gksu-2027/timeline.ts), as deadlineFromEvent() makes it. */
+export const EVENT_ID = 'u27-embassy-application'
+export const OFFICIAL_DEADLINE_ID = officialDeadlineId(EVENT_ID)
+/** An own deadline's ID of the form newCustomDeadlineId() makes. */
+export const CUSTOM_DEADLINE_ID = 'custom-c3d4e5f6a7b8'
+
+export const OFFICIAL_DEADLINE_FIELDS: DeadlineFields = {
+  kind: 'official',
+  title: 'Embassy Track online application',
+  description: null,
+  dueDate: '2026-09-30',
+  dueTime: '18:00',
+  timezone: 'Asia/Seoul',
+  eventId: EVENT_ID,
+  sourceId: 'S1',
+  programme: 'gks-u',
+  applicationYear: APPLICATION_YEAR,
+  track: 'embassy',
+  countryCode: null,
+  institutionId: null,
+  relatedTaskId: null,
+  relatedDocumentId: null,
+  status: 'active',
+  reminderEnabled: true,
+}
+
+/** The person's own deadline: the whole day in their time zone, for every programme, year, track and country. */
+export const CUSTOM_DEADLINE_FIELDS: DeadlineFields = {
+  kind: 'personal',
+  title: 'Ask the school for my transcript',
+  description: null,
+  dueDate: '2027-01-15',
+  dueTime: null,
+  timezone: 'Asia/Kolkata',
+  eventId: null,
+  sourceId: null,
+  programme: null,
+  applicationYear: null,
+  track: null,
+  countryCode: null,
+  institutionId: null,
+  relatedTaskId: null,
+  relatedDocumentId: null,
+  status: 'active',
+  reminderEnabled: true,
+}
+
+/** The longest ID a deadline may link to (RECORD_ID_PATTERN). */
+export const LONGEST_RECORD_ID = 'x'.repeat(120)
+
+/** `base` with every field filled, the texts and IDs at their longest (an official deadline has no description). */
+export function fullDeadlineFields(base: DeadlineFields): DeadlineFields {
+  return {
+    ...base,
+    title: 't'.repeat(DEADLINE_LIMITS.title),
+    description: base.kind === 'official' ? null : 'd'.repeat(DEADLINE_LIMITS.description),
+    dueTime: '23:59',
+    timezone: base.kind === 'official' ? base.timezone : 'America/Argentina/Buenos_Aires',
+    programme: 'gks-u',
+    applicationYear: APPLICATION_YEAR,
+    track: 'university',
+    countryCode: 'IN',
+    institutionId: 'x'.repeat(64),
+    relatedTaskId: LONGEST_RECORD_ID,
+    relatedDocumentId: LONGEST_RECORD_ID,
+    status: 'completed',
+    reminderEnabled: false,
+  }
+}
+
+/** A deadline as the app writes it when adding one: version 1 and the server's times. */
+export function newDeadline(fields: DeadlineFields = OFFICIAL_DEADLINE_FIELDS, overrides: Record<string, unknown> = {}): DocumentData {
+  return { schemaVersion: DEADLINE_SCHEMA_VERSION, ...fields, version: 1, ...serverTimes(), ...overrides }
+}
+
+/** A deadline as stored earlier: fixed past times, version 1 unless overridden. */
+export function storedDeadline(fields: DeadlineFields = OFFICIAL_DEADLINE_FIELDS, overrides: Record<string, unknown> = {}): DocumentData {
+  return newDeadline(fields, { ...storedTimes(), ...overrides })
+}
+
+/** The ID a deadline with these fields must have: officialDeadlineId() for an official one, CUSTOM_DEADLINE_ID otherwise. */
+export function deadlineIdOf(fields: DeadlineFields): string {
+  return fields.kind === 'official' && fields.eventId !== null ? officialDeadlineId(fields.eventId) : CUSTOM_DEADLINE_ID
+}
+
+// ---- Reminders (Stage 4) ----
+
+/** A reminder that a template task is due. */
+export const NOTIFICATION_FIELDS: NotificationFields = {
+  type: 'task-due',
+  entityType: 'task',
+  entityId: TEMPLATE_TASK_ID,
+  date: '2027-01-15',
+  channel: 'in-app',
+}
+export const NOTIFICATION_ID = reminderId(NOTIFICATION_FIELDS.type, NOTIFICATION_FIELDS.date, NOTIFICATION_FIELDS.entityId)
+
+/** Fixed time a stored reminder was first shown; like STORED_CREATED_AT, never equal to a request's server time. */
+export const STORED_DELIVERED_AT = STORED_CREATED_AT
+export const STORED_READ_AT = Timestamp.fromDate(new Date('2026-12-05T09:00:00Z'))
+export const STORED_DISMISSED_AT = Timestamp.fromDate(new Date('2026-12-06T09:00:00Z'))
+
+/** The reminder's ID: reminderId(type, date, entityId). */
+export function notificationIdOf(fields: NotificationFields): string {
+  return reminderId(fields.type, fields.date, fields.entityId)
+}
+
+/** A reminder's fields for its ID "<type>--<date>--<entityId>", the record type fixed by the reminder type. */
+export function notificationFieldsForId(id: string): NotificationFields {
+  const at = id.indexOf('--')
+  const type = id.slice(0, at) as ReminderType
+  return { type, entityType: REMINDER_ENTITY[type], date: id.slice(at + 2, at + 12), entityId: id.slice(at + 14), channel: 'in-app' }
+}
+
+/** A reminder record as the app writes it the first time the reminder is shown: not read, not dismissed. */
+export function newNotification(fields: NotificationFields = NOTIFICATION_FIELDS, overrides: Record<string, unknown> = {}): DocumentData {
+  return {
+    schemaVersion: NOTIFICATION_SCHEMA_VERSION,
+    ...fields,
+    deliveredAt: serverTimestamp(),
+    readAt: null,
+    dismissedAt: null,
+    ...serverTimes(),
+    ...overrides,
+  }
+}
+
+/** A reminder record as stored earlier: shown at a fixed past time, not read, not dismissed unless overridden. */
+export function storedNotification(fields: NotificationFields = NOTIFICATION_FIELDS, overrides: Record<string, unknown> = {}): DocumentData {
+  return newNotification(fields, { deliveredAt: STORED_DELIVERED_AT, ...storedTimes(), ...overrides })
+}
+
+/** Settings with every choice away from the defaults, paused until a date. */
+export const CHANGED_REMINDER_SETTINGS: ReminderSettings = {
+  inAppEnabled: false,
+  emailEnabled: false,
+  pushEnabled: false,
+  taskReminders: false,
+  deadlineReminders: false,
+  documentExpiryReminders: false,
+  daysBefore: 14,
+  expiryDaysBefore: 90,
+  pausedUntil: '2027-01-31',
+}
+
+/** The reminder settings as the app writes them the first time they are saved. */
+export function newReminderSettings(settings: ReminderSettings = DEFAULT_REMINDER_SETTINGS, overrides: Record<string, unknown> = {}): DocumentData {
+  return { schemaVersion: REMINDER_SETTINGS_SCHEMA_VERSION, ...settings, ...serverTimes(), ...overrides }
+}
+
+/** The reminder settings as stored earlier. */
+export function storedReminderSettings(settings: ReminderSettings = DEFAULT_REMINDER_SETTINGS, overrides: Record<string, unknown> = {}): DocumentData {
+  return newReminderSettings(settings, { ...storedTimes(), ...overrides })
+}
+
+// ---- Every kind of record, for tests that apply to all of them ----
 
 export interface RecordKind {
   label: string
   collection: Collection
   keys: readonly string[]
-  /** Two valid document IDs. */
-  ids: readonly [string, string]
+  /** Valid document IDs: two, unless the collection holds one document only (settings/reminders). */
+  ids: readonly [string, ...string[]]
+  /** The field a query filters on in the tests, or null when the collection cannot be listed (settings). */
+  listBy: string | null
   /** A valid record for `id` as the app creates it (the server's times); `overrides` may set any key. */
   fresh: (id?: string, overrides?: Record<string, unknown>) => DocumentData
   /** The same record as stored earlier (fixed past times). */
@@ -201,12 +471,27 @@ function templateFieldsForId(id: string): TaskFields {
   return { ...TEMPLATE_TASK_FIELDS, roadmapId: id.slice(0, at), templateItemId: id.slice(at + 2) }
 }
 
+/** A guide document's fields for one of the IDs below: "<setId>--<guideId>". */
+function guideDocumentFieldsForId(id: string): DocumentFields {
+  const at = id.indexOf('--')
+  return { ...GUIDE_DOCUMENT_FIELDS, setId: id.slice(0, at), guideId: id.slice(at + 2) }
+}
+
+/** An official deadline's fields for one of the IDs below: "official--<eventId>". */
+function officialFieldsForId(id: string): DeadlineFields {
+  return { ...OFFICIAL_DEADLINE_FIELDS, eventId: id.slice('official--'.length) }
+}
+
+/** A change the app makes to a document or deadline: one field and the version raised by one. */
+const versioned = (change: Record<string, unknown>) => () => ({ ...change, version: 2, updatedAt: serverTimestamp() })
+
 export const KINDS: readonly RecordKind[] = [
   {
     label: 'savedUniversities',
     collection: 'savedUniversities',
     keys: SAVED_UNIVERSITY_KEYS,
     ids: [UNIVERSITY_ID, 'chung-ang'],
+    listBy: 'status',
     fresh: (id = UNIVERSITY_ID, overrides = {}) => newSavedUniversity(overrides, id),
     stored: (id = UNIVERSITY_ID, overrides = {}) => newSavedUniversity({ ...storedTimes(), ...overrides }, id),
     full: (id = UNIVERSITY_ID) => newSavedUniversity({ ...FULL_SAVED_CHOICES }, id),
@@ -217,6 +502,7 @@ export const KINDS: readonly RecordKind[] = [
     collection: 'savedDepartments',
     keys: SAVED_DEPARTMENT_KEYS,
     ids: [DEPARTMENT_ID, 'chung-ang-e2-7'],
+    listBy: 'status',
     fresh: (id = DEPARTMENT_ID, overrides = {}) => newSavedDepartment(overrides, id),
     stored: (id = DEPARTMENT_ID, overrides = {}) => newSavedDepartment({ ...storedTimes(), ...overrides }, id),
     full: (id = DEPARTMENT_ID) => newSavedDepartment({ ...FULL_SAVED_CHOICES }, id),
@@ -227,6 +513,7 @@ export const KINDS: readonly RecordKind[] = [
     collection: 'roadmaps',
     keys: ROADMAP_KEYS,
     ids: [TEMPLATE_ID, 'gksu-2028'],
+    listBy: 'status',
     fresh: (id = TEMPLATE_ID, overrides = {}) => newRoadmap(overrides, id),
     stored: (id = TEMPLATE_ID, overrides = {}) => newRoadmap({ ...storedTimes(), ...overrides }, id),
     full: (id = TEMPLATE_ID) => newRoadmap({}, id),
@@ -237,6 +524,7 @@ export const KINDS: readonly RecordKind[] = [
     collection: 'tasks',
     keys: TASK_KEYS,
     ids: [TEMPLATE_TASK_ID, templateTaskId(TEMPLATE_ID, 'identity-passport')],
+    listBy: 'status',
     fresh: (id = TEMPLATE_TASK_ID, overrides = {}) => newTask(templateFieldsForId(id), overrides),
     stored: (id = TEMPLATE_TASK_ID, overrides = {}) => storedTask(templateFieldsForId(id), overrides),
     full: (id = TEMPLATE_TASK_ID) =>
@@ -258,6 +546,7 @@ export const KINDS: readonly RecordKind[] = [
     collection: 'tasks',
     keys: TASK_KEYS,
     ids: [CUSTOM_TASK_ID, 'custom-0z9y8x7w6v5u'],
+    listBy: 'status',
     fresh: (_id, overrides = {}) => newTask(CUSTOM_TASK_FIELDS, overrides),
     stored: (_id, overrides = {}) => storedTask(CUSTOM_TASK_FIELDS, overrides),
     full: () =>
@@ -273,6 +562,72 @@ export const KINDS: readonly RecordKind[] = [
         privateNote: 'p'.repeat(TASK_LIMITS.privateNote),
       }),
     change: () => ({ status: 'in-progress', priority: 'high', version: 2, updatedAt: serverTimestamp() }),
+  },
+  {
+    label: 'documents (guide)',
+    collection: 'documents',
+    keys: DOCUMENT_KEYS,
+    ids: [GUIDE_DOCUMENT_ID, guideDocumentId(DOCUMENT_SET_ID, 'hs-graduation')],
+    listBy: 'status',
+    fresh: (id = GUIDE_DOCUMENT_ID, overrides = {}) => newDocument(guideDocumentFieldsForId(id), overrides),
+    stored: (id = GUIDE_DOCUMENT_ID, overrides = {}) => storedDocument(guideDocumentFieldsForId(id), overrides),
+    full: (id = GUIDE_DOCUMENT_ID) => newDocument(fullDocumentFields(guideDocumentFieldsForId(id))),
+    change: versioned({ status: 'requested', issuingAuthority: 'Board of Secondary Education' }),
+  },
+  {
+    label: 'documents (own)',
+    collection: 'documents',
+    keys: DOCUMENT_KEYS,
+    ids: [CUSTOM_DOCUMENT_ID, 'custom-9z8y7x6w5v4u'],
+    listBy: 'status',
+    fresh: (_id, overrides = {}) => newDocument(CUSTOM_DOCUMENT_FIELDS, overrides),
+    stored: (_id, overrides = {}) => storedDocument(CUSTOM_DOCUMENT_FIELDS, overrides),
+    full: () => newDocument(fullDocumentFields(CUSTOM_DOCUMENT_FIELDS)),
+    change: versioned({ status: 'received', copyStatus: 'done' }),
+  },
+  {
+    label: 'deadlines (official)',
+    collection: 'deadlines',
+    keys: DEADLINE_KEYS,
+    ids: [OFFICIAL_DEADLINE_ID, officialDeadlineId('u27-embassy-round1')],
+    listBy: 'status',
+    fresh: (id = OFFICIAL_DEADLINE_ID, overrides = {}) => newDeadline(officialFieldsForId(id), overrides),
+    stored: (id = OFFICIAL_DEADLINE_ID, overrides = {}) => storedDeadline(officialFieldsForId(id), overrides),
+    full: (id = OFFICIAL_DEADLINE_ID) => newDeadline(fullDeadlineFields(officialFieldsForId(id))),
+    change: versioned({ status: 'completed', reminderEnabled: false }),
+  },
+  {
+    label: 'deadlines (own)',
+    collection: 'deadlines',
+    keys: DEADLINE_KEYS,
+    ids: [CUSTOM_DEADLINE_ID, 'custom-4d5e6f7a8b9c'],
+    listBy: 'status',
+    fresh: (_id, overrides = {}) => newDeadline(CUSTOM_DEADLINE_FIELDS, overrides),
+    stored: (_id, overrides = {}) => storedDeadline(CUSTOM_DEADLINE_FIELDS, overrides),
+    full: () => newDeadline(fullDeadlineFields(CUSTOM_DEADLINE_FIELDS)),
+    change: versioned({ dueDate: '2027-01-20', dueTime: '17:00' }),
+  },
+  {
+    label: 'notifications',
+    collection: 'notifications',
+    keys: NOTIFICATION_KEYS,
+    ids: [NOTIFICATION_ID, reminderId('document-expiring', '2027-05-01', GUIDE_DOCUMENT_ID)],
+    listBy: 'channel',
+    fresh: (id = NOTIFICATION_ID, overrides = {}) => newNotification(notificationFieldsForId(id), overrides),
+    stored: (id = NOTIFICATION_ID, overrides = {}) => storedNotification(notificationFieldsForId(id), overrides),
+    full: (id = NOTIFICATION_ID) => newNotification(notificationFieldsForId(id), { readAt: serverTimestamp() }),
+    change: () => ({ readAt: serverTimestamp(), updatedAt: serverTimestamp() }),
+  },
+  {
+    label: 'settings',
+    collection: 'settings',
+    keys: REMINDER_SETTINGS_KEYS,
+    ids: [REMINDER_SETTINGS_ID],
+    listBy: null,
+    fresh: (_id, overrides = {}) => newReminderSettings(DEFAULT_REMINDER_SETTINGS, overrides),
+    stored: (_id, overrides = {}) => storedReminderSettings(DEFAULT_REMINDER_SETTINGS, overrides),
+    full: () => newReminderSettings(CHANGED_REMINDER_SETTINGS),
+    change: () => ({ daysBefore: 7, pausedUntil: '2027-02-01', updatedAt: serverTimestamp() }),
   },
 ]
 

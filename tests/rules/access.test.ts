@@ -1,7 +1,8 @@
 /**
  * Who can do what (docs/phase-2/stage-1-plan.md §4): only the verified owner reaches users/{uid}; nobody can
  * list profiles; every other address is refused. Server times are checked on create and update.
- * The Stage 3 sub-collections of users/{uid} are tested in collections.test.ts.
+ * The Stage 3 and Stage 4 sub-collections of users/{uid} are tested in collections.test.ts; settings/reminders also
+ * in reminders.test.ts.
  */
 import { assertFails, assertSucceeds, type RulesTestEnvironment } from '@firebase/rules-unit-testing'
 import {
@@ -393,20 +394,24 @@ describe('every other address is refused', () => {
     })
   }
 
-  it.each(['preferences', 'notifications'])('users/alice/settings/%s for Alice herself (her profile is readable)', async (id) => {
-    await seedProfile(env, 'alice')
-    await assertSucceeds(getDoc(aliceProfile()))
-    const ref = doc(alice, 'users', 'alice', 'settings', id)
-    await assertFails(setDoc(ref, { schemaVersion: 1 }))
-    await assertFails(setDoc(ref, newProfile()))
-    await seed(`users/alice/settings/${id}`, { schemaVersion: 1 })
-    await assertFails(getDoc(ref))
-    await assertFails(updateDoc(ref, { schemaVersion: 1 }))
-    await assertFails(deleteDoc(ref))
-    await assertFails(getDocs(collection(alice, 'users', 'alice', 'settings')))
-  })
+  it.each(['preferences', 'notifications', 'Reminders', 'reminders2', 'reminder'])(
+    'users/alice/settings/%s for Alice herself (her profile and settings/reminders are readable)',
+    async (id) => {
+      await seedProfile(env, 'alice')
+      await assertSucceeds(getDoc(aliceProfile()))
+      await assertSucceeds(getDoc(doc(alice, 'users', 'alice', 'settings', 'reminders')))
+      const ref = doc(alice, 'users', 'alice', 'settings', id)
+      await assertFails(setDoc(ref, { schemaVersion: 1 }))
+      await assertFails(setDoc(ref, newProfile()))
+      await seed(`users/alice/settings/${id}`, { schemaVersion: 1 })
+      await assertFails(getDoc(ref))
+      await assertFails(updateDoc(ref, { schemaVersion: 1 }))
+      await assertFails(deleteDoc(ref))
+      await assertFails(getDocs(collection(alice, 'users', 'alice', 'settings')))
+    },
+  )
 
-  it.each(['tasks2', 'task', 'Tasks', 'savedUniversity', 'documents', 'roadmap'])(
+  it.each(['tasks2', 'task', 'Tasks', 'savedUniversity', 'roadmap', 'document', 'Documents', 'deadline', 'notification', 'setting', 'reminders'])(
     'a sub-collection without rules (users/alice/%s) for Alice herself (users/alice/tasks is open to her)',
     async (name) => {
       await assertSucceeds(getDocs(collection(alice, 'users', 'alice', 'tasks')))
@@ -425,6 +430,15 @@ describe('every other address is refused', () => {
     await assertFails(getDocs(collection(alice, 'tasks')))
     await assertFails(setDoc(doc(alice, 'savedUniversities', 'ajou'), { status: 'interested' }))
     await assertFails(getDocs(collection(alice, 'savedUniversities')))
+  })
+
+  it.each(['documents', 'deadlines', 'notifications', 'settings'])('a Stage 4 collection outside users/{uid} (%s) for Alice', async (name) => {
+    const id = name === 'settings' ? 'reminders' : 'x'
+    await assertFails(setDoc(doc(alice, name, id), { schemaVersion: 1 }))
+    await seed(`${name}/${id}`, { schemaVersion: 1 })
+    await assertFails(getDoc(doc(alice, name, id)))
+    await assertFails(deleteDoc(doc(alice, name, id)))
+    await assertFails(getDocs(collection(alice, name)))
   })
 
   it.each([

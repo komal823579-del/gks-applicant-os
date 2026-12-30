@@ -1,8 +1,10 @@
 /**
- * The app's own checks and firestore.rules must agree: profileProblems (profile.ts) for the profile, and for the
+ * The app's own checks and firestore.rules must agree: profileProblems (profile.ts) for the profile; for the
  * Stage 3 records savedChoicesProblems and savedContextProblems (saved.ts), taskProblems and roadmapProblems
- * (tasks.ts). Above all, whatever the app accepts the rules must accept too, or a person would see a save error
- * for input the form allowed. Each sample is run through both and the answers compared.
+ * (tasks.ts); for the Stage 4 records documentProblems (documents.ts), deadlineProblems (deadlines.ts),
+ * notificationProblems and reminderSettingsProblems (reminders.ts). Above all, whatever the app accepts the rules
+ * must accept too, or a person would see a save error for input the form allowed. Each sample is run through both
+ * and the answers compared.
  *
  * One known difference: only the app checks that a date exists in the calendar (2026-02-30 has the right form
  * but no such day). The rules language has no date parsing for text, so the rules accept it; see the tests on
@@ -11,7 +13,21 @@
 import { type RulesTestEnvironment } from '@firebase/rules-unit-testing'
 import { doc, setDoc, type DocumentData, type Firestore } from 'firebase/firestore'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { deadlineProblems, DEADLINE_LIMITS, DEADLINE_STATUSES, type DeadlineFields } from '../../src/workspace/domain/deadlines'
+import { documentProblems, DOCUMENT_LIMITS, DOCUMENT_REQUIREMENTS, DOCUMENT_STATUSES, STEP_STATUSES, type DocumentFields } from '../../src/workspace/domain/documents'
 import { emptyProfileFields, profileProblems, YEAR_RANGE, type ProfileFields } from '../../src/workspace/domain/profile'
+import {
+  DAYS_BEFORE_CHOICES,
+  DEFAULT_REMINDER_SETTINGS,
+  EXPIRY_DAYS_BEFORE_CHOICES,
+  notificationProblems,
+  REMINDER_ENTITY,
+  REMINDER_TYPES,
+  reminderId,
+  reminderSettingsProblems,
+  type NotificationFields,
+  type ReminderSettings,
+} from '../../src/workspace/domain/reminders'
 import {
   NEW_SAVED_CHOICES,
   SAVED_NOTE_MAX,
@@ -31,14 +47,36 @@ import {
 import { FULL_FIELDS, firestoreOf, newProfile, rulesAllow, startTestEnvironment } from './helpers'
 import {
   APPLICATION_YEAR,
+  CHANGED_REMINDER_SETTINGS,
+  CUSTOM_DEADLINE_FIELDS,
+  CUSTOM_DEADLINE_ID,
+  CUSTOM_DOCUMENT_FIELDS,
+  CUSTOM_DOCUMENT_ID,
   CUSTOM_TASK_FIELDS,
   CUSTOM_TASK_ID,
+  deadlineIdOf,
   DEPARTMENT_ID,
+  DOCUMENT_SET_ID,
+  documentIdOf,
+  EVENT_ID,
+  fullDeadlineFields,
+  fullDocumentFields,
+  GUIDE_DOCUMENT_FIELDS,
+  GUIDE_DOCUMENT_ID,
   ITEM_ID,
+  LONGEST_RECORD_ID,
+  newDeadline,
+  newDocument,
+  newNotification,
+  newReminderSettings,
   newRoadmap,
   newSavedDepartment,
   newSavedUniversity,
   newTask,
+  NOTIFICATION_FIELDS,
+  notificationIdOf,
+  OFFICIAL_DEADLINE_FIELDS,
+  OFFICIAL_DEADLINE_ID,
   recordRef,
   ROADMAP_FIELDS,
   TEMPLATE_ID,
@@ -460,5 +498,292 @@ describe('Stage 3 text that Firestore cannot store', () => {
       'notApplicableReason',
     ])
     expect(taskProblems(CUSTOM_TASK_ID, { ...CUSTOM_TASK_FIELDS, description: lone }).map((p) => p.field)).toEqual(['description'])
+  })
+})
+
+// ---- Stage 4 records ----
+
+/** A document sample: its ID (the one its fields give, unless set) and fields; invalid samples may carry values outside the declared types. */
+type DocumentSample = { id?: string; fields: Partial<Record<keyof DocumentFields, unknown>>; base?: DocumentFields }
+
+const documentOf = ({ base = GUIDE_DOCUMENT_FIELDS, fields }: DocumentSample) => ({ ...base, ...fields }) as DocumentFields
+function documentIdFor(sample: DocumentSample): string {
+  if (sample.id !== undefined) return sample.id
+  const d = documentOf(sample)
+  return d.origin === 'guide' ? `${String(d.setId)}--${String(d.guideId)}` : CUSTOM_DOCUMENT_ID
+}
+const documentAppAccepts = (sample: DocumentSample) => documentProblems(documentIdFor(sample), documentOf(sample)).length === 0
+const documentRulesAccept = (sample: DocumentSample) => rulesAcceptRecord('documents', documentIdFor(sample), newDocument(documentOf(sample)))
+const ownDocument = (fields: DocumentSample['fields'], id?: string): DocumentSample => ({ base: CUSTOM_DOCUMENT_FIELDS, fields, id })
+
+const DOCUMENT_VALID: [string, DocumentSample][] = [
+  ['a new guide document', { fields: {} }],
+  ['a new own document', ownDocument({})],
+  ['a guide document with every field filled', { fields: fullDocumentFields(GUIDE_DOCUMENT_FIELDS) }],
+  ['an own document with every field filled', { base: fullDocumentFields(CUSTOM_DOCUMENT_FIELDS), fields: {} }],
+  ...DOCUMENT_STATUSES.map((status): [string, DocumentSample] => [`status ${status}`, { fields: { status } }]),
+  ...STEP_STATUSES.map((step): [string, DocumentSample] => [`every step ${step}`, { fields: { translationStatus: step, authenticationStatus: step, copyStatus: step } }]),
+  ...DOCUMENT_REQUIREMENTS.filter((r) => r !== 'personal').map((requirement): [string, DocumentSample] => [`requirement ${requirement}`, { fields: { requirement } }]),
+  ['Needs review', { fields: { needsReview: true } }],
+  ['Not applicable without a reason', { fields: { status: 'not-applicable' } }],
+  ['a Hindi name', ownDocument({ name: 'चरित्र प्रमाण पत्र' })],
+  ['a Korean label', { fields: { customLabel: '고등학교 졸업증명서' } }],
+  [`${DOCUMENT_LIMITS.name / 2} emoji as the name`, ownDocument({ name: '😀'.repeat(DOCUMENT_LIMITS.name / 2) })],
+  ['line breaks inside the note', { fields: { privateNote: 'Apostille:\nMEA office\r\nbring a copy' } }],
+  ['the expiry date on the issue date', { fields: { issueDate: '2026-11-02', expiryDate: '2026-11-02' } }],
+  ['an expiry date and no issue date', { fields: { expiryDate: '2027-05-01' } }],
+  ['a leap day', { fields: { issueDate: '2028-02-29' } }],
+  ['a guide ID of 64 characters', { fields: { guideId: 'x'.repeat(64) } }],
+  ['a set ID of 40 characters', { fields: { setId: `gksu-${'1'.repeat(35)}` } }],
+  ['an own document with a GKS year', ownDocument({ applicationYear: YEAR_RANGE.max })],
+]
+
+const DOCUMENT_INVALID: [string, DocumentSample][] = [
+  ['an own document whose ID is not custom-<12>', ownDocument({}, 'custom-ABCDEF123456')],
+  ['an own document at a guide document’s ID', ownDocument({}, GUIDE_DOCUMENT_ID)],
+  ['a guide document at an own document’s ID', { id: CUSTOM_DOCUMENT_ID, fields: {} }],
+  ['a guide document whose ID is for another entry', { id: `${DOCUMENT_SET_ID}--hs-graduation`, fields: {} }],
+  ['a guide document whose ID uses one hyphen', { id: `${DOCUMENT_SET_ID}-hs-transcript`, fields: {} }],
+  ['an own document with a set ID', ownDocument({ setId: DOCUMENT_SET_ID })],
+  ['an own document with a guide hash', ownDocument({ guideHash: '1a2b3c4d' })],
+  ['an own document that is Required', ownDocument({ requirement: 'required' })],
+  ['an own document that needs review', ownDocument({ needsReview: true })],
+  ['a guide document that is Personal', { fields: { requirement: 'personal' } }],
+  ['a guide document without its GKS year', { fields: { applicationYear: null } }],
+  ['a guide hash in capitals', { fields: { guideHash: '1A2B3C4D' } }],
+  ['a set ID of 41 characters', { fields: { setId: `gksu-${'1'.repeat(36)}` } }],
+  ['an upper-case set ID', { fields: { setId: 'GKSU-2027' } }],
+  ['a guide ID of 65 characters', { fields: { guideId: 'x'.repeat(65) } }],
+  ['an unknown origin', { fields: { origin: 'own' } }],
+  ['an empty name', { fields: { name: '' } }],
+  ['a space before the name', ownDocument({ name: ' Photos' })],
+  ['a no-break space after the label', { fields: { customLabel: 'CBSE\u00a0' } }],
+  [`a name of ${DOCUMENT_LIMITS.name + 1} characters`, { fields: { name: 'x'.repeat(DOCUMENT_LIMITS.name + 1) } }],
+  [`a letter and ${DOCUMENT_LIMITS.name / 2} emoji as the name`, ownDocument({ name: `x${'😀'.repeat(DOCUMENT_LIMITS.name / 2)}` })],
+  [`a label of ${DOCUMENT_LIMITS.customLabel + 1} characters`, { fields: { customLabel: 'x'.repeat(DOCUMENT_LIMITS.customLabel + 1) } }],
+  [`an issuing authority of ${DOCUMENT_LIMITS.issuingAuthority + 1} characters`, { fields: { issuingAuthority: 'x'.repeat(DOCUMENT_LIMITS.issuingAuthority + 1) } }],
+  [`a note of ${DOCUMENT_LIMITS.privateNote + 1} characters`, { fields: { privateNote: 'x'.repeat(DOCUMENT_LIMITS.privateNote + 1) } }],
+  ['an empty label', { fields: { customLabel: '' } }],
+  ['a reason with Ready', { fields: { status: 'ready', notApplicableReason: 'Not needed' } }],
+  [`a reason of ${DOCUMENT_LIMITS.notApplicableReason + 1} characters`, { fields: { status: 'not-applicable', notApplicableReason: 'x'.repeat(DOCUMENT_LIMITS.notApplicableReason + 1) } }],
+  ['the expiry date before the issue date', { fields: { issueDate: '2026-11-02', expiryDate: '2026-11-01' } }],
+  ['a date without leading zeros', { fields: { issueDate: '2026-1-5' } }],
+  ['month 13', { fields: { expiryDate: '2027-13-01' } }],
+  ['an unknown status', { fields: { status: 'done' } }],
+  ['an unknown step status', { fields: { copyStatus: 'completed' } }],
+  ['a year before the range', { fields: { applicationYear: YEAR_RANGE.min - 1 } }],
+  ['a fractional year', ownDocument({ applicationYear: 2027.5 })],
+]
+
+describe('documents: documentProblems agrees with the rules', () => {
+  it.each(DOCUMENT_VALID)('accepted by both: %s', async (_label, sample) => {
+    expect(documentProblems(documentIdFor(sample), documentOf(sample))).toEqual([])
+    expect(await documentRulesAccept(sample)).toBe(true)
+  })
+
+  it.each(DOCUMENT_INVALID)('refused by both: %s', async (_label, sample) => {
+    expect(documentAppAccepts(sample)).toBe(false)
+    expect(await documentRulesAccept(sample)).toBe(false)
+  })
+})
+
+/** A deadline sample: its ID (the one its fields give, unless set) and fields. */
+type DeadlineSample = { id?: string; fields: Partial<Record<keyof DeadlineFields, unknown>>; base?: DeadlineFields }
+
+const deadlineOf = ({ base = OFFICIAL_DEADLINE_FIELDS, fields }: DeadlineSample) => ({ ...base, ...fields }) as DeadlineFields
+function deadlineIdFor(sample: DeadlineSample): string {
+  if (sample.id !== undefined) return sample.id
+  const d = deadlineOf(sample)
+  return d.kind === 'official' ? `official--${String(d.eventId)}` : CUSTOM_DEADLINE_ID
+}
+const deadlineAppAccepts = (sample: DeadlineSample) => deadlineProblems(deadlineIdFor(sample), deadlineOf(sample)).length === 0
+const deadlineRulesAccept = (sample: DeadlineSample) => rulesAcceptRecord('deadlines', deadlineIdFor(sample), newDeadline(deadlineOf(sample)))
+const ownDeadline = (fields: DeadlineSample['fields'], id?: string): DeadlineSample => ({ base: CUSTOM_DEADLINE_FIELDS, fields, id })
+
+const DEADLINE_VALID: [string, DeadlineSample][] = [
+  ['a new official deadline', { fields: {} }],
+  ['a new own deadline', ownDeadline({})],
+  ['a milestone', ownDeadline({ kind: 'milestone' })],
+  ['an official deadline with every field filled', { fields: fullDeadlineFields(OFFICIAL_DEADLINE_FIELDS) }],
+  ['an own deadline with every field filled', { base: fullDeadlineFields(CUSTOM_DEADLINE_FIELDS), fields: {} }],
+  ...DEADLINE_STATUSES.map((status): [string, DeadlineSample] => [`status ${status}`, { fields: { status } }]),
+  ['the reminder off', { fields: { reminderEnabled: false } }],
+  ['an official date for both tracks, the whole day', { fields: { track: null, dueTime: null } }],
+  ['a Hindi title', ownDeadline({ title: 'प्रतिलिपि लेना' })],
+  [`a description of ${DEADLINE_LIMITS.description} characters`, ownDeadline({ description: 'x'.repeat(DEADLINE_LIMITS.description) })],
+  ['the first minute of the day', ownDeadline({ dueTime: '00:00' })],
+  ['the last minute of the day', ownDeadline({ dueTime: '23:59' })],
+  ['an own deadline in Korea time', ownDeadline({ timezone: 'Asia/Seoul' })],
+  ['a time zone such as Etc/GMT+5', ownDeadline({ timezone: 'Etc/GMT+5' })],
+  ['links to a university, a task and a document', ownDeadline({ institutionId: 'ajou', relatedTaskId: TEMPLATE_TASK_ID, relatedDocumentId: GUIDE_DOCUMENT_ID })],
+  ['the longest linked record IDs', ownDeadline({ relatedTaskId: LONGEST_RECORD_ID, relatedDocumentId: LONGEST_RECORD_ID })],
+  ['a leap day', ownDeadline({ dueDate: '2028-02-29' })],
+  ['whom it applies to, for an own deadline', ownDeadline({ programme: 'gks-g', applicationYear: YEAR_RANGE.min, track: 'university', countryCode: 'NP' })],
+  ['an official source S999', { fields: { sourceId: 'S999' } }],
+]
+
+const DEADLINE_INVALID: [string, DeadlineSample][] = [
+  ['an official deadline without a source', { fields: { sourceId: null } }],
+  ['an official source S1000', { fields: { sourceId: 'S1000' } }],
+  ['an official deadline without a programme', { fields: { programme: null } }],
+  ['an official deadline without a GKS year', { fields: { applicationYear: null } }],
+  ['an official deadline not in Korea time', { fields: { timezone: 'Asia/Kolkata' } }],
+  ['an official deadline with a description', { fields: { description: 'Mine' } }],
+  ['an official deadline whose ID is for another event', { id: 'official--u27-embassy-round1', fields: {} }],
+  ['an official deadline at an own deadline’s ID', { id: CUSTOM_DEADLINE_ID, fields: {} }],
+  ['an own deadline at an official deadline’s ID', ownDeadline({}, OFFICIAL_DEADLINE_ID)],
+  ['an own deadline with an event', ownDeadline({ eventId: EVENT_ID })],
+  ['an own deadline with a source', ownDeadline({ sourceId: 'S1' })],
+  ['an own deadline whose ID is not custom-<12>', ownDeadline({}, 'custom-a1b2')],
+  ['an unknown kind', ownDeadline({ kind: 'suggested' })],
+  ['an empty title', ownDeadline({ title: '' })],
+  ['a space after the title', ownDeadline({ title: 'Transcript ' })],
+  [`a title of ${DEADLINE_LIMITS.title + 1} characters`, { fields: { title: 'x'.repeat(DEADLINE_LIMITS.title + 1) } }],
+  [`a description of ${DEADLINE_LIMITS.description + 1} characters`, ownDeadline({ description: 'x'.repeat(DEADLINE_LIMITS.description + 1) })],
+  ['24:00', ownDeadline({ dueTime: '24:00' })],
+  ['9:30 without a leading zero', ownDeadline({ dueTime: '9:30' })],
+  ['a time with seconds', ownDeadline({ dueTime: '09:30:00' })],
+  ['a time-zone path with ..', ownDeadline({ timezone: 'Asia/../x' })],
+  ['a time zone of 65 characters', ownDeadline({ timezone: 'a'.repeat(65) })],
+  ['month 13', ownDeadline({ dueDate: '2027-13-01' })],
+  ['an unknown status', { fields: { status: 'overdue' } }],
+  ['an unknown programme', ownDeadline({ programme: 'gks-x' })],
+  ['an unknown track', ownDeadline({ track: 'online' })],
+  ['a lower-case country code', ownDeadline({ countryCode: 'in' })],
+  ['an upper-case university ID', ownDeadline({ institutionId: 'Ajou' })],
+  ['a linked task ID of 121 characters', ownDeadline({ relatedTaskId: `${LONGEST_RECORD_ID}x` })],
+  ['a linked document ID with an underscore', ownDeadline({ relatedDocumentId: 'custom_a1b2' })],
+  ['a year after the range', ownDeadline({ applicationYear: YEAR_RANGE.max + 1 })],
+  ['the reminder as text', { fields: { reminderEnabled: 'true' } }],
+]
+
+describe('deadlines: deadlineProblems agrees with the rules', () => {
+  it.each(DEADLINE_VALID)('accepted by both: %s', async (_label, sample) => {
+    expect(deadlineProblems(deadlineIdFor(sample), deadlineOf(sample))).toEqual([])
+    expect(await deadlineRulesAccept(sample)).toBe(true)
+  })
+
+  it.each(DEADLINE_INVALID)('refused by both: %s', async (_label, sample) => {
+    expect(deadlineAppAccepts(sample)).toBe(false)
+    expect(await deadlineRulesAccept(sample)).toBe(false)
+  })
+})
+
+/** A reminder sample: its fields and its ID (reminderId() of its fields, unless set). */
+type NotificationSample = { id?: string; fields: Partial<Record<keyof NotificationFields, unknown>> }
+
+const notificationOf = ({ fields }: NotificationSample) => ({ ...NOTIFICATION_FIELDS, ...fields }) as NotificationFields
+const notificationIdFor = (sample: NotificationSample) => {
+  const n = notificationOf(sample)
+  return sample.id ?? `${String(n.type)}--${String(n.date)}--${String(n.entityId)}`
+}
+const notificationAppAccepts = (sample: NotificationSample) => notificationProblems(notificationIdFor(sample), notificationOf(sample)).length === 0
+const notificationRulesAccept = (sample: NotificationSample) => rulesAcceptRecord('notifications', notificationIdFor(sample), newNotification(notificationOf(sample)))
+
+const NOTIFICATION_VALID: [string, NotificationSample][] = [
+  ...REMINDER_TYPES.map((type): [string, NotificationSample] => [`${type} about a ${REMINDER_ENTITY[type]}`, { fields: { type, entityType: REMINDER_ENTITY[type] } }]),
+  ['about an own task', { fields: { entityId: CUSTOM_TASK_ID } }],
+  ['about the longest record ID', { fields: { entityId: LONGEST_RECORD_ID } }],
+  ['a leap day', { fields: { date: '2028-02-29' } }],
+  ['a day that is not in the calendar (neither checks it: the date comes from a stored record)', { fields: { date: '2027-02-30' } }],
+]
+
+const NOTIFICATION_INVALID: [string, NotificationSample][] = [
+  ['a task reminder about a document', { fields: { entityType: 'document' } }],
+  ['an expiry reminder about a task', { fields: { type: 'document-expiring', entityType: 'task' } }],
+  ['a changed official date about a document', { fields: { type: 'official-date-changed', entityType: 'document' } }],
+  ['an unknown type', { fields: { type: 'task-reminder' } }],
+  ['an unknown kind of record', { fields: { entityType: 'profile' } }],
+  ['a record ID of 121 characters', { fields: { entityId: `${LONGEST_RECORD_ID}x` } }],
+  ['an upper-case record ID', { fields: { entityId: 'Custom-a1b2' } }],
+  ['month 13', { fields: { date: '2027-13-01' } }],
+  ['by email', { fields: { channel: 'email' } }],
+  ['an ID for another date', { id: reminderId('task-due', '2027-01-16', TEMPLATE_TASK_ID), fields: {} }],
+  ['an ID for another type', { id: reminderId('task-overdue', '2027-01-15', TEMPLATE_TASK_ID), fields: {} }],
+  ['an ID for another record', { id: reminderId('task-due', '2027-01-15', CUSTOM_TASK_ID), fields: {} }],
+]
+
+describe('reminder records: notificationProblems agrees with the rules', () => {
+  it.each(NOTIFICATION_VALID)('accepted by both: %s', async (_label, sample) => {
+    expect(notificationProblems(notificationIdFor(sample), notificationOf(sample))).toEqual([])
+    expect(notificationIdFor(sample)).toBe(notificationIdOf(notificationOf(sample)))
+    expect(await notificationRulesAccept(sample)).toBe(true)
+  })
+
+  it.each(NOTIFICATION_INVALID)('refused by both: %s', async (_label, sample) => {
+    expect(notificationAppAccepts(sample)).toBe(false)
+    expect(await notificationRulesAccept(sample)).toBe(false)
+  })
+})
+
+/** Reminder settings as the form might hold them. */
+type SettingsSample = Partial<Record<keyof ReminderSettings, unknown>>
+
+const settingsOf = (sample: SettingsSample) => ({ ...DEFAULT_REMINDER_SETTINGS, ...sample }) as ReminderSettings
+const settingsRulesAccept = (sample: SettingsSample) => rulesAcceptRecord('settings', 'reminders', newReminderSettings(settingsOf(sample)))
+
+const SETTINGS_VALID: [string, SettingsSample][] = [
+  ['the defaults', {}],
+  ['every choice changed', CHANGED_REMINDER_SETTINGS],
+  ...DAYS_BEFORE_CHOICES.map((daysBefore): [string, SettingsSample] => [`${daysBefore} days before`, { daysBefore }]),
+  ...EXPIRY_DAYS_BEFORE_CHOICES.map((expiryDaysBefore): [string, SettingsSample] => [`expiry ${expiryDaysBefore} days before`, { expiryDaysBefore }]),
+  ['paused until a day that is not in the calendar (neither checks it)', { pausedUntil: '2027-02-30' }],
+]
+
+const SETTINGS_INVALID: [string, SettingsSample][] = [
+  ['email on', { emailEnabled: true }],
+  ['phone notifications on', { pushEnabled: true }],
+  ['2 days before', { daysBefore: 2 }],
+  ['expiry 45 days before', { expiryDaysBefore: 45 }],
+  ['paused until a date without leading zeros', { pausedUntil: '2027-1-5' }],
+  ['reminders on as text', { inAppEnabled: 'true' }],
+  ['task reminders as a number', { taskReminders: 1 }],
+]
+
+describe('reminder settings: reminderSettingsProblems agrees with the rules', () => {
+  it.each(SETTINGS_VALID)('accepted by both: %s', async (_label, sample) => {
+    expect(reminderSettingsProblems(settingsOf(sample))).toEqual([])
+    expect(await settingsRulesAccept(sample)).toBe(true)
+  })
+
+  it.each(SETTINGS_INVALID)('refused by both: %s', async (_label, sample) => {
+    expect(reminderSettingsProblems(settingsOf(sample))).not.toEqual([])
+    expect(await settingsRulesAccept(sample)).toBe(false)
+  })
+})
+
+describe('Stage 4 dates that do not exist in the calendar', () => {
+  // As for the profile and tasks, only the app checks the calendar; the rules check the YYYY-MM-DD form (and order).
+  it.each([
+    ['an issue date of 2027-02-30', { issueDate: '2027-02-30' }],
+    ['an expiry date of 2027-04-31 after a real issue date', { issueDate: '2027-04-01', expiryDate: '2027-04-31' }],
+  ])('document, %s: the app refuses it, the rules accept the form', async (_label, fields) => {
+    const sample: DocumentSample = { fields }
+    expect(documentAppAccepts(sample)).toBe(false)
+    expect(await documentRulesAccept(sample)).toBe(true)
+  })
+
+  it('deadline, a due date of 2027-02-29: the app refuses it, the rules accept the form', async () => {
+    const sample = ownDeadline({ dueDate: '2027-02-29' })
+    expect(deadlineAppAccepts(sample)).toBe(false)
+    expect(await deadlineRulesAccept(sample)).toBe(true)
+  })
+})
+
+describe('Stage 4 text that Firestore cannot store', () => {
+  // As for the profile (above): a lone surrogate never reaches the rules, and the app refuses it.
+  const lone = 'Visit\ud83d'
+  it.each(['name', 'customLabel', 'issuingAuthority', 'privateNote'] as const)('the app refuses a lone surrogate in a document’s %s', (field) => {
+    const id = documentIdOf(CUSTOM_DOCUMENT_FIELDS)
+    expect(documentProblems(id, { ...CUSTOM_DOCUMENT_FIELDS, [field]: lone }).map((p) => p.field)).toEqual([field])
+  })
+
+  it('the app refuses a lone surrogate in a document’s reason and a deadline’s title and description', () => {
+    expect(documentProblems(CUSTOM_DOCUMENT_ID, { ...CUSTOM_DOCUMENT_FIELDS, status: 'not-applicable', notApplicableReason: lone }).map((p) => p.field)).toEqual([
+      'notApplicableReason',
+    ])
+    const id = deadlineIdOf(CUSTOM_DEADLINE_FIELDS)
+    expect(deadlineProblems(id, { ...CUSTOM_DEADLINE_FIELDS, title: lone }).map((p) => p.field)).toEqual(['title'])
+    expect(deadlineProblems(id, { ...CUSTOM_DEADLINE_FIELDS, description: lone }).map((p) => p.field)).toEqual(['description'])
   })
 })
