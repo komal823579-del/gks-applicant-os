@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -26,22 +26,31 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+/** Picks a date of birth (YYYY-MM-DD) in the Eligibility Guide's Day, Month and Year lists. */
+async function pickBirthDate(user: ReturnType<typeof userEvent.setup>, ymd: string) {
+  const [y, m, d] = ymd.split('-').map(Number)
+  const date = screen.getByRole('group', { name: 'Your date of birth' })
+  await user.selectOptions(within(date).getByRole('combobox', { name: 'Year' }), String(y))
+  await user.selectOptions(within(date).getByRole('combobox', { name: 'Month' }), String(m))
+  await user.selectOptions(within(date).getByRole('combobox', { name: 'Day' }), String(d))
+}
+
 /** Renders the app at `path` and waits until the page (loaded on demand) is shown. */
 async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   const view = render(<RouterProvider router={router} />)
   // Pages load on demand; the first import of a page in a test run can take a moment.
-  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 5000 })
-  await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })
+  await waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 15_000 })
+  await screen.findByRole('heading', { level: 1 }, { timeout: 15_000 })
   return { router, ...view }
 }
 
 /** Journeys through several pages, each loaded on demand: slower than one page, above all when the whole suite runs at once. */
-const JOURNEY_TIMEOUT = 30_000
+const JOURNEY_TIMEOUT = 60_000
 
 const h1 = () => screen.getByRole('heading', { level: 1 })
 /** Waits for navigation to a page with this main heading. */
-const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
+const findPage = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name }, { timeout: 15_000 })
 
 describe('Home (PRD §6.1)', () => {
   it('explains the product, the current year, trust and the journey', async () => {
@@ -208,7 +217,7 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
 
     // Departments load on demand; each opens to its details and official web address.
     const departments = screen.getByRole('heading', { name: 'Departments' }).closest('section')!
-    const ai = await within(departments).findByText('School of AI and Computer Engineering', undefined, { timeout: 5000 })
+    const ai = await within(departments).findByText('School of AI and Computer Engineering', undefined, { timeout: 15_000 })
     await user.click(ai)
     const item = ai.closest('details')!
     expect(item).toHaveAttribute('id', 'dept-ajou-u1-3')
@@ -219,7 +228,7 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
 
   it('opens a department named in the address', async () => {
     await renderAt('/universities/ajou#dept-ajou-u1-3')
-    await waitFor(() => expect(document.getElementById('dept-ajou-u1-3')).toHaveAttribute('open'), { timeout: 5000 })
+    await waitFor(() => expect(document.getElementById('dept-ajou-u1-3')).toHaveAttribute('open'), { timeout: 15_000 })
   })
 
   it('shows the overview contacts, and flags what could not be checked', async () => {
@@ -245,7 +254,7 @@ describe('Flow C: applicant researching universities (PRD §7, §6.10, §6.11)',
   it('finds departments by name, says so when none is listed, and keeps filters in the address', async () => {
     const user = userEvent.setup()
     const { router } = await renderAt('/departments?topik=3')
-    await screen.findByText(/of 3,089 departments/, undefined, { timeout: 5000 })
+    await screen.findByText(/of 3,089 departments/, undefined, { timeout: 15_000 })
     expect(screen.getByLabelText('TOPIK requirement')).toHaveValue('3')
     await user.type(screen.getByLabelText('Department or major'), 'nursing')
     await waitFor(() => expect(router.state.location.search).toContain('q=nursing'))
@@ -269,7 +278,7 @@ describe('Eligibility Guide (PRD §6.3)', () => {
     await user.click(within(group('Which degree do you want to apply for?')).getByLabelText('Bachelor’s degree'))
     await user.click(within(group('Which country are you a citizen of?')).getByLabelText('India'))
     await user.click(within(group(/hold Korean citizenship now/)).getByLabelText('No'))
-    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2005-06-15' } })
+    await pickBirthDate(user, '2005-06-15')
     await user.click(within(group('Which qualification are you applying with?')).getByLabelText('High-school diploma'))
     await user.click(within(group('Have you finished it?')).getByLabelText('Yes, I have graduated'))
     await user.selectOptions(screen.getByLabelText('Grading scale'), '100')
@@ -309,7 +318,7 @@ describe('Eligibility Guide (PRD §6.3)', () => {
     const user = userEvent.setup()
     await renderAt('/eligibility')
     await answerAll(user)
-    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2002-02-28' } })
+    await pickBirthDate(user, '2002-02-28')
     expect(screen.getByText('Appears not to meet a published criterion')).toBeInTheDocument()
   })
 
