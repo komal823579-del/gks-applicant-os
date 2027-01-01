@@ -26,7 +26,6 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-/** Renders the app at `path` and waits until the page (loaded on demand) is shown. */
 /** Picks a date of birth (YYYY-MM-DD) in the Eligibility Guide's Day, Month and Year lists. */
 async function pickBirthDate(user: ReturnType<typeof userEvent.setup>, ymd: string) {
   const [y, m, d] = ymd.split('-').map(Number)
@@ -36,6 +35,7 @@ async function pickBirthDate(user: ReturnType<typeof userEvent.setup>, ymd: stri
   await user.selectOptions(within(date).getByRole('combobox', { name: 'Day' }), String(d))
 }
 
+/** Renders the app at `path` and waits until the page (loaded on demand) is shown. */
 async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   const view = render(<RouterProvider router={router} />)
